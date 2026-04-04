@@ -217,9 +217,9 @@ Copy from [`.env.example`](../.env.example) and mark each as **required on Oxyge
    - [Phased execution plan](#phased-execution-plan) — checkboxes and dates.
    - [Environment variables parity checklist](#environment-variables-parity-checklist).
    - [Feature port table](#phase-2--feature-port-iterative) — add rows for routes/components from `app/` as needed.
-4. **Append** one row to **[Revision log](#revision-log)** with today’s date (use user_info “Today’s date” if available), short summary of edits, and “session” as the editor.
-5. If the user asks for a **risk review** or **go/no-go**, add a short subsection under **Risks** or Phase 4 with dated notes—do not remove old notes.
-6. **Code changes:** only when the user asks — default target repo **`mavala-hydrogen-oxygen`**. For **doc-only** sessions, do not touch `app/` in either repo unless requested.
+5. **Append** one row to **[Revision log](#revision-log)** with today’s date (use user_info “Today’s date” if available), short summary of edits, and “session” as the editor.
+6. If the user asks for a **risk review** or **go/no-go**, add a short subsection under **Risks** or Phase 4 with dated notes—do not remove old notes.
+7. **Code changes:** only when the user asks — default target repo **`mavala-hydrogen-oxygen`**. For **doc-only** sessions, do not touch `app/` in either repo unless requested.
 
 **Style**
 
