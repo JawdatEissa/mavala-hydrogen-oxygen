@@ -74,8 +74,41 @@ From **Sales channels → Hydrogen → Create storefront**:
 
 **Decision (fill in):**
 
-- [ ] Chosen strategy: *new repo / fork / branch name: _______________*
-- [ ] Template approach: *fresh Hydrogen template / incremental port*
+- [x] Chosen strategy: **separate sibling folder + new Git history** — not a GitHub “fork” button (that would still tie to upstream PR flow); a **local clone → delete `.git` → `git init`** so Oxygen can use a **clean remote** without touching the Vercel repo’s remotes or `main`.
+- [ ] Template approach: *TBD — fresh Hydrogen template vs incremental port in `mavala-hydrogen-oxygen`*
+
+---
+
+## Oxygen workspace (local) — created 2026-04-04
+
+**Vercel / production repo (unchanged):**
+
+- Path: `Mavala_Project/mavala-hydrogen/`
+- Same `origin`, same deployments — **no application code was modified** for this setup; only this doc was updated.
+
+**Oxygen-only repo (new):**
+
+- Path: `Mavala_Project/mavala-hydrogen-oxygen/`
+- **New** `.git` history: initial commit is a snapshot of tracked files from `mavala-hydrogen` at clone time; **no** `origin` remote yet (you add GitHub when ready).
+- **Removed** from working tree setup: previous clone’s `.git` (so it is **not** the same repo as Vercel), **`.vercel`** folder (Vercel project link is irrelevant on Oxygen).
+- **Added:** `OXYGEN-REPOSITORY.md` (root) — quick rules + `git remote add` / `git push` instructions.
+- **`.gitignore`:** `.claude/` ignored; accidental commit of `.claude/settings.local.json` was removed in a follow-up commit in **this** folder only.
+
+**GitHub (you must do manually — `gh` CLI not available in this environment):**
+
+1. Create an **empty** repo on GitHub, e.g. `mavala-hydrogen-oxygen`.
+2. From `mavala-hydrogen-oxygen/`:
+
+```bash
+git remote add origin https://github.com/YOUR_ORG/mavala-hydrogen-oxygen.git
+git push -u origin main
+```
+
+3. In **Shopify Admin → Hydrogen → Connect GitHub**, select **that** repository and ensure the deployment branch is **`main`** (or a dedicated branch you create later — never the Vercel repo until intentional).
+
+**Syncing planning docs:** After editing this file under `mavala-hydrogen/docs/`, copy to the oxygen repo if you want both copies aligned:
+
+`copy mavala-hydrogen\docs\HYDROGEN-OXYGEN-MIGRATION.md mavala-hydrogen-oxygen\docs\`
 
 ---
 
@@ -151,6 +184,7 @@ Copy from [`.env.example`](../.env.example) and mark each as **required on Oxyge
 | Date (UTC) | Author / session | Change summary |
 |------------|------------------|----------------|
 | 2026-04-04 | Initial | Created living doc scaffold, repo strategy, phases, continuation prompt appendix |
+| 2026-04-04 | Cursor | Created sibling `mavala-hydrogen-oxygen/` with new `git init` + 2 commits; added `OXYGEN-REPOSITORY.md`; untracked `.claude`; documented GitHub push + Shopify connect; **no code changes** in `mavala-hydrogen/` except this doc |
 
 ---
 
