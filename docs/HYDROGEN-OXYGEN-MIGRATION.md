@@ -1,5 +1,7 @@
 # Hydrogen / Oxygen migration plan (living document)
 
+**Active migration workspace:** All Hydrogen/Oxygen implementation work happens in **`mavala-hydrogen-oxygen`** (local path + [GitHub `JawdatEissa/mavala-hydrogen-oxygen`](https://github.com/JawdatEissa/mavala-hydrogen-oxygen)). **Production on Vercel** remains **`mavala-hydrogen`** until an explicit cutover.
+
 **Purpose:** Plan a possible move from the current **Remix (Vite) on Vercel** storefront to **Shopify’s official Hydrogen stack on Oxygen**, **without** compromising today’s production path on Vercel if the migration fails or stalls.
 
 **Principles**
@@ -89,22 +91,16 @@ From **Sales channels → Hydrogen → Create storefront**:
 **Oxygen-only repo (new):**
 
 - Path: `Mavala_Project/mavala-hydrogen-oxygen/`
-- **New** `.git` history: initial commit is a snapshot of tracked files from `mavala-hydrogen` at clone time; **no** `origin` remote yet (you add GitHub when ready).
-- **Removed** from working tree setup: previous clone’s `.git` (so it is **not** the same repo as Vercel), **`.vercel`** folder (Vercel project link is irrelevant on Oxygen).
-- **Added:** `OXYGEN-REPOSITORY.md` (root) — quick rules + `git remote add` / `git push` instructions.
-- **`.gitignore`:** `.claude/` ignored; accidental commit of `.claude/settings.local.json` was removed in a follow-up commit in **this** folder only.
+- **GitHub:** [`https://github.com/JawdatEissa/mavala-hydrogen-oxygen`](https://github.com/JawdatEissa/mavala-hydrogen-oxygen) — **`origin`** set, branch **`main`** pushed (2026-04-04). First push size ~**916 MiB** (large tracked assets in tree; consider pruning or Git LFS later if clones/deploys get slow).
+- **New** `.git` history: snapshot from `mavala-hydrogen` at clone time; **not** the same repo as Vercel.
+- **Removed** from working tree setup: clone’s old `.git`, **`.vercel`** folder.
+- **Added:** `OXYGEN-REPOSITORY.md` (root) — rules + remote instructions.
+- **`.gitignore`:** `.claude/` ignored; `.claude` commit removed in oxygen repo only.
 
-**GitHub (you must do manually — `gh` CLI not available in this environment):**
+**Next — Shopify Admin:**
 
-1. Create an **empty** repo on GitHub, e.g. `mavala-hydrogen-oxygen`.
-2. From `mavala-hydrogen-oxygen/`:
-
-```bash
-git remote add origin https://github.com/YOUR_ORG/mavala-hydrogen-oxygen.git
-git push -u origin main
-```
-
-3. In **Shopify Admin → Hydrogen → Connect GitHub**, select **that** repository and ensure the deployment branch is **`main`** (or a dedicated branch you create later — never the Vercel repo until intentional).
+1. **Hydrogen → Connect GitHub** → select **`JawdatEissa/mavala-hydrogen-oxygen`**, deployment branch **`main`** (or a dedicated branch if you create one).
+2. After first Oxygen deploy, paste preview URL into Phase 0 below and add **Customer Account API** redirect + JS origin for that host (**keep** Vercel URLs until cutover).
 
 **Syncing planning docs:** After editing this file under `mavala-hydrogen/docs/`, copy to the oxygen repo if you want both copies aligned:
 
@@ -117,8 +113,9 @@ git push -u origin main
 ### Phase 0 — Preconditions (no customer impact)
 
 - [ ] Read [SHOPIFY-INTEGRATION.md](./SHOPIFY-INTEGRATION.md) auth + env sections; list every `process.env` used in server code.
-- [ ] In Shopify Admin, **Hydrogen** sales channel: create storefront (name: _______________).
-- [ ] Choose **“Set up CI/CD or manual deployments later”** **or** connect GitHub to **migration repo/branch only**.
+- [ ] In Shopify Admin, **Hydrogen** sales channel: create storefront (e.g. **Mavala Hydrogen Oxygen**) if not already.
+- [x] **GitHub:** repo [`JawdatEissa/mavala-hydrogen-oxygen`](https://github.com/JawdatEissa/mavala-hydrogen-oxygen), `main` pushed.
+- [ ] **Connect GitHub** in Hydrogen admin to **that** repo (not the Vercel project repo).
 - [ ] Document **Oxygen preview URL** once first deployment exists: `___________________________`
 
 ### Phase 1 — Parity baseline (staging only)
@@ -185,6 +182,7 @@ Copy from [`.env.example`](../.env.example) and mark each as **required on Oxyge
 |------------|------------------|----------------|
 | 2026-04-04 | Initial | Created living doc scaffold, repo strategy, phases, continuation prompt appendix |
 | 2026-04-04 | Cursor | Created sibling `mavala-hydrogen-oxygen/` with new `git init` + 2 commits; added `OXYGEN-REPOSITORY.md`; untracked `.claude`; documented GitHub push + Shopify connect; **no code changes** in `mavala-hydrogen/` except this doc |
+| 2026-04-04 | Jawdat | Pushed `main` to `https://github.com/JawdatEissa/mavala-hydrogen-oxygen.git` (~916 MiB); doc updated with active workspace + Phase 0 checklist |
 
 ---
 
@@ -199,26 +197,29 @@ Copy from [`.env.example`](../.env.example) and mark each as **required on Oxyge
 
 ---
 
-**CURSOR TASK — Update `docs/HYDROGEN-OXYGEN-MIGRATION.md` (living document)**
+**CURSOR TASK — Hydrogen/Oxygen migration (living doc + optional code in oxygen repo)**
 
-**Context**
+**Context — two workspaces**
 
-- Monorepo path: `mavala-hydrogen/` (Remix + Vite storefront on Vercel; **not** official `@shopify/hydrogen` today).
-- Production must remain safe on **Vercel** until explicit cutover. Migration to **Hydrogen + Oxygen** is **optional** and may use **“Set up CI/CD or manual deployments later”** in Shopify Admin or GitHub → Oxygen on a **separate repo or branch**.
-- Single source of planning truth: **`mavala-hydrogen/docs/HYDROGEN-OXYGEN-MIGRATION.md`**. Do **not** delete prior revision-log rows; **append** new rows. Update checkboxes, tables, and “Decision” sections as facts change.
+1. **`mavala-hydrogen`** — **Production / Vercel** Remix storefront. Do **not** treat as the default folder for Oxygen migration **implementation** unless the user explicitly says so. Planning doc may be edited here: `docs/HYDROGEN-OXYGEN-MIGRATION.md`.
+2. **`mavala-hydrogen-oxygen`** — **Default workspace for migration work.** Same Remix codebase snapshot for now; GitHub: [`https://github.com/JawdatEissa/mavala-hydrogen-oxygen`](https://github.com/JawdatEissa/mavala-hydrogen-oxygen), branch **`main`** pushed. Shopify Hydrogen admin should connect to **this** repo (storefront name e.g. **Mavala Hydrogen Oxygen**). Copy of plan: `mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md` — keep in sync when you change the Vercel-repo copy or edit once and copy over.
+
+- Production stays on **Vercel** until explicit DNS/OAuth cutover. Add **extra** Customer Account API redirect URLs for Oxygen preview; do **not** remove Vercel URLs until go-live.
+- **Living document:** **`docs/HYDROGEN-OXYGEN-MIGRATION.md`** (either repo). **Append** revision-log rows only; update Phase 0–4 checklists.
 
 **Your job this session**
 
-1. Open and read **`mavala-hydrogen/docs/HYDROGEN-OXYGEN-MIGRATION.md`** end-to-end.
-2. Read **`mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md`** for technical constraints (OAuth, env vars, cart).
-3. If the user gave new facts (e.g. chosen repo strategy, Oxygen URL, branch name, blockers), **merge** them into the appropriate sections:
+1. Open **`mavala-hydrogen/docs/HYDROGEN-OXYGEN-MIGRATION.md`** (and/or **`mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md`**) end-to-end.
+2. Read **`mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md`** for OAuth, env, cart, checkout.
+3. **Implementation** (if asked): work in **`mavala-hydrogen-oxygen/`** by default; never change **`mavala-hydrogen/`** unless the user orders a backport or Vercel fix.
+4. If the user gave new facts (Oxygen preview URL, Shopify connect done, env on Oxygen, blockers), **merge** into:
    - [Git and repository strategy](#git-and-repository-strategy) — **Decision** checkboxes and narrative.
    - [Phased execution plan](#phased-execution-plan) — checkboxes and dates.
    - [Environment variables parity checklist](#environment-variables-parity-checklist).
    - [Feature port table](#phase-2--feature-port-iterative) — add rows for routes/components from `app/` as needed.
 4. **Append** one row to **[Revision log](#revision-log)** with today’s date (use user_info “Today’s date” if available), short summary of edits, and “session” as the editor.
 5. If the user asks for a **risk review** or **go/no-go**, add a short subsection under **Risks** or Phase 4 with dated notes—do not remove old notes.
-6. **Do not** modify application code (`app/`, `scripts/` business logic, etc.) **unless** the user explicitly asks for implementation in the same message. This task is **documentation + plan maintenance** only.
+6. **Code changes:** only when the user asks — default target repo **`mavala-hydrogen-oxygen`**. For **doc-only** sessions, do not touch `app/` in either repo unless requested.
 
 **Style**
 
