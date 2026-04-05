@@ -95,7 +95,7 @@ function extractProductSlugs() {
 
   // From all_products_new.json
   try {
-    const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'app', 'data', 'products', 'all_products_new.json'), 'utf-8'));
+    const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'all_products_new.json'), 'utf-8'));
     if (Array.isArray(products)) {
       for (const p of products) {
         if (p.slug) slugs.add(p.slug);

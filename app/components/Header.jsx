@@ -2,9 +2,8 @@ import {Suspense} from 'react';
 import {Await, NavLink, useAsyncValue} from 'react-router';
 import {useAnalytics, useOptimisticCart} from '@shopify/hydrogen';
 import {useAside} from '~/components/Aside';
-
-/** Served from /public/brand — same asset as the Remix storefront */
-const MAVALA_LOGO_URL = '/brand/mavala-switzerland-logotype.webp';
+/** Vite-resolved URL (deployed with client assets). Replace with ~/assets logotype when you add it. */
+import brandLogo from '~/assets/favicon.svg';
 
 /**
  * @param {HeaderProps}
@@ -16,7 +15,7 @@ export function Header({header, isLoggedIn, cart, publicStoreDomain}) {
       <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
         <span className="header-brand">
           <img
-            src={MAVALA_LOGO_URL}
+            src={brandLogo}
             alt={`${shop.name} — home`}
             width={200}
             height={48}

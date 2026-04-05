@@ -3,7 +3,7 @@
  *
  * This script processes and ingests content from:
  * - Blog posts (app/data/blogs.json)
- * - Products (app/data/products/all_products_new.json)
+ * - Products (public/data/all_products_new.json)
  * - Quiz data (app/lib/quizData.ts)
  * - Product knowledge base (app/data/product-knowledge.json)
  *
@@ -397,7 +397,7 @@ async function ingestProducts(): Promise<number> {
 
   const productsPath = path.join(
     process.cwd(),
-    "app/data/products/all_products_new.json"
+    "public/data/all_products_new.json"
   );
   if (!fs.existsSync(productsPath)) {
     console.log("   ⚠️ No products file found");

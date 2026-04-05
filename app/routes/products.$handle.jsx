@@ -67,7 +67,7 @@ async function loadCriticalData({context, params, request}) {
   ]);
 
   if (!product?.id) {
-    const scraped = getScrapedProductByHandle(handle);
+    const scraped = await getScrapedProductByHandle(handle, request);
     if (scraped) {
       return {product: null, scrapedProduct: scraped};
     }

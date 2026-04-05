@@ -126,7 +126,7 @@ From **Sales channels → Hydrogen → Create storefront**:
 - [ ] Storefront: home, collection/product routes, cart, checkout redirect smoke test on Oxygen — checklist [OXYGEN-SMOKE-TEST.md](./OXYGEN-SMOKE-TEST.md). *(Hydrogen template provides these on `hydrogen-scaffold`; smoke test still pending a linked deploy.)*
 - [ ] Customer Account OAuth: add **Hydrogen** redirect (`/account/authorize`) + JS origin for Oxygen preview; **keep** Vercel Remix URLs — [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md) §3.
 - [ ] Match **Storefront API version**, tokens, and scopes to Headless channel requirements.
-- [x] Partial: **PDP** uses Storefront when available; **bundled JSON fallback** for handles in `app/data/products/all_products_new.json` when Storefront returns no product (`app/lib/scraped-products.server.js`).
+- [x] Partial: **PDP** uses Storefront when available; **static JSON fallback** at `public/data/all_products_new.json` (fetched from the worker on first use) when Storefront returns no product (`app/lib/scraped-products.server.js`).
 - [x] Partial: **Home** title + **header** Mavala logo (`/brand/mavala-switzerland-logotype.webp`); collections/cart/account use Hydrogen defaults until further porting.
 - [ ] List **routes not yet ported** (e.g. `/color`, `/join`, `/api/chat`, diagnosis, blog): attach to Phase 2+.
 

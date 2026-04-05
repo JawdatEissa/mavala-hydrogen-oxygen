@@ -27,7 +27,7 @@ interface Product {
 }
 
 // Load products
-const productsPath = path.join(__dirname, '../app/data/products/all_products_new.json');
+const productsPath = path.join(__dirname, '../public/data/all_products_new.json');
 const products: Product[] = JSON.parse(fs.readFileSync(productsPath, 'utf-8'));
 
 // Load shades if available
