@@ -45,6 +45,14 @@ No code change required for this session: Archivo + Marcellus load via Google Fo
 - Route files listed in §1, `_index.jsx` gap classes, `app/data/image-manifest.json` (prebuild churn).
 - `docs/README.md`, `docs/PARITY-SESSION-3-LAYOUT-DEPLOY-DOCS.md`, `docs/OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md`, `docs/OXYGEN-HYDROGEN-PORT.md`, `README.md`, `CLAUDE.md`, `OXYGEN-REPOSITORY.md`.
 
-## 7. Summary
+## 7. Hero video gutters (Hydrogen `reset.css`)
 
-**Fixed double top padding; widened bestseller carousel gaps; indexed and de-duplicated doc navigation; recorded that Preview only updates after `shopify hydrogen deploy` (or CD), not after local edits alone.**
+**Symptom:** White band above the hero iframe and left/right margins on desktop.
+
+**Cause:** Default Hydrogen [`app/styles/reset.css`](../app/styles/reset.css) had `body > main { margin: 0 1rem 1rem 1rem; }` and global `section { padding: 1rem 0; md: 2rem }`. `HeroVideo` wraps in `<section>`, so it inherited vertical padding; main had horizontal inset.
+
+**Fix:** `main` is full-bleed (`margin: 0; width: 100%; max-width: none`); global `section` padding set to `0` so marketing sections rely on Tailwind.
+
+## 8. Summary
+
+**Fixed double top padding; widened bestseller carousel gaps; indexed and de-duplicated doc navigation; recorded that Preview only updates after `shopify hydrogen deploy` (or CD), not after local edits alone; fixed full-bleed hero by overriding template `reset.css` main/section rules.**
