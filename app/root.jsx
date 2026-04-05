@@ -10,8 +10,10 @@ import {
   useRouteLoaderData,
 } from 'react-router';
 import favicon from '~/assets/favicon.svg';
-import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
+import {CUSTOMER_DETAILS_QUERY} from '~/graphql/customer-account/CustomerDetailsQuery';
+import {HEADER_QUERY} from '~/lib/fragments';
 import resetStyles from '~/styles/reset.css?url';
+import mavalaTailwind from '~/styles/mavala-tailwind.css?url';
 import appStyles from '~/styles/app.css?url';
 import {PageLayout} from './components/PageLayout';
 
@@ -53,6 +55,16 @@ export function links() {
     {
       rel: 'preconnect',
       href: 'https://shop.app',
+    },
+    {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
+    {
+      rel: 'preconnect',
+      href: 'https://fonts.gstatic.com',
+      crossOrigin: 'anonymous',
+    },
+    {
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600&family=Raleway:wght@400;500;600;700&family=Tenor+Sans&family=Marcellus&display=swap',
     },
     {rel: 'icon', href: '/favicon.ico', sizes: '32x32'},
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
@@ -96,19 +108,46 @@ export async function loader(args) {
  * @param {Route.LoaderArgs}
  */
 async function loadCriticalData({context}) {
-  const {storefront} = context;
+  const {storefront, cart, customerAccount, env} = context;
 
-  const [header] = await Promise.all([
+  const [header, cartData, loggedIn] = await Promise.all([
     storefront.query(HEADER_QUERY, {
       cache: storefront.CacheLong(),
       variables: {
-        headerMenuHandle: 'main-menu', // Adjust to your header menu handle
+        headerMenuHandle: 'main-menu',
       },
     }),
-    // Add other queries here, so that they are loaded in parallel
+    cart.get(),
+    customerAccount.isLoggedIn(),
   ]);
 
-  return {header};
+  let customerFirstName = null;
+  let customerEmail = null;
+  if (loggedIn) {
+    try {
+      const {data} = await customerAccount.query(CUSTOMER_DETAILS_QUERY, {
+        variables: {language: customerAccount.i18n.language},
+      });
+      customerFirstName = data?.customer?.firstName ?? null;
+    } catch (e) {
+      console.error('Root customer query', e);
+    }
+  }
+
+  const storeDomain = (env.PUBLIC_STORE_DOMAIN || '')
+    .replace(/^https?:\/\//, '')
+    .trim();
+
+  return {
+    header,
+    cartItemCount: cartData?.totalQuantity ?? 0,
+    isLoggedIn: loggedIn,
+    customerFirstName,
+    customerEmail,
+    customerAccountUrl: storeDomain
+      ? `https://${storeDomain}/account`
+      : null,
+  };
 }
 
 /**
@@ -118,25 +157,9 @@ async function loadCriticalData({context}) {
  * @param {Route.LoaderArgs}
  */
 function loadDeferredData({context}) {
-  const {storefront, customerAccount, cart} = context;
-
-  // defer the footer query (below the fold)
-  const footer = storefront
-    .query(FOOTER_QUERY, {
-      cache: storefront.CacheLong(),
-      variables: {
-        footerMenuHandle: 'footer', // Adjust to your footer menu handle
-      },
-    })
-    .catch((error) => {
-      // Log query errors, but don't throw them so the page can still render
-      console.error(error);
-      return null;
-    });
+  const {cart} = context;
   return {
     cart: cart.get(),
-    isLoggedIn: customerAccount.isLoggedIn(),
-    footer,
   };
 }
 
@@ -151,8 +174,9 @@ export function Layout({children}) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <link rel="stylesheet" href={resetStyles}></link>
-        <link rel="stylesheet" href={appStyles}></link>
+        <link rel="stylesheet" href={resetStyles} />
+        <link rel="stylesheet" href={mavalaTailwind} />
+        <link rel="stylesheet" href={appStyles} />
         <Meta />
         <Links />
       </head>
@@ -179,7 +203,7 @@ export default function App() {
       shop={data.shop}
       consent={data.consent}
     >
-      <PageLayout {...data}>
+      <PageLayout header={data.header}>
         <Outlet />
       </PageLayout>
     </Analytics.Provider>
@@ -199,14 +223,20 @@ export function ErrorBoundary() {
   }
 
   return (
-    <div className="route-error">
-      <h1>Oops</h1>
-      <h2>{errorStatus}</h2>
-      {errorMessage && (
-        <fieldset>
-          <pre>{errorMessage}</pre>
-        </fieldset>
-      )}
+    <div className="min-h-[60vh] flex flex-col items-center justify-center px-6 py-16 text-center font-['Archivo'] bg-white">
+      <p className="text-sm uppercase tracking-[0.2em] text-[#ae1932] mb-2">
+        Mavala
+      </p>
+      <h1 className="text-4xl md:text-5xl font-light text-[#272724] mb-2">
+        {errorStatus}
+      </h1>
+      <p className="text-gray-600 max-w-md leading-relaxed">{errorMessage}</p>
+      <a
+        href="/"
+        className="mt-10 inline-block px-8 py-3 border-2 border-[#ae1932] text-[#ae1932] text-xs uppercase tracking-widest hover:bg-[#ae1932] hover:text-white transition-colors"
+      >
+        Back to home
+      </a>
     </div>
   );
 }

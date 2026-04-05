@@ -1,0 +1,1 @@
+export const BESTSELLER_BADGE_TEXT = 'BESTSELLERS';

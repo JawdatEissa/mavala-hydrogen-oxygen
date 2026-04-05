@@ -15,12 +15,9 @@ const clientDir = path.resolve(__dirname, '../dist/client');
 const REMOVE_DIRS = [
   'images',
   'mavala-cares-images',
-  'diagnosis',
+  // keep diagnosis/, face-concerns/, nail-concerns/ for quiz flows
   'diagnosis-tiles',
-  'face-concerns',
-  'nail-concerns',
   'skin-concerns',
-  'quiz',
 ];
 
 function main() {
