@@ -297,29 +297,29 @@ export default function Homepage() {
 
             <div
               ref={scrollContainerRef}
-              className="overflow-x-auto scrollbar-hide scroll-container snap-x snap-mandatory scroll-smooth"
+              className="overflow-x-auto scrollbar-hide scroll-container snap-x snap-mandatory scroll-smooth bg-white"
             >
               <div
-                className="flex flex-row flex-nowrap items-stretch pl-10 pr-4 md:pl-16 md:pr-6"
-                style={{
-                  WebkitOverflowScrolling: 'touch',
-                  // Margin on cards (BestsellerCard Link) is reliable; tiny Tailwind gap read as “no gap”
-                  gap: 0,
-                }}
+                className="flex flex-row flex-nowrap items-stretch bg-white pl-10 pr-4 md:pl-16 md:pr-6"
+                style={{WebkitOverflowScrolling: 'touch'}}
               >
                 {bestSellers.map((p) => (
-                  <BestsellerCard
+                  <div
                     key={p.to}
-                    to={p.to}
-                    imageSrc={p.imageSrc}
-                    imageAlt={p.imageAlt}
-                    name={p.name}
-                    category={p.category}
-                    priceCompare={p.priceCompare}
-                    priceCurrent={p.priceCurrent}
-                    meta={p.meta}
-                    imageClassName={p.imageClassName}
-                  />
+                    className="shrink-0 box-border w-[65%] sm:w-[40%] md:w-[24%] lg:w-[23.5%] pr-5 md:pr-8 last:pr-0"
+                  >
+                    <BestsellerCard
+                      to={p.to}
+                      imageSrc={p.imageSrc}
+                      imageAlt={p.imageAlt}
+                      name={p.name}
+                      category={p.category}
+                      priceCompare={p.priceCompare}
+                      priceCurrent={p.priceCurrent}
+                      meta={p.meta}
+                      imageClassName={p.imageClassName}
+                    />
+                  </div>
                 ))}
               </div>
             </div>
