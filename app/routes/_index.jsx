@@ -300,12 +300,8 @@ export default function Homepage() {
               className="overflow-x-auto scrollbar-hide scroll-container snap-x snap-mandatory scroll-smooth"
             >
               <div
-                className="flex flex-row flex-nowrap items-stretch pl-10 pr-4 md:pl-16 md:pr-6"
-                style={{
-                  WebkitOverflowScrolling: 'touch',
-                  // Inline gap survives any Tailwind/purge issues; matches Remix ~20–24px lanes
-                  gap: 'clamp(18px, 2.25vw, 24px)',
-                }}
+                className="flex gap-1.5 md:gap-2 pl-10 pr-4 md:pl-16 md:pr-6"
+                style={{WebkitOverflowScrolling: 'touch'}}
               >
                 {bestSellers.map((p) => (
                   <BestsellerCard
