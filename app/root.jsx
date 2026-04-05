@@ -54,6 +54,7 @@ export function links() {
       rel: 'preconnect',
       href: 'https://shop.app',
     },
+    {rel: 'icon', href: '/favicon.ico', sizes: '32x32'},
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
   ];
 }
