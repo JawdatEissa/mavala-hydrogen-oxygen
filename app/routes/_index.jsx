@@ -300,8 +300,12 @@ export default function Homepage() {
               className="overflow-x-auto scrollbar-hide scroll-container snap-x snap-mandatory scroll-smooth"
             >
               <div
-                className="flex gap-1.5 md:gap-2 pl-10 pr-4 md:pl-16 md:pr-6"
-                style={{WebkitOverflowScrolling: 'touch'}}
+                className="flex flex-row flex-nowrap items-stretch pl-10 pr-4 md:pl-16 md:pr-6"
+                style={{
+                  WebkitOverflowScrolling: 'touch',
+                  // Margin on cards (BestsellerCard Link) is reliable; tiny Tailwind gap read as “no gap”
+                  gap: 0,
+                }}
               >
                 {bestSellers.map((p) => (
                   <BestsellerCard
