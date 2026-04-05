@@ -4,7 +4,9 @@ Reference: [REMIX-TO-HYDROGEN-PARITY-PLAN.md](./REMIX-TO-HYDROGEN-PARITY-PLAN.md
 
 ## Trim script (`scripts/trim-oxygen-client-assets.mjs`)
 
-Removed from `dist/client` after build: `images/`, `mavala-cares-images/`, `diagnosis/`, `diagnosis-tiles/`, `face-concerns/`, `nail-concerns/`, `skin-concerns/`, `quiz/`. Root-level files and `brand/` are **not** trimmed. Routes that need trimmed folders must use CDN or remove that dirname from `REMOVE_DIRS`.
+Removed from `dist/client` after build (see `scripts/trim-oxygen-client-assets.mjs`): `images/`, `mavala-cares-images/`, `diagnosis-tiles/`, `skin-concerns/`. **`diagnosis/`, `face-concerns/`, `nail-concerns/`, `quiz/` are kept** when present under `public/`. Root-level files and `brand/` are **not** trimmed. Routes that need trimmed folders must use CDN or remove that dirname from `REMOVE_DIRS`.
+
+**Deep-dive:** [PARITY-SESSION-REPORT-OXYGEN-4338497.md](./PARITY-SESSION-REPORT-OXYGEN-4338497.md), [ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md](./ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md).
 
 ## Route map
 
