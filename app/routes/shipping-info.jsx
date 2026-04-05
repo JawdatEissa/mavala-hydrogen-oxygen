@@ -14,7 +14,7 @@ export const meta = () => {
 
 export default function ShippingInfoPage() {
   return (
-    <div className="pt-[90px]">
+    <div>
       {/* Header Section */}
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-3xl mx-auto px-6">

@@ -18,7 +18,7 @@ export const meta = () => {
 
 export default function AboutPage() {
   return (
-    <div className="pt-[90px]">
+    <div>
       <HeroVideo videoId="fNGAmWwRx6Y" />
 
       <section className="py-12 md:py-16 bg-white">

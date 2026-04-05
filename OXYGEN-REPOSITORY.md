@@ -27,10 +27,13 @@ gh repo create mavala-hydrogen-oxygen --private --source=. --remote=origin --pus
 
 ## Docs
 
+**Start here:** [docs/README.md](docs/README.md) — full index of all Markdown, mandatory **build → commit → deploy:preview** loop, and parity session links.
+
 - [docs/HYDROGEN-OXYGEN-MIGRATION.md](docs/HYDROGEN-OXYGEN-MIGRATION.md) — living migration plan (keep in sync with `mavala-hydrogen/docs/` copy when you edit).
+- [docs/OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](docs/OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md) — Preview deploy CLI, dirty git, trim script.
 - [docs/OXYGEN-SHOPIFY-ADMIN.md](docs/OXYGEN-SHOPIFY-ADMIN.md) — Shopify Admin: connect GitHub, Oxygen env, OAuth (parallel with Vercel).
 - [docs/OXYGEN-SMOKE-TEST.md](docs/OXYGEN-SMOKE-TEST.md) — post-deploy smoke checklist.
-- [docs/OXYGEN-HYDROGEN-PORT.md](docs/OXYGEN-HYDROGEN-PORT.md) — Remix vs Hydrogen / Oxygen build.
+- [docs/OXYGEN-HYDROGEN-PORT.md](docs/OXYGEN-HYDROGEN-PORT.md) — short stack snapshot (defers detail to migration doc).
 - [docs/PLANNING-PROMPT-HYDROGEN-MIGRATION.md](docs/PLANNING-PROMPT-HYDROGEN-MIGRATION.md) — full context prompt for new sessions (copy into new chat).
 
 ## Build (Hydrogen branch)

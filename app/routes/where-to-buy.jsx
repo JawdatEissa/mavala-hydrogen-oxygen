@@ -114,7 +114,7 @@ const stockistTypes = [
 
 export default function WhereToBuyPage() {
   return (
-    <div className="pt-[90px]">
+    <div>
       {/* Hero Image Section - Same dimensions as hero videos */}
       <section className="w-full bg-white">
         {/* Mobile - 16:9 aspect ratio */}

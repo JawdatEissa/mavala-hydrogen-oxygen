@@ -186,7 +186,7 @@ export default function FaceLipsPage() {
   const bottomRowTabs = normalizedSections.slice(4);
 
   return (
-    <div className="min-h-screen bg-white pt-[90px]">
+    <div className="min-h-screen bg-white">
       <CategoryHero
         imageSrc="/skincare-hero.jpg"
         alt="Swiss skincare and lip beauty for radiant, healthy skin"

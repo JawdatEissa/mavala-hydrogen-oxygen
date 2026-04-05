@@ -38,7 +38,7 @@ export default function SearchPage() {
   if (type === 'predictive') return null;
 
   return (
-    <div className="search min-h-screen bg-white pt-[90px]">
+    <div className="search min-h-screen bg-white">
       <h1>Search</h1>
       <SearchForm>
         {({inputRef}) => (

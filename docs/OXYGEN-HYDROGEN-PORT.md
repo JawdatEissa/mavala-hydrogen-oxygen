@@ -1,31 +1,26 @@
-# Remix → Hydrogen (Oxygen build) — technical note
+# Remix → Hydrogen (Oxygen) — short technical snapshot
 
-## Current state (branch `hydrogen-scaffold`, 2026-04-04)
+**Canonical long-form plan + revision log:** [HYDROGEN-OXYGEN-MIGRATION.md](./HYDROGEN-OXYGEN-MIGRATION.md)  
+**Doc index:** [README.md](./README.md)
 
-- `mavala-hydrogen-oxygen` on **`hydrogen-scaffold`** is **Shopify Hydrogen** with **React Router 7**, `@shopify/hydrogen` **2026.1.x**, and **`shopify hydrogen build`** (see root `package.json`, `server.js`, `vite.config.js`).
-- `npx shopify hydrogen check routes` should report standard routes present.
-- Branch **`main`** may still point at the historical **Remix 2** snapshot until merge.
+## Stack (branch `hydrogen-scaffold`)
 
-## Historical note (pre-scaffold)
+- Shopify **Hydrogen** `2026.1.x`, **React Router 7**, `shopify hydrogen build` / `deploy`.
+- Parity reference: sibling repo **`mavala-hydrogen`** (Remix on Vercel) — read-only for design and behaviour.
 
-The tree originally matched **Remix 2** + Vite (`remix vite:build`). That layout could not satisfy `shopify hydrogen check` until the Hydrogen migration landed on `hydrogen-scaffold`.
+## Local checks
 
-## Target stack (Shopify template, 2026)
+```bash
+npm install
+npm run build   # includes prebuild manifest + trim script
+```
 
-Official quickstart from `npm create @shopify/hydrogen@latest` uses:
+## Deploy Preview
 
-- **React Router 7** (not Remix 2 package names)
-- `@shopify/hydrogen` (calendar version e.g. `2026.1.x`)
-- `@shopify/cli` — `shopify hydrogen build`, `shopify hydrogen dev`, `shopify hydrogen deploy`
+See [OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](./OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md) — after code changes, **commit then `npm run deploy:preview`** so Admin reflects the new build.
 
-## Next steps for parity
+## OAuth / Admin
 
-1. **GitHub → Oxygen:** connect the repo and track **`hydrogen-scaffold`** (or merge to `main` and track `main`).
-2. **CLI:** from repo root, run `npm run shopify:link -- --storefront "Mavala"` (interactive) then `npm run shopify:env` — see [HYDROGEN-CLI-LOGIN-AND-LINK.md](./HYDROGEN-CLI-LOGIN-AND-LINK.md).
-3. **Feature port:** reintroduce remaining Remix-only routes (`/color`, `/join`, `/api/chat`, diagnosis, blog, etc.) incrementally; PDP includes a **bundled JSON fallback** when Storefront has no product for the handle (`app/lib/scraped-products.server.js`).
-4. **Secrets / OAuth:** keep **parallel** Customer Account redirect + JS origins for Vercel (Remix callback path) and Oxygen (Hydrogen `/account/authorize`) until cutover — [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md) §3.
+Parallel Customer Account URLs for Vercel vs Oxygen: [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md), [CUSTOMER-ACCOUNT-OAUTH.md](./CUSTOMER-ACCOUNT-OAUTH.md).
 
-## Local verification
-
-- `npm install` then `npm run build`.
-- Optional: `npm run dev` for Hydrogen dev server (requires env).
+CLI link / env: [HYDROGEN-CLI-LOGIN-AND-LINK.md](./HYDROGEN-CLI-LOGIN-AND-LINK.md).

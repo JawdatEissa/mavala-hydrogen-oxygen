@@ -6,6 +6,7 @@
 **Deploy:** Not deployed in this session — ready for `npm run deploy:preview` when desired.
 
 **Companion docs:**
+- [PARITY-SESSION-3-LAYOUT-DEPLOY-DOCS.md](./PARITY-SESSION-3-LAYOUT-DEPLOY-DOCS.md) — later: single `pt-[90px]` via PageLayout, bestseller gaps, deploy/docs index
 - [ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md](./ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md) — master table, batches, per-route checklist
 - [REMIX-TO-HYDROGEN-PARITY-PLAN.md](./REMIX-TO-HYDROGEN-PARITY-PLAN.md) — phased plan (Phases A–G)
 - [REMIX-HYDROGEN-PARITY-INVENTORY.md](./REMIX-HYDROGEN-PARITY-INVENTORY.md) — route map and status

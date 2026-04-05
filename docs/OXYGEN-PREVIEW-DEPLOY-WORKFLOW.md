@@ -6,6 +6,24 @@
 
 ---
 
+## 0. Mandatory workflow for agents (and humans doing parity work)
+
+**Shopify Admin only shows what has been deployed.** Local edits or Git pushes alone do **not** update **Sales channels → Hydrogen → Preview** until a deploy completes.
+
+After **any substantive storefront change** (routes, components, CSP, trim script, etc.):
+
+1. Run **`npm run build`** and fix failures.
+2. **Commit** with a message that reflects the work (Admin displays the latest deployment’s commit subject).
+3. Run **`npm run deploy:preview`** from the repo root (keep `--build-command "npm run build"` so trimming always runs).
+
+Skipping step 3 is why Preview can still show an older commit (e.g. a docs-only message) while the working tree has newer UI fixes.
+
+**Automation:** The CLI does not auto-deploy on file save. For push-to-deploy without manual CLI, connect **GitHub → Oxygen** in Admin or add CI that runs `shopify hydrogen deploy` on the target branch.
+
+**Doc index:** [docs/README.md](./README.md).
+
+---
+
 ## 1. Run deploy
 
 From the repo root:
@@ -73,5 +91,7 @@ CI=true npx shopify hydrogen deploy --path . --preview --build-command "npm run 
 
 ## Related docs
 
+- [README.md](./README.md) — full documentation map + deploy policy summary.
+- [PARITY-SESSION-3-LAYOUT-DEPLOY-DOCS.md](./PARITY-SESSION-3-LAYOUT-DEPLOY-DOCS.md) — header padding, bestseller gaps, deploy expectations.
 - [PARITY-SESSION-REPORT-OXYGEN-4338497.md](./PARITY-SESSION-REPORT-OXYGEN-4338497.md) — example of a successful Preview deploy and parity context.
 - [REMIX-HYDROGEN-PARITY-INVENTORY.md](./REMIX-HYDROGEN-PARITY-INVENTORY.md) — trim script and `public/` notes tied to deploy size.

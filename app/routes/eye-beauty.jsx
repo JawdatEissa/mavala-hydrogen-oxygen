@@ -109,7 +109,7 @@ export default function EyeBeautyPage() {
   const bottomRowTabs = normalizedSections.slice(3);
 
   return (
-    <div className="min-h-screen bg-white pt-[90px]">
+    <div className="min-h-screen bg-white">
       <CategoryHero
         imageSrc="/eye-beauty-hero.jpg"
         alt="Ophthalmologically tested eye care and makeup for sensitive eyes"

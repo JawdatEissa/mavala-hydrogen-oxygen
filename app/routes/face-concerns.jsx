@@ -112,7 +112,7 @@ export default function FaceConcernsPage() {
   const bottomRowTabs = categories.slice(2); // Aging & Dullness, Complexion
 
   return (
-    <div className="min-h-screen bg-white pt-[90px]">
+    <div className="min-h-screen bg-white">
       {/* Navigation Bar Section */}
       <section className="pt-4 pb-2 md:pt-6 md:pb-3 px-4 md:px-8 bg-white">
         <div className="max-w-5xl mx-auto flex justify-center">

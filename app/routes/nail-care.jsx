@@ -221,7 +221,7 @@ export default function NailCarePage() {
   const activeCategory = categories.find((c) => c.id === activeCategoryId);
 
   return (
-    <div className="min-h-screen bg-white pt-[90px]">
+    <div className="min-h-screen bg-white">
       <CategoryHero
         imageSrc="/nail-care-hero.jpg"
         alt="Swiss Quality Nail Care for damaged nails"

@@ -161,7 +161,7 @@ export default function Homepage() {
   ];
 
   return (
-    <div className="pt-[90px]">
+    <div>
       <HeroVideo />
 
       <section className="mt-8 md:mt-0 py-10 md:py-20 text-center bg-white px-6">
@@ -300,7 +300,7 @@ export default function Homepage() {
               className="overflow-x-auto scrollbar-hide scroll-container snap-x snap-mandatory scroll-smooth"
             >
               <div
-                className="flex gap-1.5 md:gap-2 pl-10 pr-4 md:pl-16 md:pr-6"
+                className="flex gap-4 md:gap-6 pl-10 pr-4 md:pl-16 md:pr-6"
                 style={{WebkitOverflowScrolling: 'touch'}}
               >
                 {bestSellers.map((p) => (

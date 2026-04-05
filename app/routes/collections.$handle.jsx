@@ -77,7 +77,7 @@ export default function Collection() {
   const productCount = collection.products?.nodes?.length ?? 0;
 
   return (
-    <div className="min-h-screen bg-white pt-[90px] md:pt-[90px]">
+    <div className="min-h-screen bg-white">
       {/* Collection Header */}
       <div className="bg-gray-50 py-12 md:py-16">
         <div className="container mx-auto px-4 text-center">

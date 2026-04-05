@@ -61,7 +61,7 @@ export default function NailConcernPage() {
   const {concern} = useLoaderData();
 
   return (
-    <div className="min-h-screen bg-white pt-[90px]">
+    <div className="min-h-screen bg-white">
       <section className="py-12 md:py-16 px-4 md:px-8">
         <div className="max-w-[1000px] mx-auto">
           {concern.main_image ? (
