@@ -2,7 +2,7 @@
 
 **Purpose:** List **every** route file in `mavala-hydrogen-oxygen`, size it, map it to **Remix** (`mavala-hydrogen/app/routes/`), and give a **repeatable checklist** so you (or another model) can clone **design + behaviour** deliberately—often **one route or a small batch per session**.
 
-**Companion:** [PARITY-SESSION-REPORT-OXYGEN-4338497.md](./PARITY-SESSION-REPORT-OXYGEN-4338497.md) (what deployed, why the home still looks wrong).
+**Companion:** [PARITY-SESSION-REPORT-OXYGEN-4338497.md](./PARITY-SESSION-REPORT-OXYGEN-4338497.md) (what deployed, why the home still looks wrong). **Preview deploy steps:** [OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](./OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md).
 
 ---
 

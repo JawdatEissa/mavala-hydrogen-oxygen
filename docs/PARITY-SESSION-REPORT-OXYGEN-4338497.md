@@ -2,6 +2,8 @@
 
 This document records **what shipped**, **how it was approached**, and **why the storefront still does not match the Remix reference pixel-for-pixel**. Use it with [ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md](./ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md) when continuing work.
 
+**Deploy loop (CLI, logs, trim script):** [OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](./OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md).
+
 ---
 
 ## 1. Deployment outcome
