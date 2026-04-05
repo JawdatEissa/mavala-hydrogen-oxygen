@@ -74,23 +74,42 @@ function loadDeferredData() {
 export default function Collection() {
   /** @type {LoaderReturnData} */
   const {collection} = useLoaderData();
+  const productCount = collection.products?.nodes?.length ?? 0;
 
   return (
-    <div className="collection">
-      <h1>{collection.title}</h1>
-      <p className="collection-description">{collection.description}</p>
-      <PaginatedResourceSection
-        connection={collection.products}
-        resourcesClassName="products-grid"
-      >
-        {({node: product, index}) => (
-          <ProductItem
-            key={product.id}
-            product={product}
-            loading={index < 8 ? 'eager' : undefined}
-          />
-        )}
-      </PaginatedResourceSection>
+    <div className="min-h-screen bg-white pt-[90px] md:pt-[90px]">
+      {/* Collection Header */}
+      <div className="bg-gray-50 py-12 md:py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-3xl md:text-4xl font-['Archivo'] font-bold tracking-[0.15em] uppercase text-gray-900">
+            {collection.title}
+          </h1>
+          {collection.description && (
+            <p className="text-gray-600 mt-2 font-['Archivo']">
+              {collection.description}
+            </p>
+          )}
+          <p className="text-gray-600 mt-2 font-['Archivo']">
+            {productCount} {productCount === 1 ? 'product' : 'products'}
+          </p>
+        </div>
+      </div>
+
+      {/* Product Grid */}
+      <div className="container mx-auto px-4 py-12">
+        <PaginatedResourceSection
+          connection={collection.products}
+          resourcesClassName="products-grid"
+        >
+          {({node: product, index}) => (
+            <ProductItem
+              key={product.id}
+              product={product}
+              loading={index < 8 ? 'eager' : undefined}
+            />
+          )}
+        </PaginatedResourceSection>
+      </div>
       <Analytics.CollectionView
         data={{
           collection: {

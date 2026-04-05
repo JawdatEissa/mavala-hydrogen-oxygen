@@ -161,7 +161,7 @@ export default function Homepage() {
   ];
 
   return (
-    <div>
+    <div className="pt-[90px]">
       <HeroVideo />
 
       <section className="mt-8 md:mt-0 py-10 md:py-20 text-center bg-white px-6">

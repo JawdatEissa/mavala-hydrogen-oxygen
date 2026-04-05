@@ -1,5 +1,6 @@
 import {Link} from 'react-router';
 import {HeroVideo} from '~/components/HeroVideo';
+import {MavalaCares} from '~/components/MavalaCares';
 
 /**
  * @type {Route.MetaFunction}
@@ -17,7 +18,7 @@ export const meta = () => {
 
 export default function AboutPage() {
   return (
-    <div>
+    <div className="pt-[90px]">
       <HeroVideo videoId="fNGAmWwRx6Y" />
 
       <section className="py-12 md:py-16 bg-white">
@@ -39,6 +40,8 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+
+      <MavalaCares />
 
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-5xl mx-auto px-6">

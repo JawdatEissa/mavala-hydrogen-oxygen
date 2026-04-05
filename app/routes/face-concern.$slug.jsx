@@ -64,7 +64,7 @@ export default function FaceConcernPage() {
       : [];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white pt-[90px]">
       <div className="py-8 px-4 md:px-8">
         <div className="max-w-[1400px] mx-auto text-center">
           <div className="flex justify-center mb-8">

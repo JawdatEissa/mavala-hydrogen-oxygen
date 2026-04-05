@@ -22,6 +22,10 @@ export default async function handleRequest(
       checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN,
       storeDomain: context.env.PUBLIC_STORE_DOMAIN,
     },
+    frameSrc: [
+      'https://www.youtube-nocookie.com',
+      'https://www.youtube.com',
+    ],
   });
 
   const body = await renderToReadableStream(

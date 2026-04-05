@@ -1,30 +1,82 @@
-/** @type {Promise<Map<string, object>> | null} */
-let indexPromise = null;
+/** @type {Promise<object[]> | null} */
+let catalogPromise = null;
 
 /**
- * Build slug → product map from fetched JSON (one fetch per worker isolate, cached).
- * JSON lives in public/data so it is deployed as a static asset, not inlined in the worker bundle.
- *
  * @param {Request} request
  */
-async function getIndex(request) {
-  if (!indexPromise) {
-    indexPromise = (async () => {
+async function loadCatalog(request) {
+  if (!catalogPromise) {
+    catalogPromise = (async () => {
       const url = new URL('/data/all_products_new.json', request.url).toString();
       const res = await fetch(url);
       if (!res.ok) {
         throw new Error(`Scraped products JSON: ${res.status}`);
       }
-      const allProducts = await res.json();
-      const map = new Map();
-      for (const p of allProducts) {
-        const slug = typeof p.slug === 'string' ? p.slug.toLowerCase() : '';
-        if (slug) map.set(slug, p);
-      }
-      return map;
+      return res.json();
     })();
   }
-  return indexPromise;
+  return catalogPromise;
+}
+
+/** @type {Map<string, object> | null} */
+let indexMap = null;
+
+/**
+ * @param {Request} request
+ */
+async function getIndex(request) {
+  const allProducts = await loadCatalog(request);
+  if (!indexMap) {
+    indexMap = new Map();
+    for (const p of allProducts) {
+      const slug = typeof p.slug === 'string' ? p.slug.toLowerCase() : '';
+      if (slug) indexMap.set(slug, p);
+    }
+  }
+  return indexMap;
+}
+
+/**
+ * Full product array (same fetch as slug index). Use in category loaders.
+ * @param {Request} request
+ */
+export async function getAllScrapedProducts(request) {
+  return loadCatalog(request);
+}
+
+/**
+ * Remix nail-care loader: exact slug match first, else slug includes pattern; dedupe; stable order.
+ * @param {object[]} allProducts
+ * @param {string[]} patterns
+ */
+export function getScrapedProductsBySlugPatterns(allProducts, patterns) {
+  const bySlug = new Map(
+    allProducts.map((p) => [String(p.slug || '').toLowerCase(), p]),
+  );
+  const seen = new Set();
+  const out = [];
+  for (const pattern of patterns) {
+    const pLower = pattern.toLowerCase();
+    const direct = bySlug.get(pLower);
+    const matches = direct
+      ? [direct]
+      : allProducts.filter((p) =>
+          String(p.slug || '')
+            .toLowerCase()
+            .includes(pLower),
+        );
+    matches
+      .slice()
+      .sort((a, b) => String(a.slug).localeCompare(String(b.slug)))
+      .forEach((p) => {
+        const s = String(p.slug || '').toLowerCase();
+        if (s && !seen.has(s)) {
+          seen.add(s);
+          out.push(p);
+        }
+      });
+  }
+  return out;
 }
 
 /**

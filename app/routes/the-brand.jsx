@@ -95,7 +95,7 @@ export default function TheBrandPage() {
   const historySection = d.sections?.find((s) => s.id === 'history');
 
   return (
-    <div>
+    <div className="pt-[90px]">
       <section className="relative w-full bg-black max-h-[85vh] overflow-hidden flex justify-center">
         <video
           src={d.video_url}
