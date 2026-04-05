@@ -300,7 +300,7 @@ export default function Homepage() {
               className="overflow-x-auto scrollbar-hide scroll-container snap-x snap-mandatory scroll-smooth"
             >
               <div
-                className="flex gap-4 md:gap-6 pl-10 pr-4 md:pl-16 md:pr-6"
+                className="flex gap-5 md:gap-6 pl-10 pr-4 md:pl-16 md:pr-6"
                 style={{WebkitOverflowScrolling: 'touch'}}
               >
                 {bestSellers.map((p) => (
