@@ -27,8 +27,16 @@ gh repo create mavala-hydrogen-oxygen --private --source=. --remote=origin --pus
 
 ## Docs
 
-- [docs/HYDROGEN-OXYGEN-MIGRATION.md](docs/HYDROGEN-OXYGEN-MIGRATION.md) — living migration plan (update in **either** repo or sync manually; canonical planning copy may live on Vercel repo only—your choice).
+- [docs/HYDROGEN-OXYGEN-MIGRATION.md](docs/HYDROGEN-OXYGEN-MIGRATION.md) — living migration plan (keep in sync with `mavala-hydrogen/docs/` copy when you edit).
+- [docs/OXYGEN-SHOPIFY-ADMIN.md](docs/OXYGEN-SHOPIFY-ADMIN.md) — Shopify Admin: connect GitHub, Oxygen env, OAuth (parallel with Vercel).
+- [docs/OXYGEN-SMOKE-TEST.md](docs/OXYGEN-SMOKE-TEST.md) — post-deploy smoke checklist.
+- [docs/OXYGEN-HYDROGEN-PORT.md](docs/OXYGEN-HYDROGEN-PORT.md) — Remix vs Hydrogen / Oxygen build.
+- [docs/PLANNING-PROMPT-HYDROGEN-MIGRATION.md](docs/PLANNING-PROMPT-HYDROGEN-MIGRATION.md) — full context prompt for new sessions (copy into new chat).
+
+## Build (Hydrogen branch)
+
+On **`hydrogen-scaffold`**: `npm install`, then `npm run build` (`shopify hydrogen build`). Link CLI from this folder: `npm run shopify:link -- --storefront "Mavala"` (interactive).
 
 ## Secrets
 
-Copy **`.env.example` → `.env.local`** locally. **Never** commit `.env.local`. Configure the same variables on **Oxygen** when Shopify exposes them.
+Copy **`.env.example` → `.env.local`** locally. **Never** commit `.env.local`. Configure the same variables on **Oxygen** when Shopify exposes them (or run `npm run shopify:env` after `shopify:link`).

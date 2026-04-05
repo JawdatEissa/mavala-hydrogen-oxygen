@@ -14,14 +14,14 @@
 
 ## Current state (context for any reader)
 
-| Area | Today |
-|------|--------|
-| Framework | Remix + React + TypeScript + Vite (`@remix-run/*`), **not** `@shopify/hydrogen` npm package |
-| Hosting | Vercel (e.g. `mavala-hydrogen.vercel.app`; later `mavala.ca`) |
-| Shopify APIs | Storefront API (Headless), Admin (client credentials), Customer Account API (OAuth) |
-| Cart / checkout | Storefront Cart → hosted Shopify `checkoutUrl` |
-| Auth | Customer Account API; callback `GET /auth/customer/callback`; `PUBLIC_APP_URL` must match registered redirect + JS origin |
-| Deep reference | [SHOPIFY-INTEGRATION.md](./SHOPIFY-INTEGRATION.md), [FUTURE-VERCEL-TO-HYDROGEN-MIGRATION.md](./FUTURE-VERCEL-TO-HYDROGEN-MIGRATION.md) |
+| Area | Vercel production (`mavala-hydrogen`) | Oxygen migration repo (`mavala-hydrogen-oxygen`) |
+|------|--------------------------------------|--------------------------------------------------|
+| Framework | Remix + TypeScript + Vite | Branch **`hydrogen-scaffold`**: Hydrogen **2026.1.x** + React Router 7 + `shopify hydrogen build`. Branch **`main`**: may still be the pre-migration Remix snapshot until merge. |
+| Hosting | Vercel | Target **Oxygen** (GitHub CD when connected) |
+| Shopify APIs | Storefront, Admin, Customer Account (OAuth) | Same; Hydrogen uses template Storefront + Customer Account routes under `/account/*` |
+| Cart / checkout | Remix cart routes | Hydrogen `/cart` + template checkout redirect |
+| Auth | `/auth/customer/callback` | Hydrogen **`/account/authorize`** (register **both** URLs in Customer Account API during parallel run) |
+| Deep reference | Vercel repo: `mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md` | [SHOPIFY-INTEGRATION.md](./SHOPIFY-INTEGRATION.md), [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md) |
 
 ---
 
@@ -77,7 +77,7 @@ From **Sales channels → Hydrogen → Create storefront**:
 **Decision (fill in):**
 
 - [x] Chosen strategy: **separate sibling folder + new Git history** — not a GitHub “fork” button (that would still tie to upstream PR flow); a **local clone → delete `.git` → `git init`** so Oxygen can use a **clean remote** without touching the Vercel repo’s remotes or `main`.
-- [ ] Template approach: *TBD — fresh Hydrogen template vs incremental port in `mavala-hydrogen-oxygen`*
+- [x] Template approach: **Target Oxygen on official Hydrogen stack (React Router 7 + `shopify hydrogen build`)** — implemented on branch **`hydrogen-scaffold`** (2026-04-04); see [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md).
 
 ---
 
@@ -97,10 +97,12 @@ From **Sales channels → Hydrogen → Create storefront**:
 - **Added:** `OXYGEN-REPOSITORY.md` (root) — rules + remote instructions.
 - **`.gitignore`:** `.claude/` ignored; `.claude` commit removed in oxygen repo only.
 
-**Next — Shopify Admin:**
+**Next — Shopify Admin (step-by-step):** [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md)
 
-1. **Hydrogen → Connect GitHub** → select **`JawdatEissa/mavala-hydrogen-oxygen`**, deployment branch **`main`** (or a dedicated branch if you create one).
+1. **Hydrogen → Connect GitHub** → select **`JawdatEissa/mavala-hydrogen-oxygen`**, deployment branch **`hydrogen-scaffold`** (recommended until merge) or **`main`** after Hydrogen is merged.
 2. After first Oxygen deploy, paste preview URL into Phase 0 below and add **Customer Account API** redirect + JS origin for that host (**keep** Vercel URLs until cutover).
+
+**Build note (2026-04-04):** Branch **`hydrogen-scaffold`** runs **`shopify hydrogen build`**; `npx shopify hydrogen check routes` passes; **`npm run build`** verified locally. Remix-era **`.npmrc` `legacy-peer-deps`** was removed on that branch (no longer required). Merge to **`main`** when ready, then point Oxygen CD at **`main`**.
 
 **Syncing planning docs:** After editing this file under `mavala-hydrogen/docs/`, copy to the oxygen repo if you want both copies aligned:
 
@@ -112,17 +114,20 @@ From **Sales channels → Hydrogen → Create storefront**:
 
 ### Phase 0 — Preconditions (no customer impact)
 
-- [ ] Read [SHOPIFY-INTEGRATION.md](./SHOPIFY-INTEGRATION.md) auth + env sections; list every `process.env` used in server code.
-- [ ] In Shopify Admin, **Hydrogen** sales channel: create storefront (e.g. **Mavala Hydrogen Oxygen**) if not already.
+- [x] Read [SHOPIFY-INTEGRATION.md](./SHOPIFY-INTEGRATION.md) auth + env sections; server `process.env` inventory → [Server-side environment variables](#server-side-environment-variables-app-and-scripts) below.
+- [x] In Shopify Admin, **Hydrogen** sales channel: storefront **Mavala** created and CLI-linked (`C:\dev\mavala-h2-cli-helper`).
 - [x] **GitHub:** repo [`JawdatEissa/mavala-hydrogen-oxygen`](https://github.com/JawdatEissa/mavala-hydrogen-oxygen), `main` pushed.
-- [ ] **Connect GitHub** in Hydrogen admin to **that** repo (not the Vercel project repo).
-- [ ] Document **Oxygen preview URL** once first deployment exists: `___________________________`
+- [ ] **Connect GitHub** in Hydrogen admin to **that** repo (not the Vercel project repo) — *operator* ([OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md) §1). *First Oxygen deploy was **CLI** (`hydrogen deploy` preview) from helper app, not GitHub CD.*
+- [x] Document **Oxygen preview URL** (first deploy, Preview env): `https://01kndd5ytk6ycdfp567vhnp5aq-f6ac6655c2797ba22ee5.myshopify.dev` — then set `PUBLIC_APP_URL` + OAuth; see [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md) §2–3.
+- [x] **Repo docs:** Operator runbooks added — [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md), [OXYGEN-SMOKE-TEST.md](./OXYGEN-SMOKE-TEST.md), [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md).
 
 ### Phase 1 — Parity baseline (staging only)
 
-- [ ] Storefront: home, collection/product routes, cart, checkout redirect smoke test on Oxygen.
-- [ ] Customer Account OAuth: add **second** redirect URL + JS origin for Oxygen preview; keep Vercel URLs.
+- [ ] Storefront: home, collection/product routes, cart, checkout redirect smoke test on Oxygen — checklist [OXYGEN-SMOKE-TEST.md](./OXYGEN-SMOKE-TEST.md). *(Hydrogen template provides these on `hydrogen-scaffold`; smoke test still pending a linked deploy.)*
+- [ ] Customer Account OAuth: add **Hydrogen** redirect (`/account/authorize`) + JS origin for Oxygen preview; **keep** Vercel Remix URLs — [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md) §3.
 - [ ] Match **Storefront API version**, tokens, and scopes to Headless channel requirements.
+- [x] Partial: **PDP** uses Storefront when available; **bundled JSON fallback** for handles in `app/data/products/all_products_new.json` when Storefront returns no product (`app/lib/scraped-products.server.js`).
+- [x] Partial: **Home** title + **header** Mavala logo (`/brand/mavala-switzerland-logotype.webp`); collections/cart/account use Hydrogen defaults until further porting.
 - [ ] List **routes not yet ported** (e.g. `/color`, `/join`, `/api/chat`, diagnosis, blog): attach to Phase 2+.
 
 ### Phase 2 — Feature port (iterative)
@@ -131,8 +136,12 @@ Use a table:
 
 | Feature / route | Source file(s) in Remix app | Status | Notes |
 |-----------------|------------------------------|--------|--------|
-| *example: Chat* | `app/routes/api.chat.tsx` | not started | |
-| | | | |
+| Home / featured | `app/routes/_index.tsx` | partial | Hydrogen `_index.jsx` + Mavala meta title |
+| Header / nav | `app/components/Header.tsx` | partial | Logo + Shopify menu (Hydrogen) |
+| PDP + JSON fallback | `app/routes/products.$handle.tsx` | partial | Hydrogen PDP + `scraped-products.server.js` |
+| Collections / cart / account | Hydrogen template | baseline | Standard Hydrogen routes |
+| Chat | `app/routes/api.chat.tsx` | not started | |
+| Color / join / diagnosis / blog | various `app/routes/*.tsx` | not started | |
 
 ### Phase 3 — Production readiness
 
@@ -156,12 +165,47 @@ Copy from [`.env.example`](../.env.example) and mark each as **required on Oxyge
 
 | Variable | Vercel prod | Oxygen staging | Oxygen prod | Notes |
 |----------|-------------|----------------|-------------|--------|
-| `PUBLIC_APP_URL` | ✓ | ✓ (preview URL) | ✓ | Must match OAuth registration |
+| `PUBLIC_APP_URL` | ✓ | ✓ (preview URL) | ✓ | Must match OAuth redirect + JS origin for that host |
 | `PUBLIC_STORE_DOMAIN` | ✓ | ✓ | ✓ | Often `.myshopify.com` until primary domain verified |
-| Storefront tokens | ✓ | ✓ | ✓ | |
-| Customer Account client id/secret | ✓ | ✓ | ✓ | |
-| `SESSION_SECRET` | ✓ | ✓ | ✓ | Use distinct values per env if desired |
-| OpenAI / Supabase (chat) | ✓ | ? | ? | |
+| `PUBLIC_STOREFRONT_API_VERSION` | ✓ | ✓ | ✓ | Align Headless token + Admin version fallback |
+| `PUBLIC_STOREFRONT_API_TOKEN` | ✓ | ✓ | ✓ | Server-side; code may prefer private token |
+| `PRIVATE_STOREFRONT_API_TOKEN` | ✓ | ✓ | ✓ | Preferred for Storefront server calls |
+| `SHOPIFY_CLIENT_ID` | ✓ | ✓ | ✓ | Dev Dashboard Admin client credentials |
+| `SHOPIFY_CLIENT_SECRET` | ✓ | ✓ | ✓ | |
+| `SHOPIFY_STORE_DOMAIN` | ✓ | optional | optional | Admin fallback if differs from `PUBLIC_STORE_DOMAIN` |
+| `SHOPIFY_API_VERSION` | ✓ | optional | optional | Defaults to Storefront version in code |
+| `PUBLIC_CUSTOMER_ACCOUNT_API_CLIENT_ID` | ✓ | ✓ | ✓ | Customer Account API |
+| `CUSTOMER_ACCOUNT_API_CLIENT_SECRET` | ✓ | ✓ | ✓ | Alias `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET` supported in code |
+| `SESSION_SECRET` | ✓ | ✓ | ✓ | Cookies: session, OAuth pending, anon chat |
+| `OPENAI_API_KEY` | ✓ | if chat | if chat | `/api/chat` |
+| `SUPABASE_URL` | ✓ | if chat | if chat | |
+| `SUPABASE_ANON_KEY` | ✓ | if chat | if chat | |
+| `SUPABASE_SERVICE_ROLE` | ✓ | if chat / ingest | if chat / ingest | |
+| `MAVALA_AUTH_DEV_BYPASS` | dev only | omit | omit | Never production |
+| `NODE_ENV` | auto | auto | auto | Set by host |
+
+### Server-side environment variables (`app/` and scripts)
+
+References in **`app/`** (loaders, `*.server.ts`, routes):
+
+| Variable | Where used (representative) |
+|----------|----------------------------|
+| `PUBLIC_STORE_DOMAIN` | `root.tsx`, `login.tsx`, `shopify-storefront.server.ts`, `shopify-admin.server.ts`, `shopify-customer-account.server.ts` |
+| `PUBLIC_STOREFRONT_API_VERSION` | `shopify-storefront.server.ts`, `shopify-admin.server.ts` |
+| `PRIVATE_STOREFRONT_API_TOKEN` / `PUBLIC_STOREFRONT_API_TOKEN` | `shopify-storefront.server.ts` |
+| `SHOPIFY_STORE_DOMAIN` | `shopify-admin.server.ts` |
+| `SHOPIFY_API_VERSION` | `shopify-admin.server.ts` |
+| `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET` | `shopify-admin.server.ts` |
+| `PUBLIC_CUSTOMER_ACCOUNT_API_CLIENT_ID` | `shopify-customer-account.server.ts` |
+| `CUSTOMER_ACCOUNT_API_CLIENT_SECRET`, `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET` | `shopify-customer-account.server.ts` |
+| `PUBLIC_APP_URL` | `shopify-customer-account.server.ts` |
+| `SESSION_SECRET` | `customer-account-session.server.ts`, `chat-anon-cookie.server.ts` |
+| `SUPABASE_*` | `supabase.server.ts` |
+| `OPENAI_API_KEY` | `openai.server.ts` |
+| `MAVALA_AUTH_DEV_BYPASS` | `auth.server.ts` |
+| `NODE_ENV` | cookies, `api.chat.tsx` |
+
+**Scripts** under `scripts/*.mjs`, `scripts/ingest-content.ts` also use the Shopify and Supabase variables above for tooling (sync, verify, ingest).
 
 ---
 
@@ -173,6 +217,15 @@ Copy from [`.env.example`](../.env.example) and mark each as **required on Oxyge
 | OAuth breaks during experiment | **Add** URLs, never **replace** until cutover |
 | Product not visible on Hydrogen channel | Publications / sales channel assignment in Admin |
 | Long migration | Keep Vercel **production**; use Oxygen **only** for staging until parity |
+| Oxygen build fails on push | Ensure CD tracks **`hydrogen-scaffold`** (or merged `main` with Hydrogen). See [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md) |
+
+---
+
+## Open questions (2026-04-04)
+
+- **Operator:** Register **Hydrogen** Customer Account redirect **`{oxygen_origin}/account/authorize`** (and JS origin); **keep** Vercel **`/auth/customer/callback`** — [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md) §3.
+- **CLI:** Run **`npm run shopify:link`** then **`npm run shopify:env`** from **`mavala-hydrogen-oxygen`** on branch **`hydrogen-scaffold`** (interactive; cannot run in CI).
+- **GitHub → Oxygen:** Connect repo and set deployment branch to **`hydrogen-scaffold`** until merge to `main`.
 
 ---
 
@@ -183,6 +236,11 @@ Copy from [`.env.example`](../.env.example) and mark each as **required on Oxyge
 | 2026-04-04 | Initial | Created living doc scaffold, repo strategy, phases, continuation prompt appendix |
 | 2026-04-04 | Cursor | Created sibling `mavala-hydrogen-oxygen/` with new `git init` + 2 commits; added `OXYGEN-REPOSITORY.md`; untracked `.claude`; documented GitHub push + Shopify connect; **no code changes** in `mavala-hydrogen/` except this doc |
 | 2026-04-04 | Jawdat | Pushed `main` to `https://github.com/JawdatEissa/mavala-hydrogen-oxygen.git` (~916 MiB); doc updated with active workspace + Phase 0 checklist |
+| 2026-04-04 | Cursor session | Phase 0 runbooks: [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md), [OXYGEN-SMOKE-TEST.md](./OXYGEN-SMOKE-TEST.md), [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md); expanded env parity + `process.env` inventory; template decision (Hydrogen RR7 target); `.npmrc` `legacy-peer-deps`; verified `npm run build`. Shopify Admin connect + preview URL + OAuth additions remain **operator** steps. |
+| 2026-04-04 | Cursor session | Added [HYDROGEN-CLI-LOGIN-AND-LINK.md](./HYDROGEN-CLI-LOGIN-AND-LINK.md) — Step 1 detail: `hydrogen login` + `hydrogen link --storefront "Mavala"` via a small **Hydrogen helper** folder (`--path`); Remix repo cannot run these commands until Hydrogen migration. |
+| 2026-04-04 | Operator / session | First **Oxygen Preview** deploy from `C:\dev\mavala-h2-cli-helper` via `shopify hydrogen deploy` (Preview). Preview URL recorded in Phase 0. `hydrogen env pull` applied to helper `.env`. |
+| 2026-04-04 | Cursor session | Added [PLANNING-PROMPT-HYDROGEN-MIGRATION.md](./PLANNING-PROMPT-HYDROGEN-MIGRATION.md) — full context + copy-paste continuation prompt, file index, Shopify MCP workflow (`learn_shopify_api` → `search_docs_chunks` / `fetch_full_docs`). |
+| 2026-04-04 | Cursor session | Branch **`hydrogen-scaffold`**: replaced Remix app root with Shopify Hydrogen **2026.1.3** quickstart; `shopify hydrogen build` + `hydrogen check routes` green; removed `postcss.config.js` (tailwind) and root `tsconfig.json`; dropped `.npmrc` legacy-peer-deps on this branch. Mavala: header logo, home meta, PDP JSON fallback via `app/lib/scraped-products.server.js`. Updated `.env.example`, [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md) §3–4, [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md), [OXYGEN-REPOSITORY.md](../OXYGEN-REPOSITORY.md). `shopify hydrogen link` documented as interactive (`npm run shopify:link`). |
 
 ---
 
@@ -190,6 +248,11 @@ Copy from [`.env.example`](../.env.example) and mark each as **required on Oxyge
 
 - [SHOPIFY-INTEGRATION.md](./SHOPIFY-INTEGRATION.md)
 - [FUTURE-VERCEL-TO-HYDROGEN-MIGRATION.md](./FUTURE-VERCEL-TO-HYDROGEN-MIGRATION.md)
+- [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md) — Hydrogen connect, Oxygen env, OAuth (parallel with Vercel)
+- [OXYGEN-SMOKE-TEST.md](./OXYGEN-SMOKE-TEST.md) — Post-deploy checks
+- [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md) — Remix vs Hydrogen build path
+- [HYDROGEN-CLI-LOGIN-AND-LINK.md](./HYDROGEN-CLI-LOGIN-AND-LINK.md) — CLI `login` + `link` (helper-folder workaround for Remix)
+- [PLANNING-PROMPT-HYDROGEN-MIGRATION.md](./PLANNING-PROMPT-HYDROGEN-MIGRATION.md) — **Full continuation prompt** for new Cursor chats + Shopify MCP usage
 
 ---
 
@@ -202,7 +265,7 @@ Copy from [`.env.example`](../.env.example) and mark each as **required on Oxyge
 **Context — two workspaces**
 
 1. **`mavala-hydrogen`** — **Production / Vercel** Remix storefront. Do **not** treat as the default folder for Oxygen migration **implementation** unless the user explicitly says so. Planning doc may be edited here: `docs/HYDROGEN-OXYGEN-MIGRATION.md`.
-2. **`mavala-hydrogen-oxygen`** — **Default workspace for migration work.** Same Remix codebase snapshot for now; GitHub: [`https://github.com/JawdatEissa/mavala-hydrogen-oxygen`](https://github.com/JawdatEissa/mavala-hydrogen-oxygen), branch **`main`** pushed. Shopify Hydrogen admin should connect to **this** repo (storefront name e.g. **Mavala Hydrogen Oxygen**). Copy of plan: `mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md` — keep in sync when you change the Vercel-repo copy or edit once and copy over.
+2. **`mavala-hydrogen-oxygen`** — **Default workspace for migration work.** GitHub: [`https://github.com/JawdatEissa/mavala-hydrogen-oxygen`](https://github.com/JawdatEissa/mavala-hydrogen-oxygen). **Hydrogen implementation:** branch **`hydrogen-scaffold`** (merge to **`main`** when ready). Shopify Hydrogen admin should connect to **this** repo. Copy of plan: `mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md` — keep in sync with `mavala-hydrogen/docs/` when you edit.
 
 - Production stays on **Vercel** until explicit DNS/OAuth cutover. Add **extra** Customer Account API redirect URLs for Oxygen preview; do **not** remove Vercel URLs until go-live.
 - **Living document:** **`docs/HYDROGEN-OXYGEN-MIGRATION.md`** (either repo). **Append** revision-log rows only; update Phase 0–4 checklists.

@@ -6,6 +6,7 @@ build
 .cache
 dist
 .vercel
+.react-router
 
 # Environment secrets — NEVER commit any .env files with real values
 .env
