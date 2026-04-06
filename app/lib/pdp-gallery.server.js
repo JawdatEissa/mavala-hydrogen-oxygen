@@ -90,13 +90,23 @@ export function buildPdpGallery({handle, shopifyProduct, scraped}) {
 
   const shopifyUrls = shopifyNodes.map((n) => n?.url).filter(Boolean);
 
-  if (shopifyUrls.length > 0) {
-    urls = shopifyUrls;
-  } else if (scrapedGallery.length > 0) {
+  // Remix parity:
+  // 1) Prefer curated manifest gallery when it is longer than whatever else we have.
+  // 2) Otherwise: scraped.gallery_images > scraped.images > Shopify URLs.
+  //
+  // This prevents Shopify lifestyle images from replacing the curated packshot gallery,
+  // while still allowing Shopify to win when it truly has more images than the manifest.
+  if (scrapedGallery.length > 0) {
     urls = scrapedGallery.map(String);
   } else if (scrapedImages.length > 0) {
     urls = scrapedImages.map(String);
-  } else if (manifestPaths.length > 0) {
+  } else if (shopifyUrls.length > 0) {
+    urls = shopifyUrls;
+  }
+
+  if (manifestPaths.length > 0 && manifestPaths.length > urls.length) {
+    urls = manifestPaths.map(String);
+  } else if (urls.length === 0 && manifestPaths.length > 0) {
     urls = manifestPaths.map(String);
   }
 
