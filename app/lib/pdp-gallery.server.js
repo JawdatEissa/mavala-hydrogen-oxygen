@@ -81,18 +81,23 @@ export function buildPdpGallery({handle, shopifyProduct, scraped}) {
     ? scraped.gallery_images.filter((s) => typeof s === 'string' && s)
     : [];
 
+  const scrapedImages = Array.isArray(scraped?.images)
+    ? scraped.images.filter((s) => typeof s === 'string' && s)
+    : [];
+
   /** @type {string[]} */
   let urls = [];
 
-  if (
-    manifestPaths.length > 0 &&
-    (!scrapedGallery.length || scrapedGallery.length < manifestPaths.length)
-  ) {
-    urls = manifestPaths.map(String);
+  const shopifyUrls = shopifyNodes.map((n) => n?.url).filter(Boolean);
+
+  if (shopifyUrls.length > 0) {
+    urls = shopifyUrls;
   } else if (scrapedGallery.length > 0) {
     urls = scrapedGallery.map(String);
-  } else {
-    urls = shopifyNodes.map((n) => n?.url).filter(Boolean);
+  } else if (scrapedImages.length > 0) {
+    urls = scrapedImages.map(String);
+  } else if (manifestPaths.length > 0) {
+    urls = manifestPaths.map(String);
   }
 
   urls = filterCertificationImages(urls);
