@@ -297,10 +297,10 @@ export default function Homepage() {
 
             <div
               ref={scrollContainerRef}
-              className="overflow-x-auto scrollbar-hide scroll-container snap-x snap-mandatory scroll-smooth"
+              className="scroll-container snap-x snap-mandatory scroll-smooth overflow-x-auto bg-white scrollbar-hide"
             >
               <div
-                className="flex flex-row flex-nowrap items-stretch gap-1.5 md:gap-2 pl-10 pr-4 md:pl-16 md:pr-6"
+                className="flex gap-5 md:gap-6 pl-10 pr-4 md:pl-16 md:pr-6"
                 style={{WebkitOverflowScrolling: 'touch'}}
               >
                 {bestSellers.map((p) => (

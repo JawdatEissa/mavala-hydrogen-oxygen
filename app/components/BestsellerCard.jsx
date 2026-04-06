@@ -3,6 +3,9 @@ import {formatPriceToCad} from '~/lib/currency';
 import {BestsellerBadge} from '~/components/BestsellerBadge';
 
 /**
+ * Card width must be definite (`flex-none` + explicit `w-*`). Otherwise flex
+ * `min-width:auto` uses the image’s intrinsic width and blows up the carousel.
+ *
  * @param {{
  *   to: string;
  *   imageSrc: string;
@@ -34,14 +37,14 @@ export function BestsellerCard({
   return (
     <Link
       to={to}
-      className="group flex h-full min-h-0 min-w-0 w-[65%] shrink-0 snap-center snap-stop-always flex-col transition-all duration-300 ease-in-out sm:w-[40%] md:w-[24%] lg:w-[23.5%]"
+      className="flex flex-col group flex-shrink-0 w-[min(65vw,20rem)] sm:w-[min(40vw,20rem)] md:w-[min(24vw,19rem)] lg:w-[min(23.5vw,18.5rem)] snap-center snap-stop-always transition-all duration-300 ease-in-out"
     >
-      <div className="relative mx-auto aspect-[4/5] w-[98%] shrink-0 overflow-hidden rounded-[3px] bg-[#f5f5f5] p-4 transition-shadow duration-300 flex items-center justify-center md:aspect-square md:p-10 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+      <div className="relative w-full bg-[#f5f5f5] rounded-[3px] p-4 md:p-10 flex justify-center items-center aspect-[4/5] md:aspect-square overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
         {badgeText ? <BestsellerBadge text={badgeText} /> : null}
         <img
           src={imageSrc}
           alt={imageAlt}
-          className={`h-full w-full max-h-[90%] max-w-[90%] object-contain transition-transform duration-300 group-hover:scale-110 ${
+          className={`max-h-[90%] max-w-[90%] h-full w-full object-contain transition-transform duration-300 group-hover:scale-110 ${
             imageClassName ?? ''
           }`}
           loading="lazy"
@@ -49,45 +52,43 @@ export function BestsellerCard({
       </div>
 
       <div
-        className="mx-auto mt-3 flex min-h-0 w-[98%] flex-1 flex-col text-left"
+        className="mt-3 text-left w-full"
         style={{fontFamily: 'var(--bs-font-family)', paddingLeft: 0}}
       >
-        <div className="flex min-h-0 flex-1 flex-col">
+        <p
+          style={{
+            fontSize: 'var(--bs-title-size)',
+            fontWeight: 'var(--bs-title-weight)',
+            lineHeight: 'var(--bs-title-line-height)',
+            letterSpacing: 'var(--bs-title-letter-spacing)',
+            color: 'var(--bs-title-color)',
+            marginBottom: 'var(--bs-title-margin-bottom)',
+            marginLeft: 'var(--bs-title-margin-left)',
+            textTransform: 'none',
+          }}
+        >
+          {name}
+        </p>
+
+        {category ? (
           <p
             style={{
-              fontSize: 'var(--bs-title-size)',
-              fontWeight: 'var(--bs-title-weight)',
-              lineHeight: 'var(--bs-title-line-height)',
-              letterSpacing: 'var(--bs-title-letter-spacing)',
-              color: 'var(--bs-title-color)',
-              marginBottom: 'var(--bs-title-margin-bottom)',
-              marginLeft: 'var(--bs-title-margin-left)',
+              fontSize: 'var(--bs-category-size)',
+              fontWeight: 'var(--bs-category-weight)',
+              lineHeight: 'var(--bs-category-line-height)',
+              color: 'var(--bs-category-color)',
+              marginBottom: 'var(--bs-category-margin-bottom)',
+              marginLeft: 'var(--bs-category-margin-left)',
               textTransform: 'none',
             }}
           >
-            {name}
+            {category}
           </p>
-
-          {category ? (
-            <p
-              style={{
-                fontSize: 'var(--bs-category-size)',
-                fontWeight: 'var(--bs-category-weight)',
-                lineHeight: 'var(--bs-category-line-height)',
-                color: 'var(--bs-category-color)',
-                marginBottom: 'var(--bs-category-margin-bottom)',
-                marginLeft: 'var(--bs-category-margin-left)',
-                textTransform: 'none',
-              }}
-            >
-              {category}
-            </p>
-          ) : null}
-        </div>
+        ) : null}
 
         {priceCurrent || priceCompare || meta ? (
           <div
-            className="flex shrink-0 items-baseline"
+            className="flex items-baseline"
             style={{marginLeft: 'var(--bs-price-compare-margin-left)'}}
           >
             {priceCompareCad ? (
@@ -134,6 +135,13 @@ export function BestsellerCard({
             ) : null}
           </div>
         ) : null}
+
+        <div
+          className="mt-3 w-full border border-[#272724] py-2.5 text-center text-xs font-medium uppercase tracking-wider transition-colors duration-200 group-hover:bg-[#272724] group-hover:text-white"
+          style={{fontFamily: 'var(--bs-font-family)'}}
+        >
+          Quick Add
+        </div>
       </div>
     </Link>
   );

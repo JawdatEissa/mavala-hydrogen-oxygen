@@ -22,7 +22,8 @@ p {
   padding: 0;
 }
 
-h1 {
+/* PDP H1 uses .product-page-title; unlayered h1 would beat @layer Tailwind. See app.css. */
+h1:not(.product-page-title) {
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1.4;

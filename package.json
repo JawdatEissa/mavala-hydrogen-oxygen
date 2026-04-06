@@ -8,6 +8,7 @@
     "prebuild": "node scripts/generate-image-manifest.mjs && node scripts/generate-favicon-ico.mjs",
     "build": "shopify hydrogen build --codegen && node scripts/trim-oxygen-client-assets.mjs",
     "deploy:preview": "shopify hydrogen deploy --path . --preview --build-command \"npm run build\"",
+    "deploy:preview:force": "shopify hydrogen deploy --path . --preview --build-command \"npm run build\" --force",
     "dev": "shopify hydrogen dev --codegen",
     "preview": "shopify hydrogen preview --build",
     "lint": "eslint --no-error-on-unmatched-pattern .",

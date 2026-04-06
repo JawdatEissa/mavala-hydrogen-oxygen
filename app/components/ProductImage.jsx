@@ -3,15 +3,17 @@ import {useState} from 'react';
 
 /**
  * @param {{
- *   image: ProductVariantFragment['image'];
+ *   image: ProductVariantFragment['image'] | Record<string, unknown> | null;
  *   images?: Array<{url: string; altText?: string | null; id?: string; width?: number; height?: number}>;
+ *   productHandle?: string;
  * }}
  */
-export function ProductImage({image, images}) {
+export function ProductImage({image, images, productHandle = ''}) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
   const allImages = buildImageList(image, images);
+  const slug = String(productHandle || '');
 
   const openLightbox = (idx) => {
     setLightboxIndex(idx);
@@ -33,29 +35,117 @@ export function ProductImage({image, images}) {
   const mainImg = allImages[0];
   const extras = allImages.slice(1);
 
+  const isScientifique1 = slug === 'mavala-scientifique-1';
+  const isScientifiqueK = slug === 'mavala-scientifique-k';
+  const isMavadrySpray = slug === 'mavadry-spray';
+  const isMavalaStop = slug === 'mavala-stop';
+  const isNailactan =
+    slug === 'nailactan-1' || slug === 'nailactan-jar';
+  const isNailWhiteCrayon = slug === 'nail-white-crayon';
+  const isShadeCollection =
+    slug.endsWith('-shades') || slug.endsWith('-colors');
+  const isBioColors = slug.includes('bio-colors');
+  const isDoubleLash = slug === 'double-lash';
+
+  const useSpecialGridLayout =
+    isMavalaStop ||
+    isScientifique1 ||
+    isScientifiqueK ||
+    isNailactan ||
+    isShadeCollection;
+
+  const collectionWhiteMain = collectionProductWhiteMainBg(slug);
+
+  const mainGreyBg =
+    collectionWhiteMain || isNailWhiteCrayon ? 'bg-white' : 'bg-[#f5f5f5]';
+
+  const renderPicture = (item, opts = {}) => {
+    const {
+      className = '',
+      sizes = '(min-width: 768px) 36vw, 100vw',
+      loading = 'lazy',
+      style,
+    } = opts;
+    if (item.data) {
+      return (
+        <Image
+          alt={item.alt}
+          data={item.data}
+          aspectRatio="1/1"
+          className={className}
+          sizes={sizes}
+          style={style}
+        />
+      );
+    }
+    return (
+      <img
+        src={item.url}
+        alt={item.alt}
+        className={className}
+        loading={loading}
+        style={style}
+      />
+    );
+  };
+
+  const secondaryStandardClass = 'w-full h-full object-cover';
+
+  const secondarySpecialClassName = (idx) => {
+    if (isBioColors && idx === 1) {
+      return 'block w-full h-full object-contain border-none outline-none';
+    }
+    if (isBioColors) {
+      return 'block w-full h-full object-cover object-top border-none outline-none';
+    }
+    if (isShadeCollection) {
+      return 'block w-full h-full object-cover object-top border-none outline-none';
+    }
+    return 'block w-full object-contain border-none outline-none';
+  };
+
+  const secondaryContainerBg = (imageIndex) => {
+    if (isMavadrySpray && imageIndex === 2) return 'bg-[#f5f5f5]';
+    if (isBioColors && imageIndex === 2) return 'bg-[#f5f5f5]';
+    return 'bg-white';
+  };
+
+  const secondaryImageStyle = (idx) => {
+    if (isDoubleLash && idx > 0) {
+      return {
+        imageRendering: '-webkit-optimize-contrast',
+        objectPosition: 'center 5%',
+      };
+    }
+    return {imageRendering: '-webkit-optimize-contrast'};
+  };
+
   return (
     <div className="product-gallery">
       {/* Mobile: single main + thumbnails */}
       <div className="md:hidden">
         <div
-          className="bg-[#f5f5f5] aspect-square flex items-center justify-center p-6 cursor-pointer rounded-sm"
+          className={`${mainGreyBg} aspect-square flex items-center justify-center p-6 cursor-pointer rounded-sm`}
           onClick={() => openLightbox(0)}
         >
-          {mainImg.data ? (
-            <Image
-              alt={mainImg.alt}
-              data={mainImg.data}
-              aspectRatio="1/1"
-              className="w-full h-full object-contain"
-              sizes="100vw"
-            />
+          {isScientifiqueK ? (
+            <div className="w-full h-full flex items-center justify-center overflow-hidden">
+              {renderPicture(mainImg, {
+                className: 'w-full h-full object-contain max-h-[100%]',
+                sizes: '100vw',
+                loading: 'eager',
+                style: {
+                  transform: 'scale(0.8)',
+                  imageRendering: '-webkit-optimize-contrast',
+                },
+              })}
+            </div>
           ) : (
-            <img
-              src={mainImg.url}
-              alt={mainImg.alt}
-              className="w-full h-full object-contain"
-              loading="eager"
-            />
+            renderPicture(mainImg, {
+              className: 'w-full h-full object-contain',
+              sizes: '100vw',
+              loading: 'eager',
+            })
           )}
         </div>
         {extras.length > 0 && (
@@ -79,109 +169,146 @@ export function ProductImage({image, images}) {
         )}
       </div>
 
-      {/* Desktop: grid layout */}
+      {/* Desktop */}
       <div className="hidden md:block">
-        {extras.length >= 2 ? (
-          <div className="grid grid-cols-[60%_40%] gap-2">
+        {extras.length >= 2 && useSpecialGridLayout ? (
+          <div className="grid md:grid-cols-[60%_40%] gap-2">
             <div
-              className="bg-[#f5f5f5] aspect-square flex items-center justify-center p-8 cursor-pointer rounded-sm"
+              className={`${mainGreyBg} border-none outline-none shadow-none cursor-pointer hover:opacity-95 transition-opacity overflow-hidden`}
               onClick={() => openLightbox(0)}
             >
-              {mainImg.data ? (
-                <Image
-                  alt={mainImg.alt}
-                  data={mainImg.data}
-                  aspectRatio="1/1"
-                  className="w-full h-full object-contain"
-                  sizes="(min-width: 768px) 36vw, 100vw"
-                />
-              ) : (
-                <img
-                  src={mainImg.url}
-                  alt={mainImg.alt}
-                  className="w-full h-full object-contain"
-                  loading="eager"
-                />
-              )}
+              {renderPicture(mainImg, {
+                className: 'block w-full object-contain border-none outline-none',
+                sizes: '(min-width: 768px) 36vw, 100vw',
+                loading: 'eager',
+                style: {
+                  imageRendering: '-webkit-optimize-contrast',
+                  maxHeight: '775px',
+                  transform: isScientifiqueK ? 'scale(0.8)' : undefined,
+                },
+              })}
             </div>
-            <div className="flex flex-col gap-2">
+            <div
+              className={`flex flex-col gap-2 ${
+                isBioColors ? 'max-h-[710px]' : ''
+              }`}
+            >
               {extras.slice(0, 2).map((img, idx) => (
                 <div
                   key={img.url || idx}
-                  className="bg-white flex-1 flex items-center justify-center overflow-hidden cursor-pointer rounded-sm"
+                  className={`${secondaryContainerBg(
+                    idx + 1,
+                  )} border-none outline-none shadow-none cursor-pointer hover:opacity-95 transition-opacity overflow-hidden ${
+                    isBioColors ? 'flex-1 min-h-0' : ''
+                  }`}
                   onClick={() => openLightbox(idx + 1)}
+                  style={
+                    isShadeCollection && !isBioColors
+                      ? {maxHeight: '589px'}
+                      : undefined
+                  }
                 >
                   <img
                     src={img.url}
                     alt={img.alt}
-                    className="w-full h-full object-contain"
+                    className={secondarySpecialClassName(idx)}
+                    style={secondaryImageStyle(idx + 1)}
                     loading="lazy"
                   />
                 </div>
               ))}
             </div>
           </div>
+        ) : extras.length >= 2 ? (
+          <div
+            className="grid grid-cols-[60%_40%] grid-rows-2 items-stretch gap-2"
+            style={{maxHeight: '700px'}}
+          >
+            <div
+              className={`row-span-2 ${mainGreyBg} flex items-center justify-center p-8 cursor-pointer overflow-hidden hover:opacity-95 transition-opacity`}
+              onClick={() => openLightbox(0)}
+            >
+              {renderPicture(mainImg, {
+                className: 'w-full h-full object-contain',
+                sizes: '(min-width: 768px) 36vw, 100vw',
+                loading: 'eager',
+                style:
+                  isDoubleLash ?
+                    {
+                      transform: 'scale(1.1) translateY(-15%)',
+                      imageRendering: '-webkit-optimize-contrast',
+                    }
+                  : {imageRendering: '-webkit-optimize-contrast'},
+              })}
+            </div>
+            {extras.slice(0, 2).map((img, idx) => (
+              <div
+                key={img.url || idx}
+                className="bg-white overflow-hidden cursor-pointer hover:opacity-95 transition-opacity"
+                onClick={() => openLightbox(idx + 1)}
+              >
+                <img
+                  src={img.url}
+                  alt={img.alt}
+                  className={secondaryStandardClass}
+                  style={secondaryImageStyle(idx + 1)}
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
         ) : extras.length === 1 ? (
           <div className="grid grid-cols-[55%_45%] gap-2 items-start">
             <div
-              className="bg-[#f5f5f5] aspect-square flex items-center justify-center p-8 cursor-pointer rounded-sm"
+              className={`${mainGreyBg} flex items-center justify-center p-8 cursor-pointer overflow-hidden hover:opacity-95 transition-opacity`}
+              style={{aspectRatio: '4/5'}}
               onClick={() => openLightbox(0)}
             >
-              {mainImg.data ? (
-                <Image
-                  alt={mainImg.alt}
-                  data={mainImg.data}
-                  aspectRatio="1/1"
-                  className="w-full h-full object-contain"
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                />
-              ) : (
-                <img
-                  src={mainImg.url}
-                  alt={mainImg.alt}
-                  className="w-full h-full object-contain"
-                  loading="eager"
-                />
-              )}
+              {renderPicture(mainImg, {
+                className: isBioColors ?
+                    'w-full h-full object-cover'
+                  : 'w-full h-full object-contain',
+                sizes: '(min-width: 768px) 33vw, 100vw',
+                loading: 'eager',
+              })}
             </div>
             <div
-              className="bg-white aspect-square flex items-center justify-center overflow-hidden cursor-pointer rounded-sm"
+              className={`${secondaryContainerBg(1)} overflow-hidden cursor-pointer hover:opacity-95 transition-opacity`}
+              style={{aspectRatio: '4/5'}}
               onClick={() => openLightbox(1)}
             >
               <img
                 src={extras[0].url}
                 alt={extras[0].alt}
-                className="w-full h-full object-contain"
+                className={
+                  isBioColors ?
+                    'w-full h-full object-cover'
+                  : 'w-full h-full object-cover'
+                }
+                style={
+                  isBioColors ? undefined : {aspectRatio: '4/5'}
+                }
                 loading="lazy"
               />
             </div>
           </div>
         ) : (
           <div
-            className="bg-[#f5f5f5] aspect-square flex items-center justify-center p-8 cursor-pointer rounded-sm"
+            className={`${mainGreyBg} flex items-center justify-center p-8 cursor-pointer hover:opacity-95 transition-opacity`}
+            style={{aspectRatio: '1/1'}}
             onClick={() => openLightbox(0)}
           >
-            {mainImg.data ? (
-              <Image
-                alt={mainImg.alt}
-                data={mainImg.data}
-                aspectRatio="1/1"
-                className="w-full h-full object-contain"
-                sizes="(min-width: 768px) 60vw, 100vw"
-              />
-            ) : (
-              <img
-                src={mainImg.url}
-                alt={mainImg.alt}
-                className="w-full h-full object-contain"
-                loading="eager"
-              />
-            )}
+            {renderPicture(mainImg, {
+              className: isBioColors ?
+                  'w-full h-full object-cover'
+                : 'w-full h-full object-contain',
+              sizes: '(min-width: 768px) 60vw, 100vw',
+              loading: 'eager',
+            })}
           </div>
         )}
       </div>
 
-      {/* Lightbox overlay */}
       {lightboxOpen && (
         <div
           className="fixed inset-0 z-50 bg-[#f5f5f5] flex items-center justify-center cursor-pointer"
@@ -238,6 +365,47 @@ export function ProductImage({image, images}) {
   );
 }
 
+function collectionProductWhiteMainBg(slug) {
+  const markers = [
+    'pop-wave',
+    'neo-nudes',
+    'terra-topia',
+    'yummy',
+    'whisper',
+    'timeless',
+    'color-block',
+    'digital-art',
+    'bio-colors',
+    'tandem',
+    'delight',
+    'sofuture',
+    'prismatic',
+    'color-vibe',
+    'iconic',
+    'bubble-gum',
+    'cyber-chic',
+    'blush-colors',
+    'new-look',
+    'cosmic',
+  ];
+  return markers.some((m) => slug.includes(m));
+}
+
+/**
+ * Use Hydrogen <Image> only for Storefront image nodes with dimensions (CDN).
+ * @param {Record<string, unknown> | null | undefined} img
+ */
+function isShopifyImageNode(img) {
+  return (
+    img &&
+    typeof img.url === 'string' &&
+    typeof img.width === 'number' &&
+    typeof img.height === 'number' &&
+    img.width > 0 &&
+    img.height > 0
+  );
+}
+
 function buildImageList(selectedImage, productImages) {
   const list = [];
   const seenUrls = new Set();
@@ -246,7 +414,7 @@ function buildImageList(selectedImage, productImages) {
     list.push({
       url: selectedImage.url,
       alt: selectedImage.altText || 'Product Image',
-      data: selectedImage,
+      data: isShopifyImageNode(selectedImage) ? selectedImage : null,
     });
     seenUrls.add(selectedImage.url);
   }
@@ -256,7 +424,11 @@ function buildImageList(selectedImage, productImages) {
       const url = img?.url || img?.node?.url;
       const alt = img?.altText || img?.node?.altText || '';
       if (url && !seenUrls.has(url)) {
-        list.push({url, alt, data: null});
+        list.push({
+          url,
+          alt,
+          data: isShopifyImageNode(img) ? img : null,
+        });
         seenUrls.add(url);
       }
     }

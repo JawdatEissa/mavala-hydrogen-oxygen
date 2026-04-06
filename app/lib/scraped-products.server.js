@@ -1,31 +1,17 @@
-/** @type {Promise<object[]> | null} */
-let catalogPromise = null;
+import catalogData from '~/data/all_products_new.json';
 
-/**
- * @param {Request} request
- */
-async function loadCatalog(request) {
-  if (!catalogPromise) {
-    catalogPromise = (async () => {
-      const url = new URL('/data/all_products_new.json', request.url).toString();
-      const res = await fetch(url);
-      if (!res.ok) {
-        throw new Error(`Scraped products JSON: ${res.status}`);
-      }
-      return res.json();
-    })();
-  }
-  return catalogPromise;
+/** @type {object[]} */
+const catalog = /** @type {object[]} */ (catalogData);
+
+function loadCatalog() {
+  return catalog;
 }
 
 /** @type {Map<string, object> | null} */
 let indexMap = null;
 
-/**
- * @param {Request} request
- */
-async function getIndex(request) {
-  const allProducts = await loadCatalog(request);
+function getIndex() {
+  const allProducts = loadCatalog();
   if (!indexMap) {
     indexMap = new Map();
     for (const p of allProducts) {
@@ -37,11 +23,11 @@ async function getIndex(request) {
 }
 
 /**
- * Full product array (same fetch as slug index). Use in category loaders.
- * @param {Request} request
+ * Full product array. Use in category loaders.
+ * @param {Request} [_request] kept for call-site compat
  */
-export async function getAllScrapedProducts(request) {
-  return loadCatalog(request);
+export function getAllScrapedProducts(_request) {
+  return loadCatalog();
 }
 
 /**
@@ -81,21 +67,21 @@ export function getScrapedProductsBySlugPatterns(allProducts, patterns) {
 
 /**
  * @param {string | undefined} handle
- * @param {Request} request
- * @returns {Promise<object | null>}
+ * @param {Request} [_request] kept for call-site compat
+ * @returns {object | null}
  */
-export async function getScrapedProductByHandle(handle, request) {
+export function getScrapedProductByHandle(handle, _request) {
   if (!handle) return null;
-  const idx = await getIndex(request);
+  const idx = getIndex();
   return idx.get(handle.toLowerCase()) ?? null;
 }
 
 /**
  * @param {string[]} slugs
- * @param {Request} request
+ * @param {Request} [_request] kept for call-site compat
  */
-export async function getScrapedProductsBySlugs(slugs, request) {
-  const idx = await getIndex(request);
+export function getScrapedProductsBySlugs(slugs, _request) {
+  const idx = getIndex();
   const out = [];
   for (const s of slugs) {
     const p = idx.get(String(s).toLowerCase());
@@ -107,11 +93,11 @@ export async function getScrapedProductsBySlugs(slugs, request) {
 /**
  * Match Remix `loadScrapedProducts` lookup rules against the JSON index.
  * @param {string} productSlug
- * @param {Request} request
+ * @param {Request} [_request] kept for call-site compat
  */
-export async function findScrapedProductFlexible(productSlug, request) {
+export function findScrapedProductFlexible(productSlug, _request) {
   if (!productSlug) return null;
-  const idx = await getIndex(request);
+  const idx = getIndex();
   const slug = String(productSlug).toLowerCase();
   let hit = idx.get(slug);
   if (hit) return hit;

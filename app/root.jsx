@@ -64,7 +64,7 @@ export function links() {
     },
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700&family=Inter:wght@400;500;600&family=Raleway:wght@400;500;600;700&family=Tenor+Sans&family=Marcellus&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@100;200;300;400;500;600;700&family=Inter:wght@400;500;600&family=Raleway:wght@400;500;600;700&family=Tenor+Sans&family=Marcellus&display=swap',
     },
     {rel: 'icon', href: '/favicon.ico', sizes: '32x32'},
     {rel: 'icon', type: 'image/svg+xml', href: favicon},

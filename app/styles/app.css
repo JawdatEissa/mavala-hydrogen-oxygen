@@ -1,3 +1,7 @@
+/*
+ * Storefront CSS for mavala-hydrogen-oxygen only. (A copy lives under _hydrogen-template-ref/;
+ * editing that file does not change this app or Oxygen preview.)
+ */
 :root {
   --aside-width: 400px;
   --cart-aside-summary-height-with-discount: 300px;
@@ -493,8 +497,43 @@ button.reset:hover:not(:has(> *)) {
 * --------------------------------------------------
 * routes/products.$handle – Remix-parity PDP layout
 * --------------------------------------------------
+* PDP `--pp-*` tokens: edit on `.product-page` below (scoped to PDP; inherit to children).
+* Unlayered rules below apply them so they win over Tailwind layers + reset.css.
+* Title `font-weight` winner: `.product-page h1.product-page-title` in this file.
+* --------------------------------------------------
 */
 .product-page {
+  /* --- PDP typography tokens: only used by rules below in this block; edit here --- */
+  --pp-title-size: 32px;
+  --pp-title-weight: 200;
+  --pp-title-color: #000000;
+  --pp-title-line-height: 1.25;
+
+  --pp-volume-size: 14px;
+  --pp-volume-weight: 200;
+  --pp-volume-color: #9e1b32;
+
+  --pp-description-size: 14px;
+  --pp-description-weight: 200;
+  --pp-description-color: #9e1b32;
+  --pp-description-line-height: 1.65;
+
+  --pp-feature-size: 16px;
+  --pp-feature-weight: 400;
+  --pp-feature-color: #000000;
+
+  --pp-heading-size: 14px;
+  --pp-heading-weight: 400;
+  --pp-heading-color: #000000;
+
+  --pp-accordion-text-size: 13px;
+  --pp-accordion-text-weight: 200;
+  --pp-accordion-text-color: #333333;
+
+  --pp-add-to-cart-size: 13px;
+  --pp-add-to-cart-padding-x: 2rem;
+  --pp-add-to-cart-padding-y: 0.75rem;
+
   font-family: 'Archivo', sans-serif;
   padding: 0.5rem 1rem 2rem;
   max-width: 2000px;
@@ -514,6 +553,88 @@ button.reset:hover:not(:has(> *)) {
     gap: 2rem;
     align-items: start;
   }
+}
+
+/*
+ * PDP typography: unlayered (same cascade order as reset). Overrides unlayered `p` where
+ * needed via higher specificity. Archivo weights: root.jsx links().
+ */
+.product-page h1.product-page-title {
+  font-family: 'Archivo', sans-serif;
+  font-size: var(--pp-title-size, 32px);
+  font-weight: var(--pp-title-weight, 200);
+  color: var(--pp-title-color, #000000);
+  line-height: var(--pp-title-line-height, 1.25);
+  letter-spacing: 0;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  /* Avoid faux-bold; use real Archivo master (100/200/…) from Google Fonts */
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.product-page p.product-page-volume {
+  font-family: 'Archivo', sans-serif;
+  font-size: var(--pp-volume-size, 14px);
+  font-weight: var(--pp-volume-weight, 200);
+  color: var(--pp-volume-color, #9e1b32);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.product-page .product-page-description,
+.product-page .product-page-description p {
+  font-family: 'Archivo', sans-serif;
+  font-size: var(--pp-description-size, 14px);
+  font-weight: var(--pp-description-weight, 200);
+  color: var(--pp-description-color, #9e1b32);
+  line-height: var(--pp-description-line-height, 1.65);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.product-page .product-page-feature {
+  font-family: 'Archivo', sans-serif;
+  font-size: var(--pp-feature-size, 16px);
+  font-weight: var(--pp-feature-weight, 400);
+  color: var(--pp-feature-color, #000000);
+}
+
+.product-page .product-page-accordion-text,
+.product-page .product-page-accordion-text p {
+  font-family: 'Archivo', sans-serif;
+  font-size: var(--pp-accordion-text-size, 13px);
+  font-weight: var(--pp-accordion-text-weight, 200);
+  color: var(--pp-accordion-text-color, #333333);
+  line-height: 1.6;
+}
+
+.product-page h3.product-page-heading {
+  font-family: 'Archivo', sans-serif;
+  font-size: var(--pp-heading-size, 14px);
+  font-weight: var(--pp-heading-weight, 400);
+  color: var(--pp-heading-color, #000000);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.product-page .product-page-add-to-cart {
+  font-family: 'Archivo', sans-serif;
+  font-size: var(--pp-add-to-cart-size, 13px);
+  padding: var(--pp-add-to-cart-padding-y, 0.75rem) var(--pp-add-to-cart-padding-x, 2rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #9e1b32;
+  color: #9e1b32;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.product-page .product-page-add-to-cart:hover {
+  background-color: #9e1b32;
+  color: #fff;
 }
 
 .product-price-on-sale {

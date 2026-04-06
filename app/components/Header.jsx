@@ -52,6 +52,13 @@ function MavalaLogo({width = 240}) {
 const navLinkClasses =
   "block font-['Archivo'] text-[14px] font-normal leading-[14px] uppercase tracking-[0.92px] text-[rgba(167,24,48,0.996)] px-[14px] py-[10.5px] text-center transition-colors duration-100 ease-in-out";
 
+/** Desktop flyout: clip hover rows so bg never extends past the 220px panel */
+const navDropdownPanelClasses =
+  'w-full max-w-[220px] overflow-hidden bg-white shadow-xl py-4 flex flex-col border border-gray-100';
+
+const navDropdownLinkClasses =
+  'block w-full min-w-0 max-w-full shrink-0 box-border font-sans text-[12px] font-semibold text-black no-underline hover:no-underline hover:text-red-700 hover:bg-gray-50 transition-colors py-3 px-6 uppercase tracking-[0.1em] text-left';
+
 /**
  * @param {{className?: string}} props
  */
@@ -285,14 +292,14 @@ export function Header() {
               >
                 SHOP
               </span>
-              <div className="absolute top-full left-0 w-[220px] z-[10000] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div className="absolute top-full left-0 w-[220px] max-w-[220px] min-w-0 z-[10000] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                 <div className="h-2" />
-                <div className="bg-white shadow-xl py-4 flex flex-col border border-gray-100">
+                <div className={navDropdownPanelClasses}>
                   {categories.map((cat) => (
                     <a
                       key={cat.slug}
                       href={cat.url}
-                      className="font-sans text-[12px] font-semibold text-black hover:text-red-700 hover:bg-gray-50 transition-colors py-3 px-6 uppercase tracking-[0.1em] text-left w-full"
+                      className={navDropdownLinkClasses}
                     >
                       {cat.name}
                     </a>
@@ -307,18 +314,18 @@ export function Header() {
               >
                 DIAGNOSIS
               </span>
-              <div className="absolute top-full left-0 w-[220px] z-[10000] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div className="absolute top-full left-0 w-[220px] max-w-[220px] min-w-0 z-[10000] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                 <div className="h-2" />
-                <div className="bg-white shadow-xl py-4 flex flex-col border border-gray-100">
+                <div className={navDropdownPanelClasses}>
                   <Link
                     to="/nail-diagnosis"
-                    className="font-sans text-[12px] font-semibold text-black hover:text-red-700 hover:bg-gray-50 transition-colors py-3 px-6 uppercase tracking-[0.1em] text-left w-full"
+                    className={navDropdownLinkClasses}
                   >
                     NAIL QUIZ
                   </Link>
                   <Link
                     to="/face-concerns"
-                    className="font-sans text-[12px] font-semibold text-black hover:text-red-700 hover:bg-gray-50 transition-colors py-3 px-6 uppercase tracking-[0.1em] text-left w-full"
+                    className={navDropdownLinkClasses}
                   >
                     SKIN QUIZ
                   </Link>
@@ -361,19 +368,16 @@ export function Header() {
                     ▾
                   </span>
                 </span>
-                <div className="absolute top-full right-0 z-[10000] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
+                <div className="absolute top-full right-0 z-[10000] min-w-0 max-w-[240px] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
                   <div className="h-2" />
-                  <div className="bg-white shadow-xl py-2 flex flex-col border border-gray-100 min-w-[200px]">
-                    <Link
-                      to="/account"
-                      className="font-sans text-[12px] font-semibold text-black hover:text-red-700 hover:bg-gray-50 transition-colors py-3 px-6 uppercase tracking-[0.1em] text-left w-full"
-                    >
+                  <div className="min-w-[200px] max-w-[240px] overflow-hidden bg-white shadow-xl py-2 flex flex-col border border-gray-100">
+                    <Link to="/account" className={navDropdownLinkClasses}>
                       Account
                     </Link>
-                    <Form method="post" action="/account/logout" className="w-full">
+                    <Form method="post" action="/account/logout" className="w-full min-w-0">
                       <button
                         type="submit"
-                        className="font-sans text-[12px] font-semibold text-black hover:text-red-700 hover:bg-gray-50 transition-colors py-3 px-6 uppercase tracking-[0.1em] text-left w-full bg-transparent border-0 cursor-pointer"
+                        className={`${navDropdownLinkClasses} bg-transparent border-0 cursor-pointer`}
                       >
                         Sign out
                       </button>

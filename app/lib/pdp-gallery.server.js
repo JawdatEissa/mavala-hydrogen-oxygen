@@ -1,0 +1,112 @@
+import imageManifest from '~/data/image-manifest.json';
+
+const CERT_KEYWORDS = [
+  'cares',
+  'tested',
+  'animal',
+  'vegan',
+  'cruelty',
+  'certification',
+  'badge',
+  'logo_',
+  'icon_',
+  'seal_',
+];
+
+/**
+ * @param {string[]} imgs
+ */
+export function filterCertificationImages(imgs) {
+  return imgs.filter((img) => {
+    const lower = String(img).toLowerCase();
+    return !CERT_KEYWORDS.some((k) => lower.includes(k));
+  });
+}
+
+/**
+ * Remix: strip shade-specific filenames from manifest when product has shades.
+ * @param {Record<string, unknown> | null | undefined} scraped
+ * @param {string[]} manifestImages
+ */
+function filterManifestForShades(scraped, manifestImages) {
+  const shades = scraped?.shades;
+  if (!Array.isArray(shades) || shades.length === 0) return manifestImages;
+
+  const shadeNumbers = shades
+    .map((s) => {
+      const name = typeof s?.name === 'string' ? s.name : '';
+      const match = name.match(/^(\d+)/);
+      return match ? match[1] : null;
+    })
+    .filter(Boolean);
+
+  if (shadeNumbers.length === 0) return manifestImages;
+
+  return manifestImages.filter((imgPath) => {
+    const filename = String(imgPath).split('/').pop() || '';
+    return !shadeNumbers.some(
+      (num) =>
+        filename.includes(`_${num}+`) || filename.includes(`_${num} `),
+    );
+  });
+}
+
+/**
+ * PDP gallery aligned with Remix loader + rawImages (gallery_images precedence, manifest merge).
+ *
+ * @param {{
+ *   handle: string;
+ *   shopifyProduct: {title?: string; images?: {edges?: Array<{node: Record<string, unknown>}>}} | null;
+ *   scraped: Record<string, unknown> | null | undefined;
+ * }} args
+ * @returns {Array<Record<string, unknown>>} Image-shaped nodes: Shopify nodes when URL matches, else {url, altText}
+ */
+export function buildPdpGallery({handle, shopifyProduct, scraped}) {
+  const productTitle =
+    String(shopifyProduct?.title ?? scraped?.title ?? 'Product');
+
+  const shopifyNodes = (shopifyProduct?.images?.edges ?? []).map(
+    (e) => e.node,
+  );
+
+  const manifestRaw =
+    handle && imageManifest.products?.[handle]
+      ? [...imageManifest.products[handle]]
+      : [];
+  let manifestPaths = filterManifestForShades(scraped, manifestRaw).filter(
+    Boolean,
+  );
+
+  const scrapedGallery = Array.isArray(scraped?.gallery_images)
+    ? scraped.gallery_images.filter((s) => typeof s === 'string' && s)
+    : [];
+
+  /** @type {string[]} */
+  let urls = [];
+
+  if (
+    manifestPaths.length > 0 &&
+    (!scrapedGallery.length || scrapedGallery.length < manifestPaths.length)
+  ) {
+    urls = manifestPaths.map(String);
+  } else if (scrapedGallery.length > 0) {
+    urls = scrapedGallery.map(String);
+  } else {
+    urls = shopifyNodes.map((n) => n?.url).filter(Boolean);
+  }
+
+  urls = filterCertificationImages(urls);
+
+  const urlToNode = new Map(
+    shopifyNodes.filter((n) => n?.url).map((n) => [n.url, n]),
+  );
+
+  return urls.map((url, i) => {
+    const node = urlToNode.get(url);
+    if (node) return node;
+    return {
+      url,
+      altText: `${productTitle} - ${i + 1}`,
+    };
+  });
+}

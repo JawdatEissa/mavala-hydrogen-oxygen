@@ -13,7 +13,17 @@ import {ProductPrice} from '~/components/ProductPrice';
 import {ProductImage} from '~/components/ProductImage';
 import {ProductForm} from '~/components/ProductForm';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
-import {getScrapedProductByHandle} from '~/lib/scraped-products.server';
+import {buildPdpGallery} from '~/lib/pdp-gallery.server';
+import {
+  findScrapedProductFlexible,
+  getScrapedProductByHandle,
+} from '~/lib/scraped-products.server';
+import {
+  computePdpVolumeLabel,
+  formatPdpTitle,
+  getPdpFeatureLines,
+  getPdpMainDescription,
+} from '~/lib/pdp-copy';
 
 /**
  * @type {Route.MetaFunction}
@@ -64,16 +74,31 @@ async function loadCriticalData({context, params, request}) {
   if (!product?.id) {
     const scraped = await getScrapedProductByHandle(handle, request);
     if (scraped) {
-      return {product: null, scrapedProduct: scraped};
+      const pdpGallery = buildPdpGallery({
+        handle,
+        shopifyProduct: null,
+        scraped,
+      });
+      return {product: null, scrapedProduct: scraped, pdpGallery};
     }
     throw new Response(null, {status: 404});
   }
 
   redirectIfHandleIsLocalized(request, {handle, data: product});
 
+  const scraped = await findScrapedProductFlexible(handle, request);
+  const pdpGallery = buildPdpGallery({
+    handle,
+    shopifyProduct: product,
+    scraped,
+  });
+
   return {
     product,
     scrapedProduct: null,
+    /** Same JSON row as Remix — volume, main_description, key_benefits, etc. */
+    scrapedEnrichment: scraped,
+    pdpGallery,
   };
 }
 
@@ -88,15 +113,30 @@ export default function Product() {
   /** @type {LoaderReturnData} */
   const data = useLoaderData();
   if (data.scrapedProduct) {
-    return <ScrapedProductFallback product={data.scrapedProduct} />;
+    return (
+      <ScrapedProductFallback
+        product={data.scrapedProduct}
+        pdpGallery={data.pdpGallery}
+      />
+    );
   }
-  return <ShopifyProductView product={data.product} />;
+  return (
+    <ShopifyProductView
+      product={data.product}
+      pdpGallery={data.pdpGallery}
+      scrapedEnrichment={data.scrapedEnrichment}
+    />
+  );
 }
 
 /**
- * @param {{product: NonNullable<LoaderReturnData['product']>}} props
+ * @param {{
+ *   product: NonNullable<LoaderReturnData['product']>;
+ *   pdpGallery: LoaderReturnData['pdpGallery'];
+ *   scrapedEnrichment: LoaderReturnData['scrapedEnrichment'];
+ * }} props
  */
-function ShopifyProductView({product}) {
+function ShopifyProductView({product, pdpGallery, scrapedEnrichment}) {
   const selectedVariant = useOptimisticVariant(
     product.selectedOrFirstAvailableVariant,
     getAdjacentAndFirstAvailableVariants(product),
@@ -109,16 +149,26 @@ function ShopifyProductView({product}) {
     selectedOrFirstAvailableVariant: selectedVariant,
   });
 
-  const {title, descriptionHtml, description} = product;
+  const {title, descriptionHtml, description, handle} = product;
   const [activeTab, setActiveTab] = useState('details');
 
-  const productImages = product.images?.edges?.map((e) => e.node) ?? [];
+  const mainGallery = Array.isArray(pdpGallery) ? pdpGallery : [];
+  const galleryMain = mainGallery[0] ?? null;
+  const galleryRest = mainGallery.slice(1);
+
+  const mainDescription = getPdpMainDescription(scrapedEnrichment, description);
+  const volumeLabel = computePdpVolumeLabel(scrapedEnrichment, selectedVariant);
+  const displayTitle = formatPdpTitle(title);
 
   return (
     <div className="product-page">
       {/* LEFT COLUMN: Gallery + Tabs */}
       <div className="product-content-scrollable">
-        <ProductImage image={selectedVariant?.image} images={productImages} />
+        <ProductImage
+          image={galleryMain}
+          images={galleryRest}
+          productHandle={product.handle}
+        />
 
         {/* Horizontal tabs – desktop (below gallery) */}
         <div className="hidden lg:block mt-8">
@@ -126,35 +176,35 @@ function ShopifyProductView({product}) {
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             descriptionHtml={descriptionHtml}
-            description={description}
+            description={mainDescription || description}
           />
         </div>
       </div>
 
       {/* RIGHT COLUMN: Product info (sticky) */}
       <div className="product-info-sticky lg:pl-6 pr-4 lg:pr-8 pt-4 lg:pt-0">
-        {/* Title */}
-        <h1 className="product-page-title mb-2">{title}</h1>
+        {/* Title — Remix formatTitle + .product-page-title tokens */}
+        <h1 className="product-page-title mb-2">{displayTitle}</h1>
 
-        {/* Volume / meta from variant title */}
-        {selectedVariant?.title &&
-          selectedVariant.title !== 'Default Title' && (
-            <p className="product-page-volume mb-6">{selectedVariant.title}</p>
-          )}
+        {volumeLabel ? (
+          <p className="product-page-volume mb-6">{volumeLabel}</p>
+        ) : null}
 
-        {/* Description excerpt */}
-        {description && (
+        {/* Main description — scraped main_description when present (Remix parity) */}
+        {mainDescription ? (
           <div className="product-page-description mb-8 max-w-[53ch]">
-            <p className="mb-0">
-              {description.length > 200
-                ? description.slice(0, 200) + '…'
-                : description}
-            </p>
+            {mainDescription
+              .split('\n')
+              .filter((p) => p.trim())
+              .map((paragraph, idx) => (
+                <p key={idx} className="mb-0">
+                  {paragraph}
+                </p>
+              ))}
           </div>
-        )}
+        ) : null}
 
-        {/* Feature bullets */}
-        <FeatureBullets />
+        <FeatureBullets handle={handle} scraped={scrapedEnrichment} />
 
         {/* Divider */}
         <hr className="border-t border-gray-200 mb-6" />
@@ -183,7 +233,7 @@ function ShopifyProductView({product}) {
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           descriptionHtml={descriptionHtml}
-          description={description}
+          description={mainDescription || description}
         />
       </div>
 
@@ -206,11 +256,14 @@ function ShopifyProductView({product}) {
   );
 }
 
-function FeatureBullets() {
-  const features = ['Vegan formula', 'Long-lasting hold and shine'];
+/**
+ * @param {{handle: string; scraped: LoaderReturnData['scrapedEnrichment']}} props
+ */
+function FeatureBullets({handle, scraped}) {
+  const lines = getPdpFeatureLines(handle, scraped);
   return (
     <div className="mb-8 space-y-4">
-      {features.map((f) => (
+      {lines.map((f) => (
         <div key={f} className="flex items-start">
           <span className="w-[5px] h-[18px] flex-shrink-0 mt-1 mr-2 bg-black rounded-full" />
           <span className="product-page-feature">{f}</span>
@@ -320,37 +373,32 @@ function ProductTabs({activeTab, setActiveTab, descriptionHtml, description}) {
 }
 
 /**
- * @param {{product: Record<string, unknown>}} props
+ * @param {{
+ *   product: Record<string, unknown>;
+ *   pdpGallery: LoaderReturnData['pdpGallery'];
+ * }} props
  */
-function ScrapedProductFallback({product}) {
+function ScrapedProductFallback({product, pdpGallery}) {
   const title = String(product.title ?? '');
+  const slug = String(product.slug ?? '');
   const priceFrom = String(product.price_from ?? product.price ?? '');
-  const tagline = product.tagline ? String(product.tagline) : '';
-  const mainDescription = product.main_description
-    ? String(product.main_description)
-    : '';
-  const images = Array.isArray(product.images) ? product.images : [];
+  const bodyCopy = getPdpMainDescription(product, '');
+  const volumeLabel = computePdpVolumeLabel(product, null);
+  const displayTitle = formatPdpTitle(title);
   const [activeTab, setActiveTab] = useState('details');
 
-  const galleryImages = images
-    .filter((src) => typeof src === 'string' && src)
-    .slice(0, 6)
-    .map((src, i) => ({url: src, altText: `${title} - ${i + 1}`}));
+  const mainGallery = Array.isArray(pdpGallery) ? pdpGallery : [];
+  const galleryMain = mainGallery[0] ?? null;
+  const galleryRest = mainGallery.slice(1);
 
   return (
     <div className="product-page">
       {/* LEFT COLUMN: Gallery + Tabs */}
       <div className="product-content-scrollable">
         <ProductImage
-          image={
-            galleryImages[0]
-              ? {
-                  url: galleryImages[0].url,
-                  altText: galleryImages[0].altText,
-                }
-              : null
-          }
-          images={galleryImages.slice(1)}
+          image={galleryMain}
+          images={galleryRest}
+          productHandle={slug}
         />
 
         <div className="hidden lg:block mt-8">
@@ -358,28 +406,33 @@ function ScrapedProductFallback({product}) {
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             descriptionHtml=""
-            description={mainDescription}
+            description={bodyCopy}
           />
         </div>
       </div>
 
       {/* RIGHT COLUMN: Product info */}
       <div className="product-info-sticky lg:pl-6 pr-4 lg:pr-8 pt-4 lg:pt-0">
-        <h1 className="product-page-title mb-2">{title}</h1>
+        <h1 className="product-page-title mb-2">{displayTitle}</h1>
 
-        {tagline && <p className="product-page-volume mb-6">{tagline}</p>}
+        {volumeLabel ? (
+          <p className="product-page-volume mb-6">{volumeLabel}</p>
+        ) : null}
 
-        {mainDescription && (
+        {bodyCopy ? (
           <div className="product-page-description mb-8 max-w-[53ch]">
-            <p className="mb-0">
-              {mainDescription.length > 200
-                ? mainDescription.slice(0, 200) + '…'
-                : mainDescription}
-            </p>
+            {bodyCopy
+              .split('\n')
+              .filter((p) => p.trim())
+              .map((paragraph, idx) => (
+                <p key={idx} className="mb-0">
+                  {paragraph}
+                </p>
+              ))}
           </div>
-        )}
+        ) : null}
 
-        <FeatureBullets />
+        <FeatureBullets handle={slug} scraped={product} />
 
         <hr className="border-t border-gray-200 mb-6" />
 
@@ -404,7 +457,7 @@ function ScrapedProductFallback({product}) {
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           descriptionHtml=""
-          description={mainDescription}
+          description={bodyCopy}
         />
       </div>
     </div>
