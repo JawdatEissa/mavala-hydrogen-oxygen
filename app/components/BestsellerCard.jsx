@@ -34,14 +34,14 @@ export function BestsellerCard({
   return (
     <Link
       to={to}
-      className="flex flex-col group shrink-0 w-[65%] sm:w-[40%] md:w-[24%] lg:w-[23.5%] min-w-0 snap-center snap-stop-always transition-all duration-300 ease-in-out"
+      className="group flex h-full min-h-0 min-w-0 w-[65%] shrink-0 snap-center snap-stop-always flex-col transition-all duration-300 ease-in-out sm:w-[40%] md:w-[24%] lg:w-[23.5%]"
     >
-      <div className="relative w-[98%] mx-auto bg-[#f5f5f5] rounded-[3px] p-4 md:p-10 flex justify-center items-center aspect-[4/5] md:aspect-square overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+      <div className="relative mx-auto aspect-[4/5] w-[98%] shrink-0 overflow-hidden rounded-[3px] bg-[#f5f5f5] p-4 transition-shadow duration-300 flex items-center justify-center md:aspect-square md:p-10 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
         {badgeText ? <BestsellerBadge text={badgeText} /> : null}
         <img
           src={imageSrc}
           alt={imageAlt}
-          className={`w-full h-full max-w-[90%] max-h-[90%] object-contain transition-transform duration-300 group-hover:scale-110 ${
+          className={`h-full w-full max-h-[90%] max-w-[90%] object-contain transition-transform duration-300 group-hover:scale-110 ${
             imageClassName ?? ''
           }`}
           loading="lazy"
@@ -49,43 +49,45 @@ export function BestsellerCard({
       </div>
 
       <div
-        className="mt-3 text-left w-[98%] mx-auto"
+        className="mx-auto mt-3 flex min-h-0 w-[98%] flex-1 flex-col text-left"
         style={{fontFamily: 'var(--bs-font-family)', paddingLeft: 0}}
       >
-        <p
-          style={{
-            fontSize: 'var(--bs-title-size)',
-            fontWeight: 'var(--bs-title-weight)',
-            lineHeight: 'var(--bs-title-line-height)',
-            letterSpacing: 'var(--bs-title-letter-spacing)',
-            color: 'var(--bs-title-color)',
-            marginBottom: 'var(--bs-title-margin-bottom)',
-            marginLeft: 'var(--bs-title-margin-left)',
-            textTransform: 'none',
-          }}
-        >
-          {name}
-        </p>
-
-        {category ? (
+        <div className="flex min-h-0 flex-1 flex-col">
           <p
             style={{
-              fontSize: 'var(--bs-category-size)',
-              fontWeight: 'var(--bs-category-weight)',
-              lineHeight: 'var(--bs-category-line-height)',
-              color: 'var(--bs-category-color)',
-              marginBottom: 'var(--bs-category-margin-bottom)',
-              marginLeft: 'var(--bs-category-margin-left)',
+              fontSize: 'var(--bs-title-size)',
+              fontWeight: 'var(--bs-title-weight)',
+              lineHeight: 'var(--bs-title-line-height)',
+              letterSpacing: 'var(--bs-title-letter-spacing)',
+              color: 'var(--bs-title-color)',
+              marginBottom: 'var(--bs-title-margin-bottom)',
+              marginLeft: 'var(--bs-title-margin-left)',
               textTransform: 'none',
             }}
           >
-            {category}
+            {name}
           </p>
-        ) : null}
+
+          {category ? (
+            <p
+              style={{
+                fontSize: 'var(--bs-category-size)',
+                fontWeight: 'var(--bs-category-weight)',
+                lineHeight: 'var(--bs-category-line-height)',
+                color: 'var(--bs-category-color)',
+                marginBottom: 'var(--bs-category-margin-bottom)',
+                marginLeft: 'var(--bs-category-margin-left)',
+                textTransform: 'none',
+              }}
+            >
+              {category}
+            </p>
+          ) : null}
+        </div>
 
         {priceCurrent || priceCompare || meta ? (
           <div
-            className="flex items-baseline"
+            className="flex shrink-0 items-baseline"
             style={{marginLeft: 'var(--bs-price-compare-margin-left)'}}
           >
             {priceCompareCad ? (

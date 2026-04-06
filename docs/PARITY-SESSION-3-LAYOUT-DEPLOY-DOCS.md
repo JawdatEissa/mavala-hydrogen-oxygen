@@ -16,9 +16,9 @@
 
 **Remix:** [`_index.tsx`](../../mavala-hydrogen/app/routes/_index.tsx) uses `gap-1.5 md:gap-2` on the flex row; each [`BestsellerCard`](../../mavala-hydrogen/app/components/BestsellerCard.tsx) is a `flex-shrink-0` link with lane widths, grey tile `w-[98%] mx-auto`, text block aligned the same.
 
-**Change (session 3):** Increased to `gap-4 md:gap-6` on the flex row for clearer gutters.
+**Follow-up (row alignment):** Wrapper lanes with `items-stretch` + full-width grey tiles made adjacent greys read as one block and allowed cross-axis stretch quirks. Reverted to Remix-shaped structure: widths + `snap-*` on [`BestsellerCard`](../app/components/BestsellerCard.jsx) `Link`, tile/text `w-[98%] mx-auto`, row gap matches Remix `gap-1.5 md:gap-2` ([`_index.tsx`](../../mavala-hydrogen/app/routes/_index.tsx)).
 
-**Follow-up (same doc, row alignment):** Wrapper lanes with `items-stretch` + full-width grey tiles made adjacent greys read as one block and allowed cross-axis stretch quirks (e.g. third card visually low). Reverted to Remix-shaped structure: widths + `snap-*` on [`BestsellerCard`](../app/components/BestsellerCard.jsx) `Link`, row uses `items-start` and `gap-4 md:gap-6`, tile/text `w-[98%] mx-auto` so white shows between tiles and the row stays top-aligned.
+**Reference layout (price baseline):** Row uses `items-stretch`; each card `Link` is `h-full flex flex-col` with a `flex-1` block for title/category and a `shrink-0` price row so sale prices align across cards like the design reference. [`BestsellerBadge`](../app/components/BestsellerBadge.jsx) matches Remix pixel values (`top-1` mobile, `md:top-2`, `8.5px` label, `#e4e4e4` border).
 
 ## 3. Fonts
 
