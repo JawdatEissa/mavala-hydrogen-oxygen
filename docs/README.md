@@ -21,6 +21,7 @@ Details: [OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](./OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md
 | [ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md](./ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md) | Per-route sizes, batches, checklists. |
 | [PARITY-SESSION-2-REDIRECTS-ABOUT-PT90.md](./PARITY-SESSION-2-REDIRECTS-ABOUT-PT90.md) | Session 2: redirects, about, pt sweep. |
 | [PARITY-SESSION-3-LAYOUT-DEPLOY-DOCS.md](./PARITY-SESSION-3-LAYOUT-DEPLOY-DOCS.md) | Session 3: header/hero gap, bestseller gaps, docs index, deploy policy. |
+| [PARITY-SESSION-4-PDP-ROUTE-SWEEP.md](./PARITY-SESSION-4-PDP-ROUTE-SWEEP.md) | Session 4: PDP rebuild (60/40 grid, gallery, ATC, tabs), full route audit. |
 | [PARITY-SESSION-REPORT-OXYGEN-4338497.md](./PARITY-SESSION-REPORT-OXYGEN-4338497.md) | Historical: Preview deploy #4338497, CSP/hero QA notes. |
 
 **Remix reference storefront (read-only):** sibling folder `mavala-hydrogen/` (not this repo).

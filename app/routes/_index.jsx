@@ -83,7 +83,7 @@ export default function Homepage() {
     },
     {
       to: '/products/double-brow',
-      imageSrc: '/Double-Brow_Card_Banner.png',
+      imageSrc: '/bestseller-double-brow.png',
       imageAlt: 'Double Brow',
       name: 'Double-Brow Serum',
       category: 'Eye care',

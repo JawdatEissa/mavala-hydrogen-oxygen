@@ -162,3 +162,4 @@ Paste something like:
 | Date | Note |
 |------|------|
 | 2026-04-04 | Initial plan authored from migration context (Oxygen deploy + trim script + scaffold vs Remix). |
+| 2026-04-06 | Session 4: PDP rebuilt (60/40 grid, gallery, premium ATC, tabs, typography, share). Full route audit completed. See `PARITY-SESSION-4-PDP-ROUTE-SWEEP.md`. PDP status changed from "Aligned" to "Rebuilt". Cart and search marked as UI styling gaps. |

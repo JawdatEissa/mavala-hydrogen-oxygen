@@ -13,10 +13,10 @@ Removed from `dist/client` after build (see `scripts/trim-oxygen-client-assets.m
 | Remix route | Purpose | Hydrogen target | Status | Asset / notes |
 |-------------|---------|-----------------|--------|----------------|
 | `_index.tsx` | Home | `app/routes/_index.jsx` | Done | `/bestseller*.png`, `/blog*.jpg`, `/shop-*.png`, `/Mavadry-Banner.png`, `/Double-Brow_Card_Banner.png`, `/brand/*`, YouTube hero |
-| `cart.tsx` | Cart | `cart.jsx`, `cart.$lines.jsx` | Aligned | Hydrogen cart routes |
-| `products.$handle.tsx` | PDP | `products.$handle.jsx` | Aligned | JSON fallback + Storefront API |
+| `cart.tsx` | Cart | `cart.jsx`, `cart.$lines.jsx` | Gap (UI styling) | Cart mutations complete; page UX is minimal scaffold vs Remix. |
+| `products.$handle.tsx` | PDP | `products.$handle.jsx` | **Rebuilt** (Session 4) | 60/40 grid, gallery, premium ATC, tabs. JSON fallback styled. Shade logic not ported (Shopify variants). |
 | `collections.$handle.tsx` | PLP | `collections.$handle.jsx` | Aligned | — |
-| `search.tsx` | Search | `search.jsx` | Aligned | — |
+| `search.tsx` | Search | `search.jsx` | Gap (UI styling) | Search works; UI shell is thin vs Remix branded layout. |
 | `blog._index.tsx` | Blog index | `blogs._index.jsx` | Redirect | `/blog` → `/blogs` |
 | `blog.$handle.tsx` | Article | `blogs.$blogHandle.$articleHandle.jsx` | Redirect | `/blog/:h` → `/blogs/news/:h` (adjust `news` if store differs) |
 | `login.tsx` / `sign-in.tsx` | Auth | `account_.login.jsx` | Parity | `/account` entry |

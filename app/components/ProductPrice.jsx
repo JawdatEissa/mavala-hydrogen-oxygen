@@ -8,11 +8,15 @@ import {Money} from '@shopify/hydrogen';
  */
 export function ProductPrice({price, compareAtPrice}) {
   return (
-    <div aria-label="Price" className="product-price" role="group">
+    <div
+      aria-label="Price"
+      className="font-['Archivo'] text-lg font-medium text-black"
+      role="group"
+    >
       {compareAtPrice ? (
-        <div className="product-price-on-sale">
+        <div className="flex items-baseline gap-2">
           {price ? <Money data={price} /> : null}
-          <s>
+          <s className="text-sm text-gray-400 font-normal">
             <Money data={compareAtPrice} />
           </s>
         </div>

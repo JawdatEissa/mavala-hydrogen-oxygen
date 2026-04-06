@@ -1,4 +1,6 @@
 import {Link, useNavigate} from 'react-router';
+import {useState} from 'react';
+import {Money} from '@shopify/hydrogen';
 import {AddToCartButton} from './AddToCartButton';
 import {useAside} from './Aside';
 
@@ -11,15 +13,21 @@ import {useAside} from './Aside';
 export function ProductForm({productOptions, selectedVariant}) {
   const navigate = useNavigate();
   const {open} = useAside();
+  const [quantity, setQuantity] = useState(1);
+
+  const isAvailable = selectedVariant?.availableForSale;
+  const price = selectedVariant?.price;
+
   return (
     <div className="product-form">
       {productOptions.map((option) => {
-        // If there is only a single value in the option values, don't display the option
         if (option.optionValues.length === 1) return null;
 
         return (
           <div className="product-options" key={option.name}>
-            <h5>{option.name}</h5>
+            <h5 className="font-['Archivo'] text-sm font-semibold text-[#333] uppercase tracking-wider mb-3">
+              {option.name}
+            </h5>
             <div className="product-options-grid">
               {option.optionValues.map((value) => {
                 const {
@@ -34,10 +42,6 @@ export function ProductForm({productOptions, selectedVariant}) {
                 } = value;
 
                 if (isDifferentProduct) {
-                  // SEO
-                  // When the variant is a combined listing child product
-                  // that leads to a different url, we need to render it
-                  // as an anchor tag
                   return (
                     <Link
                       className="product-options-item"
@@ -57,11 +61,6 @@ export function ProductForm({productOptions, selectedVariant}) {
                     </Link>
                   );
                 } else {
-                  // SEO
-                  // When the variant is an update to the search param,
-                  // render it as a button with javascript navigating to
-                  // the variant so that SEO bots do not index these as
-                  // duplicated links
                   return (
                     <button
                       type="button"
@@ -89,29 +88,79 @@ export function ProductForm({productOptions, selectedVariant}) {
                 }
               })}
             </div>
-            <br />
           </div>
         );
       })}
-      <AddToCartButton
-        disabled={!selectedVariant || !selectedVariant.availableForSale}
-        onClick={() => {
-          open('cart');
-        }}
-        lines={
-          selectedVariant
-            ? [
-                {
-                  merchandiseId: selectedVariant.id,
-                  quantity: 1,
-                  selectedVariant,
-                },
-              ]
-            : []
-        }
-      >
-        {selectedVariant?.availableForSale ? 'Add to cart' : 'Sold out'}
-      </AddToCartButton>
+
+      {/* Quantity selector */}
+      {isAvailable ? (
+        <div className="mb-5">
+          <label className="block font-['Archivo'] text-sm text-[#5c666f] mb-2">
+            Quantity:
+          </label>
+          <div className="flex items-center border border-gray-300 rounded w-fit">
+            <button
+              type="button"
+              onClick={() => setQuantity(Math.max(1, quantity - 1))}
+              className="px-3 py-2 text-lg hover:bg-gray-100 transition-colors font-['Archivo']"
+            >
+              −
+            </button>
+            <span className="px-4 py-2 border-x border-gray-300 min-w-[3rem] text-center font-['Archivo']">
+              {quantity}
+            </span>
+            <button
+              type="button"
+              onClick={() => setQuantity(quantity + 1)}
+              className="px-3 py-2 text-lg hover:bg-gray-100 transition-colors font-['Archivo']"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Add to Cart – premium black CTA */}
+      {isAvailable ? (
+        <AddToCartButton
+          disabled={!selectedVariant}
+          onClick={() => {
+            open('cart');
+          }}
+          lines={
+            selectedVariant
+              ? [
+                  {
+                    merchandiseId: selectedVariant.id,
+                    quantity,
+                    selectedVariant,
+                  },
+                ]
+              : []
+          }
+          className="w-full py-4 bg-[#272724] hover:bg-[#1f1f1c] rounded-md font-['Archivo'] transition-all duration-200 flex items-center justify-center gap-3 mb-6 disabled:opacity-60"
+        >
+          <span className="text-white/90 font-extralight">•</span>
+          <span className="text-white font-extralight text-[16px] uppercase tracking-[0.2em]">
+            ADD
+          </span>
+          <span className="text-white/90 font-extralight">•</span>
+          {price ? (
+            <span className="text-white font-extralight text-[14px]">
+              <Money data={price} />
+            </span>
+          ) : null}
+        </AddToCartButton>
+      ) : (
+        <button
+          disabled
+          className="w-full py-4 bg-gray-200 rounded-md font-['Archivo'] flex items-center justify-center gap-3 cursor-not-allowed mb-6"
+        >
+          <span className="text-gray-500 font-semibold text-[14px] uppercase tracking-[0.2em]">
+            Sold out
+          </span>
+        </button>
+      )}
     </div>
   );
 }
