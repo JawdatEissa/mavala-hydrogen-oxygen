@@ -34,9 +34,9 @@ export function BestsellerCard({
   return (
     <Link
       to={to}
-      className="flex flex-col group w-full min-w-0 snap-center snap-stop-always transition-all duration-300 ease-in-out"
+      className="flex flex-col group shrink-0 w-[65%] sm:w-[40%] md:w-[24%] lg:w-[23.5%] min-w-0 snap-center snap-stop-always transition-all duration-300 ease-in-out"
     >
-      <div className="relative w-full bg-[#f5f5f5] rounded-md p-4 md:p-8 flex justify-center items-center aspect-[4/5] md:aspect-square overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+      <div className="relative w-[98%] mx-auto bg-[#f5f5f5] rounded-[3px] p-4 md:p-10 flex justify-center items-center aspect-[4/5] md:aspect-square overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
         {badgeText ? <BestsellerBadge text={badgeText} /> : null}
         <img
           src={imageSrc}
@@ -49,7 +49,7 @@ export function BestsellerCard({
       </div>
 
       <div
-        className="mt-3 text-left w-full"
+        className="mt-3 text-left w-[98%] mx-auto"
         style={{fontFamily: 'var(--bs-font-family)', paddingLeft: 0}}
       >
         <p
