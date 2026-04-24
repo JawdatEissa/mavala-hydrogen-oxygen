@@ -1,3 +1,22 @@
+/* Remove mobile tap highlight square */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle press feedback on interactive elements */
+a,
+button,
+[role='button'] {
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+a:active,
+button:active,
+[role='button']:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
 body {
   font-family:
     system-ui,
@@ -22,8 +41,12 @@ p {
   padding: 0;
 }
 
-/* PDP H1 uses .product-page-title; unlayered h1 would beat @layer Tailwind. See app.css. */
-h1:not(.product-page-title) {
+/* PDP H1 uses .product-page-title; brand hero uses .the-brand-hero-title;
+   blog index hero uses .blog-hero-title; login/join use .auth-flow-heading.
+   Unlayered h1 beats @layer Tailwind. See app.css. */
+h1:not(.product-page-title):not(.the-brand-hero-title):not(.blog-hero-title):not(
+    .auth-flow-heading
+  ) {
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1.4;
@@ -48,7 +71,8 @@ h5 {
   margin-top: 0.5rem;
 }
 
-p {
+/* Auth flow (/login, /join) body copy uses Tailwind text-*; exclude from global p. */
+p:not(.auth-flow-text) {
   font-size: 1rem;
   line-height: 1.4;
 }
@@ -58,8 +82,15 @@ a {
   text-decoration: none;
 }
 
+/* Burgundy links on auth screens (global a color would override layered utilities). */
+a.auth-flow-link {
+  color: #ae1932;
+}
+
+/* Do not underline all links on hover — card/grid links wrap whole tiles and looked
+   broken (title, price, buttons all underlined). Use .link (app.css) or hover:underline
+   where an underline affordance is intentional. */
 a:hover {
-  text-decoration: underline;
   cursor: pointer;
 }
 
@@ -100,7 +131,7 @@ fieldset {
   padding: 1rem;
 }
 
-form {
+form:not(.auth-flow-form) {
   max-width: 100%;
   @media (min-width: 768px) {
     max-width: 400px;

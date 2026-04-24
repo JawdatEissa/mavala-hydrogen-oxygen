@@ -8,9 +8,14 @@ import {useAside} from './Aside';
  * @param {{
  *   productOptions: MappedProductOptions[];
  *   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
+ *   hideQuantityAndAddToCart?: boolean;
  * }}
  */
-export function ProductForm({productOptions, selectedVariant}) {
+export function ProductForm({
+  productOptions,
+  selectedVariant,
+  hideQuantityAndAddToCart = false,
+}) {
   const navigate = useNavigate();
   const {open} = useAside();
   const [quantity, setQuantity] = useState(1);
@@ -93,26 +98,33 @@ export function ProductForm({productOptions, selectedVariant}) {
       })}
 
       {/* Quantity selector */}
-      {isAvailable ? (
+      {!hideQuantityAndAddToCart && isAvailable ? (
         <div className="mb-5">
-          <label className="block font-['Archivo'] text-sm text-[#5c666f] mb-2">
+          <label className="block font-['Archivo'] text-[13px] font-normal text-[#5c666f] mb-2">
             Quantity:
           </label>
-          <div className="flex items-center border border-gray-300 rounded w-fit">
+          <div className="flex items-center w-[132px] h-10 border border-slate-200 rounded-md bg-white overflow-hidden">
             <button
               type="button"
               onClick={() => setQuantity(Math.max(1, quantity - 1))}
-              className="px-3 py-2 text-lg hover:bg-gray-100 transition-colors font-['Archivo']"
+              className="h-full w-[44px] shrink-0 appearance-none border-0 bg-transparent flex items-center justify-center text-[#272724] font-['Archivo'] text-[16px] leading-none hover:bg-slate-50 active:bg-slate-100 active:scale-90 transition-all duration-100 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/10 focus-visible:ring-inset cursor-pointer"
+              aria-label="Decrease quantity"
             >
               −
             </button>
-            <span className="px-4 py-2 border-x border-gray-300 min-w-[3rem] text-center font-['Archivo']">
-              {quantity}
-            </span>
+            <div className="h-full flex-1 border-x border-slate-200 flex items-center justify-center">
+              <span
+                className="font-['Archivo'] text-[13px] font-normal leading-none text-[#272724] tabular-nums select-none"
+                aria-label="Quantity"
+              >
+                {quantity}
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => setQuantity(quantity + 1)}
-              className="px-3 py-2 text-lg hover:bg-gray-100 transition-colors font-['Archivo']"
+              className="h-full w-[44px] shrink-0 appearance-none border-0 bg-slate-50 flex items-center justify-center text-[#272724] font-['Archivo'] text-[16px] leading-none hover:bg-slate-100 active:bg-slate-200 active:scale-90 transition-all duration-100 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/10 focus-visible:ring-inset cursor-pointer"
+              aria-label="Increase quantity"
             >
               +
             </button>
@@ -121,7 +133,7 @@ export function ProductForm({productOptions, selectedVariant}) {
       ) : null}
 
       {/* Add to Cart – premium black CTA */}
-      {isAvailable ? (
+      {!hideQuantityAndAddToCart && isAvailable ? (
         <AddToCartButton
           disabled={!selectedVariant}
           onClick={() => {
@@ -151,7 +163,8 @@ export function ProductForm({productOptions, selectedVariant}) {
             </span>
           ) : null}
         </AddToCartButton>
-      ) : (
+      ) : null}
+      {!hideQuantityAndAddToCart && !isAvailable ? (
         <button
           disabled
           className="w-full py-4 bg-gray-200 rounded-md font-['Archivo'] flex items-center justify-center gap-3 cursor-not-allowed mb-6"
@@ -160,7 +173,7 @@ export function ProductForm({productOptions, selectedVariant}) {
             Sold out
           </span>
         </button>
-      )}
+      ) : null}
     </div>
   );
 }

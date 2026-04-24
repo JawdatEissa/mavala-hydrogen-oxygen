@@ -20,13 +20,15 @@ export function formatPdpTitle(rawTitle) {
 }
 
 /**
- * Prefer explicit volume, else first size; else 5ml for shade products only;
- * else Shopify variant title / size-like option (Remix parity).
+ * Prefer explicit volume, else first size; else 5ml when scraped has shades;
+ * else Shopify variant title / size-like option; else optional `5ml` when the
+ * PDP shows the shade picker (`treatAsShadeProduct` — shades from pdpShadeData).
  *
  * @param {object | null | undefined} scraped
  * @param {object | null | undefined} selectedVariant
+ * @param {{ treatAsShadeProduct?: boolean }} [options]
  */
-export function computePdpVolumeLabel(scraped, selectedVariant) {
+export function computePdpVolumeLabel(scraped, selectedVariant, options) {
   if (scraped && typeof scraped === 'object') {
     const vol =
       typeof scraped.volume === 'string' ? scraped.volume.trim() : '';
@@ -39,16 +41,27 @@ export function computePdpVolumeLabel(scraped, selectedVariant) {
     if (fromScraped) return fromScraped;
   }
 
+  const looksLikeVolume = (s) =>
+    Boolean(s && /ml|mg|\bg\b|oz\b/i.test(s) && s.length < 48);
+
   const vt = selectedVariant?.title?.trim?.();
-  if (vt && vt !== 'Default Title') return vt;
+  if (vt && vt !== 'Default Title') {
+    if (options?.treatAsShadeProduct) {
+      if (looksLikeVolume(vt)) return vt;
+    } else {
+      return vt;
+    }
+  }
 
   const opts = selectedVariant?.selectedOptions;
   if (Array.isArray(opts)) {
     for (const o of opts) {
       const v = o?.value != null ? String(o.value) : '';
-      if (v && /ml|mg|\bg\b|oz\b/i.test(v) && v.length < 48) return v;
+      if (v && looksLikeVolume(v)) return v;
     }
   }
+
+  if (options?.treatAsShadeProduct) return '5ml';
   return '';
 }
 

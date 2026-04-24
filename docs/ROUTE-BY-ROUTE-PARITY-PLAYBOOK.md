@@ -103,12 +103,12 @@ Line counts below are **non-blank line counts** from the repo at authoring time;
 |------|-----|------:|------|--------------------|-------|
 | `nail-care.jsx` | `/nail-care` | 33 | XS | `nail-care.tsx` (~412) | **Major** — Remix PLP + scraped data. |
 | `color.jsx` | `/color` | 28 | XS | `color.tsx` (~799) | **Major** — shade system + JSON mappings in Remix. |
-| `eye-beauty.jsx` | `/eye-beauty` | 27 | XS | `eye-beauty.tsx` (~209) | |
+| `eye-beauty.jsx` | `/eye-beauty` | ~200 | XS | `eye-beauty.tsx` (~209) | Parity: tabs + `CategoryProductSection`; ship `public/eye-beauty-hero.jpg`. |
 | `face-lips.jsx` | `/face-lips` | 33 | XS | `face-lips.tsx` (~337) | |
 | `hand-care.jsx` | `/hand-care` | 27 | XS | `hand-care.tsx` (~180) | |
 | `foot-care.jsx` | `/foot-care` | 27 | XS | `foot-care.tsx` (~189) | |
 | `skincare.jsx` | `/skincare` | 30 | XS | `skincare.tsx` (redirect) | **Mismatch:** Remix **301 → `/face-lips`**. Hydrogen renders a landing — replace with `redirect` if SEO should match. |
-| `eye-care.jsx` | `/eye-care` | 27 | XS | `eye-care.tsx` (redirect) | **Mismatch:** Remix **301 → `/eye-beauty`**. Hydrogen renders a landing. |
+| `eye-care.jsx` | `/eye-care` | ~7 | XS | `eye-care.tsx` (redirect) | **Parity:** **301 → `/eye-beauty`** (same as Remix). |
 | `complexion.jsx` | `/complexion` | 20 | XS | `complexion.tsx` (redirect) | **Mismatch:** Remix **301 → `/face-lips`**. Hydrogen renders intro only. |
 | `lips.jsx` | `/lips` | 20 | XS | `lips.tsx` (redirect) | **Mismatch:** Remix **301 → `/face-lips`**. Hydrogen renders intro only. |
 | `accessories.jsx` | `/accessories` | 23 | XS | `accessories.tsx` (redirect) | **Mismatch:** Remix **301 → `/nail-care`**. Hydrogen renders intro only. |
@@ -164,7 +164,7 @@ Remix consolidates some URLs with **server redirects**. Hydrogen currently serve
 | `/skincare` | 301 → `/face-lips` | Full `CategoryLanding` |
 | `/complexion` | 301 → `/face-lips` | `CategoryIntro` only |
 | `/lips` | 301 → `/face-lips` | `CategoryIntro` only |
-| `/eye-care` | 301 → `/eye-beauty` | Full `CategoryLanding` |
+| `/eye-care` | 301 → `/eye-beauty` | **301 → `/eye-beauty`** (matches Remix) |
 | `/accessories` | 301 → `/nail-care` | `CategoryIntro` only |
 
 ---

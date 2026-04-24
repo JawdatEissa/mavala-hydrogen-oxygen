@@ -4,6 +4,17 @@
 
 /* Utility to hide scrollbar while keeping scroll functionality */
 @layer utilities {
+  .no-spinner::-webkit-outer-spin-button,
+  .no-spinner::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .no-spinner {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -21,8 +32,18 @@
 
 /* Mavala Brand Styles - Matching mavala.com */
 @layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: currentColor;
+  }
+
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -31,7 +52,10 @@
     color: var(--color-dark, #272724);
   }
 
-  h1:not(.product-page-title),
+  /* Exclude .auth-flow-heading (/login, /join) so font-bold / font-semibold utilities apply. */
+  h1:not(.product-page-title):not(.the-brand-hero-title):not(.blog-hero-title):not(
+      .auth-flow-heading
+    ),
   h2,
   h3,
   h4,
@@ -224,14 +248,8 @@
      @layer components loses to unlayered reset.css h1/p; keeping tokens there avoids dead edits. */
 
   /* ===== SPLIT-PAGE STICKY LAYOUT ===== */
-  /* Right column stays fixed while left content scrolls */
-  .product-info-sticky {
-    position: sticky;
-    top: 1rem;
-    /* Small offset from top - header scrolls away */
-    align-self: flex-start;
-    /* NO max-height or overflow - let it be natural height and truly sticky */
-  }
+  /* Sticky rules for PDP + Cart live UNLAYERED in app.css so they cannot be
+     overridden by Tailwind utilities or unlayered reset.css rules. */
 
 }
 

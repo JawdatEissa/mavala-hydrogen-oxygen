@@ -84,7 +84,7 @@ img {
 */
 @media (max-width: 45em) {
   html:has(.overlay.expanded) {
-    overflow: hidden;
+    overflow: clip;
   }
 }
 
@@ -535,24 +535,73 @@ button.reset:hover:not(:has(> *)) {
   --pp-add-to-cart-padding-y: 0.75rem;
 
   font-family: 'Archivo', sans-serif;
-  padding: 0.5rem 1rem 2rem;
+  /* Mobile / tablet: no horizontal inset so gallery is full-bleed (Remix PDP parity). */
+  padding: 0 0 2rem;
   max-width: 2000px;
   margin: 0 auto;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .product-page {
     padding: 1rem 2rem 2rem;
   }
 }
 
+/*
+ * Split row only (gallery | sticky buy box). Full-width blocks (tabs, YMAL) are
+ * siblings *outside* this grid so `position:sticky` on the right column ends with
+ * the row—same structure as Remix `products.$handle.tsx` (grid closes before
+ * related products).
+ */
+.product-page-split {
+  width: 100%;
+  min-width: 0;
+}
+
 @media (min-width: 1024px) {
-  .product-page {
+  .product-page-split {
     display: grid;
-    grid-template-columns: 60% 40%;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: 2rem;
     align-items: start;
   }
+}
+
+/*
+ * Sticky right column for PDP buy-box. Unlayered so it wins over @layer rules
+ * and Tailwind utilities. `top` tracks the header's visible height via
+ * --header-visible-h (set by Header.jsx) so the column slides up smoothly
+ * when the header hides on scroll-down.
+ */
+.product-info-sticky {
+  position: sticky;
+  top: calc(var(--header-visible-h, 90px) + 1rem);
+  align-self: flex-start;
+  transition: top 0.3s ease;
+}
+
+/*
+ * Cart page: same split pattern as PDP (scrollable items | sticky summary).
+ */
+.cart-page-split {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .cart-page-split {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+.cart-summary-sticky {
+  position: sticky;
+  top: calc(var(--header-visible-h, 90px) + 1rem);
+  align-self: flex-start;
+  transition: top 0.3s ease;
 }
 
 /*
@@ -658,6 +707,13 @@ button.reset:hover:not(:has(> *)) {
   background-color: transparent;
   font-size: 1rem;
   font-family: inherit;
+}
+
+/* CartForm inside PDP buy box should not inherit the global 400px form max-width.
+   This keeps the CTA spanning the full right-column width (Remix parity). */
+.product-page .product-form form {
+  width: 100%;
+  max-width: none !important;
 }
 
 .product-option-label-swatch {

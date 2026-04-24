@@ -1,5 +1,5 @@
 import {Form, Link, useRouteLoaderData} from 'react-router';
-import {useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {categories} from '~/lib/nav-categories';
 
 const LOGO_URL = '/brand/mavala-switzerland-logotype.webp';
@@ -81,15 +81,6 @@ function BagIcon({className}) {
   );
 }
 
-function clearMenuHistoryFlag() {
-  if (typeof window !== 'undefined' && window.history.state?.mobileMenuOpen) {
-    window.history.replaceState(
-      {...window.history.state, mobileMenuOpen: false},
-      '',
-    );
-  }
-}
-
 /**
  * Remix-style global header; reads cart + customer from root loader.
  */
@@ -107,6 +98,17 @@ export function Header() {
 
   const [isHidden, setIsHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  /** Closes the overlay; must update React state (not only `history`) so `Link` navigations dismiss the menu. */
+  const closeMobileMenu = useCallback(() => {
+    setIsMobileMenuOpen(false);
+    setIsHidden(false);
+    if (typeof window !== 'undefined' && window.history.state?.mobileMenuOpen) {
+      window.history.replaceState(
+        {...window.history.state, mobileMenuOpen: false},
+        '',
+      );
+    }
+  }, []);
   const lastScrollYRef = useRef(0);
   const isMobileMenuOpenRef = useRef(false);
   const isHiddenRef = useRef(false);
@@ -120,6 +122,12 @@ export function Header() {
 
   useEffect(() => {
     isHiddenRef.current = isHidden;
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.setProperty(
+        '--header-visible-h',
+        isHidden ? '0px' : '90px',
+      );
+    }
   }, [isHidden]);
 
   useEffect(() => {
@@ -386,7 +394,7 @@ export function Header() {
                 </div>
               </div>
             ) : (
-              <Link to="/account" className={navLinkClasses}>
+              <Link to="/login" className={navLinkClasses}>
                 SIGN IN
               </Link>
             )}
@@ -500,7 +508,7 @@ export function Header() {
                       key={cat.slug}
                       href={cat.url}
                       className="block text-[18px] font-['Archivo'] uppercase tracking-[0.2px] text-gray-800 hover:text-red-700 transition-colors w-full text-center py-2"
-                      onClick={clearMenuHistoryFlag}
+                      onClick={closeMobileMenu}
                     >
                       {cat.name}
                     </a>
@@ -518,14 +526,14 @@ export function Header() {
                   <Link
                     to="/nail-diagnosis"
                     className="block text-[18px] font-['Archivo'] uppercase tracking-[0.2px] text-gray-800 hover:text-red-700 transition-colors w-full text-center py-2"
-                    onClick={clearMenuHistoryFlag}
+                    onClick={closeMobileMenu}
                   >
                     NAIL QUIZ
                   </Link>
                   <Link
                     to="/face-concerns"
                     className="block text-[18px] font-['Archivo'] uppercase tracking-[0.2px] text-gray-800 hover:text-red-700 transition-colors w-full text-center py-2"
-                    onClick={clearMenuHistoryFlag}
+                    onClick={closeMobileMenu}
                   >
                     SKIN QUIZ
                   </Link>
@@ -535,7 +543,7 @@ export function Header() {
               <Link
                 to="/blog"
                 className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
-                onClick={clearMenuHistoryFlag}
+                onClick={closeMobileMenu}
               >
                 Blog
               </Link>
@@ -543,7 +551,7 @@ export function Header() {
               <Link
                 to="/the-brand"
                 className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
-                onClick={clearMenuHistoryFlag}
+                onClick={closeMobileMenu}
               >
                 The Brand
               </Link>
@@ -551,7 +559,7 @@ export function Header() {
               <Link
                 to="/search"
                 className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
-                onClick={clearMenuHistoryFlag}
+                onClick={closeMobileMenu}
               >
                 Search
               </Link>
@@ -574,7 +582,7 @@ export function Header() {
                   <Link
                     to="/account"
                     className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
-                    onClick={clearMenuHistoryFlag}
+                    onClick={closeMobileMenu}
                   >
                     My account
                   </Link>
@@ -582,7 +590,7 @@ export function Header() {
                     <button
                       type="submit"
                       className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors w-full bg-transparent border-0 cursor-pointer"
-                      onClick={clearMenuHistoryFlag}
+                      onClick={closeMobileMenu}
                     >
                       Sign out
                     </button>
@@ -590,9 +598,9 @@ export function Header() {
                 </div>
               ) : (
                 <Link
-                  to="/account"
+                  to="/login"
                   className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
-                  onClick={clearMenuHistoryFlag}
+                  onClick={closeMobileMenu}
                 >
                   Sign In
                 </Link>
@@ -601,7 +609,7 @@ export function Header() {
               <Link
                 to="/cart"
                 className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors inline-flex items-center justify-center gap-2"
-                onClick={clearMenuHistoryFlag}
+                onClick={closeMobileMenu}
               >
                 Bag
                 {cartItemCount > 0 ? (

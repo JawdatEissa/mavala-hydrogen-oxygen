@@ -88,48 +88,70 @@ export default function AccountProfile() {
   const customer = action?.customer ?? account?.customer;
 
   return (
-    <div className="account-profile">
-      <h2>My profile</h2>
-      <br />
-      <Form method="PUT">
-        <legend>Personal information</legend>
-        <fieldset>
-          <label htmlFor="firstName">First name</label>
-          <input
-            id="firstName"
-            name="firstName"
-            type="text"
-            autoComplete="given-name"
-            placeholder="First name"
-            aria-label="First name"
-            defaultValue={customer.firstName ?? ''}
-            minLength={2}
-          />
-          <label htmlFor="lastName">Last name</label>
-          <input
-            id="lastName"
-            name="lastName"
-            type="text"
-            autoComplete="family-name"
-            placeholder="Last name"
-            aria-label="Last name"
-            defaultValue={customer.lastName ?? ''}
-            minLength={2}
-          />
-        </fieldset>
-        {action?.error ? (
-          <p>
-            <mark>
-              <small>{action.error}</small>
-            </mark>
+    <div className="font-['Archivo']">
+      <h2 className="text-lg font-bold text-gray-900 mb-6">My Profile</h2>
+
+      <div className="bg-white border border-solid border-gray-200 rounded-2xl shadow-sm p-4 md:p-6 max-w-lg">
+        <Form method="PUT" className="space-y-5">
+          <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
+            Personal Information
           </p>
-        ) : (
-          <br />
-        )}
-        <button type="submit" disabled={state !== 'idle'}>
-          {state !== 'idle' ? 'Updating' : 'Update'}
-        </button>
-      </Form>
+
+          {action?.error && (
+            <div className="p-3 rounded-lg bg-red-50 text-red-800 text-sm" role="alert">
+              {action.error}
+            </div>
+          )}
+
+          <div>
+            <label
+              htmlFor="firstName"
+              className="block text-xs uppercase tracking-wider text-gray-500 mb-1.5"
+            >
+              First name
+            </label>
+            <input
+              id="firstName"
+              name="firstName"
+              type="text"
+              autoComplete="given-name"
+              placeholder="First name"
+              aria-label="First name"
+              defaultValue={customer.firstName ?? ''}
+              minLength={2}
+              className="w-full px-4 py-3 border-2 border-solid border-gray-200 focus:border-[#AE1932] rounded-lg focus:outline-none text-sm text-gray-900"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="lastName"
+              className="block text-xs uppercase tracking-wider text-gray-500 mb-1.5"
+            >
+              Last name
+            </label>
+            <input
+              id="lastName"
+              name="lastName"
+              type="text"
+              autoComplete="family-name"
+              placeholder="Last name"
+              aria-label="Last name"
+              defaultValue={customer.lastName ?? ''}
+              minLength={2}
+              className="w-full px-4 py-3 border-2 border-solid border-gray-200 focus:border-[#AE1932] rounded-lg focus:outline-none text-sm text-gray-900"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={state !== 'idle'}
+            className="w-full px-6 py-3 bg-[#AE1932] text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-[#8d1428] disabled:opacity-50 transition-colors"
+          >
+            {state !== 'idle' ? 'Updating…' : 'Update Profile'}
+          </button>
+        </Form>
+      </div>
     </div>
   );
 }

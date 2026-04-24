@@ -164,23 +164,81 @@ export function ProductCard({product, imageScale: baseImageScale}) {
           </div>
         </div>
 
-        <div className="mt-3 text-left" style={{paddingLeft: 0}}>
-          <h3 className="product-card-title">{displayTitle}</h3>
+        <div className="mt-3 text-left w-full min-w-0 flex flex-col" style={{fontFamily: 'var(--bs-font-family)', paddingLeft: 0}}>
+          <p
+            className="break-words"
+            style={{
+              fontSize: 'var(--bs-title-size)',
+              fontWeight: 'var(--bs-title-weight)',
+              lineHeight: 'var(--bs-title-line-height)',
+              letterSpacing: 'var(--bs-title-letter-spacing)',
+              color: 'var(--bs-title-color)',
+              marginBottom: 'var(--bs-title-margin-bottom)',
+              marginLeft: 'var(--bs-title-margin-left)',
+              textTransform: 'none',
+            }}
+          >
+            {displayTitle}
+          </p>
           {displaySubtitle ? (
-            <p className="product-card-subtitle">{displaySubtitle}</p>
+            <p
+              className="break-words"
+              style={{
+                fontSize: 'var(--bs-category-size)',
+                fontWeight: 'var(--bs-category-weight)',
+                lineHeight: 'var(--bs-category-line-height)',
+                color: 'var(--bs-category-color)',
+                marginBottom: 'var(--bs-category-margin-bottom)',
+                marginLeft: 'var(--bs-category-margin-left)',
+                textTransform: 'none',
+              }}
+            >
+              {displaySubtitle}
+            </p>
           ) : null}
 
           {displayPriceCad ? (
             <div
-              className="flex items-baseline"
+              className="flex flex-wrap items-baseline gap-x-1"
               style={{marginLeft: 'var(--bs-price-compare-margin-left)'}}
             >
               {compareAtCad ? (
-                <span className="product-card-price-compare">{compareAtCad}</span>
+                <span
+                  className="line-through"
+                  style={{
+                    fontSize: 'var(--bs-price-compare-size)',
+                    fontWeight: 'var(--bs-price-compare-weight)',
+                    color: 'var(--bs-price-compare-color)',
+                    display: 'inline',
+                    marginRight: 'var(--bs-price-compare-margin-right)',
+                    textDecoration: 'line-through',
+                  }}
+                >
+                  {compareAtCad}
+                </span>
               ) : null}
-              <span className="product-card-price-current">{displayPriceCad}</span>
+              <span
+                style={{
+                  fontSize: 'var(--bs-price-sale-size)',
+                  fontWeight: 'var(--bs-price-sale-weight)',
+                  color: 'var(--bs-price-sale-color)',
+                  display: 'inline',
+                  marginRight: 'var(--bs-price-sale-margin-right)',
+                }}
+              >
+                {displayPriceCad}
+              </span>
               {listingMeta ? (
-                <span className="product-card-meta">{listingMeta}</span>
+                <span
+                  style={{
+                    fontSize: 'var(--bs-meta-size)',
+                    fontWeight: 'var(--bs-meta-weight)',
+                    color: 'var(--bs-meta-color)',
+                    display: 'inline',
+                  }}
+                >
+                  {listingMeta}
+                </span>
               ) : null}
             </div>
           ) : null}

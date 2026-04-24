@@ -1,16 +1,27 @@
 import {Image} from '@shopify/hydrogen';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 
 /**
  * @param {{
  *   image: ProductVariantFragment['image'] | Record<string, unknown> | null;
  *   images?: Array<{url: string; altText?: string | null; id?: string; width?: number; height?: number}>;
  *   productHandle?: string;
+ *   shadeGreySecondaries?: boolean;
  * }}
  */
-export function ProductImage({image, images, productHandle = ''}) {
+export function ProductImage({
+  image,
+  images,
+  productHandle = '',
+  shadeGreySecondaries = false,
+}) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
 
   const allImages = buildImageList(image, images);
   const slug = String(productHandle || '');
@@ -34,6 +45,7 @@ export function ProductImage({image, images, productHandle = ''}) {
 
   const mainImg = allImages[0];
   const extras = allImages.slice(1);
+  const minSwipeDistance = 50;
 
   const isScientifique1 = slug === 'mavala-scientifique-1';
   const isScientifiqueK = slug === 'mavala-scientifique-k';
@@ -105,6 +117,7 @@ export function ProductImage({image, images, productHandle = ''}) {
   };
 
   const secondaryContainerBg = (imageIndex) => {
+    if (shadeGreySecondaries && imageIndex >= 1) return 'bg-[#f5f5f5]';
     if (isMavadrySpray && imageIndex === 2) return 'bg-[#f5f5f5]';
     if (isBioColors && imageIndex === 2) return 'bg-[#f5f5f5]';
     return 'bg-white';
@@ -120,51 +133,117 @@ export function ProductImage({image, images, productHandle = ''}) {
     return {imageRendering: '-webkit-optimize-contrast'};
   };
 
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+    setIsDragging(true);
+  };
+
+  const onTouchMove = (e) => {
+    if (touchStart == null) return;
+    const currentTouch = e.targetTouches[0].clientX;
+    setTouchEnd(currentTouch);
+    const diff = currentTouch - touchStart;
+    if (
+      (currentIndex === 0 && diff > 0) ||
+      (currentIndex === allImages.length - 1 && diff < 0)
+    ) {
+      setDragOffset(diff * 0.3);
+    } else {
+      setDragOffset(diff);
+    }
+  };
+
+  const onTouchEnd = () => {
+    setIsDragging(false);
+    setDragOffset(0);
+    if (touchStart == null || touchEnd == null) return;
+    const distance = touchStart - touchEnd;
+    if (distance > minSwipeDistance && currentIndex < allImages.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+    } else if (distance < -minSwipeDistance && currentIndex > 0) {
+      setCurrentIndex(currentIndex - 1);
+    }
+    setTouchStart(null);
+    setTouchEnd(null);
+  };
+
+  const progressWidth =
+    allImages.length > 1 ? ((currentIndex + 1) / allImages.length) * 100 : 100;
+
+  useEffect(() => {
+    setCurrentIndex(0);
+  }, [mainImg?.url, allImages.length]);
+
   return (
     <div className="product-gallery">
-      {/* Mobile: single main + thumbnails */}
+      {/* Mobile: swipeable gallery with progress bar */}
       <div className="md:hidden">
         <div
-          className={`${mainGreyBg} aspect-square flex items-center justify-center p-6 cursor-pointer rounded-sm`}
-          onClick={() => openLightbox(0)}
+          className="relative overflow-hidden"
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
         >
-          {isScientifiqueK ? (
-            <div className="w-full h-full flex items-center justify-center overflow-hidden">
-              {renderPicture(mainImg, {
-                className: 'w-full h-full object-contain max-h-[100%]',
-                sizes: '100vw',
-                loading: 'eager',
-                style: {
-                  transform: 'scale(0.8)',
-                  imageRendering: '-webkit-optimize-contrast',
-                },
-              })}
-            </div>
-          ) : (
-            renderPicture(mainImg, {
-              className: 'w-full h-full object-contain',
-              sizes: '100vw',
-              loading: 'eager',
-            })
-          )}
+          <div
+            className="flex"
+            style={{
+              transform: `translateX(calc(-${currentIndex * 100}% + ${dragOffset}px))`,
+              transition: isDragging ? 'none' : 'transform 0.3s ease-out',
+            }}
+          >
+            {allImages.map((img, idx) => {
+              const isPrimary = idx === 0;
+              const isNailWhiteCrayonPrimary =
+                isNailWhiteCrayon && isPrimary;
+              const imageBg = isNailWhiteCrayonPrimary
+                ? 'bg-white'
+                : isPrimary
+                  ? mainGreyBg
+                  : shadeGreySecondaries
+                    ? 'bg-[#f5f5f5]'
+                    : isMavadrySpray && idx === 2
+                      ? 'bg-[#f5f5f5]'
+                      : 'bg-white';
+              const imageClass = isNailWhiteCrayonPrimary
+                ? 'w-full h-full object-cover'
+                : isPrimary
+                  ? 'max-w-full max-h-full object-contain'
+                  : 'w-full h-full object-cover';
+              const imageStyle = isPrimary
+                ? isScientifiqueK
+                  ? {
+                      transform: 'scale(0.8)',
+                      imageRendering: '-webkit-optimize-contrast',
+                    }
+                  : {imageRendering: '-webkit-optimize-contrast'}
+                : secondaryImageStyle(idx);
+              return (
+                <div
+                  key={img.url || idx}
+                  className={`flex-shrink-0 w-full aspect-square flex items-center justify-center ${imageBg}`}
+                  onClick={() => openLightbox(idx)}
+                >
+                  <img
+                    src={img.url}
+                    alt={img.alt}
+                    className={imageClass}
+                    style={imageStyle}
+                    draggable={false}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
-        {extras.length > 0 && (
-          <div className="flex gap-1 mt-2 overflow-x-auto scrollbar-hide">
-            {allImages.map((img, idx) => (
-              <button
-                key={img.url || idx}
-                type="button"
-                onClick={() => openLightbox(idx)}
-                className="flex-shrink-0 w-16 h-16 bg-[#f5f5f5] rounded-sm overflow-hidden"
-              >
-                <img
-                  src={img.url}
-                  alt={img.alt}
-                  className="w-full h-full object-contain"
-                  loading="lazy"
-                />
-              </button>
-            ))}
+
+        {allImages.length > 1 && (
+          <div className="h-1 bg-gray-200">
+            <div
+              className="h-full bg-black transition-all duration-300"
+              style={{width: `${progressWidth}%`}}
+            />
           </div>
         )}
       </div>
@@ -222,14 +301,16 @@ export function ProductImage({image, images, productHandle = ''}) {
         ) : extras.length >= 2 ? (
           <div
             className="grid grid-cols-[60%_40%] grid-rows-2 items-stretch gap-2"
-            style={{maxHeight: '700px'}}
+            style={{maxHeight: isNailWhiteCrayon || isDoubleLash || isMavadrySpray ? '900px' : '700px'}}
           >
             <div
-              className={`row-span-2 ${mainGreyBg} flex items-center justify-center p-8 cursor-pointer overflow-hidden hover:opacity-95 transition-opacity`}
+              className={`row-span-2 ${mainGreyBg} ${isNailWhiteCrayon ? '' : 'flex items-center justify-center p-8'} cursor-pointer overflow-hidden hover:opacity-95 transition-opacity h-full`}
               onClick={() => openLightbox(0)}
             >
               {renderPicture(mainImg, {
-                className: 'w-full h-full object-contain',
+                className: isNailWhiteCrayon
+                  ? 'block w-full h-full object-cover border-none outline-none'
+                  : 'w-full h-full object-contain',
                 sizes: '(min-width: 768px) 36vw, 100vw',
                 loading: 'eager',
                 style:
@@ -244,7 +325,9 @@ export function ProductImage({image, images, productHandle = ''}) {
             {extras.slice(0, 2).map((img, idx) => (
               <div
                 key={img.url || idx}
-                className="bg-white overflow-hidden cursor-pointer hover:opacity-95 transition-opacity"
+                className={`${secondaryContainerBg(
+                  idx + 1,
+                )} overflow-hidden cursor-pointer hover:opacity-95 transition-opacity`}
                 onClick={() => openLightbox(idx + 1)}
               >
                 <img

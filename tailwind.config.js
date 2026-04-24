@@ -8,15 +8,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        'mavala': {
+        mavala: {
           pink: '#E31837',
           red: '#E31837',
-        }
+          gray: '#666666',
+          'light-gray': '#F5F5F5',
+        },
       },
       fontFamily: {
         // Default sans: Archivo (loaded via Google Fonts in app/root.tsx)
         sans: ['Archivo', 'sans-serif'],
         marcellus: ['Marcellus', 'serif'],
+        display: ['Marcellus', 'serif'],
       },
       container: {
         center: true,

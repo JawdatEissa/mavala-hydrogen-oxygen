@@ -35,8 +35,9 @@ export default function Homepage() {
       priceCompare: '€23.00',
       priceCurrent: '€21.00',
       meta: '10ml',
+      // Mobile: −16% (1.35→1.13, hover 1.44→1.21); md+: original
       imageClassName:
-        '!max-w-full !max-h-full !scale-[1.15] group-hover:!scale-[1.265]',
+        '!max-w-full !max-h-full !scale-[1.13] md:!scale-[1.35] group-hover:!scale-[1.21] md:group-hover:!scale-[1.44]',
     },
     {
       to: '/products/mavala-scientifique-k',
@@ -47,6 +48,9 @@ export default function Homepage() {
       priceCompare: '€23.00',
       priceCurrent: '€21.00',
       meta: '5ml',
+      // Mobile: −5% (1.18→1.12, hover 1.28→1.22); md+: original
+      imageClassName:
+        '!max-w-full !max-h-full !scale-[1.12] md:!scale-[1.18] group-hover:!scale-[1.22] md:group-hover:!scale-[1.28]',
     },
     {
       to: '/products/nailactan-1',
@@ -57,8 +61,9 @@ export default function Homepage() {
       priceCompare: '€19.50',
       priceCurrent: '€17.90',
       meta: '15ml',
+      // Mobile: −10% (1.33→1.20, hover 1.43→1.29); md+: original
       imageClassName:
-        '!max-w-full !max-h-full !scale-[1.15] group-hover:!scale-[1.265]',
+        '!max-w-full !max-h-full !scale-[1.20] md:!scale-[1.33] group-hover:!scale-[1.29] md:group-hover:!scale-[1.43]',
     },
     {
       to: '/products/double-lash',
@@ -69,7 +74,9 @@ export default function Homepage() {
       priceCompare: '€23.00',
       priceCurrent: '€21.00',
       meta: '10ml',
-      imageClassName: 'scale-[1.7] -translate-y-12 group-hover:scale-[1.87]',
+      // Mobile: −5% (1.7→1.62, hover 1.87→1.78); md+: original; -translate-y-12 kept both
+      imageClassName:
+        '!scale-[1.62] md:!scale-[1.7] -translate-y-12 group-hover:!scale-[1.78] md:group-hover:!scale-[1.87]',
     },
     {
       to: '/products/nail-white-crayon',
@@ -80,6 +87,9 @@ export default function Homepage() {
       priceCompare: '€14.20',
       priceCurrent: '€12.10',
       meta: '1.6g',
+      // Mobile: −10% from default scale(1) → 0.9, hover 1.1→0.99; md+: restore originals
+      imageClassName:
+        '!scale-[0.9] md:!scale-100 group-hover:!scale-[0.99] md:group-hover:!scale-110',
     },
     {
       to: '/products/double-brow',
@@ -90,6 +100,7 @@ export default function Homepage() {
       priceCompare: '€23.00',
       priceCurrent: '€21.00',
       meta: '4.5ml',
+      imageClassName: '!max-w-full !max-h-full !scale-[1.13] group-hover:!scale-[1.27]',
     },
   ];
 
@@ -195,7 +206,7 @@ export default function Homepage() {
               </div>
               <Link
                 to="/products/mavadry-spray"
-                className="inline-block mt-6 px-[32px] py-[16px] border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[14px] font-light uppercase tracking-[1.01px] hover:bg-[#ae1932] hover:text-white transition-colors duration-100 ease-linear"
+                className="inline-block mt-6 px-[32px] py-[16px] border-solid border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[14px] font-light uppercase tracking-[1.01px] hover:bg-[#ae1932] hover:text-white transition-colors duration-100 ease-linear"
               >
                 VIEW MAVADRY SPRAY
               </Link>
@@ -214,7 +225,7 @@ export default function Homepage() {
               </div>
               <Link
                 to="/products/double-brow"
-                className="inline-block mt-6 px-[32px] py-[16px] border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[14px] font-light uppercase tracking-[1.01px] hover:bg-[#ae1932] hover:text-white transition-colors duration-100 ease-linear"
+                className="inline-block mt-6 px-[32px] py-[16px] border-solid border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[14px] font-light uppercase tracking-[1.01px] hover:bg-[#ae1932] hover:text-white transition-colors duration-100 ease-linear"
               >
                 VIEW DOUBLE-BROW
               </Link>
@@ -300,22 +311,24 @@ export default function Homepage() {
               className="scroll-container snap-x snap-mandatory scroll-smooth overflow-x-auto bg-white scrollbar-hide"
             >
               <div
-                className="flex gap-5 md:gap-6 pl-10 pr-4 md:pl-16 md:pr-6"
-                style={{WebkitOverflowScrolling: 'touch'}}
+                className="flex flex-row flex-nowrap items-stretch pl-10 pr-4 md:pl-16 md:pr-6"
+                style={{WebkitOverflowScrolling: 'touch', gap: '18px'}}
               >
                 {bestSellers.map((p) => (
-                  <BestsellerCard
-                    key={p.to}
-                    to={p.to}
-                    imageSrc={p.imageSrc}
-                    imageAlt={p.imageAlt}
-                    name={p.name}
-                    category={p.category}
-                    priceCompare={p.priceCompare}
-                    priceCurrent={p.priceCurrent}
-                    meta={p.meta}
-                    imageClassName={p.imageClassName}
-                  />
+                  <div key={p.to} className="shrink-0">
+                    <BestsellerCard
+                      to={p.to}
+                      imageSrc={p.imageSrc}
+                      imageAlt={p.imageAlt}
+                      name={p.name}
+                      category={p.category}
+                      priceCompare={p.priceCompare}
+                      priceCurrent={p.priceCurrent}
+                      meta={p.meta}
+                      imageClassName={p.imageClassName}
+                      showQuickAdd={false}
+                    />
+                  </div>
                 ))}
               </div>
             </div>
@@ -425,7 +438,7 @@ export default function Homepage() {
       </section>
 
       <section className="py-14 md:py-16 bg-white">
-        <div className="w-full px-4 md:px-8 lg:px-12">
+        <div className="w-full max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12">
           <h2 className="font-['Archivo'] text-[21px] md:text-[24px] font-semibold uppercase tracking-[1px] leading-tight text-[#ae1932] text-center mb-10 md:mb-14">
             OUR LATEST BLOG POSTS
           </h2>
@@ -461,7 +474,7 @@ export default function Homepage() {
           <div className="flex justify-center mt-12 md:mt-16">
             <Link
               to="/blog"
-              className="inline-block px-8 py-3 border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-xs font-normal uppercase tracking-widest hover:bg-[#ae1932] hover:text-white transition-colors duration-150"
+              className="inline-block px-8 py-3 border-solid border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-xs font-normal uppercase tracking-widest hover:bg-[#ae1932] hover:text-white transition-colors duration-150"
             >
               VISIT THE BLOG
             </Link>

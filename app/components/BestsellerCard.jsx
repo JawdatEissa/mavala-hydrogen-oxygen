@@ -17,6 +17,10 @@ import {BestsellerBadge} from '~/components/BestsellerBadge';
  *   priceCompare?: string;
  *   meta?: string;
  *   imageClassName?: string;
+ *   layout?: 'carousel' | 'grid';
+ *   imageWellBackground?: string;
+ *   imageWellClassName?: string;
+ *   showQuickAdd?: boolean;
  * }} props
  */
 export function BestsellerCard({
@@ -30,32 +34,50 @@ export function BestsellerCard({
   priceCompare,
   meta,
   imageClassName,
+  layout = 'carousel',
+  imageWellBackground = '#f5f5f5',
+  imageWellClassName = '',
+  showQuickAdd = true,
 }) {
   const priceCurrentCad = priceCurrent ? formatPriceToCad(priceCurrent) : '';
   const priceCompareCad = priceCompare ? formatPriceToCad(priceCompare) : '';
 
+  const rootClass =
+    layout === 'grid'
+      ? 'flex h-full min-h-0 min-w-0 flex-col group flex-shrink-0 w-full transition-all duration-300 ease-in-out no-underline'
+      : 'flex flex-col group flex-shrink-0 w-[min(78vw,24rem)] sm:w-[min(48vw,24rem)] md:w-[min(28.8vw,22.8rem)] lg:w-[min(28.2vw,22.2rem)] snap-center snap-stop-always transition-all duration-300 ease-in-out no-underline';
+
+  const imageWellPad =
+    layout === 'grid' ? 'p-3 sm:p-4 md:p-6' : 'p-5 md:p-12';
+
   return (
-    <Link
-      to={to}
-      className="flex flex-col group flex-shrink-0 w-[min(65vw,20rem)] sm:w-[min(40vw,20rem)] md:w-[min(24vw,19rem)] lg:w-[min(23.5vw,18.5rem)] snap-center snap-stop-always transition-all duration-300 ease-in-out"
-    >
-      <div className="relative w-full bg-[#f5f5f5] rounded-[3px] p-4 md:p-10 flex justify-center items-center aspect-[4/5] md:aspect-square overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
-        {badgeText ? <BestsellerBadge text={badgeText} /> : null}
-        <img
-          src={imageSrc}
-          alt={imageAlt}
-          className={`max-h-[90%] max-w-[90%] h-full w-full object-contain transition-transform duration-300 group-hover:scale-110 ${
-            imageClassName ?? ''
-          }`}
-          loading="lazy"
-        />
+    <Link to={to} className={rootClass}>
+      <div className="w-full min-w-0 shrink-0">
+        <div
+          className={`relative rounded-[3px] border-0 ${imageWellPad} flex justify-center items-center aspect-[4/5] md:aspect-square overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] ${imageWellClassName}`.trim()}
+          style={{
+            backgroundColor: imageWellBackground,
+            marginInline: '0px',
+          }}
+        >
+          {badgeText ? <BestsellerBadge text={badgeText} /> : null}
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            className={`max-h-[100%] max-w-[100%] h-full w-full object-contain transition-transform duration-300 group-hover:scale-110 ${
+              imageClassName ?? ''
+            }`}
+            loading="lazy"
+          />
+        </div>
       </div>
 
       <div
-        className="mt-3 text-left w-full"
+        className="mt-3 text-left w-full min-w-0 flex flex-col flex-1"
         style={{fontFamily: 'var(--bs-font-family)', paddingLeft: 0}}
       >
         <p
+          className="break-words"
           style={{
             fontSize: 'var(--bs-title-size)',
             fontWeight: 'var(--bs-title-weight)',
@@ -72,6 +94,7 @@ export function BestsellerCard({
 
         {category ? (
           <p
+            className="break-words"
             style={{
               fontSize: 'var(--bs-category-size)',
               fontWeight: 'var(--bs-category-weight)',
@@ -88,7 +111,7 @@ export function BestsellerCard({
 
         {priceCurrent || priceCompare || meta ? (
           <div
-            className="flex items-baseline"
+            className="flex flex-wrap items-baseline gap-x-1"
             style={{marginLeft: 'var(--bs-price-compare-margin-left)'}}
           >
             {priceCompareCad ? (
@@ -136,12 +159,17 @@ export function BestsellerCard({
           </div>
         ) : null}
 
-        <div
-          className="mt-3 w-full border border-[#272724] py-2.5 text-center text-xs font-medium uppercase tracking-wider transition-colors duration-200 group-hover:bg-[#272724] group-hover:text-white"
-          style={{fontFamily: 'var(--bs-font-family)'}}
-        >
-          Quick Add
-        </div>
+        {showQuickAdd ? (
+          <>
+            {layout === 'grid' ? <div className="flex-1" /> : null}
+            <div
+              className="w-full shrink-0 border border-[#272724] py-2.5 mt-3 text-center text-xs font-medium uppercase tracking-wider transition-colors duration-200 group-hover:bg-[#272724] group-hover:text-white"
+              style={{fontFamily: 'var(--bs-font-family)'}}
+            >
+              Quick Add
+            </div>
+          </>
+        ) : null}
       </div>
     </Link>
   );

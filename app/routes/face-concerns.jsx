@@ -1,5 +1,6 @@
 import {Link} from 'react-router';
 import {useState, useMemo} from 'react';
+import {MavalaCares} from '~/components/MavalaCares';
 
 export const meta = () => {
   return [
@@ -126,7 +127,7 @@ export default function FaceConcernsPage() {
                   type="button"
                   onClick={() => setActiveCategory(tab.id)}
                   className={`
-                    flex-1 min-w-0 px-3 py-3 rounded-full font-['Archivo'] text-[11px] font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap text-center
+                    flex-1 min-w-0 px-3 py-3 rounded-full border-0 font-['Archivo'] text-[11px] font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap text-center
                     ${
                       activeCategory === tab.id
                         ? "bg-[#ae1932] text-white"
@@ -146,7 +147,7 @@ export default function FaceConcernsPage() {
                   type="button"
                   onClick={() => setActiveCategory(tab.id)}
                   className={`
-                    flex-1 min-w-0 px-3 py-3 rounded-full font-['Archivo'] text-[11px] font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap text-center
+                    flex-1 min-w-0 px-3 py-3 rounded-full border-0 font-['Archivo'] text-[11px] font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap text-center
                     ${
                       activeCategory === tab.id
                         ? "bg-[#ae1932] text-white"
@@ -168,7 +169,7 @@ export default function FaceConcernsPage() {
                 type="button"
                 onClick={() => setActiveCategory(tab.id)}
                 className={`
-                  px-6 py-[14.7px] rounded-xl font-['Archivo'] text-[14px] font-medium uppercase tracking-wide transition-colors duration-150 whitespace-nowrap
+                  px-6 py-[14.7px] rounded-xl border-0 font-['Archivo'] text-[14px] font-medium uppercase tracking-wide transition-colors duration-150 whitespace-nowrap
                   ${
                     activeCategory === tab.id
                       ? "bg-[#ae1932] text-white"
@@ -228,6 +229,7 @@ export default function FaceConcernsPage() {
         </div>
       </div>
 
+      <MavalaCares />
     </div>
   );
 }

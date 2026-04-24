@@ -41,12 +41,13 @@ export const CUSTOMER_ORDER_QUERY = `#graphql
       width
     }
     variantTitle
+    variantId
+    giftCard
   }
   fragment Order on Order {
     id
     name
     confirmationNumber
-    statusPageUrl
     fulfillmentStatus
     processedAt
     fulfillments(first: 1) {

@@ -40,12 +40,17 @@ export default async function handleRequest(
       "'self'",
       'data:',
       'https://cdn.shopify.com',
+      'https://cdn.sanity.io',
       'https://images.squarespace-cdn.com',
+      'http://static1.squarespace.com',
+      'https://static1.squarespace.com',
     ],
+    mediaSrc: ["'self'", 'https://cdn.sanity.io'],
     connectSrc: [
       "'self'",
       'https://monorail-edge.shopifysvc.com',
       'https://cdn.shopify.com',
+      'https://cdn.sanity.io',
     ],
     frameSrc: [
       'https://www.youtube-nocookie.com',

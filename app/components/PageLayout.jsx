@@ -1,4 +1,5 @@
 import {Aside} from '~/components/Aside';
+import {CartDrawer} from '~/components/CartDrawer';
 import {Footer} from '~/components/Footer';
 import {Header} from '~/components/Header';
 
@@ -11,6 +12,7 @@ export function PageLayout({children = null, header}) {
       {header ? <Header /> : null}
       <main className="pt-[90px]">{children}</main>
       <Footer />
+      <CartDrawer />
     </Aside.Provider>
   );
 }

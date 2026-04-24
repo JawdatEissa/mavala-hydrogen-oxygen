@@ -1,7 +1,10 @@
 import {Link, useLoaderData} from 'react-router';
 import nailConcernsData from '~/data/nail-concerns.json';
-import {ConcernProductCard} from '~/components/ConcernProductCard';
+import {BestsellerCard} from '~/components/BestsellerCard';
+import {MavalaCares} from '~/components/MavalaCares';
 import {findScrapedProductFlexible} from '~/lib/scraped-products.server';
+import {formatPdpTitle} from '~/lib/pdp-copy';
+import {getListingMeta} from '~/lib/product-meta';
 
 /**
  * @param {Route.LoaderArgs} args
@@ -101,10 +104,46 @@ export default function NailConcernPage() {
             ) : null}
 
             {concern.products && concern.products.length > 0 ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-7">
-                {concern.products.map((product) => (
-                  <ConcernProductCard key={product.slug} product={product} />
-                ))}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                {concern.products.map((product) => {
+                  const img =
+                    (Array.isArray(product.local_images) &&
+                      product.local_images[0]) ||
+                    (Array.isArray(product.images) && product.images[0]) ||
+                    '';
+                  const rawTitle =
+                    (typeof product.title === 'string' && product.title) ||
+                    product.slug ||
+                    'Product';
+                  const title = formatPdpTitle(rawTitle);
+                  const category =
+                    Array.isArray(product.categories) &&
+                    product.categories.length > 0
+                      ? String(product.categories[0])
+                      : '';
+                  const displayPrice =
+                    (product.price_from && product.price_from.trim()) ||
+                    (product.price &&
+                      product.price.length < 20 &&
+                      product.price) ||
+                    '';
+                  const meta = getListingMeta(product);
+                  return (
+                    <BestsellerCard
+                      key={product.slug}
+                      layout="grid"
+                      to={`/products/${product.slug}`}
+                      imageSrc={img}
+                      imageAlt={title}
+                      name={title}
+                      category={category}
+                      priceCurrent={displayPrice}
+                      meta={meta}
+                      badgeText=""
+                      showQuickAdd={false}
+                    />
+                  );
+                })}
               </div>
             ) : null}
           </div>
@@ -119,6 +158,8 @@ export default function NailConcernPage() {
           </div>
         </div>
       </section>
+
+      <MavalaCares />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import imageManifest from '~/data/image-manifest.json';
+import {getManifestImagesForProductHandle} from '~/lib/scraped-products.server';
 
 const CERT_KEYWORDS = [
   'cares',
@@ -69,10 +70,7 @@ export function buildPdpGallery({handle, shopifyProduct, scraped}) {
     (e) => e.node,
   );
 
-  const manifestRaw =
-    handle && imageManifest.products?.[handle]
-      ? [...imageManifest.products[handle]]
-      : [];
+  const manifestRaw = handle ? getManifestImagesForProductHandle(handle) : [];
   let manifestPaths = filterManifestForShades(scraped, manifestRaw).filter(
     Boolean,
   );
@@ -91,11 +89,9 @@ export function buildPdpGallery({handle, shopifyProduct, scraped}) {
   const shopifyUrls = shopifyNodes.map((n) => n?.url).filter(Boolean);
 
   // Remix parity:
-  // 1) Prefer curated manifest gallery when it is longer than whatever else we have.
-  // 2) Otherwise: scraped.gallery_images > scraped.images > Shopify URLs.
-  //
-  // This prevents Shopify lifestyle images from replacing the curated packshot gallery,
-  // while still allowing Shopify to win when it truly has more images than the manifest.
+  // 1) scraped.gallery_images > scraped.images > Shopify URLs.
+  // 2) Merge manifest: prefer it when longer, or when empty, or for standalone
+  //    `mavala-shade-*` SKUs (Shopify CDN packshots are often white-on-grey; manifest has greys).
   if (scrapedGallery.length > 0) {
     urls = scrapedGallery.map(String);
   } else if (scrapedImages.length > 0) {
@@ -104,10 +100,18 @@ export function buildPdpGallery({handle, shopifyProduct, scraped}) {
     urls = shopifyUrls;
   }
 
-  if (manifestPaths.length > 0 && manifestPaths.length > urls.length) {
-    urls = manifestPaths.map(String);
-  } else if (urls.length === 0 && manifestPaths.length > 0) {
-    urls = manifestPaths.map(String);
+  const isMavalaStandaloneShade =
+    typeof handle === 'string' &&
+    handle.toLowerCase().startsWith('mavala-shade-');
+
+  if (manifestPaths.length > 0) {
+    if (
+      isMavalaStandaloneShade ||
+      manifestPaths.length > urls.length ||
+      urls.length === 0
+    ) {
+      urls = manifestPaths.map(String);
+    }
   }
 
   urls = filterCertificationImages(urls);

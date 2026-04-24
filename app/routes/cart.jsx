@@ -6,7 +6,7 @@ import {CartMain} from '~/components/CartMain';
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
-  return [{title: 'Cart | Mavala'}];
+  return [{title: 'Shopping Cart | Mavala Switzerland'}];
 };
 
 /**
@@ -112,9 +112,13 @@ export default function Cart() {
   const cart = useLoaderData();
 
   return (
-    <div className="cart">
-      <h1>Cart</h1>
-      <CartMain layout="page" cart={cart} />
+    <div className="cart mavala-cart-route">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-6 pb-24 md:pb-12">
+        <h1 className="text-3xl font-display font-light tracking-[0.15em] uppercase text-center mb-8">
+          Shopping Cart
+        </h1>
+        <CartMain layout="page" cart={cart} />
+      </div>
     </div>
   );
 }

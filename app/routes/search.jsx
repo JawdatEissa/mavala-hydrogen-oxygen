@@ -1,251 +1,232 @@
-import {useLoaderData} from 'react-router';
-import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
-import {SearchForm} from '~/components/SearchForm';
-import {SearchResults} from '~/components/SearchResults';
+import {useMemo, useState} from 'react';
+import {Link, useLoaderData} from 'react-router';
 import {getEmptyPredictiveSearchResult} from '~/lib/search';
+import {getAllScrapedProducts} from '~/lib/scraped-products.server';
+import {SHADE_NAMES_BY_SLUG} from '~/lib/search-shade-names';
+import {ProductCard} from '~/components/ProductCard';
 
 /**
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
-  return [{title: `Hydrogen | Search`}];
+  return [
+    {title: 'Search - Mavala Switzerland'},
+    {name: 'description', content: 'Search for Mavala products'},
+  ];
 };
 
 /**
+ * Remix parity: scraped catalog + client filter; predictive branch kept for API/fetcher use.
  * @param {Route.LoaderArgs}
  */
 export async function loader({request, context}) {
   const url = new URL(request.url);
-  const isPredictive = url.searchParams.has('predictive');
-  const searchPromise = isPredictive
-    ? predictiveSearch({request, context})
-    : regularSearch({request, context});
+  if (url.searchParams.has('predictive')) {
+    return predictiveSearch({request, context});
+  }
 
-  searchPromise.catch((error) => {
-    console.error(error);
-    return {term: '', result: null, error: error.message};
-  });
-
-  return await searchPromise;
+  const initialQuery = url.searchParams.get('q') || '';
+  const products = getAllScrapedProducts(request);
+  return {type: 'page', products, initialQuery};
 }
 
 /**
- * Renders the /search route
+ * @param {string} slug
+ */
+function extractTitleFromSlug(slug) {
+  const cleanSlug = String(slug || '').replace(/^all-products_/, '');
+  return cleanSlug
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+/**
+ * Renders the /search route (Remix `search.tsx` layout + behaviour).
  */
 export default function SearchPage() {
   /** @type {LoaderReturnData} */
-  const {type, term, result, error} = useLoaderData();
-  if (type === 'predictive') return null;
+  const data = useLoaderData();
+
+  if (data.type === 'predictive') {
+    return null;
+  }
+
+  const {products, initialQuery} = data;
+  const [searchQuery, setSearchQuery] = useState(initialQuery || '');
+
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) {
+      return [];
+    }
+
+    const query = searchQuery.toLowerCase().trim();
+    const searchTerms = query.split(/\s+/);
+
+    return products.filter((product) => {
+      const displayTitle =
+        product.title && product.title.length < 200
+          ? product.title
+          : extractTitleFromSlug(product.slug);
+
+      const slugKey = String(product.slug || '');
+      const searchableFields = [
+        displayTitle || '',
+        product.slug || '',
+        product.main_description || '',
+        product.tagline || '',
+        product.key_ingredients || '',
+        product.how_to_use || '',
+        product.note || '',
+        product.notes || '',
+        product.safety_directions || '',
+        ...(product.categories || []),
+        ...(product.description_bullets || []),
+        ...(SHADE_NAMES_BY_SLUG[slugKey] || []),
+        product.slug?.includes('nail') ? 'nail care nail polish manicure' : '',
+        product.slug?.includes('hand') ? 'hand care hand cream' : '',
+        product.slug?.includes('foot') ? 'foot care pedicure' : '',
+        product.slug?.includes('eye') ? 'eye care eye makeup' : '',
+        product.slug?.includes('lip') ? 'lips lipstick lip color' : '',
+        product.slug?.includes('skin') ? 'skincare skin care' : '',
+        product.slug?.includes('color') || product.slug?.includes('shades')
+          ? 'nail polish color'
+          : '',
+      ]
+        .join(' ')
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+
+      const haystack = ` ${searchableFields} `;
+      return searchTerms.every((term) => {
+        if (/^\d+$/.test(term)) {
+          return haystack.includes(` ${term} `);
+        }
+        return haystack.includes(term);
+      });
+    });
+  }, [searchQuery, products]);
 
   return (
-    <div className="search min-h-screen bg-white">
-      <h1>Search</h1>
-      <SearchForm>
-        {({inputRef}) => (
-          <>
-            <input
-              defaultValue={term}
-              name="q"
-              placeholder="Search…"
-              ref={inputRef}
-              type="search"
-            />
-            &nbsp;
-            <button type="submit">Search</button>
-          </>
-        )}
-      </SearchForm>
-      {error && <p style={{color: 'red'}}>{error}</p>}
-      {!term || !result?.total ? (
-        <SearchResults.Empty />
-      ) : (
-        <SearchResults result={result} term={term}>
-          {({articles, pages, products, term}) => (
-            <div>
-              <SearchResults.Products products={products} term={term} />
-              <SearchResults.Pages pages={pages} term={term} />
-              <SearchResults.Articles articles={articles} term={term} />
+    <div className="min-h-screen bg-white">
+      <div className="max-w-[1400px] mx-auto px-8 py-16">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-12 mb-16">
+            <div className="flex-shrink-0">
+              <h1 className="font-['Archivo'] text-[32px] lg:text-[40px] font-semibold uppercase tracking-[1px] text-[#A71830]">
+                SEARCH
+              </h1>
             </div>
-          )}
-        </SearchResults>
-      )}
-      <Analytics.SearchView data={{searchTerm: term, searchResults: result}} />
+
+            <div className="flex-grow w-full lg:w-auto">
+              <div className="relative">
+                <label htmlFor="mavala-search-input" className="sr-only">
+                  Search products
+                </label>
+                <input
+                  id="mavala-search-input"
+                  type="text"
+                  placeholder="Search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  autoComplete="off"
+                  className="w-full border border-gray-300 px-4 py-3 pr-12 font-['Archivo'] text-[16px] text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#A71830] focus:ring-1 focus:ring-[#A71830] transition-all"
+                />
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <svg
+                    className="w-5 h-5 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {searchQuery.trim() ? (
+            <>
+              <div className="mb-8">
+                <p className="font-['Archivo'] text-[16px] text-gray-600">
+                  {searchResults.length > 0 ? (
+                    <>
+                      Found{' '}
+                      <span className="font-semibold">{searchResults.length}</span>{' '}
+                      {searchResults.length === 1 ? 'product' : 'products'}
+                    </>
+                  ) : (
+                    <>No products found</>
+                  )}
+                </p>
+              </div>
+
+              {searchResults.length > 0 ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4 mb-16">
+                  {searchResults.map((product) => (
+                    <ProductCard key={product.slug} product={product} />
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-12 mb-16">
+                  <p className="font-['Archivo'] text-[16px] text-gray-600 mb-4">
+                    We couldn&apos;t find any products matching &quot;{searchQuery}
+                    &quot;
+                  </p>
+                  <p className="font-['Archivo'] text-[14px] text-gray-500">
+                    Try adjusting your search terms or browse our categories
+                  </p>
+                </div>
+              )}
+            </>
+          ) : null}
+
+          <div className="border-t border-gray-200 mb-16" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+            <div className="text-center lg:text-left">
+              <h2 className="font-['Archivo'] text-[16px] lg:text-[18px] font-semibold uppercase tracking-[1.2px] text-gray-700 mb-4">
+                INDEPENDENT SWISS LABORATORY
+              </h2>
+              <p className="font-['Archivo'] text-[15px] text-gray-600 mb-6">
+                Family business since 1959
+              </p>
+              <Link
+                to="/the-brand"
+                className="inline-block font-['Archivo'] text-[14px] font-normal text-[#A71830] hover:text-[#8B1426] uppercase tracking-[0.8px] border-b border-[#A71830] hover:border-[#8B1426] transition-colors pb-1"
+              >
+                Find out more
+              </Link>
+            </div>
+
+            <div className="text-center lg:text-left">
+              <h2 className="font-['Archivo'] text-[16px] lg:text-[18px] font-semibold uppercase tracking-[1.2px] text-gray-700 mb-4">
+                AVAILABLE NATIONALLY
+              </h2>
+              <p className="font-['Archivo'] text-[15px] text-gray-600 mb-6">
+                Find MAVALA products online, in pharmacies and beauty salons
+              </p>
+              <Link
+                to="/where-to-buy"
+                className="inline-block font-['Archivo'] text-[14px] font-normal text-[#A71830] hover:text-[#8B1426] uppercase tracking-[0.8px] border-b border-[#A71830] hover:border-[#8B1426] transition-colors pb-1"
+              >
+                Where to buy
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
-/**
- * Regular search query and fragments
- * (adjust as needed)
- */
-const SEARCH_PRODUCT_FRAGMENT = `#graphql
-  fragment SearchProduct on Product {
-    __typename
-    handle
-    id
-    publishedAt
-    title
-    trackingParameters
-    vendor
-    selectedOrFirstAvailableVariant(
-      selectedOptions: []
-      ignoreUnknownOptions: true
-      caseInsensitiveMatch: true
-    ) {
-      id
-      image {
-        url
-        altText
-        width
-        height
-      }
-      price {
-        amount
-        currencyCode
-      }
-      compareAtPrice {
-        amount
-        currencyCode
-      }
-      selectedOptions {
-        name
-        value
-      }
-      product {
-        handle
-        title
-      }
-    }
-  }
-`;
-
-const SEARCH_PAGE_FRAGMENT = `#graphql
-  fragment SearchPage on Page {
-     __typename
-     handle
-    id
-    title
-    trackingParameters
-  }
-`;
-
-const SEARCH_ARTICLE_FRAGMENT = `#graphql
-  fragment SearchArticle on Article {
-    __typename
-    handle
-    id
-    title
-    trackingParameters
-  }
-`;
-
-const PAGE_INFO_FRAGMENT = `#graphql
-  fragment PageInfoFragment on PageInfo {
-    hasNextPage
-    hasPreviousPage
-    startCursor
-    endCursor
-  }
-`;
-
-// NOTE: https://shopify.dev/docs/api/storefront/latest/queries/search
-export const SEARCH_QUERY = `#graphql
-  query RegularSearch(
-    $country: CountryCode
-    $endCursor: String
-    $first: Int
-    $language: LanguageCode
-    $last: Int
-    $term: String!
-    $startCursor: String
-  ) @inContext(country: $country, language: $language) {
-    articles: search(
-      query: $term,
-      types: [ARTICLE],
-      first: $first,
-    ) {
-      nodes {
-        ...on Article {
-          ...SearchArticle
-        }
-      }
-    }
-    pages: search(
-      query: $term,
-      types: [PAGE],
-      first: $first,
-    ) {
-      nodes {
-        ...on Page {
-          ...SearchPage
-        }
-      }
-    }
-    products: search(
-      after: $endCursor,
-      before: $startCursor,
-      first: $first,
-      last: $last,
-      query: $term,
-      sortKey: RELEVANCE,
-      types: [PRODUCT],
-      unavailableProducts: HIDE,
-    ) {
-      nodes {
-        ...on Product {
-          ...SearchProduct
-        }
-      }
-      pageInfo {
-        ...PageInfoFragment
-      }
-    }
-  }
-  ${SEARCH_PRODUCT_FRAGMENT}
-  ${SEARCH_PAGE_FRAGMENT}
-  ${SEARCH_ARTICLE_FRAGMENT}
-  ${PAGE_INFO_FRAGMENT}
-`;
-
-/**
- * Regular search fetcher
- * @param {Pick<
- *   Route.LoaderArgs,
- *   'request' | 'context'
- * >}
- * @return {Promise<RegularSearchReturn>}
- */
-async function regularSearch({request, context}) {
-  const {storefront} = context;
-  const url = new URL(request.url);
-  const variables = getPaginationVariables(request, {pageBy: 8});
-  const term = String(url.searchParams.get('q') || '');
-
-  // Search articles, pages, and products for the `q` term
-  const {errors, ...items} = await storefront.query(SEARCH_QUERY, {
-    variables: {...variables, term},
-  });
-
-  if (!items) {
-    throw new Error('No search data returned from Shopify API');
-  }
-
-  const total = Object.values(items).reduce(
-    (acc, {nodes}) => acc + nodes.length,
-    0,
-  );
-
-  const error = errors
-    ? errors.map(({message}) => message).join(', ')
-    : undefined;
-
-  return {type: 'regular', term, error, result: {total, items}};
-}
-
-/**
- * Predictive search query and fragments
- * (adjust as needed)
- */
 const PREDICTIVE_SEARCH_ARTICLE_FRAGMENT = `#graphql
   fragment PredictiveArticle on Article {
     __typename
@@ -327,7 +308,6 @@ const PREDICTIVE_SEARCH_QUERY_FRAGMENT = `#graphql
   }
 `;
 
-// NOTE: https://shopify.dev/docs/api/storefront/latest/queries/predictiveSearch
 const PREDICTIVE_SEARCH_QUERY = `#graphql
   query PredictiveSearch(
     $country: CountryCode
@@ -338,10 +318,10 @@ const PREDICTIVE_SEARCH_QUERY = `#graphql
     $types: [PredictiveSearchType!]
   ) @inContext(country: $country, language: $language) {
     predictiveSearch(
-      limit: $limit,
-      limitScope: $limitScope,
-      query: $term,
-      types: $types,
+      limit: $limit
+      limitScope: $limitScope
+      query: $term
+      types: $types
     ) {
       articles {
         ...PredictiveArticle
@@ -368,12 +348,7 @@ const PREDICTIVE_SEARCH_QUERY = `#graphql
 `;
 
 /**
- * Predictive search fetcher
- * @param {Pick<
- *   Route.ActionArgs,
- *   'request' | 'context'
- * >}
- * @return {Promise<PredictiveSearchReturn>}
+ * @param {Pick<Route.LoaderArgs, 'request' | 'context'>}
  */
 async function predictiveSearch({request, context}) {
   const {storefront} = context;
@@ -384,12 +359,10 @@ async function predictiveSearch({request, context}) {
 
   if (!term) return {type, term, result: getEmptyPredictiveSearchResult()};
 
-  // Predictively search articles, collections, pages, products, and queries (suggestions)
   const {predictiveSearch: items, errors} = await storefront.query(
     PREDICTIVE_SEARCH_QUERY,
     {
       variables: {
-        // customize search options as needed
         limit,
         limitScope: 'EACH',
         term,
@@ -416,8 +389,12 @@ async function predictiveSearch({request, context}) {
 }
 
 /** @typedef {import('./+types/search').Route} Route */
-/** @typedef {import('~/lib/search').RegularSearchReturn} RegularSearchReturn */
 /** @typedef {import('~/lib/search').PredictiveSearchReturn} PredictiveSearchReturn */
-/** @typedef {import('storefrontapi.generated').RegularSearchQuery} RegularSearchQuery */
 /** @typedef {import('storefrontapi.generated').PredictiveSearchQuery} PredictiveSearchQuery */
-/** @typedef {import('@shopify/remix-oxygen').SerializeFrom<typeof loader>} LoaderReturnData */
+/**
+ * @typedef {{
+ *   type: 'page';
+ *   products: object[];
+ *   initialQuery: string;
+ * } | PredictiveSearchReturn} LoaderReturnData
+ */

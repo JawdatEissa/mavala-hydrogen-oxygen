@@ -254,26 +254,26 @@ export default function Addresses() {
   const {defaultAddress, addresses} = customer;
 
   return (
-    <div className="account-addresses">
-      <h2>Addresses</h2>
-      <br />
-      <div>
-        <div>
-          <legend>Create address</legend>
-          <NewAddressForm key={addresses.nodes.length} />
-        </div>
-        <br />
-        <hr />
-        <br />
-        {!addresses.nodes.length ? (
-          <p>You have no addresses saved.</p>
-        ) : (
-          <ExistingAddresses
-            addresses={addresses}
-            defaultAddress={defaultAddress}
-          />
-        )}
+    <div className="font-['Archivo']">
+      <h2 className="text-lg font-bold text-gray-900 mb-6">Addresses</h2>
+
+      <div className="bg-white border border-solid border-gray-200 rounded-2xl shadow-sm p-4 md:p-6 mb-6">
+        <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-4">
+          Add New Address
+        </p>
+        <NewAddressForm key={addresses.nodes.length} />
       </div>
+
+      {!addresses.nodes.length ? (
+        <p className="text-sm text-gray-400 text-center py-8">
+          You have no addresses saved.
+        </p>
+      ) : (
+        <ExistingAddresses
+          addresses={addresses}
+          defaultAddress={defaultAddress}
+        />
+      )}
     </div>
   );
 }
@@ -300,13 +300,14 @@ function NewAddressForm() {
       defaultAddress={null}
     >
       {({stateForMethod}) => (
-        <div>
+        <div className="pt-2">
           <button
             disabled={stateForMethod('POST') !== 'idle'}
             formMethod="POST"
             type="submit"
+            className="w-full sm:w-auto px-6 py-3 bg-[#AE1932] text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-[#8d1428] disabled:opacity-50 transition-colors"
           >
-            {stateForMethod('POST') !== 'idle' ? 'Creating' : 'Create'}
+            {stateForMethod('POST') !== 'idle' ? 'Creating…' : 'Create Address'}
           </button>
         </div>
       )}
@@ -319,38 +320,51 @@ function NewAddressForm() {
  */
 function ExistingAddresses({addresses, defaultAddress}) {
   return (
-    <div>
-      <legend>Existing addresses</legend>
+    <div className="space-y-4">
+      <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
+        Saved Addresses
+      </p>
       {addresses.nodes.map((address) => (
-        <AddressForm
+        <div
           key={address.id}
-          addressId={address.id}
-          address={address}
-          defaultAddress={defaultAddress}
+          className="bg-white border border-solid border-gray-200 rounded-2xl shadow-sm p-4 md:p-6"
         >
-          {({stateForMethod}) => (
-            <div>
-              <button
-                disabled={stateForMethod('PUT') !== 'idle'}
-                formMethod="PUT"
-                type="submit"
-              >
-                {stateForMethod('PUT') !== 'idle' ? 'Saving' : 'Save'}
-              </button>
-              <button
-                disabled={stateForMethod('DELETE') !== 'idle'}
-                formMethod="DELETE"
-                type="submit"
-              >
-                {stateForMethod('DELETE') !== 'idle' ? 'Deleting' : 'Delete'}
-              </button>
-            </div>
-          )}
-        </AddressForm>
+          <AddressForm
+            addressId={address.id}
+            address={address}
+            defaultAddress={defaultAddress}
+          >
+            {({stateForMethod}) => (
+              <div className="flex gap-3 pt-2">
+                <button
+                  disabled={stateForMethod('PUT') !== 'idle'}
+                  formMethod="PUT"
+                  type="submit"
+                  className="px-5 py-2.5 bg-[#AE1932] text-white text-xs font-semibold uppercase tracking-wider rounded-lg hover:bg-[#8d1428] disabled:opacity-50 transition-colors"
+                >
+                  {stateForMethod('PUT') !== 'idle' ? 'Saving…' : 'Save'}
+                </button>
+                <button
+                  disabled={stateForMethod('DELETE') !== 'idle'}
+                  formMethod="DELETE"
+                  type="submit"
+                  className="px-5 py-2.5 text-red-600 text-xs font-semibold uppercase tracking-wider rounded-lg border border-solid border-red-200 hover:bg-red-50 disabled:opacity-50 transition-colors"
+                >
+                  {stateForMethod('DELETE') !== 'idle' ? 'Deleting…' : 'Delete'}
+                </button>
+              </div>
+            )}
+          </AddressForm>
+        </div>
       ))}
     </div>
   );
 }
+
+const inputClass =
+  'w-full px-4 py-3 border-2 border-solid border-gray-200 focus:border-[#AE1932] rounded-lg focus:outline-none text-sm text-gray-900 mb-0';
+const labelClass =
+  'block text-xs uppercase tracking-wider text-gray-500 mb-1.5';
 
 /**
  * @param {{
@@ -368,141 +382,188 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
   const action = useActionData();
   const error = action?.error?.[addressId];
   const isDefaultAddress = defaultAddress?.id === addressId;
+
   return (
-    <Form id={addressId}>
-      <fieldset>
-        <input type="hidden" name="addressId" defaultValue={addressId} />
-        <label htmlFor="firstName">First name*</label>
-        <input
-          aria-label="First name"
-          autoComplete="given-name"
-          defaultValue={address?.firstName ?? ''}
-          id="firstName"
-          name="firstName"
-          placeholder="First name"
-          required
-          type="text"
-        />
-        <label htmlFor="lastName">Last name*</label>
-        <input
-          aria-label="Last name"
-          autoComplete="family-name"
-          defaultValue={address?.lastName ?? ''}
-          id="lastName"
-          name="lastName"
-          placeholder="Last name"
-          required
-          type="text"
-        />
-        <label htmlFor="company">Company</label>
+    <Form id={addressId} className="space-y-4">
+      <input type="hidden" name="addressId" defaultValue={addressId} />
+
+      {error && (
+        <div className="p-3 rounded-lg bg-red-50 text-red-800 text-sm" role="alert">
+          {error}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor={`firstName-${addressId}`} className={labelClass}>First name *</label>
+          <input
+            aria-label="First name"
+            autoComplete="given-name"
+            defaultValue={address?.firstName ?? ''}
+            id={`firstName-${addressId}`}
+            name="firstName"
+            placeholder="First name"
+            required
+            type="text"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor={`lastName-${addressId}`} className={labelClass}>Last name *</label>
+          <input
+            aria-label="Last name"
+            autoComplete="family-name"
+            defaultValue={address?.lastName ?? ''}
+            id={`lastName-${addressId}`}
+            name="lastName"
+            placeholder="Last name"
+            required
+            type="text"
+            className={inputClass}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor={`company-${addressId}`} className={labelClass}>Company</label>
         <input
           aria-label="Company"
           autoComplete="organization"
           defaultValue={address?.company ?? ''}
-          id="company"
+          id={`company-${addressId}`}
           name="company"
           placeholder="Company"
           type="text"
+          className={inputClass}
         />
-        <label htmlFor="address1">Address line*</label>
+      </div>
+
+      <div>
+        <label htmlFor={`address1-${addressId}`} className={labelClass}>Address line *</label>
         <input
           aria-label="Address line 1"
           autoComplete="address-line1"
           defaultValue={address?.address1 ?? ''}
-          id="address1"
+          id={`address1-${addressId}`}
           name="address1"
-          placeholder="Address line 1*"
+          placeholder="Address line 1"
           required
           type="text"
+          className={inputClass}
         />
-        <label htmlFor="address2">Address line 2</label>
+      </div>
+
+      <div>
+        <label htmlFor={`address2-${addressId}`} className={labelClass}>Address line 2</label>
         <input
           aria-label="Address line 2"
           autoComplete="address-line2"
           defaultValue={address?.address2 ?? ''}
-          id="address2"
+          id={`address2-${addressId}`}
           name="address2"
           placeholder="Address line 2"
           type="text"
+          className={inputClass}
         />
-        <label htmlFor="city">City*</label>
-        <input
-          aria-label="City"
-          autoComplete="address-level2"
-          defaultValue={address?.city ?? ''}
-          id="city"
-          name="city"
-          placeholder="City"
-          required
-          type="text"
-        />
-        <label htmlFor="zoneCode">State / Province*</label>
-        <input
-          aria-label="State/Province"
-          autoComplete="address-level1"
-          defaultValue={address?.zoneCode ?? ''}
-          id="zoneCode"
-          name="zoneCode"
-          placeholder="State / Province"
-          required
-          type="text"
-        />
-        <label htmlFor="zip">Zip / Postal Code*</label>
-        <input
-          aria-label="Zip"
-          autoComplete="postal-code"
-          defaultValue={address?.zip ?? ''}
-          id="zip"
-          name="zip"
-          placeholder="Zip / Postal Code"
-          required
-          type="text"
-        />
-        <label htmlFor="territoryCode">Country Code*</label>
-        <input
-          aria-label="Country code"
-          autoComplete="country"
-          defaultValue={address?.territoryCode ?? ''}
-          id="territoryCode"
-          name="territoryCode"
-          placeholder="Country"
-          required
-          type="text"
-          maxLength={2}
-        />
-        <label htmlFor="phoneNumber">Phone</label>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor={`city-${addressId}`} className={labelClass}>City *</label>
+          <input
+            aria-label="City"
+            autoComplete="address-level2"
+            defaultValue={address?.city ?? ''}
+            id={`city-${addressId}`}
+            name="city"
+            placeholder="City"
+            required
+            type="text"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor={`zoneCode-${addressId}`} className={labelClass}>State / Province *</label>
+          <input
+            aria-label="State/Province"
+            autoComplete="address-level1"
+            defaultValue={address?.zoneCode ?? ''}
+            id={`zoneCode-${addressId}`}
+            name="zoneCode"
+            placeholder="State / Province"
+            required
+            type="text"
+            className={inputClass}
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor={`zip-${addressId}`} className={labelClass}>Zip / Postal Code *</label>
+          <input
+            aria-label="Zip"
+            autoComplete="postal-code"
+            defaultValue={address?.zip ?? ''}
+            id={`zip-${addressId}`}
+            name="zip"
+            placeholder="Zip / Postal Code"
+            required
+            type="text"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor={`territoryCode-${addressId}`} className={labelClass}>Country Code *</label>
+          <input
+            aria-label="Country code"
+            autoComplete="country"
+            defaultValue={address?.territoryCode ?? ''}
+            id={`territoryCode-${addressId}`}
+            name="territoryCode"
+            placeholder="Country (e.g. CA)"
+            required
+            type="text"
+            maxLength={2}
+            className={inputClass}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor={`phoneNumber-${addressId}`} className={labelClass}>Phone</label>
         <input
           aria-label="Phone Number"
           autoComplete="tel"
           defaultValue={address?.phoneNumber ?? ''}
-          id="phoneNumber"
+          id={`phoneNumber-${addressId}`}
           name="phoneNumber"
           placeholder="+16135551111"
           pattern="^\+?[1-9]\d{3,14}$"
           type="tel"
+          className={inputClass}
         />
-        <div>
-          <input
-            defaultChecked={isDefaultAddress}
-            id="defaultAddress"
-            name="defaultAddress"
-            type="checkbox"
-          />
-          <label htmlFor="defaultAddress">Set as default address</label>
-        </div>
-        {error ? (
-          <p>
-            <mark>
-              <small>{error}</small>
-            </mark>
-          </p>
-        ) : (
-          <br />
-        )}
-        {children({
-          stateForMethod: (method) => (formMethod === method ? state : 'idle'),
-        })}
-      </fieldset>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <input
+          defaultChecked={isDefaultAddress}
+          id={`defaultAddress-${addressId}`}
+          name="defaultAddress"
+          type="checkbox"
+          className="w-4 h-4 rounded border-solid border-gray-300 text-[#AE1932] focus:ring-[#AE1932]"
+        />
+        <label
+          htmlFor={`defaultAddress-${addressId}`}
+          className="text-sm text-gray-600"
+        >
+          Set as default address
+        </label>
+      </div>
+
+      {children({
+        stateForMethod: (method) => (formMethod === method ? state : 'idle'),
+      })}
     </Form>
   );
 }

@@ -16,6 +16,7 @@ Details: [OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](./OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md
 
 | Doc | Use |
 |-----|-----|
+| [REMIX-ROUTE-CLONE-MASTER-PROMPT.md](./REMIX-ROUTE-CLONE-MASTER-PROMPT.md) | **Single paste block** — full two-repo + Oxygen context + per-route clone workflow. |
 | [REMIX-TO-HYDROGEN-PARITY-PLAN.md](./REMIX-TO-HYDROGEN-PARITY-PLAN.md) | Phased plan (do not rewrite history; append if updating). |
 | [REMIX-HYDROGEN-PARITY-INVENTORY.md](./REMIX-HYDROGEN-PARITY-INVENTORY.md) | Route map, trim script notes. |
 | [ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md](./ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md) | Per-route sizes, batches, checklists. |

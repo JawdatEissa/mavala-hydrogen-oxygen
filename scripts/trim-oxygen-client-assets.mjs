@@ -3,6 +3,16 @@
  * public/ tree (10k+ images) makes uploads time out ("The user aborted a request").
  * This keeps Vite output + small static files; remove bulky folders not used by
  * the current Hydrogen route set. Re-enable paths when those routes are ported.
+ *
+ * Must retain `image-manifest.json` → `products` (PDP grid) AND `shades` (color PDP
+ * hero + shade drawer URLs from `pdp-shade-loader.server.js`), or shade images 404.
+ *
+ * `blogs.json` → `images/blog/<slug>/...` for Remix-parity blog index/cards (`blog._index`).
+ *
+ * Shade files under `images/shades/` are limited to folders referenced by
+ * `app/data/color_mapping_*.json` (same name→folder matching as
+ * `pdp-shade-loader.server.js`). If no mapping files or no matches, all manifest
+ * shade folders are kept (safe fallback).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientDir = path.resolve(__dirname, '../dist/client');
+const appDataDir = path.resolve(__dirname, '../app/data');
 
 /** @type {string[]} */
 const REMOVE_DIRS = [
@@ -55,6 +66,124 @@ function removeEmptyDirs(rootDir) {
   }
 }
 
+/**
+ * Mirrors `normalizeForMatching` in `app/lib/pdp-shade-loader.server.js`.
+ * @param {string} str
+ */
+function normalizeForMatching(str) {
+  return String(str || '')
+    .toUpperCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[*\.]/g, '')
+    .replace(/-/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Same folder pick as `buildPdpShadeDataForHandle` for one shade name.
+ * @param {string} shadeName
+ * @param {string[]} shadeFolderNames
+ */
+function findMatchingShadeFolder(shadeName, shadeFolderNames) {
+  const shadeNorm = normalizeForMatching(shadeName);
+  return (
+    shadeFolderNames.find((folder) => {
+      const folderName = normalizeForMatching(folder);
+      if (folderName === shadeNorm) return true;
+      if (folderName.includes(shadeNorm) || shadeNorm.includes(folderName))
+        return true;
+      const shadeWords = shadeNorm.split(/\s+/);
+      return shadeWords.every((word) => word && folderName.includes(word));
+    }) ?? null
+  );
+}
+
+/**
+ * Union of manifest shade folder keys used by any `color_mapping_*.json` shade_details name.
+ * @param {Record<string, string[]>} shades
+ * @returns {Set<string> | null} null = use every folder in `shades` (fallback)
+ */
+function referencedShadeFoldersFromColorMappings(shades) {
+  const shadeFolderNames = Object.keys(shades);
+  if (shadeFolderNames.length === 0) return null;
+  if (!fs.existsSync(appDataDir)) return null;
+
+  const mappingFiles = fs
+    .readdirSync(appDataDir)
+    .filter((f) => f.startsWith('color_mapping_') && f.endsWith('.json'));
+  if (mappingFiles.length === 0) return null;
+
+  /** @type {string[]} */
+  const shadeNames = [];
+  for (const file of mappingFiles) {
+    try {
+      const raw = fs.readFileSync(path.join(appDataDir, file), 'utf8');
+      const data = JSON.parse(raw);
+      const details = data?.shade_details;
+      if (!Array.isArray(details)) continue;
+      for (const row of details) {
+        if (row?.name) shadeNames.push(String(row.name));
+      }
+    } catch {
+      // skip invalid mapping file
+    }
+  }
+  if (shadeNames.length === 0) return null;
+
+  /** @type {Set<string>} */
+  const folders = new Set();
+  for (const name of shadeNames) {
+    const folder = findMatchingShadeFolder(name, shadeFolderNames);
+    if (folder) folders.add(folder);
+  }
+  if (folders.size === 0) return null;
+  return folders;
+}
+
+/**
+ * Client-relative paths (no leading slash) for blog assets referenced in `blogs.json`.
+ * Matches `getLocalImagePath` in `app/lib/blog-types.js`.
+ * @returns {string[]}
+ */
+function collectBlogImageRelPaths() {
+  const blogsPath = path.join(appDataDir, 'blogs.json');
+  if (!fs.existsSync(blogsPath)) return [];
+
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(blogsPath, 'utf8'));
+  } catch {
+    return [];
+  }
+  const blogs = data?.blogs;
+  if (!Array.isArray(blogs)) return [];
+
+  /** @type {Set<string>} */
+  const out = new Set();
+  for (const blog of blogs) {
+    const slug = blog?.slug;
+    if (!slug || typeof slug !== 'string') continue;
+
+    const featured = blog?.featured_image_local;
+    if (featured?.filename) {
+      out.add(safeRelPath(`images/blog/${slug}/${featured.filename}`));
+    }
+
+    const blocks = blog?.content_blocks;
+    if (!Array.isArray(blocks)) continue;
+    for (const block of blocks) {
+      if (block?.type !== 'image') continue;
+      const lf = block.local_file;
+      if (lf?.filename) {
+        out.add(safeRelPath(`images/blog/${slug}/${lf.filename}`));
+      }
+    }
+  }
+  return [...out];
+}
+
 function trimImagesDir() {
   const imagesDir = path.join(clientDir, 'images');
   if (!fs.existsSync(imagesDir)) return {kept: 0, removed: 0};
@@ -65,9 +194,10 @@ function trimImagesDir() {
     return {kept: 0, removed: 0};
   }
 
-  /** @type {{products?: Record<string, string[]>}} */
+  /** @type {{products?: Record<string, string[]>; shades?: Record<string, string[]>}} */
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const products = manifest?.products || {};
+  const shades = manifest?.shades || {};
 
   // Keep only the first 3 images per product (Remix parity for PDP grid).
   /** @type {Set<string>} */
@@ -78,6 +208,33 @@ function trimImagesDir() {
       // Manifest paths look like "/images/<handle>/<file>"
       keep.add(safeRelPath(p));
     }
+  }
+
+  // PDP shade picker + drawer use manifest.shades (pdp-shade-loader.server.js). Without
+  // this, production strips every file under images/shades/ and hero URLs 404.
+  const scopedShadeFolders = referencedShadeFoldersFromColorMappings(shades);
+  const shadeFolderKeys =
+    scopedShadeFolders ?? new Set(Object.keys(shades));
+  if (scopedShadeFolders) {
+    console.log(
+      `trim-oxygen-client-assets: shades scoped to ${scopedShadeFolders.size} folders (color_mapping_*.json)`,
+    );
+  }
+  for (const folder of shadeFolderKeys) {
+    const paths = Array.isArray(shades[folder]) ? shades[folder] : [];
+    for (const p of paths.slice(0, 3)) {
+      keep.add(safeRelPath(p));
+    }
+  }
+
+  const blogRelPaths = collectBlogImageRelPaths();
+  for (const p of blogRelPaths) {
+    keep.add(p);
+  }
+  if (blogRelPaths.length > 0) {
+    console.log(
+      `trim-oxygen-client-assets: blogs.json → keep ${blogRelPaths.length} image path(s)`,
+    );
   }
 
   let kept = 0;

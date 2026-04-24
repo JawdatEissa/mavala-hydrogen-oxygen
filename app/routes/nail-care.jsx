@@ -229,9 +229,9 @@ export default function NailCarePage() {
         objectPosition="50% 49%"
       />
 
-      <section className="pt-5 pb-6 md:pt-7 md:pb-7 px-4 md:px-8 bg-gradient-to-b from-white to-[#fafafa]">
+      <section className="pt-5 pb-6 md:pt-7 md:pb-7 px-4 md:px-8 bg-[#fafafa]">
         <div className="max-w-5xl mx-auto">
-          <div className="bg-white border border-gray-200 rounded-2xl shadow-sm px-4 py-6 md:px-8 md:py-9">
+          <div className="bg-white border border-solid border-gray-200 rounded-2xl shadow-sm px-4 py-6 md:px-8 md:py-9">
             <div className="text-center max-w-3xl mx-auto">
               <h2 className="font-['Archivo'] text-[20px] md:text-[26px] font-bold text-[#ae1932] uppercase tracking-[1px] mb-3">
                 WHAT IS YOUR NAIL CONCERN?
@@ -252,7 +252,7 @@ export default function NailCarePage() {
                         <img
                           src={concern.image}
                           alt={concern.name}
-                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-200"
+                          className="w-full h-full object-cover object-top rounded-none group-hover:scale-105 transition-transform duration-200"
                           loading="lazy"
                           decoding="async"
                         />
@@ -271,7 +271,7 @@ export default function NailCarePage() {
                         <img
                           src={concern.image}
                           alt={concern.name}
-                          className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-200"
+                          className="w-full h-full object-contain object-center rounded-none group-hover:scale-105 transition-transform duration-200"
                           loading="lazy"
                           decoding="async"
                         />
@@ -283,7 +283,7 @@ export default function NailCarePage() {
 
               <Link
                 to="/nail-diagnosis"
-                className="inline-block px-8 md:px-10 py-3 border border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[12px] md:text-[13px] font-semibold uppercase tracking-wider hover:bg-[#ae1932] hover:text-white transition-colors duration-200"
+                className="inline-block px-8 md:px-10 py-3 border-solid border border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[12px] md:text-[13px] font-semibold uppercase tracking-wider hover:bg-[#ae1932] hover:text-white transition-colors duration-200"
               >
                 TAKE THE NAIL QUIZ →
               </Link>
@@ -302,7 +302,7 @@ export default function NailCarePage() {
                   type="button"
                   onClick={() => setActiveCategoryId(tab.id)}
                   className={`
-                    flex-1 min-w-0 px-2 py-3 rounded-full font-['Archivo'] text-[10px] font-semibold uppercase tracking-wide transition-colors duration-150 text-center
+                    flex-1 min-w-0 px-2 py-3 rounded-full border-0 font-['Archivo'] text-[10px] font-semibold uppercase tracking-wide transition-colors duration-150 text-center
                     ${
                       activeCategoryId === tab.id
                         ? 'bg-[#ae1932] text-white'
@@ -321,7 +321,7 @@ export default function NailCarePage() {
                   type="button"
                   onClick={() => setActiveCategoryId(tab.id)}
                   className={`
-                    flex-1 min-w-0 px-2 py-3 rounded-full font-['Archivo'] text-[10px] font-semibold uppercase tracking-wide transition-colors duration-150 text-center
+                    flex-1 min-w-0 px-2 py-3 rounded-full border-0 font-['Archivo'] text-[10px] font-semibold uppercase tracking-wide transition-colors duration-150 text-center
                     ${
                       activeCategoryId === tab.id
                         ? 'bg-[#ae1932] text-white'
@@ -336,14 +336,14 @@ export default function NailCarePage() {
           </div>
 
           <div className="hidden md:block w-full overflow-x-auto">
-            <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-2xl p-2.5 shadow-sm w-max mx-auto">
+            <div className="flex items-center gap-2 bg-white border border-solid border-gray-200 rounded-2xl p-2.5 shadow-sm w-max mx-auto">
               {categories.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveCategoryId(tab.id)}
                   className={`
-                    px-5 py-3.5 rounded-xl font-['Archivo'] text-[13px] font-medium uppercase tracking-wide transition-colors duration-150 whitespace-nowrap
+                    px-5 py-3.5 rounded-xl border-0 font-['Archivo'] text-[13px] font-medium uppercase tracking-wide transition-colors duration-150 whitespace-nowrap
                     ${
                       activeCategoryId === tab.id
                         ? 'bg-[#ae1932] text-white'

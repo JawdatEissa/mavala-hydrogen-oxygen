@@ -9,13 +9,14 @@ import {
   ScrollRestoration,
   useRouteLoaderData,
 } from 'react-router';
-import favicon from '~/assets/favicon.svg';
+// Tab + home screen icon: same as Remix `mavala-hydrogen` (public/brand/mavala-m-favicon-512.png). `public/favicon.ico` is built in prebuild from that PNG.
 import {CUSTOMER_DETAILS_QUERY} from '~/graphql/customer-account/CustomerDetailsQuery';
 import {HEADER_QUERY} from '~/lib/fragments';
 import resetStyles from '~/styles/reset.css?url';
 import mavalaTailwind from '~/styles/mavala-tailwind.css?url';
 import appStyles from '~/styles/app.css?url';
 import {PageLayout} from './components/PageLayout';
+import {ChatWidget} from './components/chat';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -49,6 +50,15 @@ export const shouldRevalidate = ({formMethod, currentUrl, nextUrl}) => {
 export function links() {
   return [
     {
+      rel: 'icon',
+      href: '/brand/mavala-m-favicon-512.png',
+      type: 'image/png',
+    },
+    {
+      rel: 'apple-touch-icon',
+      href: '/brand/mavala-m-favicon-512.png',
+    },
+    {
       rel: 'preconnect',
       href: 'https://cdn.shopify.com',
     },
@@ -66,8 +76,6 @@ export function links() {
       rel: 'stylesheet',
       href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@100;200;300;400;500;600;700&family=Inter:wght@400;500;600&family=Raleway:wght@400;500;600;700&family=Tenor+Sans&family=Marcellus&display=swap',
     },
-    {rel: 'icon', href: '/favicon.ico', sizes: '32x32'},
-    {rel: 'icon', type: 'image/svg+xml', href: favicon},
   ];
 }
 
@@ -208,6 +216,7 @@ export default function App() {
       <PageLayout header={data.header}>
         <Outlet />
       </PageLayout>
+      <ChatWidget isLoggedIn={data.isLoggedIn} />
     </Analytics.Provider>
   );
 }
@@ -235,7 +244,7 @@ export function ErrorBoundary() {
       <p className="text-gray-600 max-w-md leading-relaxed">{errorMessage}</p>
       <a
         href="/"
-        className="mt-10 inline-block px-8 py-3 border-2 border-[#ae1932] text-[#ae1932] text-xs uppercase tracking-widest hover:bg-[#ae1932] hover:text-white transition-colors"
+        className="mt-10 inline-block px-8 py-3 border-solid border-2 border-[#ae1932] text-[#ae1932] text-xs uppercase tracking-widest hover:bg-[#ae1932] hover:text-white transition-colors"
       >
         Back to home
       </a>

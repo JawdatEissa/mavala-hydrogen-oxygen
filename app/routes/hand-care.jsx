@@ -1,25 +1,171 @@
-import {CategoryHero, CategoryIntro} from '~/components/CategoryLanding';
+import {useLoaderData} from 'react-router';
+import {useMemo, useState} from 'react';
+import {
+  CategoryHero,
+  CategoryProductSection,
+} from '~/components/CategoryPageTemplate';
+import {getAllScrapedProducts} from '~/lib/scraped-products.server';
+import handCareData from '~/data/hand-care-page.json';
+
+/**
+ * @param {Route.LoaderArgs} args
+ */
+export async function loader({request}) {
+  const allProducts = await getAllScrapedProducts(request);
+
+  const sections = handCareData.sections.map((section) => ({
+    title: section.title,
+    products: section.products.map((product) => {
+      const scrapedProduct = allProducts.find((p) => p.slug === product.slug);
+
+      if (scrapedProduct) {
+        return {
+          ...scrapedProduct,
+          title: product.name || scrapedProduct.title,
+          tagline: product.description || scrapedProduct.tagline,
+        };
+      }
+
+      return {
+        url: `/products/${product.slug}`,
+        slug: product.slug,
+        title: product.name,
+        price: product.price || '',
+        price_from: '',
+        tagline: product.description,
+        images: [],
+        categories: [],
+      };
+    }),
+  }));
+
+  return {
+    sections,
+    pageData: handCareData,
+  };
+}
 
 /** @type {Route.MetaFunction} */
 export const meta = () => [
   {title: 'Hand Care | Mavala Switzerland'},
-  {name: 'description', content: 'MAVALA Swiss Hand Care Programme.'},
+  {
+    name: 'description',
+    content:
+      'Swiss Hand Care Program to repair and protect hands. Daily care and specific treatments for smooth, youthful hands.',
+  },
 ];
 
 export default function HandCarePage() {
+  const {sections} = useLoaderData();
+
+  const normalizedSections = useMemo(() => {
+    return sections.map((s) => {
+      const raw = (s.title || '').toUpperCase().trim();
+
+      if (raw === 'DAILY HAND CARE') {
+        return {
+          id: 'daily-hydration',
+          label: 'Daily Hydration',
+          title: 'DAILY HYDRATION',
+          products: s.products,
+        };
+      }
+
+      if (raw === 'SPECIFIC HAND CARE') {
+        return {
+          id: 'targeted-care',
+          label: 'Targeted Care',
+          title: 'TARGETED CARE',
+          products: s.products,
+        };
+      }
+
+      const id = (s.title || 'section')
+        .toLowerCase()
+        .replace(/&/g, 'and')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+
+      const label = (s.title || 'Section')
+        .toLowerCase()
+        .split(/[\s-]+/)
+        .filter(Boolean)
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
+
+      return {id, label, title: s.title, products: s.products};
+    });
+  }, [sections]);
+
+  const [activeTabId, setActiveTabId] = useState(
+    normalizedSections[0]?.id ?? 'daily-hydration',
+  );
+
+  const activeSection = normalizedSections.find((s) => s.id === activeTabId);
+
   return (
-    <>
+    <div className="min-h-screen bg-white">
       <CategoryHero
         imageSrc="/hand-care-hero.jpg"
-        alt="Hand care"
-        heightClassName="h-[65vh] md:h-[85vh]"
+        alt="Swiss Hand Care Program to repair and protect hands"
+        heightClassName="h-[22vh] md:h-[36vh]"
+        objectPosition="50% 50%"
       />
-      <CategoryIntro
-        title="Hand care"
-        description="Creams and treatments for dry or stressed hands."
-        buttons={[{label: 'Browse products', to: '/collections/all'}]}
-      />
-    </>
+
+      <section className="pt-4 pb-0 md:pt-6 md:pb-0 px-4 md:px-8 bg-white">
+        <div className="max-w-5xl mx-auto flex justify-center">
+          <div className="md:hidden flex items-center justify-center gap-2 w-full max-w-md">
+            {normalizedSections.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTabId(tab.id)}
+                className={`
+                  flex-1 min-w-0 px-4 py-3 rounded-full border-0 font-['Archivo'] text-[12px] font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap text-center
+                  ${
+                    activeTabId === tab.id
+                      ? 'bg-[#ae1932] text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300'
+                  }
+                `}
+              >
+                <span className="block truncate">{tab.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="hidden md:flex items-center justify-center gap-2 bg-white border border-gray-200 rounded-2xl p-2.5 shadow-sm max-w-5xl">
+            {normalizedSections.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTabId(tab.id)}
+                className={`
+                  px-6 py-3.5 rounded-xl border-0 font-['Archivo'] text-[14px] font-medium uppercase tracking-wide transition-colors duration-150 whitespace-nowrap
+                  ${
+                    activeTabId === tab.id
+                      ? 'bg-[#ae1932] text-white'
+                      : 'bg-transparent text-gray-600 hover:bg-gray-100 hover:text-[#ae1932]'
+                  }
+                `}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {activeSection ? (
+        <CategoryProductSection
+          title={activeSection.title}
+          products={activeSection.products}
+          hideHeader
+        />
+      ) : null}
+
+      <div className="pb-16" />
+    </div>
   );
 }
 

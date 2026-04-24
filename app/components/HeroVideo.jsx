@@ -37,7 +37,7 @@ export function HeroVideo({videoId = '21ldJiKpid8'}) {
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
           style={{
-            width: 'max(100vw, 163.56vh)',
+            width: 'max(100%, 163.56vh)',
             height: 'max(92vh, 56.25vw)',
           }}
         >

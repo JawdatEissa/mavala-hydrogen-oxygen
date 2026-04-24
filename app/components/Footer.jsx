@@ -47,10 +47,10 @@ export function Footer() {
           <Link to="/shipping-info" className="hover:text-[#ae1932]">
             Shipping &amp; returns
           </Link>
-          <Link to="/policies/privacy-policy" className="hover:text-[#ae1932]">
+          <Link to="/privacy-policy" className="hover:text-[#ae1932]">
             Privacy
           </Link>
-          <Link to="/policies/terms-of-service" className="hover:text-[#ae1932]">
+          <Link to="/terms-and-conditions" className="hover:text-[#ae1932]">
             Terms &amp; conditions
           </Link>
           <a
