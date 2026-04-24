@@ -3,7 +3,7 @@ import {useEffect, useRef, useState} from 'react';
 import {BestsellerCard} from '~/components/BestsellerCard';
 import {HeroVideo} from '~/components/HeroVideo';
 
-/**
+/**s
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
