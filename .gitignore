@@ -1,3 +1,6 @@
+# Windows accidental artifact (reserved device name; never commit)
+/nul
+
 # Dependencies
 node_modules
 
