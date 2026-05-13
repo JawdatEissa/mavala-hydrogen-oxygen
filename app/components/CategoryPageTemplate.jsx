@@ -1,5 +1,7 @@
+import {useMemo} from 'react';
 import {Link} from 'react-router';
 import {ProductCard} from '~/components/ProductCard';
+import {sortProductsInStockFirst} from '~/lib/listing-merch';
 
 /**
  * @param {{product: object; imageScale?: number}} props
@@ -75,6 +77,11 @@ export function CategoryProductSection({
   hideHeader = false,
   imageScale,
 }) {
+  const orderedProducts = useMemo(
+    () => sortProductsInStockFirst(products),
+    [products],
+  );
+
   return (
     <section
       id={id}
@@ -85,7 +92,7 @@ export function CategoryProductSection({
           <CategorySectionHeader title={title} subtitle={subtitle} />
         ) : null}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
-          {products.map((product) => (
+          {orderedProducts.map((product) => (
             <CategoryProductCard
               key={product.slug}
               product={product}

@@ -1,16 +1,36 @@
 import {Link, useLoaderData} from 'react-router';
+import {
+  originFor,
+  titleTemplate as seoTitleTemplate,
+  buildMeta as seoBuildMeta,
+  breadcrumbJsonLd as seoBreadcrumbJsonLd,
+} from '~/lib/seo';
 
 /**
  * @type {Route.MetaFunction}
  */
 export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.policy.title ?? ''}`}];
+  const policy = data?.policy;
+  if (!policy) return [{title: 'Policy | MAVALA Switzerland'}];
+
+  const origin = data?.seoOrigin || 'https://mavala.ca';
+  const title = seoTitleTemplate(policy.title);
+  const url = `${origin}/policies/${policy.handle}`;
+
+  return [
+    ...seoBuildMeta({title, url}),
+    {'script:ld+json': seoBreadcrumbJsonLd([
+      {name: 'Home', url: '/'},
+      {name: 'Policies', url: '/policies'},
+      {name: policy.title, url: `/policies/${policy.handle}`},
+    ])},
+  ];
 };
 
 /**
  * @param {Route.LoaderArgs}
  */
-export async function loader({params, context}) {
+export async function loader({params, context, request}) {
   if (!params.handle) {
     throw new Response('No handle was passed in', {status: 404});
   }
@@ -36,7 +56,7 @@ export async function loader({params, context}) {
     throw new Response('Could not find the policy', {status: 404});
   }
 
-  return {policy};
+  return {policy, seoOrigin: originFor(request)};
 }
 
 export default function Policy() {

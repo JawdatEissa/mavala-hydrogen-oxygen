@@ -26,3 +26,6 @@ dist
 downloads/hero-videos-inspect/
 
 .shopify
+
+# Inventory sync run logs (reproducible via scripts; large)
+scripts/inventory/runs/*-*.json

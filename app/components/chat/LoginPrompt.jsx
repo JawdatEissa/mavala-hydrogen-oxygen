@@ -1,6 +1,6 @@
 /**
  * LoginPrompt - Prompt shown when user is not logged in.
- * Ported from mavala-hydrogen/app/components/chat/LoginPrompt.tsx.
+ * Ported from legacy-reference/mavala-hydrogen/app/components/chat/LoginPrompt.tsx.
  * Exported for parity; not rendered in the current widget tree (matches Remix).
  */
 

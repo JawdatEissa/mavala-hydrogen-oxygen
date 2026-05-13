@@ -48,11 +48,11 @@ export async function loader({request}) {
 
 /** @type {Route.MetaFunction} */
 export const meta = () => [
-  {title: 'Foot Care | Mavala Switzerland'},
+  {title: 'Swiss Foot Care Products | MAVALA Switzerland Canada'},
   {
     name: 'description',
     content:
-      'Comfort for feet as smooth as waterlily petals. Swiss foot care products for smooth, soft, and fresh feet.',
+      'Shop MAVALA foot care in Canada: Swiss products for smooth, soft and fresh feet. Comfort, vitality and freshness from the Geneva laboratory.',
   },
 ];
 

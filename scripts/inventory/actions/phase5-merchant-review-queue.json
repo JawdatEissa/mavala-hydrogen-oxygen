@@ -1,0 +1,908 @@
+{
+  "sourceCsv": "C:\\Users\\Incre\\OneDrive\\Desktop\\courses\\Mavala_Project\\mavala-hydrogen-oxygen\\scripts\\inventory\\exports\\mavala_inventory_authoritative-2026-04-26.csv",
+  "generatedAt": "2026-04-26T21:20:31.491Z",
+  "blocklist": [
+    "mava-clear",
+    "hydra-base-coat"
+  ],
+  "policy": "MEDIUM, LOW, NONE, and blocklisted — no automated Admin writes; resolve with merchant",
+  "count": 128,
+  "items": [
+    {
+      "shopify_handle": "10ml-bottles",
+      "match_confidence": "LOW",
+      "in_stock": "false",
+      "title": "10ML SIZE BOTTLES",
+      "notes": "10ml = full-size shades; warehouse has only 5ml minis. Likely OUT or out of scope"
+    },
+    {
+      "shopify_handle": "a-rose-by-any-other-name",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "A ROSE BY ANY OTHER NAME",
+      "notes": "Themed gift set; not in warehouse list"
+    },
+    {
+      "shopify_handle": "baby-nail-scissors",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "BABY NAIL SCISSORS",
+      "notes": "No warehouse match for baby nail scissors"
+    },
+    {
+      "shopify_handle": "hydra-base-coat",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "HYDRA-BASE COAT",
+      "notes": "App \"HYDRA-BASE COAT\" likely = warehouse \"Barrier-Base Coat\"; verify"
+    },
+    {
+      "shopify_handle": "bb-cream",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "BB CREAM",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "bi-phase-make-up-remover",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "TOTAL BI-PHASE MAKEUP REMOVER",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "bio-colors",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "BIO COLORS",
+      "notes": "BIO COLORS collection; mapping to specific shades unclear"
+    },
+    {
+      "shopify_handle": "black-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "BLACK SHADES",
+      "notes": "Shade category aggregator over 3 matching mini colors"
+    },
+    {
+      "shopify_handle": "blue-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "BLUE SHADES",
+      "notes": "Shade category aggregator over 8 matching mini colors"
+    },
+    {
+      "shopify_handle": "blush-colors",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "BLUSH COLOR'S",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "brown-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "BROWN SHADES",
+      "notes": "Shade category aggregator over 3 matching mini colors"
+    },
+    {
+      "shopify_handle": "bubble-gum",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "BUBBLE GUM",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "burgundy-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "BURGUNDY SHADES",
+      "notes": "Shade category aggregator over 3 matching mini colors"
+    },
+    {
+      "shopify_handle": "charming",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "CHARMING",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "chili-spice",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "CHILI & SPICE",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "chill-relax",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "CHILL & RELAX",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "chronobiological-cream",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "CHRONOBIOLOGICAL DAY CREAM",
+      "notes": "JSON marks OUT; not in warehouse list"
+    },
+    {
+      "shopify_handle": "chronobiological-serum",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "CHRONOBIOLOGICAL DAY SERUM",
+      "notes": "JSON marks OUT; not in warehouse list"
+    },
+    {
+      "shopify_handle": "clippers",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "NAIL CLIPPERS",
+      "notes": "No warehouse match for clippers (NAIL CLIPPERS)"
+    },
+    {
+      "shopify_handle": "color-block",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "COLOR BLOCK",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "color-vibe",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "COLOR VIBE",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "coral-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "CORAL SHADES",
+      "notes": "Shade category aggregator over 3 matching mini colors"
+    },
+    {
+      "shopify_handle": "correcteur-pen",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "CORRECTEUR PEN",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "cosmetic-pencil-sharpener",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "COSMETIC PENCIL SHARPENER",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "cosmic",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "COSMIC",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "cotton-gloves",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "COTTON GLOVES",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "cream-colors",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "CREAM COLOR's",
+      "notes": "All cream-finish minis; very broad"
+    },
+    {
+      "shopify_handle": "creamy-mascara",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "CREAMY MASCARA",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "cube",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "4 COLOR'S CUBE",
+      "notes": "4 shade gift cube; not in warehouse list"
+    },
+    {
+      "shopify_handle": "cuticle-care",
+      "match_confidence": "MEDIUM",
+      "in_stock": "false",
+      "title": "CUTICLE CARE KIT",
+      "notes": "Bundle (cream+oil+remover); see individual SKUs"
+    },
+    {
+      "shopify_handle": "cuticle-nippers",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "CUTICLE NIPPERS",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "cyber-chic",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "CYBER CHIC",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "dash-splash",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "DASH & SPLASH",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "delight",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "DELIGHT",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "delightful",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "DELIGHTFUL KIT",
+      "notes": "Gift kit; not in warehouse list"
+    },
+    {
+      "shopify_handle": "digital-art",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "DIGITAL ART",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "dream-foundation",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "DREAM FOUNDATION",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "duo-satin-eye-shadow-powder",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "DUO SATIN EYELID POWDER",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "eclectic-colors",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "ECLECTIC",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "extra-soft-foot-care",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "EXTRA SOFT FOOT CARE DUO PACK",
+      "notes": "Foot duo pack; not in warehouse list"
+    },
+    {
+      "shopify_handle": "eye-base",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "EYE BASE",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "eye-make-up-remover-lotion",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "REMOVER LOTION",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "eye-shadow-crayon",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "EYE SHADOW CRAYON",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "eyebrow-pencil",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "EYEBROW PENCIL",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "first-class",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "FIRST CLASS",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "flower-magic",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "FLOWER MAGIC",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "french-manicure-stickers",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "FRENCH MANICURE STICKER GUIDES",
+      "notes": "No matching warehouse SKU"
+    },
+    {
+      "shopify_handle": "gift-card",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "GIFT CARD",
+      "notes": "Digital — handle separately, not inventory-tracked"
+    },
+    {
+      "shopify_handle": "gold-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "GOLD SHADES",
+      "notes": "Shade category aggregator over 1 matching mini colors"
+    },
+    {
+      "shopify_handle": "green-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "GREEN SHADES",
+      "notes": "Shade category aggregator over 2 matching mini colors"
+    },
+    {
+      "shopify_handle": "grey-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "GREY SHADES",
+      "notes": "Shade category aggregator over 2 matching mini colors"
+    },
+    {
+      "shopify_handle": "healthy-glow-cream",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "VITALIZING HEALTHY GLOW DAY CREAM",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "healthy-glow-kit",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "THE ESSENTIALS HEALTHY GLOW KIT",
+      "notes": "Skincare kit; not in warehouse list"
+    },
+    {
+      "shopify_handle": "healthy-glow-serum",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "VITALIZING HEALTHY GLOW SERUM",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "heritage",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "HERITAGE",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "i-love-mini-colors",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "I LOVE MINI COLOR'S",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "iconic",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "ICONIC",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "kabuki-brush",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "KABUKI BRUSH",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "khol-kajal-eye-contour-pencil",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "KHOL-KAJAL EYE CONTOUR PENCIL",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "lash-party",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "LASH PARTY POUCH",
+      "notes": "Lash gift pouch; not in warehouse list"
+    },
+    {
+      "shopify_handle": "lip-gloss",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "LIP GLOSS",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "lip-liner-pencil",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "LIP LINER PENCIL",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "lip-shine",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "LIP-SHINE LIPSTICK",
+      "notes": "No warehouse match (LIP-SHINE LIPSTICK)"
+    },
+    {
+      "shopify_handle": "liquid-eye-liner",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "LIQUID EYE LINER",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "magic-powder",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "MAGIC POWDER",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "magic-tree",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "CHRISTMAS MAGIC TREE KIT",
+      "notes": "Christmas kit; not in warehouse list"
+    },
+    {
+      "shopify_handle": "makeup-corrector",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "MAKEUP CORRECTOR PEN",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "manicure-bowl",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "MANICURE BOWL",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "mava-clear",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "MAVA-CLEAR",
+      "notes": "App \"MAVA-CLEAR\" — no warehouse match; possibly antifungal? VERIFY"
+    },
+    {
+      "shopify_handle": "mavala-scientifique-pen",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "MAVALA SCIENTIFIQUE PEN",
+      "notes": "No \"Original Pen\" SKU in warehouse; verify"
+    },
+    {
+      "shopify_handle": "mavalia-concealer",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "PERFECT CONCEALER",
+      "notes": "No warehouse match (PERFECT CONCEALER)"
+    },
+    {
+      "shopify_handle": "mavalip-lipstick",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "MAVALIP LIPSTICK",
+      "notes": "No warehouse match (MAVALIP)"
+    },
+    {
+      "shopify_handle": "mini-colors-collection-set",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "MINI COLOR'S COLLECTION SET",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "mini-emery-boards",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "MINI EMERY BOARDS EMOJI",
+      "notes": "Probably wholesaler display"
+    },
+    {
+      "shopify_handle": "mini-manicure-coffret",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "MINI MANICURE COFFRET",
+      "notes": ""
+    },
+    {
+      "shopify_handle": "multi-moisturizing-kit",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "THE ESSENTIALS MULTI-MOISTURIZING KIT",
+      "notes": "Skincare kit; not in warehouse list"
+    },
+    {
+      "shopify_handle": "nail-brush",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "NAIL BRUSH",
+      "notes": "No warehouse match for nail brush"
+    },
+    {
+      "shopify_handle": "nail-nippers",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "NAIL NIPPERS",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "neo-nudes",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "NEO NUDES",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "new-look",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "NEW LOOK",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "nude-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "NUDE SHADES",
+      "notes": "Shade category aggregator over 7 matching mini colors"
+    },
+    {
+      "shopify_handle": "nutri-elixir-kit-e6dml",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "CHRONOBIOLOGY THE SECRET OF YOUTH KIT",
+      "notes": "Marked OOS in JSON; chronobiology kit not in warehouse"
+    },
+    {
+      "shopify_handle": "orange-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "ORANGE SHADES",
+      "notes": "Shade category aggregator over 3 matching mini colors"
+    },
+    {
+      "shopify_handle": "pastel-fiesta",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "PASTEL FIESTA",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "pearl-colors",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "PEARL COLOR's",
+      "notes": "Pearl finish not labeled in warehouse names"
+    },
+    {
+      "shopify_handle": "pedi-pads",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "PEDI-PADS",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "perfect-manicure",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "PERFECT MANICURE KIT",
+      "notes": "Mani kit; not in warehouse list"
+    },
+    {
+      "shopify_handle": "pink-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "PINK SHADES",
+      "notes": "Shade category aggregator over 10 matching mini colors"
+    },
+    {
+      "shopify_handle": "poolside",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "POOLSIDE",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "pop-wave",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "POP WAVE",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "post-artificial-kit",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "POST ARTIFICIAL NAILS KIT",
+      "notes": "Post-acrylic kit; not in warehouse list"
+    },
+    {
+      "shopify_handle": "pressed-powder",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "PRESSED POWDER",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "prismatic",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "PRISMATIC",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "professional-manicure-tray",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "PROFESSIONAL MANICURE TRAY",
+      "notes": "Pro tray; not in warehouse list"
+    },
+    {
+      "shopify_handle": "purple-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "PURPLE SHADES",
+      "notes": "Shade category aggregator over 2 matching mini colors"
+    },
+    {
+      "shopify_handle": "red-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "RED SHADES",
+      "notes": "Shade category aggregator over 4 matching mini colors"
+    },
+    {
+      "shopify_handle": "rejuvinating-mask",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "REJUVENATING MASK",
+      "notes": "Only sample in warehouse"
+    },
+    {
+      "shopify_handle": "remover-gel",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "REMOVER GEL",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "remover-pads",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "EYE MAKEUP REMOVER PADS",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "repairing-night-cream",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "REPAIRING NIGHT CREAM",
+      "notes": "Only sample in warehouse"
+    },
+    {
+      "shopify_handle": "retro",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "RETRO",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "satin-eyelid-powder",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "SATIN EYELID POWDER",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "scissors",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "NAIL SCISSORS",
+      "notes": "No warehouse match for nail scissors"
+    },
+    {
+      "shopify_handle": "select",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "SELECT",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "serum-foundation",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "SERUM FOUNDATION",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "silky-eye-shadow-waterproof",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "SILKY EYE SHADOW WATERPROOF",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "snow-mask",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "MULTI-MOISTURIZING SNOW MASK",
+      "notes": "Only sample box in warehouse"
+    },
+    {
+      "shopify_handle": "soft-khol-pencil",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "SOFT KHOL EYE CONTOUR PENCIL",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "sofuture",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "SO FUTURE",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "solaris",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "SOLARIS",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "sparkly-shades",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "SPARKLY SHADES",
+      "notes": "Glitter finish not labeled in warehouse names"
+    },
+    {
+      "shopify_handle": "star-top-coat",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "STAR TOP COAT",
+      "notes": "No warehouse match — possibly discontinued"
+    },
+    {
+      "shopify_handle": "straight-cuticle-scissors",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "CUTICLE SCISSORS",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "straight-tweezers",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "GOLD TIP TWEEZERS",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "tandem",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "TANDEM",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "tanoa-oil-tiare",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "TANOA HAIR & BODY OIL",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "terra-topia",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "TERRA TOPIA COLORS",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "the-basics",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "THE BASICS",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "time-release-system",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "TIME RELEASE SYSTEM NIGHT CARE",
+      "notes": "JSON marks OUT; not in warehouse list"
+    },
+    {
+      "shopify_handle": "timeless",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "TIMELESS COLORS",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "toenail-nippers",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "TOENAIL NIPPERS",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "twist-shine",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "TWIST & SHINE",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "waterproof-mascara",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "WATERPROOF MASCARA",
+      "notes": "WP mascara family — multiple colors"
+    },
+    {
+      "shopify_handle": "wet-and-dry-powder",
+      "match_confidence": "NONE",
+      "in_stock": "false",
+      "title": "WET AND DRY POWDER",
+      "notes": "No warehouse match"
+    },
+    {
+      "shopify_handle": "whisper",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "WHISPER COLORS",
+      "notes": "Collection page; aggregate stock"
+    },
+    {
+      "shopify_handle": "white-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "WHITE SHADES",
+      "notes": "Shade category aggregator over 2 matching mini colors"
+    },
+    {
+      "shopify_handle": "yellow-shades",
+      "match_confidence": "MEDIUM",
+      "in_stock": "true",
+      "title": "YELLOW SHADES",
+      "notes": "Shade category aggregator over 1 matching mini colors"
+    },
+    {
+      "shopify_handle": "yummy",
+      "match_confidence": "LOW",
+      "in_stock": "true",
+      "title": "YUMMY COLORS",
+      "notes": "Collection page; aggregate stock"
+    }
+  ]
+}

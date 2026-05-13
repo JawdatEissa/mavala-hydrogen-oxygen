@@ -64,7 +64,7 @@ Several crops show content **without** the sticky header. That can be **scroll p
 ### 3.3 Spacing and typography feel “off”
 
 - Remix and Hydrogen both use Tailwind, but **class parity** and **global CSS order** (e.g. Preflight off, layer order) must be checked file-by-file.
-- Bestseller strip: badges and buttons may not match Remix until `BestsellerCard` and surrounding sections are diffed against `mavala-hydrogen/app/routes/_index.tsx`.
+- Bestseller strip: badges and buttons may not match Remix until `BestsellerCard` and surrounding sections are diffed against `legacy-reference/mavala-hydrogen/app/routes/_index.tsx`.
 
 ### 3.4 Blog strip: first row with images, lower row text-only (reported)
 
@@ -93,7 +93,7 @@ Several crops show content **without** the sticky header. That can be **scroll p
 | Path | Role |
 |------|------|
 | `mavala-hydrogen-oxygen/` | **Target** Hydrogen app (this repo) |
-| `mavala-hydrogen/app/routes/` | **Remix reference** routes (primary comparison) |
+| `legacy-reference/mavala-hydrogen/app/routes/` | **Remix reference** routes (primary comparison) |
 | `docs/REMIX-TO-HYDROGEN-PARITY-PLAN.md` | Original phased plan |
 | `docs/REMIX-HYDROGEN-PARITY-INVENTORY.md` | Route map snapshot (update as parity deepens) |
 | `docs/ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md` | **Next:** exhaustive route list + size + checklists |

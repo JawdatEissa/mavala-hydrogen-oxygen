@@ -1,0 +1,7 @@
+apply-push-ready-csv
+source: C:\Users\Incre\OneDrive\Desktop\courses\Mavala_Project\mavala-hydrogen-oxygen\docs\data\mavala_PUSH_READY.csv
+rows in CSV: 124
+products updated: 29
+weak title skipped: 0
+
+

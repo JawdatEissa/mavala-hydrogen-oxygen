@@ -1,21 +1,50 @@
 import {Link, useLoaderData, useLocation} from 'react-router';
 import {useState, useRef, useEffect} from 'react';
 import brandPage from '~/data/brand-page.json';
+import {ABOUT_AND_BRAND_HERO_VIDEO_URL} from '~/config/hero-video-urls';
+import {PROD_ORIGIN} from '~/lib/seo';
 
 /** @type {Route.MetaFunction} */
 export const meta = () => {
+  const thumbnailUrl = `${PROD_ORIGIN}/MAVALA_GROUP.jpg`;
   return [
-    {title: 'The Brand | Mavala Switzerland'},
+    {title: 'The Brand | MAVALA Switzerland Canada'},
     {
       name: 'description',
       content:
-        "Discover MAVALA's heritage, mission, and commitment to excellence in Swiss beauty since 1959.",
+        'Discover MAVALA\u2019s Swiss heritage, mission and commitment to excellence since 1959. Independent Geneva laboratory, cruelty-free, available in Canada.',
     },
+    {property: 'og:title', content: 'The Brand | MAVALA Switzerland Canada'},
+    {property: 'og:description', content: 'Discover MAVALA\u2019s Swiss heritage since 1959. Independent Geneva laboratory, cruelty-free, available in Canada.'},
+    {property: 'og:type', content: 'website'},
+    {property: 'og:image', content: thumbnailUrl},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:image', content: thumbnailUrl},
+    {'script:ld+json': {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: 'MAVALA Switzerland Canada | The Brand Story, Heritage & Swiss Beauty Philosophy',
+      description: 'MAVALA Switzerland reinvents itself in Canada. Explore the story of the independent Geneva laboratory founded in 1959 by Madeleine Van Landeghem. Swiss nail care, hand care and eye beauty crafted with care, patience, and naturalness. Cruelty-free, vegan-friendly, available in Canada.',
+      thumbnailUrl,
+      uploadDate: '2025-01-01',
+      contentUrl: ABOUT_AND_BRAND_HERO_VIDEO_URL,
+      embedUrl: ABOUT_AND_BRAND_HERO_VIDEO_URL,
+      publisher: {
+        '@type': 'Organization',
+        name: 'MAVALA Switzerland',
+        url: PROD_ORIGIN,
+      },
+    }},
   ];
 };
 
 export async function loader() {
-  return {brandData: brandPage};
+  return {
+    brandData: {
+      ...brandPage,
+      video_url: ABOUT_AND_BRAND_HERO_VIDEO_URL,
+    },
+  };
 }
 
 function useScrollOnMount() {
@@ -162,10 +191,10 @@ function TimelineSection({timeline}) {
                         <span className="block text-[62px] leading-[1] font-light text-[#272724] mb-4">
                           {item.year}
                         </span>
-                        <p className="text-[20px] font-semibold text-[#272724] mb-3 leading-snug">
+                        <p className="the-brand-copy text-[20px] font-semibold text-[#272724] mb-3 leading-snug">
                           {item.event}
                         </p>
-                        <p className="text-[19px] font-light text-[#4a4a4a] leading-[1.55]">
+                        <p className="the-brand-copy text-[19px] font-light text-[#4a4a4a] leading-[1.55]">
                           {item.description}
                         </p>
                       </div>
@@ -261,7 +290,7 @@ function ProductRangeCarousel() {
   return (
     <section id="products" className="py-12 md:py-16 border-t border-gray-200">
       <div className="max-w-5xl mx-auto px-4 mb-10">
-        <h2 className="text-[32px] md:text-[40px] font-light text-gray-900">
+        <h2 className="the-brand-section-title text-[32px] md:text-[40px] font-light text-gray-900">
           Discover our range of products
         </h2>
       </div>
@@ -332,6 +361,7 @@ function ProductRangeCarousel() {
                 key={product.to}
                 to={product.to}
                 className="flex-shrink-0 group/card"
+                prefetch="intent"
               >
                 <div className="w-[66.66vw] md:w-[37.5vw] 2xl:w-[36.625rem] overflow-hidden rounded-[3px]">
                   <div
@@ -346,7 +376,7 @@ function ProductRangeCarousel() {
                     />
                   </div>
                 </div>
-                <p className="mt-3 text-[15px] md:text-[17px] font-normal text-[#272724] tracking-[0.2px]">
+                <p className="the-brand-copy mt-3 text-[15px] md:text-[17px] font-normal text-[#272724] tracking-[0.2px]">
                   {product.label}
                 </p>
               </Link>
@@ -374,8 +404,10 @@ function TimelineAccordionItem({item}) {
       >
         <div className="flex items-center justify-between gap-4 mb-2">
           <div>
-            <p className="text-3xl font-light text-gray-900">{item.year}</p>
-            <h3 className="text-lg font-semibold text-gray-900 mt-1">
+            <p className="the-brand-copy text-3xl font-light text-gray-900">
+              {item.year}
+            </p>
+            <h3 className="the-brand-subheading text-lg font-semibold text-gray-900 mt-1">
               {item.event}
             </h3>
           </div>
@@ -425,7 +457,7 @@ function TimelineAccordionItem({item}) {
               }}
             />
           </div>
-          <p className="text-base text-gray-700 leading-relaxed">
+          <p className="the-brand-copy text-base text-gray-700 leading-relaxed">
             {item.description}
           </p>
         </div>
@@ -445,9 +477,9 @@ export default function TheBrandPage() {
   const s3 = brandData.sections?.[3];
 
   return (
-    <div className="pt-9 md:pt-[41px] font-['Archivo'] bg-white">
-      <section className="max-w-5xl mx-auto px-4 pt-4 md:pt-6 pb-4 md:pb-6 text-center">
-        <h1 className="the-brand-hero-title max-w-4xl mx-auto text-3xl md:text-4xl lg:text-5xl font-light leading-tight tracking-[-0.02em] text-gray-900 mb-10 md:mb-14">
+    <div className="min-h-screen pt-[14px] md:pt-[22px] font-['Archivo'] bg-white">
+      <section className="max-w-5xl mx-auto px-4 pt-8 md:pt-12 pb-4 md:pb-6 text-center">
+        <h1 className="the-brand-hero-title text-3xl md:text-4xl lg:text-5xl font-light leading-tight text-gray-900 mb-8 md:mb-10">
           {brandData.hero_title}
         </h1>
 
@@ -464,6 +496,7 @@ export default function TheBrandPage() {
                 muted
                 loop
                 playsInline
+                title="MAVALA Switzerland Canada brand story and Swiss beauty heritage since 1959"
               >
                 Your browser does not support the video tag.
               </video>
@@ -475,11 +508,11 @@ export default function TheBrandPage() {
       {s0 ? (
         <section className="pt-8 md:pt-10 pb-12 md:pb-16 border-t border-gray-200">
           <div className="max-w-5xl mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-6">
+            <h2 className="the-brand-section-title text-3xl md:text-4xl font-light text-gray-900 mb-6">
               {s0.title}
             </h2>
             {s0.subtitle ? (
-              <p className="text-lg md:text-xl font-semibold text-gray-900 mb-8 leading-relaxed">
+              <p className="the-brand-copy text-lg md:text-xl font-semibold text-gray-900 mb-8 leading-relaxed">
                 {s0.subtitle}
               </p>
             ) : null}
@@ -488,7 +521,7 @@ export default function TheBrandPage() {
                 ? s0.content.map((item, idx) => (
                     <p
                       key={idx}
-                      className="text-base md:text-lg text-gray-700 leading-relaxed"
+                      className="the-brand-copy text-base md:text-lg text-gray-700 leading-relaxed"
                     >
                       {item.text}
                     </p>
@@ -529,7 +562,7 @@ export default function TheBrandPage() {
       {s1 ? (
         <section className="py-12 md:py-16 border-t border-gray-200">
           <div className="max-w-5xl mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-8">
+            <h2 className="the-brand-section-title text-3xl md:text-4xl font-light text-gray-900 mb-8">
               {s1.title}
             </h2>
             <div className="space-y-6">
@@ -539,7 +572,7 @@ export default function TheBrandPage() {
                       return (
                         <p
                           key={idx}
-                          className="text-base md:text-lg text-gray-700 leading-relaxed"
+                          className="the-brand-copy text-base md:text-lg text-gray-700 leading-relaxed"
                         >
                           {item.text}
                         </p>
@@ -549,7 +582,7 @@ export default function TheBrandPage() {
                       return (
                         <p
                           key={idx}
-                          className="text-base md:text-lg font-bold text-gray-900 mt-4"
+                          className="the-brand-copy text-base md:text-lg font-bold text-gray-900 mt-4"
                         >
                           {item.text}
                         </p>
@@ -559,7 +592,7 @@ export default function TheBrandPage() {
                       return (
                         <p
                           key={idx}
-                          className="text-sm md:text-base italic text-gray-600"
+                          className="the-brand-copy text-sm md:text-base italic text-gray-600"
                         >
                           {item.text}
                         </p>
@@ -578,14 +611,14 @@ export default function TheBrandPage() {
       {s2 ? (
         <section className="py-12 md:py-16 border-t border-gray-200">
           <div className="max-w-5xl mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-12">
+            <h2 className="the-brand-section-title text-3xl md:text-4xl font-light text-gray-900 mb-12">
               {s2.title}
             </h2>
 
             {Array.isArray(s2.subsections)
               ? s2.subsections.map((subsection, subIdx) => (
                   <div key={subIdx} className="mb-12 last:mb-0">
-                    <h3 className="text-2xl md:text-3xl font-light text-gray-900 mb-6">
+                    <h3 className="the-brand-subheading text-2xl md:text-3xl font-light text-gray-900 mb-6">
                       {subsection.title}
                     </h3>
                     <div className="space-y-6">
@@ -598,7 +631,7 @@ export default function TheBrandPage() {
                                 return (
                                   <p
                                     key={idx}
-                                    className="text-base md:text-lg text-gray-700 leading-relaxed"
+                                    className="the-brand-copy text-base md:text-lg text-gray-700 leading-relaxed"
                                   >
                                     {item.text}
                                   </p>
@@ -610,7 +643,7 @@ export default function TheBrandPage() {
                                     {item.items.map((bullet, bIdx) => (
                                       <li
                                         key={bIdx}
-                                        className="text-base md:text-lg text-gray-700 leading-relaxed list-disc"
+                                        className="the-brand-copy text-base md:text-lg text-gray-700 leading-relaxed list-disc"
                                       >
                                         {bullet}
                                       </li>
@@ -622,7 +655,7 @@ export default function TheBrandPage() {
                                 return (
                                   <p
                                     key={idx}
-                                    className="text-base md:text-lg font-bold text-gray-900 mt-4"
+                                    className="the-brand-copy text-base md:text-lg font-bold text-gray-900 mt-4"
                                   >
                                     {item.text}
                                   </p>
@@ -662,16 +695,16 @@ export default function TheBrandPage() {
       {s3 ? (
         <section className="py-12 md:py-16 border-t border-gray-200">
           <div className="max-w-5xl mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-8">
+            <h2 className="the-brand-section-title text-3xl md:text-4xl font-light text-gray-900 mb-8">
               {s3.title}
             </h2>
 
             {s3.quote ? (
               <div className="mb-12 p-6 md:p-8 border-l-4 border-[#9e1b32]">
-                <p className="text-lg md:text-xl text-gray-700 italic leading-relaxed mb-4">
+                <p className="the-brand-copy text-lg md:text-xl text-gray-700 italic leading-relaxed mb-4">
                   &quot;{s3.quote.text}&quot;
                 </p>
-                <p className="text-base text-gray-900 font-semibold">
+                <p className="the-brand-copy text-base text-gray-900 font-semibold">
                   — {s3.quote.author}
                 </p>
               </div>
@@ -683,7 +716,7 @@ export default function TheBrandPage() {
 
             {s3.facts ? (
               <div>
-                <h3 className="text-2xl font-light text-gray-900 mb-6">
+                <h3 className="the-brand-subheading text-2xl font-light text-gray-900 mb-6">
                   Did you know?
                 </h3>
                 <div className="space-y-6">
@@ -692,10 +725,12 @@ export default function TheBrandPage() {
                       key={idx}
                       className="p-6 border border-gray-200 rounded-lg"
                     >
-                      <p className="text-base font-semibold text-gray-900 mb-2">
+                      <p className="the-brand-copy text-base font-semibold text-gray-900 mb-2">
                         {fact.question}
                       </p>
-                      <p className="text-base text-gray-700">{fact.answer}</p>
+                      <p className="the-brand-copy text-base text-gray-700">
+                        {fact.answer}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -707,16 +742,17 @@ export default function TheBrandPage() {
 
       <section className="py-12 md:py-16 bg-[#f6f3ef]">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-light text-gray-900 mb-4">
+          <h2 className="the-brand-section-title text-2xl md:text-3xl font-light text-gray-900 mb-4">
             Learn More About Mavala
           </h2>
-          <p className="text-base md:text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+          <p className="the-brand-copy text-base md:text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
             Discover more about our philosophy, product categories, and Mavala
             Canada.
           </p>
           <Link
             to="/about"
             className="inline-block px-8 py-4 border-2 border-[#ae1932] bg-[#ae1932] text-white font-['Archivo'] text-[14px] font-normal uppercase tracking-[1px] hover:bg-transparent hover:text-[#ae1932] transition-colors duration-150"
+            prefetch="intent"
           >
             Visit About Us →
           </Link>

@@ -5,7 +5,7 @@
  * `process.env` at module scope (Oxygen exposes vars on `context.env`).
  * Call `createOpenAiClient(env)` from a route/action to obtain the helpers.
  *
- * Source of truth: mavala-hydrogen/app/lib/openai.server.ts (prompts,
+ * Source of truth: legacy-reference/mavala-hydrogen/app/lib/openai.server.ts (prompts,
  * fallbacks, product-mapping tables, and parsing are reproduced verbatim).
  */
 
@@ -238,7 +238,9 @@ function buildPrompt(question, contextBlocks) {
   }
 
   return `### User Question
+<user_input>
 ${question.trim()}
+</user_input>
 
 ### Available Context
 ${contextSection}
@@ -253,6 +255,22 @@ ${PRODUCT_HANDLE_REFERENCE}
 - For skin concerns: suggest skincare products from the context
 - REMEMBER: End your response with <<<PRODUCTS:["handle1","handle2","handle3"]>>> using handles from the Available Products list above`;
 }
+
+// Canary strings that only appear in output when the model was tricked into
+// echoing the system prompt verbatim. Checked AFTER product-tag stripping so
+// the <<<PRODUCTS canary still fires on malformed / partial leaks.
+const SYSTEM_LEAK_CANARIES = [
+  "You are Mavala's AI Beauty Assistant",
+  'IMPORTANT: At the END of your response, you MUST include',
+  'Format: <<<PRODUCTS:',
+];
+
+function hasSystemLeak(text) {
+  return SYSTEM_LEAK_CANARIES.some((canary) => text.includes(canary));
+}
+
+const SAFE_LEAK_FALLBACK =
+  "I'm sorry, I can only help with Mavala product questions.";
 
 function parseLLMRecommendedProducts(rawResponse) {
   const productPattern = /<<<PRODUCTS:\s*(\[[^\]]*\])\s*>>>/;
@@ -410,6 +428,10 @@ export function createOpenAiClient(env) {
       }
 
       const {cleanAnswer, products} = parseLLMRecommendedProducts(rawAnswer);
+      if (hasSystemLeak(cleanAnswer)) {
+        console.warn('[generateChatResponse] System prompt leak detected — suppressing response');
+        return {answer: SAFE_LEAK_FALLBACK, llmRecommendedProducts: []};
+      }
       return {answer: cleanAnswer, llmRecommendedProducts: products};
     } catch (e) {
       console.error('[generateChatResponse] Error:', e);
@@ -422,6 +444,10 @@ export function createOpenAiClient(env) {
           fallback.choices[0]?.message?.content?.trim() ||
           "I apologize, but I couldn't generate a response. Please try again.";
         const {cleanAnswer, products} = parseLLMRecommendedProducts(rawAnswer);
+        if (hasSystemLeak(cleanAnswer)) {
+          console.warn('[generateChatResponse] System prompt leak detected in fallback — suppressing response');
+          return {answer: SAFE_LEAK_FALLBACK, llmRecommendedProducts: []};
+        }
         return {answer: cleanAnswer, llmRecommendedProducts: products};
       } catch (fallbackError) {
         console.error(

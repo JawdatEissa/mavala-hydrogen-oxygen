@@ -3,7 +3,7 @@
  *
  * Aggregates all color_mapping_*.json files + shade_colors.json into
  * a unified shade catalog, de-duplicates by shade name, and creates one
- * Shopify product per shade with a single variant: 5ml mini ($9.95).
+ * Shopify product per shade with a single variant: 5ml mini (default CAD list — see PRICE_5ML).
  *
  * Images per shade (same product media gallery — up to 3 product photos first):
  *   1–3. Local 01 / 02 / 03 from image-manifest → public/images/shades/ (stage-uploaded).
@@ -417,7 +417,8 @@ function aggregateShades() {
 
 // ── Build productSet input for a shade ─────────────────────────────────────
 /** Single sellable size: 5ml mini only (no 10ml in this catalog). */
-const PRICE_5ML = 9.95;
+/** CAD list price aligned with Amazon.ca mini colour reference (see docs/AMAZON-CAD-CATALOG-PRICES.md). */
+const PRICE_5ML = 13.99;
 
 /** Collection slugs from color_mapping that imply 10ml only — we sell 5ml mini, not those kits. */
 const EXCLUDED_SHADE_TAGS = new Set(['10ml-bottles']);

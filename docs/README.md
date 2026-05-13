@@ -25,7 +25,7 @@ Details: [OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](./OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md
 | [PARITY-SESSION-4-PDP-ROUTE-SWEEP.md](./PARITY-SESSION-4-PDP-ROUTE-SWEEP.md) | Session 4: PDP rebuild (60/40 grid, gallery, ATC, tabs), full route audit. |
 | [PARITY-SESSION-REPORT-OXYGEN-4338497.md](./PARITY-SESSION-REPORT-OXYGEN-4338497.md) | Historical: Preview deploy #4338497, CSP/hero QA notes. |
 
-**Remix reference storefront (read-only):** sibling folder `mavala-hydrogen/` (not this repo).
+**Remix reference storefront (read-only):** sibling folder `legacy-reference/mavala-hydrogen/` (not this repo).
 
 ## Oxygen / Hydrogen operations
 
@@ -54,15 +54,30 @@ Repo identity / two-repo rule: [../OXYGEN-REPOSITORY.md](../OXYGEN-REPOSITORY.md
 |-----|-----|
 | [SHOPIFY-INTEGRATION.md](./SHOPIFY-INTEGRATION.md) | Storefront, env, catalog concepts. |
 | [SHOPIFY-CATALOG-SYNC-SCRIPTS.md](./SHOPIFY-CATALOG-SYNC-SCRIPTS.md) | Sync scripts overview. |
+| [AMAZON-CAD-CATALOG-PRICES.md](./AMAZON-CAD-CATALOG-PRICES.md) | Amazon.ca CAD crawler → `all_products_new.json` list prices (mini colour universal + fuzzy match). |
+
+## Performance
+
+| Doc | Use |
+|-----|-----|
+| [PDP-NAVIGATION-PERFORMANCE.md](./PDP-NAVIGATION-PERFORMANCE.md) | **`/products/:handle`:** loader critical path, deferred `relatedProducts` + `Await`/`Suspense`, parallel `Promise.allSettled` card fetches, scrape/shade overlap; **cards → PDP:** `prefetch="intent"` on `BestsellerCard` / `ProductCard`. Table of routes/surfaces at top of that doc. |
+| [BLOG-AND-BRAND-LINK-PREFETCH.md](./BLOG-AND-BRAND-LINK-PREFETCH.md) | **`/blog`**, **`/the-brand`**, **`/blogs/*`:** `prefetch="intent"` on key internal links (Header, home, about, search, post pages); when **not** to change loaders. |
 
 ## UI / product presentation (reference)
 
 | Doc | Use |
 |-----|-----|
+| [MINI-COLOR-INVENTORY-AND-PDP.md](./MINI-COLOR-INVENTORY-AND-PDP.md) | **Mini Color / Cream Color’s:** shade + in-stock counts on `/color`, PDP in-stock swatches & drawer order, **regenerate JSON** after restock (`audit-mini-color-shade-availability.mjs`). |
 | [PRODUCT-CARD-IMAGE-ADJUSTMENTS.md](./PRODUCT-CARD-IMAGE-ADJUSTMENTS.md) | Product card image tuning. |
 | [IMAGE-POSITIONING-SCIENTIFIQUE-K.md](./IMAGE-POSITIONING-SCIENTIFIQUE-K.md) | PDP image offsets. |
 | [SHADE-COLLECTION-SECONDARY-IMAGES.md](./SHADE-COLLECTION-SECONDARY-IMAGES.md) | Shade imagery. |
 | [SPLIT-PAGE-STICKY-LAYOUT.md](./SPLIT-PAGE-STICKY-LAYOUT.md) | Sticky split layouts. |
+
+## Security
+
+| Doc | Use |
+|-----|-----|
+| [SECURITY-FIXES.md](./SECURITY-FIXES.md) | Issues found and resolved (GraphQL proxy removal, cross-isolate rate limiting). |
 
 ## Other
 

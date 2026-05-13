@@ -28,6 +28,7 @@ export async function loader({request, context}) {
       id: variant.id,
       title: variant.title,
       availableForSale: variant.availableForSale,
+      quantityAvailable: variant.quantityAvailable ?? null,
       price: variant.price,
       product: {title: product.title, handle: product.handle},
     },
@@ -47,6 +48,7 @@ const SHADE_VARIANT_BY_HANDLE_QUERY = `#graphql
         id
         title
         availableForSale
+        quantityAvailable
         price {
           amount
           currencyCode

@@ -6,35 +6,41 @@
  * helpers used by the `/api/chat` action; ingestion-only functions remain in
  * the Remix source (ingestion scripts run under Node).
  *
- * Source of truth: mavala-hydrogen/app/lib/supabase.server.ts.
+ * Source of truth: legacy-reference/mavala-hydrogen/app/lib/supabase.server.ts.
  */
 
 import {createClient} from '@supabase/supabase-js';
 
 /**
  * Build Supabase clients + RAG helpers bound to a Worker env.
- * @param {{SUPABASE_URL?: string, SUPABASE_ANON_KEY?: string, SUPABASE_SERVICE_ROLE?: string}} env
+ *
+ * Only the anon key is used here. Write operations (upsertCache,
+ * incrementCacheHit) call SECURITY DEFINER RPCs that run with elevated
+ * privileges inside Postgres — the service-role key is not needed in the
+ * Worker at all. See docs/migrations/service_role_rpc.sql.
+ *
+ * @param {{SUPABASE_URL?: string, SUPABASE_ANON_KEY?: string}} env
  */
 export function createSupabaseClients(env) {
   const SUPABASE_URL = env?.SUPABASE_URL;
   const SUPABASE_ANON_KEY = env?.SUPABASE_ANON_KEY;
-  const SUPABASE_SERVICE_ROLE = env?.SUPABASE_SERVICE_ROLE;
 
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
     console.warn(
       '[Supabase] Missing SUPABASE_URL or SUPABASE_ANON_KEY environment variables',
     );
+  } else {
+    // Safe to log: URL host only (no keys).
+    try {
+      console.warn('[Supabase] Using project host:', new URL(SUPABASE_URL).host);
+    } catch {
+      console.warn('[Supabase] Using project URL (unparsed):', SUPABASE_URL);
+    }
   }
 
   const supabase = createClient(SUPABASE_URL || '', SUPABASE_ANON_KEY || '', {
     auth: {persistSession: false, autoRefreshToken: false},
   });
-
-  const supabaseAdmin = createClient(
-    SUPABASE_URL || '',
-    SUPABASE_SERVICE_ROLE || SUPABASE_ANON_KEY || '',
-    {auth: {persistSession: false, autoRefreshToken: false}},
-  );
 
   /**
    * Retrieve relevant content chunks using vector similarity search.
@@ -110,6 +116,8 @@ export function createSupabaseClients(env) {
         typeof best?.similarity === 'number' ? best.similarity : 0;
 
       if (similarity >= threshold && best?.answer) {
+        // WARN so it shows up in Oxygen "Warnings" log view.
+        console.warn('[checkSemanticCache] HIT', {id: best.id, similarity});
         return {
           hit: true,
           answer: best.answer,
@@ -134,7 +142,9 @@ export function createSupabaseClients(env) {
    */
   async function upsertCache(question, embedding, answer, products = []) {
     try {
-      const {error} = await supabaseAdmin.rpc('upsert_qa_cache', {
+      // upsert_qa_cache is SECURITY DEFINER — callable with the anon key but
+      // executes with DB-owner privileges internally (see service_role_rpc.sql).
+      const {data, error} = await supabase.rpc('upsert_qa_cache', {
         p_question: question,
         p_q_embedding: embedding,
         p_answer: answer,
@@ -142,15 +152,13 @@ export function createSupabaseClients(env) {
       });
 
       if (error) {
-        console.warn(
-          '[upsertCache] Upsert failed, using regular insert:',
-          error.message,
-        );
-        await supabaseAdmin.from('qa_cache').insert({
-          question,
-          q_embedding: embedding,
-          answer,
-          products,
+        // Log full error object: message alone often drops Postgres details.
+        console.warn('[upsertCache] RPC failed:', {
+          message: error.message,
+          details: error.details,
+          hint: error.hint,
+          code: error.code,
+          data,
         });
       }
     } catch (e) {
@@ -164,11 +172,18 @@ export function createSupabaseClients(env) {
    */
   async function incrementCacheHit(cacheId) {
     try {
-      const {error} = await supabaseAdmin.rpc('increment_cache_hit', {
+      // increment_cache_hit is SECURITY DEFINER — same pattern as upsertCache.
+      const {data, error} = await supabase.rpc('increment_cache_hit', {
         cache_id: cacheId,
       });
       if (error) {
-        console.warn('[incrementCacheHit] Failed:', error.message);
+        console.warn('[incrementCacheHit] RPC failed:', {
+          message: error.message,
+          details: error.details,
+          hint: error.hint,
+          code: error.code,
+          data,
+        });
       }
     } catch (e) {
       console.warn('[incrementCacheHit] Error:', e);
@@ -177,7 +192,6 @@ export function createSupabaseClients(env) {
 
   return {
     supabase,
-    supabaseAdmin,
     retrieveChunks,
     checkSemanticCache,
     upsertCache,

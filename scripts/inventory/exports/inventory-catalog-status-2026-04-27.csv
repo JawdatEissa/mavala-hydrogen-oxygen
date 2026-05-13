@@ -1,0 +1,210 @@
+index,shopify_handle,title,primary_category,categories,out_of_stock_json,site_status,in_shopify_snapshot,data_source
+1,10ml-bottles,10ML SIZE BOTTLES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+2,a-rose-by-any-other-name,A ROSE BY ANY OTHER NAME,Gift Sets,Gift Sets,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+3,anti-spot-cream-for-hands,ANTI-SPOT CREAM FOR HANDS,Hand care,Hand care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+4,baby-nail-scissors,BABY NAIL SCISSORS,Manicure Essentials,Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+5,hydra-base-coat,HYDRA-BASE COAT,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+6,bb-cream,BB CREAM,Complexion,Complexion,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+7,bi-phase-make-up-remover,TOTAL BI-PHASE MAKEUP REMOVER,Makeup Removers,Makeup Removers,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+8,bio-colors,BIO COLORS,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+9,black-shades,BLACK SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+10,blue-nail-polish-remover,BLUE NAIL POLISH REMOVER,Nail Polish Removers,Nail Polish Removers,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+11,blue-shades,BLUE SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+12,blush-colors,BLUSH COLOR'S,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+13,brown-shades,BROWN SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+14,bubble-gum,BUBBLE GUM,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+15,burgundy-shades,BURGUNDY SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+16,caress-toning-lotion,CARESS TONING LOTION,Makeup Removers,Makeup Removers | Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+17,charming,CHARMING,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+18,chili-spice,CHILI & SPICE,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+19,chill-relax,CHILL & RELAX,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+20,chronobiological-cream,CHRONOBIOLOGICAL DAY CREAM,Skincare,Skincare,true,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+21,chronobiological-serum,CHRONOBIOLOGICAL DAY SERUM,Skincare,Skincare,true,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+22,cleansing-milk,CARESS CLEANSING MILK,Makeup Removers,Makeup Removers | Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+23,clippers,NAIL CLIPPERS,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+24,color-block,COLOR BLOCK,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+25,color-vibe,COLOR VIBE,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+26,colorfix,COLORFIX,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+27,concentrated-foot-bath,CONCENTRATED FOOT BATH,Foot Care,Foot Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+28,conditioning-foot-moisturiser,CONDITIONING MOISTURISER FOR FEET,Foot Care,Foot Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+29,coral-shades,CORAL SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+30,correcteur-pen,CORRECTEUR PEN,Nail Polish Removers,Nail Polish Removers,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+31,cosmetic-pencil-sharpener,COSMETIC PENCIL SHARPENER,Eye Colour,Eye Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+32,cosmic,COSMIC,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+33,cotton-gloves,COTTON GLOVES,Hand care,Hand care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+34,cream-colors,CREAM COLOR's,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+35,creamy-mascara,CREAMY MASCARA,Eyebrows & Lashes,Eyebrows & Lashes,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+36,crystal-nail-polish-remover,CRYSTAL NAIL POLISH REMOVER,Nail Polish Removers,Nail Polish Removers,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+37,cube,4 COLOR'S CUBE,Gift Sets,Gift Sets | Nail Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+38,cuticle-care,CUTICLE CARE KIT,Cuticle Care,Cuticle Care | Gift Sets,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+39,cuticle-cream,CUTICLE CREAM,Cuticle Care,Cuticle Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+40,cuticle-nippers,CUTICLE NIPPERS,Manicure Essentials,Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+41,cuticle-oil,CUTICLE OIL,Cuticle Care,Cuticle Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+42,cuticle-remover,CUTICLE REMOVER,Cuticle Care,Cuticle Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+43,cyber-chic,CYBER CHIC,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+44,dash-splash,DASH & SPLASH,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+45,delight,DELIGHT,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+46,delightful,DELIGHTFUL KIT,Gift Sets,Gift Sets | Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+47,deodorising-foot-gel,DEODORISING FOOT GEL,Foot Care,Foot Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+48,digital-art,DIGITAL ART,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+49,double-brow,DOUBLE-BROW,Eyebrows & Lashes,Eyebrows & Lashes,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+50,double-lash,DOUBLE-LASH,Eyebrows & Lashes,Eyebrows & Lashes,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+51,dream-foundation,DREAM FOUNDATION,Complexion,Complexion,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+52,duo-satin-eye-shadow-powder,DUO SATIN EYELID POWDER,Eye Colour,Eye Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+53,eclectic-colors,ECLECTIC,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+54,emery-boards,EMERY BOARDS,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+55,extra-soft-foot-care,EXTRA SOFT FOOT CARE DUO PACK,Foot Care,Foot Care | Gift Sets,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+56,eye-base,EYE BASE,Eye Colour,Eye Colour | Skincare,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+57,eye-contour-double-cream,EYE CONTOUR DOUBLE CREAM,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+58,eye-contour-gel,EYE CONTOUR GEL,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+59,eye-make-up-remover-lotion,REMOVER LOTION,Makeup Removers,Makeup Removers,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+60,eye-shadow-crayon,EYE SHADOW CRAYON,Eye Colour,Eye Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+61,eyebrow-pencil,EYEBROW PENCIL,Eyebrows & Lashes,Eyebrows & Lashes,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+62,featherlight-cream,MULTI-MOISTURIZING FEATHERLIGHT CREAM,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+63,first-class,FIRST CLASS,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+64,flower-magic,FLOWER MAGIC,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+65,foaming-cleanser,PERFECTING FOAMING CLEANSER,Makeup Removers,Makeup Removers | Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+66,foot-bath-salts,SOOTHING FOOT BATH SALTS,Foot Care,Foot Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+67,french-manicure-kit,FRENCH MANICURE KIT,Gift Sets,Gift Sets | Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+68,french-manicure-stickers,FRENCH MANICURE STICKER GUIDES,Manicure Essentials,Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+69,gel-finish-top-coat,GEL FINISH TOP COAT,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+70,gift-card,GIFT CARD,Gift Sets,Gift Sets,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+71,gold-shades,GOLD SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+72,green-shades,GREEN SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+73,grey-shades,GREY SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+74,hand-cream,HAND CREAM,Hand care,Hand care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+75,healthy-glow-cream,VITALIZING HEALTHY GLOW DAY CREAM,Skincare,Skincare,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+76,healthy-glow-kit,THE ESSENTIALS HEALTHY GLOW KIT,Gift Sets,Gift Sets | Skincare,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+77,healthy-glow-serum,VITALIZING HEALTHY GLOW SERUM,Skincare,Skincare,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+78,heritage,HERITAGE,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+79,hoofstick,HOOFSTICK,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+80,hydra-matt-fluid,PERFECTING HYDRA-MATT FLUID,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+81,hydro-repairing-foot-care,HYDRO-REPAIRING FOOT CARE,Foot Care,Foot Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+82,i-love-mini-colors,I LOVE MINI COLOR'S,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+83,iconic,ICONIC,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+84,kabuki-brush,KABUKI BRUSH,Complexion,Complexion,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+85,khol-kajal-eye-contour-pencil,KHOL-KAJAL EYE CONTOUR PENCIL,Eye Colour,Eye Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+86,lash-party,LASH PARTY POUCH,Eyebrows & Lashes,Eyebrows & Lashes | Gift Sets,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+87,lightening-nail-scrub,LIGHTENING SCRUB MASK,Cuticle Care,Cuticle Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+88,lip-balm,LIP BALM,Lip balm,Lip balm,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+89,lip-gloss,LIP GLOSS,Lip Colour,Lip Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+90,lip-liner-pencil,LIP LINER PENCIL,Lip Colour,Lip Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+91,lip-shine,LIP-SHINE LIPSTICK,Lip Colour,Lip Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+92,liquid-eye-liner,LIQUID EYE LINER,Eye Colour,Eye Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+93,magic-powder,MAGIC POWDER,Complexion,Complexion,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+94,magic-tree,CHRISTMAS MAGIC TREE KIT,Gift Sets,Gift Sets,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+95,make-up-remover-cotton-pads,MAKE-UP REMOVER COTTON PADS,Makeup Removers,Makeup Removers | Nail Polish Removers,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+96,makeup-corrector,MAKEUP CORRECTOR PEN,Makeup Removers,Makeup Removers,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+97,manicure-bowl,MANICURE BOWL,Manicure Essentials,Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+98,manicure-pill,MANICURE PILL,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+99,manicure-sticks,MANICURE STICKS,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+100,mava-clear,MAVA-CLEAR,Hand care,Hand care,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+101,mava-flex-1,MAVA-FLEX,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+102,mava-hand-cream-1,MAVA+ HAND CREAM,Hand care,Hand care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+103,mava-strong,MAVA-STRONG,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+104,mava-white,MAVA-WHITE,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+105,mavaderma,MAVADERMA,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+106,mavadry,MAVADRY,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+107,mavadry-spray,MAVADRY SPRAY,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+108,mavala-002-protective-base-coat,MAVALA 002 PROTECTIVE BASE COAT,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+109,mavala-lipstick,MAVALA LIPSTICK,Lip Colour,Lip Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+110,mavala-scientifique-1,MAVALA SCIENTIFIQUE,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+111,mavala-scientifique-k,MAVALA SCIENTIFIQUE K+,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+112,mavala-scientifique-pen,MAVALA SCIENTIFIQUE PEN,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+113,mavala-scientifique-k-pen,MAVALA SCIENTIFIQUE K+ PEN,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+114,mavala-stop,MAVALA STOP,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+115,mavala-stop-pen,MAVALA STOP PEN,Cuticle Care,Cuticle Care | Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+116,mavalia-concealer,PERFECT CONCEALER,Complexion,Complexion,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+117,mavalip-lipstick,MAVALIP LIPSTICK,Lip Colour,Lip Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+118,mavapen,MAVAPEN,Cuticle Care,Cuticle Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+119,micellar-water,ALPINE SOFTNESS MICELLAR WATER,Makeup Removers,Makeup Removers | Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+120,micro-mist,VITALIZING ALPINE MICRO-MIST,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+121,micro-peel,BEAUTY ENHANCING MICRO-PEEL,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+122,mini-colors-collection-set,MINI COLOR'S COLLECTION SET,Gift Sets,Gift Sets | Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+123,mini-emery-boards,MINI EMERY BOARDS EMOJI,Manicure Essentials,Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+124,mini-manicure-coffret,MINI MANICURE COFFRET,Gift Sets,Gift Sets | Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+125,multi-moisturizing-kit,THE ESSENTIALS MULTI-MOISTURIZING KIT,Gift Sets,Gift Sets | Skincare,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+126,multi-moisturizing-serum,MULTI-MOISTURIZING INTENSIVE SERUM,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+127,nail-brush,NAIL BRUSH,Manicure Essentials,Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+128,nail-buffer-kit,NAIL BUFFER KIT,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+129,nail-nippers,NAIL NIPPERS,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+130,nail-polish-remover-pads,NAIL POLISH REMOVER PADS,Nail Polish Removers,Nail Polish Removers,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+131,nail-shield,NAIL SHIELD,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+132,nail-white-crayon,NAIL WHITE CRAYON,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+133,nailactan-1,NAILACTAN,Nail Repair,Nail Repair,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+134,neo-nudes,NEO NUDES,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+135,new-look,NEW LOOK,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+136,nude-shades,NUDE SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+137,nutri-elixir-kit-e6dml,CHRONOBIOLOGY THE SECRET OF YOUTH KIT,Gift Sets,Gift Sets | Skincare,true,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+138,nutrition-absolute-night-balm,ANTI-AGE NUTRITION ABSOLUTE NIGHT BALM,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+139,nutrition-essential-serum,ANTI-AGE NUTRITION ESSENTIAL SERUM,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+140,nutrition-ultimate-cream,ANTI-AGE NUTRITION ULTIMATE CREAM,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+141,oil-seal-dryer,OIL SEAL DRYER,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+142,orange-shades,ORANGE SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+143,pastel-fiesta,PASTEL FIESTA,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+144,pearl-colors,PEARL COLOR's,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+145,pedi-pads,PEDI-PADS,Foot Care,Foot Care | Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+146,perfect-manicure,PERFECT MANICURE KIT,Gift Sets,Gift Sets | Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+147,perfecting-toning-lotion,PERFECTING TONING LOTION,Makeup Removers,Makeup Removers | Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+148,pink-nail-polish-remover,PINK NAIL POLISH REMOVER,Nail Polish Removers,Nail Polish Removers,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+149,pink-shades,PINK SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+150,poolside,POOLSIDE,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+151,pop-wave,POP WAVE,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+152,post-artificial-kit,POST ARTIFICIAL NAILS KIT,Gift Sets,Gift Sets | Nail Repair,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+153,prebiotic-hand-cream,PREBIOTIC HAND CREAM,Hand care,Hand care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+154,pressed-powder,PRESSED POWDER,Complexion,Complexion,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+155,prismatic,PRISMATIC,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+156,professional-manicure-tray,PROFESSIONAL MANICURE TRAY,Gift Sets,Gift Sets | Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+157,purifying-mask,PERFECTING PURIFYING MASK,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+158,purple-shades,PURPLE SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+159,red-shades,RED SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+160,refreshing-foot-gel,REFRESHING FOOT GEL,Foot Care,Foot Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+161,rejuvinating-mask,REJUVENATING MASK,Hand care,Hand care,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+162,remover-gel,REMOVER GEL,Makeup Removers,Makeup Removers,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+163,remover-pads,EYE MAKEUP REMOVER PADS,Makeup Removers,Makeup Removers,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+164,repairing-night-cream,REPAIRING NIGHT CREAM,Hand care,Hand care,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+165,retro,RETRO,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+166,revitalising-leg-emulsion,REVITALISING EMULSION FOR LEGS,Foot Care,Foot Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+167,ridge-filler,RIDGE FILLER,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+168,satin-eyelid-powder,SATIN EYELID POWDER,Eye Colour,Eye Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+169,scissors,NAIL SCISSORS,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+170,select,SELECT,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+171,serum-foundation,SERUM FOUNDATION,Complexion,Complexion,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+172,silky-eye-shadow-waterproof,SILKY EYE SHADOW WATERPROOF,Eye Colour,Eye Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+173,sleeping-mask,MULTI-MOISTURIZING SLEEPING MASK,Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+174,sleeping-mask-baby-skin,"SLEEPING MASK ""BABY SKIN"" RADIANCE",Skincare,Skincare,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+175,smoothing-foot-scrub,SMOOTHING SCRUB CREAM FOR FEET,Foot Care,Foot Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+176,snow-mask,MULTI-MOISTURIZING SNOW MASK,Skincare,Skincare,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+177,soft-khol-pencil,SOFT KHOL EYE CONTOUR PENCIL,Eye Colour,Eye Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+178,sofuture,SO FUTURE,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+179,solaris,SOLARIS,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+180,sparkly-shades,SPARKLY SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+181,star-top-coat,STAR TOP COAT,Manicure Essentials,Manicure Essentials | Nail Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+182,straight-cuticle-scissors,CUTICLE SCISSORS,Manicure Essentials,Manicure Essentials,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+183,straight-tweezers,GOLD TIP TWEEZERS,Eyebrows & Lashes,Eyebrows & Lashes,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+184,talcum-powder,FOOT TALCUM POWDER,Foot Care,Foot Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+185,tandem,TANDEM,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+186,tanoa-oil-tiare,TANOA HAIR & BODY OIL,Hair & Body,Hair & Body,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+187,terra-topia,TERRA TOPIA COLORS,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+188,the-basics,THE BASICS,Nail Colour,Nail Colour,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+189,thinner-for-nail-polish,THINNER FOR NAIL POLISH,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+190,time-release-system,TIME RELEASE SYSTEM NIGHT CARE,Skincare,Skincare,true,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+191,timeless,TIMELESS COLORS,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+192,tinted-lip-balm,TINTED LIP BALM,Lip balm,Lip balm,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+193,toenail-nippers,TOENAIL NIPPERS,Manicure Essentials,Manicure Essentials,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+194,twist-shine,TWIST & SHINE,Nail Polish Collections,Nail Polish Collections,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+195,vl-mascara-waterproof,VL MASCARA WATERPROOF,Eyebrows & Lashes,Eyebrows & Lashes,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+196,waterproof-mascara,WATERPROOF MASCARA,Eyebrows & Lashes,Eyebrows & Lashes,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+197,wet-and-dry-powder,WET AND DRY POWDER,Complexion,Complexion,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+198,whisper,WHISPER COLORS,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+199,white-shades,WHITE SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+200,yellow-shades,YELLOW SHADES,Nail Colour,Nail Colour,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+201,yummy,YUMMY COLORS,Nail Polish Collections,Nail Polish Collections,,Not in snapshot,false,shopify_admin:snapshot-2026-04-26.json
+202,mava-med,MAVA-MED,Nail Care,Nail Care,,In stock,true,shopify_admin:snapshot-2026-04-26.json
+
+section,metric,value
+totals,total_products,202
+totals,in_stock_count,127
+totals,out_of_stock_count,0
+totals,not_in_snapshot_count,75
+meta,snapshot_captured_at,2026-04-26T21:23:22.058Z

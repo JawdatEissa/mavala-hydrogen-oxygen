@@ -69,12 +69,12 @@ export function Footer() {
         <a href="tel:+12362466090" className="text-[#ae1932] hover:underline">
           +1 236 246 6090
         </a>{' '}
-        or by email at{' '}
+        or{' '}
         <a
-          href="mailto:info@mavala.ca"
-          className="text-[#ae1932] hover:underline"
+          href="mailto:info@mavala-canada.ca"
+          className="text-[#ae1932] hover:underline font-semibold tracking-wide"
         >
-          info@mavala.ca
+          Contact Us
         </a>
       </div>
 
@@ -119,7 +119,7 @@ export function Footer() {
               <span className="mt-1 text-center leading-tight">
                 Free shipping
                 <br />
-                over $50
+                over $75
               </span>
             </div>
             <div className="flex flex-col items-center">
@@ -142,19 +142,15 @@ export function Footer() {
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 mt-10 pb-10 text-center text-[15px] font-['Archivo'] tracking-[0.2px]">
         <div className="flex flex-wrap justify-center gap-2 md:gap-4">
-          <span>
-            Mavala Canada, 7802 Express St, Burnaby BC, V5A 1T4, Canada
-          </span>
-          <span className="text-gray-400">|</span>
           <a href="tel:+12362466090" className="text-[#ae1932] hover:underline">
             (+1) 236 246 6090
           </a>
           <span className="text-gray-400">|</span>
           <a
-            href="mailto:info@mavala.ca"
-            className="text-[#ae1932] hover:underline"
+            href="mailto:info@mavala-canada.ca"
+            className="text-[#ae1932] hover:underline font-semibold tracking-wide"
           >
-            info@mavala.ca
+            Contact Us
           </a>
         </div>
         <div className="mt-3">

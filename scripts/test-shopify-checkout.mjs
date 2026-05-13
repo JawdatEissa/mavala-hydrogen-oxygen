@@ -14,10 +14,14 @@ dotenv.config({ path: join(__dirname, '..', '.env.local') });
 const domain =
   process.env.PUBLIC_STORE_DOMAIN?.replace(/^https?:\/\//, '').trim() || '';
 const sfVersion = process.env.PUBLIC_STOREFRONT_API_VERSION?.trim() || '2026-01';
-const sfToken =
-  process.env.PRIVATE_STOREFRONT_API_TOKEN?.trim() ||
-  process.env.PUBLIC_STOREFRONT_API_TOKEN?.trim() ||
-  '';
+
+// Public token uses X-Shopify-Storefront-Access-Token header.
+// Private/delegate token uses Shopify-Storefront-Private-Token header.
+// Prefer the public token here (safe for smoke tests); fall back to private.
+const publicSfToken = process.env.PUBLIC_STOREFRONT_API_TOKEN?.trim() || '';
+const privateSfToken = process.env.PRIVATE_STOREFRONT_API_TOKEN?.trim() || '';
+const sfToken = publicSfToken || privateSfToken;
+const isPrivateToken = !publicSfToken && !!privateSfToken;
 
 const VARIANT_QUERY = `#graphql
   query FirstPurchasableVariant {
@@ -73,11 +77,14 @@ const LINES_ADD = `#graphql
 
 async function sf(query, variables) {
   const url = `https://${domain}/api/${sfVersion}/graphql.json`;
+  const tokenHeader = isPrivateToken
+    ? { 'Shopify-Storefront-Private-Token': sfToken }
+    : { 'X-Shopify-Storefront-Access-Token': sfToken };
   const res = await fetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Shopify-Storefront-Access-Token': sfToken,
+      ...tokenHeader,
     },
     body: JSON.stringify({ query, variables }),
   });

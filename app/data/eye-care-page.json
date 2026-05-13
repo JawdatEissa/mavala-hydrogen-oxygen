@@ -14,7 +14,7 @@
           "price": "A$39.95",
           "description": "A nutritive serum for longer, denser lashes and brows.",
           "image": null,
-          "url": "https://mavala.com.au/double-lash"
+          "url": "https://mavala.ca/double-lash"
         },
         {
           "name": "DOUBLE-BROW",
@@ -22,7 +22,7 @@
           "price": "A$39.95",
           "description": "Strength & Density Eyebrow Serum.",
           "image": null,
-          "url": "https://mavala.com.au/double-brow"
+          "url": "https://mavala.ca/double-brow"
         },
         {
           "name": "EYE CONTOUR GEL",
@@ -30,7 +30,7 @@
           "price": "A$39.95",
           "description": "Moisturizing eye make-up base. Light and refreshing gel for daytime.",
           "image": null,
-          "url": "https://mavala.com.au/eye-contour-gel"
+          "url": "https://mavala.ca/eye-contour-gel"
         },
         {
           "name": "EYE CONTOUR DOUBLE CREAM",
@@ -38,7 +38,7 @@
           "price": "A$42.95",
           "description": "Active, moisturizing and revitalizing cream for eye contour.",
           "image": null,
-          "url": "https://mavala.com.au/eye-contour-double-cream"
+          "url": "https://mavala.ca/eye-contour-double-cream"
         }
       ]
     },
@@ -51,7 +51,7 @@
           "price": "from A$7.95",
           "description": "Eases eye make-up and nail polish removal.",
           "image": null,
-          "url": "https://mavala.com.au/make-up-remover-cotton-pads"
+          "url": "https://mavala.ca/make-up-remover-cotton-pads"
         },
         {
           "name": "EYE BASE",
@@ -59,7 +59,7 @@
           "price": "A$25.95",
           "description": "Base for eye make-up.",
           "image": null,
-          "url": "https://mavala.com.au/eye-base"
+          "url": "https://mavala.ca/eye-base"
         },
         {
           "name": "REMOVER LOTION",
@@ -67,7 +67,7 @@
           "price": "A$25.95",
           "description": "Gentle make-up remover.",
           "image": null,
-          "url": "https://mavala.com.au/eye-make-up-remover-lotion"
+          "url": "https://mavala.ca/eye-make-up-remover-lotion"
         },
         {
           "name": "TOTAL BI-PHASE MAKEUP REMOVER",
@@ -75,7 +75,7 @@
           "price": "A$25.95",
           "description": "Oil-in-water formula to get rid of all types of make-up.",
           "image": null,
-          "url": "https://mavala.com.au/bi-phase-make-up-remover"
+          "url": "https://mavala.ca/bi-phase-make-up-remover"
         },
         {
           "name": "REMOVER GEL",
@@ -83,7 +83,7 @@
           "price": "A$19.95",
           "description": "Special waterproof.",
           "image": null,
-          "url": "https://mavala.com.au/remover-gel"
+          "url": "https://mavala.ca/remover-gel"
         },
         {
           "name": "EYE MAKEUP REMOVER PADS",
@@ -91,7 +91,7 @@
           "price": "A$29.95",
           "description": "Gentle make-up remover. Convenient for travel and make-up kits.",
           "image": null,
-          "url": "https://mavala.com.au/remover-pads"
+          "url": "https://mavala.ca/remover-pads"
         },
         {
           "name": "MAKEUP CORRECTOR PEN",
@@ -99,7 +99,7 @@
           "price": "A$29.95",
           "description": "Correct makeup errors in one stroke.",
           "image": null,
-          "url": "https://mavala.com.au/makeup-corrector"
+          "url": "https://mavala.ca/makeup-corrector"
         },
         {
           "name": "COSMETIC PENCIL SHARPENER",
@@ -107,7 +107,7 @@
           "price": "A$19.95",
           "description": "Double blade.",
           "image": null,
-          "url": "https://mavala.com.au/cosmetic-pencil-sharpener"
+          "url": "https://mavala.ca/cosmetic-pencil-sharpener"
         }
       ]
     }

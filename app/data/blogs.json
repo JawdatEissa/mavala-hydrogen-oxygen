@@ -2,7 +2,7 @@
   "total_blogs": 8,
   "blogs": [
     {
-      "url": "https://mavala.com.au/blog/pantone-color-of-the-year",
+      "url": "https://mavala.ca/blog/pantone-color-of-the-year",
       "slug": "pantone-color-of-the-year",
       "scraped_at": "2026-01-29T15:17:50.955852",
       "metadata": {
@@ -120,22 +120,22 @@
           "links": [
             {
               "text": "luminous skin",
-              "href": "https://mavala.com.au/all-products/serum-foundation",
+              "href": "https://mavala.ca/all-products/serum-foundation",
               "target": ""
             },
             {
               "text": "pearl undertones",
-              "href": "https://mavala.com.au/all-products/satin-eyelid-powder",
+              "href": "https://mavala.ca/all-products/satin-eyelid-powder",
               "target": ""
             },
             {
               "text": "longevity",
-              "href": "https://mavala.com.au/all-products/khol-kajal-eye-contour-pencil",
+              "href": "https://mavala.ca/all-products/khol-kajal-eye-contour-pencil",
               "target": ""
             },
             {
               "text": "white tones",
-              "href": "https://mavala.com.au/all-products/white-shades",
+              "href": "https://mavala.ca/all-products/white-shades",
               "target": ""
             },
             {
@@ -400,7 +400,7 @@
       }
     },
     {
-      "url": "https://mavala.com.au/blog/your-care-your-style",
+      "url": "https://mavala.ca/blog/your-care-your-style",
       "slug": "your-care-your-style",
       "scraped_at": "2026-01-29T15:18:05.069878",
       "metadata": {
@@ -536,7 +536,7 @@
           "links": [
             {
               "text": "MAVALA Scientifique K+",
-              "href": "https://mavala.com.au/all-products/mavala-scientifique-k",
+              "href": "https://mavala.ca/all-products/mavala-scientifique-k",
               "target": ""
             }
           ],
@@ -582,7 +582,7 @@
           "links": [
             {
               "text": "Mini Colors",
-              "href": "https://mavala.com.au/color",
+              "href": "https://mavala.ca/color",
               "target": ""
             }
           ],
@@ -623,12 +623,12 @@
         {
           "type": "paragraph",
           "content": "1964 + 1986 - MAVALA introduced daily hand care with specific repairing and targeted corrective care for smooth hands.",
-          "html": "<strong>1964 + 1986</strong> - MAVALA introduced <a href=\"https://mavala.com.au/hands\">daily hand care</a> with specific repairing and targeted corrective care for smooth hands. ",
+          "html": "<strong>1964 + 1986</strong> - MAVALA introduced <a href=\"https://mavala.ca/hands\">daily hand care</a> with specific repairing and targeted corrective care for smooth hands. ",
           "has_bold": true,
           "links": [
             {
               "text": "daily hand care",
-              "href": "https://mavala.com.au/hands",
+              "href": "https://mavala.ca/hands",
               "target": ""
             }
           ],
@@ -674,7 +674,7 @@
           "links": [
             {
               "text": "foot care",
-              "href": "https://mavala.com.au/foot-care",
+              "href": "https://mavala.ca/foot-care",
               "target": ""
             }
           ],
@@ -720,7 +720,7 @@
           "links": [
             {
               "text": "facial beauty",
-              "href": "https://mavala.com.au/complexion",
+              "href": "https://mavala.ca/complexion",
               "target": ""
             }
           ],
@@ -766,7 +766,7 @@
           "links": [
             {
               "text": "targeted skincare line",
-              "href": "https://mavala.com.au/skincare",
+              "href": "https://mavala.ca/skincare",
               "target": ""
             }
           ],
@@ -836,7 +836,7 @@
       }
     },
     {
-      "url": "https://mavala.com.au/blog/power-of-pink",
+      "url": "https://mavala.ca/blog/power-of-pink",
       "slug": "power-of-pink",
       "scraped_at": "2026-01-29T15:18:10.450275",
       "metadata": {
@@ -1136,7 +1136,7 @@
       }
     },
     {
-      "url": "https://mavala.com.au/blog/breaking-up-with-synthetic-nails",
+      "url": "https://mavala.ca/blog/breaking-up-with-synthetic-nails",
       "slug": "breaking-up-with-synthetic-nails",
       "scraped_at": "2026-01-29T15:18:17.050267",
       "metadata": {
@@ -1332,12 +1332,12 @@
           "links": [
             {
               "text": "penetrative nail treatment",
-              "href": "https://mavala.com.au/all-products/mavala-scientifique-k",
+              "href": "https://mavala.ca/all-products/mavala-scientifique-k",
               "target": ""
             },
             {
               "text": "nail shield topical treatment",
-              "href": "https://mavala.com.au/all-products/nail-shield",
+              "href": "https://mavala.ca/all-products/nail-shield",
               "target": ""
             }
           ],
@@ -1359,12 +1359,12 @@
           "links": [
             {
               "text": "cuticle oil",
-              "href": "https://mavala.com.au/all-products/cuticle-oil",
+              "href": "https://mavala.ca/all-products/cuticle-oil",
               "target": ""
             },
             {
               "text": "cream",
-              "href": "https://mavala.com.au/all-products/cuticle-cream",
+              "href": "https://mavala.ca/all-products/cuticle-cream",
               "target": ""
             }
           ],
@@ -1386,12 +1386,12 @@
           "links": [
             {
               "text": " trimmed",
-              "href": "https://mavala.com.au/all-products/scissors",
+              "href": "https://mavala.ca/all-products/scissors",
               "target": ""
             },
             {
               "text": "filed",
-              "href": "https://mavala.com.au/all-products/emery-boards",
+              "href": "https://mavala.ca/all-products/emery-boards",
               "target": ""
             }
           ],
@@ -1486,17 +1486,17 @@
           "links": [
             {
               "text": "nude tones",
-              "href": "https://mavala.com.au/all-products/nude-shades",
+              "href": "https://mavala.ca/all-products/nude-shades",
               "target": ""
             },
             {
               "text": "optical nail whitener",
-              "href": "https://mavala.com.au/all-products/mava-white",
+              "href": "https://mavala.ca/all-products/mava-white",
               "target": ""
             },
             {
               "text": "glossy top coat",
-              "href": "https://mavala.com.au/all-products/colorfix",
+              "href": "https://mavala.ca/all-products/colorfix",
               "target": ""
             }
           ],
@@ -1518,7 +1518,7 @@
           "links": [
             {
               "text": "Buffing",
-              "href": "https://mavala.com.au/all-products/nail-buffer-kit",
+              "href": "https://mavala.ca/all-products/nail-buffer-kit",
               "target": ""
             }
           ],
@@ -1646,12 +1646,12 @@
           "links": [
             {
               "text": "Regular hand cream",
-              "href": "https://mavala.com.au/all-products/prebiotic-hand-cream",
+              "href": "https://mavala.ca/all-products/prebiotic-hand-cream",
               "target": ""
             },
             {
               "text": "cuticle care",
-              "href": "https://mavala.com.au/all-products?category=Cuticle%20Care",
+              "href": "https://mavala.ca/all-products?category=Cuticle%20Care",
               "target": ""
             }
           ],
@@ -1673,7 +1673,7 @@
           "links": [
             {
               "text": "gentle nail tools",
-              "href": "https://mavala.com.au/accessories",
+              "href": "https://mavala.ca/accessories",
               "target": ""
             }
           ],
@@ -1713,7 +1713,7 @@
       }
     },
     {
-      "url": "https://mavala.com.au/blog/polka-dot-nails",
+      "url": "https://mavala.ca/blog/polka-dot-nails",
       "slug": "polka-dot-nails",
       "scraped_at": "2026-01-29T15:18:24.235085",
       "metadata": {
@@ -1811,17 +1811,17 @@
           "links": [
             {
               "text": "File",
-              "href": "https://mavala.com.au/all-products/emery-boards",
+              "href": "https://mavala.ca/all-products/emery-boards",
               "target": ""
             },
             {
               "text": "push back",
-              "href": "https://mavala.com.au/all-products/hoofstick",
+              "href": "https://mavala.ca/all-products/hoofstick",
               "target": ""
             },
             {
               "text": "base coat",
-              "href": "https://mavala.com.au/all-products/mavala-002-protective-base-coat",
+              "href": "https://mavala.ca/all-products/mavala-002-protective-base-coat",
               "target": ""
             }
           ],
@@ -1856,22 +1856,22 @@
           "links": [
             {
               "text": "nude",
-              "href": "https://mavala.com.au/all-products/nude-shades",
+              "href": "https://mavala.ca/all-products/nude-shades",
               "target": ""
             },
             {
               "text": "white",
-              "href": "https://mavala.com.au/all-products/white-shades",
+              "href": "https://mavala.ca/all-products/white-shades",
               "target": ""
             },
             {
               "text": "black",
-              "href": "https://mavala.com.au/all-products/black-shades",
+              "href": "https://mavala.ca/all-products/black-shades",
               "target": ""
             },
             {
               "text": "bright and bold",
-              "href": "https://mavala.com.au/all-products/bubble-gum",
+              "href": "https://mavala.ca/all-products/bubble-gum",
               "target": ""
             }
           ],
@@ -1952,7 +1952,7 @@
           "links": [
             {
               "text": "top coat",
-              "href": "https://mavala.com.au/all-products/colorfix",
+              "href": "https://mavala.ca/all-products/colorfix",
               "target": ""
             }
           ],
@@ -2003,7 +2003,7 @@
           "links": [
             {
               "text": "top coat",
-              "href": "https://mavala.com.au/all-products/colorfix",
+              "href": "https://mavala.ca/all-products/colorfix",
               "target": ""
             }
           ],
@@ -2070,7 +2070,7 @@
           "links": [
             {
               "text": "Base coat",
-              "href": "https://mavala.com.au/all-products/mavala-002-protective-base-coat",
+              "href": "https://mavala.ca/all-products/mavala-002-protective-base-coat",
               "target": ""
             }
           ],
@@ -2092,7 +2092,7 @@
           "links": [
             {
               "text": "Nail polish",
-              "href": "https://mavala.com.au/color",
+              "href": "https://mavala.ca/color",
               "target": ""
             }
           ],
@@ -2136,7 +2136,7 @@
           "links": [
             {
               "text": "Top coat",
-              "href": "https://mavala.com.au/all-products/colorfix",
+              "href": "https://mavala.ca/all-products/colorfix",
               "target": ""
             }
           ],
@@ -2158,7 +2158,7 @@
           "links": [
             {
               "text": "Nail polish correcteur pen",
-              "href": "https://mavala.com.au/all-products/correcteur-pen",
+              "href": "https://mavala.ca/all-products/correcteur-pen",
               "target": ""
             }
           ],
@@ -2206,7 +2206,7 @@
       }
     },
     {
-      "url": "https://mavala.com.au/blog/nail-trends",
+      "url": "https://mavala.ca/blog/nail-trends",
       "slug": "nail-trends",
       "scraped_at": "2026-01-29T15:18:33.077140",
       "metadata": {
@@ -2287,17 +2287,17 @@
           "links": [
             {
               "text": "nail strength",
-              "href": "https://mavala.com.au/all-products/mavala-scientifique-k",
+              "href": "https://mavala.ca/all-products/mavala-scientifique-k",
               "target": ""
             },
             {
               "text": "ridge-filler treatment",
-              "href": "https://mavala.com.au/all-products/ridge-filler",
+              "href": "https://mavala.ca/all-products/ridge-filler",
               "target": ""
             },
             {
               "text": "nude base",
-              "href": "https://mavala.com.au/all-products/mava-white",
+              "href": "https://mavala.ca/all-products/mava-white",
               "target": ""
             }
           ],
@@ -2356,7 +2356,7 @@
           "links": [
             {
               "text": "nude nail shades",
-              "href": "https://mavala.com.au/all-products/neo-nudes",
+              "href": "https://mavala.ca/all-products/neo-nudes",
               "target": ""
             }
           ],
@@ -2415,7 +2415,7 @@
           "links": [
             {
               "text": "milky finishes",
-              "href": "https://mavala.com.au/all-products/nude-shades",
+              "href": "https://mavala.ca/all-products/nude-shades",
               "target": ""
             }
           ],
@@ -2571,22 +2571,22 @@
           "links": [
             {
               "text": "neon nails",
-              "href": "https://mavala.com.au/all-products/bubble-gum",
+              "href": "https://mavala.ca/all-products/bubble-gum",
               "target": ""
             },
             {
               "text": "aqua blue",
-              "href": "https://mavala.com.au/all-products/blue-shades",
+              "href": "https://mavala.ca/all-products/blue-shades",
               "target": ""
             },
             {
               "text": "vibrant fuchsia",
-              "href": "https://mavala.com.au/all-products/pink-shades",
+              "href": "https://mavala.ca/all-products/pink-shades",
               "target": ""
             },
             {
               "text": "tangy yellow",
-              "href": "https://mavala.com.au/all-products/yellow-shades",
+              "href": "https://mavala.ca/all-products/yellow-shades",
               "target": ""
             }
           ],
@@ -2742,17 +2742,17 @@
           "links": [
             {
               "text": "orange",
-              "href": "https://mavala.com.au/all-products/orange-shades",
+              "href": "https://mavala.ca/all-products/orange-shades",
               "target": ""
             },
             {
               "text": "classic coral summer vibe",
-              "href": "https://mavala.com.au/all-products/coral-shades",
+              "href": "https://mavala.ca/all-products/coral-shades",
               "target": ""
             },
             {
               "text": "Yellow",
-              "href": "https://mavala.com.au/all-products/yellow-shades",
+              "href": "https://mavala.ca/all-products/yellow-shades",
               "target": ""
             }
           ],
@@ -2776,7 +2776,7 @@
       }
     },
     {
-      "url": "https://mavala.com.au/blog/beauty-myths",
+      "url": "https://mavala.ca/blog/beauty-myths",
       "slug": "beauty-myths",
       "scraped_at": "2026-01-29T15:18:45.284389",
       "metadata": {
@@ -2882,7 +2882,7 @@
           "links": [
             {
               "text": "lighter concealer",
-              "href": "https://mavala.com.au/all-products/mavalia-concealer",
+              "href": "https://mavala.ca/all-products/mavalia-concealer",
               "target": ""
             }
           ],
@@ -2970,12 +2970,12 @@
           "links": [
             {
               "text": "regular exfoliation",
-              "href": "https://mavala.com.au/all-products/micro-peel",
+              "href": "https://mavala.ca/all-products/micro-peel",
               "target": ""
             },
             {
               "text": "‘blurring technologies’",
-              "href": "https://mavala.com.au/all-products/hydra-matt-fluid",
+              "href": "https://mavala.ca/all-products/hydra-matt-fluid",
               "target": ""
             }
           ],
@@ -3034,12 +3034,12 @@
           "links": [
             {
               "text": "Formulation really is key",
-              "href": "https://mavala.com.au/all-products/magic-powder",
+              "href": "https://mavala.ca/all-products/magic-powder",
               "target": ""
             },
             {
               "text": "soft fluffy brush",
-              "href": "https://mavala.com.au/all-products/kabuki-brush",
+              "href": "https://mavala.ca/all-products/kabuki-brush",
               "target": ""
             }
           ],
@@ -3103,7 +3103,7 @@
             },
             {
               "text": "lip beauty",
-              "href": "https://mavala.com.au/lips-1",
+              "href": "https://mavala.ca/lips-1",
               "target": ""
             }
           ],
@@ -3162,7 +3162,7 @@
           "links": [
             {
               "text": "overnight masks",
-              "href": "https://mavala.com.au/all-products/sleeping-mask",
+              "href": "https://mavala.ca/all-products/sleeping-mask",
               "target": ""
             }
           ],
@@ -3221,7 +3221,7 @@
           "links": [
             {
               "text": "Eye creams",
-              "href": "https://mavala.com.au/all-products/eye-contour-double-cream",
+              "href": "https://mavala.ca/all-products/eye-contour-double-cream",
               "target": ""
             }
           ],
@@ -3245,7 +3245,7 @@
       }
     },
     {
-      "url": "https://mavala.com.au/blog/a-manicure-for-me",
+      "url": "https://mavala.ca/blog/a-manicure-for-me",
       "slug": "a-manicure-for-me",
       "scraped_at": "2026-01-29T15:18:54.937667",
       "metadata": {
@@ -3549,7 +3549,7 @@
           "links": [
             {
               "text": "portable option here",
-              "href": "https://mavala.com.au/all-products/professional-manicure-tray",
+              "href": "https://mavala.ca/all-products/professional-manicure-tray",
               "target": ""
             }
           ],

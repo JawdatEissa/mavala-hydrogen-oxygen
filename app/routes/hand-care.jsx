@@ -47,11 +47,11 @@ export async function loader({request}) {
 
 /** @type {Route.MetaFunction} */
 export const meta = () => [
-  {title: 'Hand Care | Mavala Switzerland'},
+  {title: 'Swiss Hand Care Products | MAVALA Switzerland Canada'},
   {
     name: 'description',
     content:
-      'Swiss Hand Care Program to repair and protect hands. Daily care and specific treatments for smooth, youthful hands.',
+      'Shop MAVALA hand care in Canada: Swiss Hand Care Program to repair and protect hands. Daily care and treatments for smooth, youthful hands.',
   },
 ];
 

@@ -135,7 +135,7 @@ For each Remix route (e.g. color, nail/face concerns, diagnosis, marketing pages
 - `app/routes/_index.*` (or current home route)
 - `scripts/trim-oxygen-client-assets.mjs`
 - `vite.config.js` (Tailwind / PostCSS if required)
-- **Reference:** `../mavala-hydrogen/app/**/*`
+- **Reference:** `../legacy-reference/mavala-hydrogen/app/**/*`
 
 ---
 
@@ -153,7 +153,7 @@ Commit a clean tree before deploy (or use `--force` only when intentional).
 
 Paste something like:
 
-> Execute **REMIX-TO-HYDROGEN-PARITY-PLAN.md**: start with **Phase B** and the **first sprint** (Tailwind, header/footer/logo, trim script updates, home page). Work in `mavala-hydrogen-oxygen`; reference UI and logic in `mavala-hydrogen`. Deploy with `npm run deploy:preview` after commits.
+> Execute **REMIX-TO-HYDROGEN-PARITY-PLAN.md**: start with **Phase B** and the **first sprint** (Tailwind, header/footer/logo, trim script updates, home page). Work in `mavala-hydrogen-oxygen`; reference UI and logic in `legacy-reference/mavala-hydrogen`. Deploy with `npm run deploy:preview` after commits.
 
 ---
 

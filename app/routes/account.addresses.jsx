@@ -15,7 +15,10 @@ import {
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
-  return [{title: 'Addresses'}];
+  return [
+    {title: 'Addresses | MAVALA Switzerland'},
+    {name: 'robots', content: 'noindex, nofollow'},
+  ];
 };
 
 /**

@@ -1,0 +1,19 @@
+{
+  "mode": "authoritative-csv",
+  "generatedAt": "2026-04-26T21:23:36.601Z",
+  "sourceCsv": "C:\\Users\\Incre\\OneDrive\\Desktop\\courses\\Mavala_Project\\mavala-hydrogen-oxygen\\scripts\\inventory\\exports\\mavala_inventory_authoritative-2026-04-26.csv",
+  "snapshot": "C:\\Users\\Incre\\OneDrive\\Desktop\\courses\\Mavala_Project\\mavala-hydrogen-oxygen\\scripts\\inventory\\snapshot-2026-04-26.json",
+  "primaryLocationId": "gid://shopify/Location/113230446891",
+  "blocklist": [
+    "mava-clear",
+    "hydra-base-coat"
+  ],
+  "skippedShopifyProductsNoManage": 258,
+  "policy": {
+    "oos": "Authoritative: HIGH, not blocklisted, in_stock=false, had qty → set 0",
+    "restock": "to-mark-in-stock when HIGH+in stock but 0 at primary; default apply still OOS only",
+    "noRowOrNonHigh": "Products not in CSV or not HIGH or blocklisted are left unchanged in this run",
+    "unresolvedShopify": "Intentionally empty; see legacy mode for \"on Shopify, not in PDF\" rows"
+  },
+  "items": []
+}

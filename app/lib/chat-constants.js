@@ -1,7 +1,7 @@
 /**
  * Mavala AI Chatbot - Shared runtime constants.
  *
- * Ported from mavala-hydrogen/app/lib/chat.types.ts (only the runtime
+ * Ported from legacy-reference/mavala-hydrogen/app/lib/chat.types.ts (only the runtime
  * `CHAT_CONSTANTS` values are needed here; TypeScript interfaces are
  * compile-only and are not re-declared in the JS port).
  */

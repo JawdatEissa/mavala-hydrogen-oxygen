@@ -2,7 +2,7 @@
   "product_slug": "charming",
   "source": "Official Mavala Color Categorization by Shade Number",
   "version": 2,
-  "total_shades": 7,
+  "total_shades": 6,
   "color_groups": {
     "Green": [
       "123 EDINBURGH"
@@ -10,9 +10,34 @@
   },
   "shade_details": [
     {
+      "name": "122 TADOUSSAC",
+      "color": "",
+      "image": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1615867846794-5HEZDC1MFTTGL9DB2E9K/122+Tadoussac.png?format=500w"
+    },
+    {
       "name": "123 EDINBURGH",
       "color": "Green",
       "image": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1615867852681-050LUTD49IGZ5TP9KC6X/123+Edinburgh.png?format=500w"
+    },
+    {
+      "name": "124 SALZBURG",
+      "color": "",
+      "image": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1615867860558-FUVLT7F5WE6IDH4BXPCI/124+Salzburg.png?format=500w"
+    },
+    {
+      "name": "125 NEW ORLEANS",
+      "color": "",
+      "image": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1615867867462-ZT68VT6F6ZII9N2DYUEN/125+New+Orleans.png?format=500w"
+    },
+    {
+      "name": "371 BRUGES",
+      "color": "",
+      "image": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1615867873764-7DQF124AGRQP0INURK9A/371+Bruges.png?format=500w"
+    },
+    {
+      "name": "384 NIKKO",
+      "color": "",
+      "image": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1615867879379-NTDANW2QXDUWB9WCT5VD/384+Nikko.png?format=500w"
     }
   ]
 }

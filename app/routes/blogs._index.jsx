@@ -6,7 +6,10 @@ import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
-  return [{title: `Hydrogen | Blogs`}];
+  return [
+    {title: 'Blogs | MAVALA Switzerland'},
+    {name: 'description', content: 'Browse MAVALA Switzerland blogs for beauty tips, nail care advice, and wellness insights.'},
+  ];
 };
 
 /**

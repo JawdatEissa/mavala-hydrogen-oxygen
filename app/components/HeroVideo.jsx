@@ -1,35 +1,24 @@
 /**
- * @param {{videoId?: string}} props
+ * Full-bleed autoplay hero (muted loop) from a direct MP4 URL (e.g. Shopify CDN).
+ *
+ * @param {{src: string}} props
  */
-export function HeroVideo({videoId = '21ldJiKpid8'}) {
-  const videoParams = new URLSearchParams({
-    autoplay: '1',
-    mute: '1',
-    loop: '1',
-    playlist: videoId,
-    playsinline: '1',
-    controls: '0',
-    rel: '0',
-    modestbranding: '1',
-    iv_load_policy: '3',
-    disablekb: '1',
-    fs: '0',
-  }).toString();
-
-  const videoUrl = `https://www.youtube-nocookie.com/embed/${videoId}?${videoParams}`;
-
+export function HeroVideo({src}) {
   return (
     <section className="w-full bg-white">
       <div
         className="md:hidden relative w-full overflow-hidden bg-black"
         style={{height: '56.25vw'}}
       >
-        <iframe
-          src={videoUrl}
-          className="absolute inset-0 w-full h-full border-0 pointer-events-none"
-          allow="autoplay; fullscreen; picture-in-picture; accelerometer; gyroscope"
-          title="Mavala Hero Video"
-          loading="eager"
+        <video
+          src={src}
+          className="absolute inset-0 w-full h-full border-0 object-cover pointer-events-none"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          title="MAVALA Switzerland — Swiss nail care, hand care and eye beauty since 1959"
         />
       </div>
 
@@ -41,12 +30,15 @@ export function HeroVideo({videoId = '21ldJiKpid8'}) {
             height: 'max(92vh, 56.25vw)',
           }}
         >
-          <iframe
-            src={videoUrl}
-            className="w-full h-full border-0"
-            allow="autoplay; fullscreen; picture-in-picture; accelerometer; gyroscope"
-            title="Mavala Hero Video"
-            loading="eager"
+          <video
+            src={src}
+            className="w-full h-full border-0 object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            title="MAVALA Switzerland — Swiss nail care, hand care and eye beauty since 1959"
           />
         </div>
       </div>

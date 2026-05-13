@@ -1,20 +1,19 @@
 import {data, redirect} from 'react-router';
 import {SignInQuiz} from '~/components/SignInQuiz';
 import {isAuthRateLimited} from '~/lib/auth-rate-limit.server';
-import {setCustomerQuizMetafields} from '~/lib/customer-quiz-metafields.server';
-import {storefrontCustomerCreate} from '~/lib/customer-create-storefront.server';
 
 /**
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
   return [
-    {title: 'Join Mavala | Create Your Account'},
+    {title: 'Join MAVALA | Create Your Account'},
     {
       name: 'description',
       content:
-        'Join the Mavala community and get personalized beauty recommendations. Sign up for exclusive offers and discover your perfect products.',
+        'Join the MAVALA community and get personalized beauty recommendations. Sign up for exclusive offers and discover your perfect products.',
     },
+    {name: 'robots', content: 'noindex, nofollow'},
   ];
 };
 
@@ -53,34 +52,30 @@ export async function action({request, context}) {
     return data({ok: false, error: 'Method not allowed'}, {status: 405});
   }
 
-  if (isAuthRateLimited(request)) {
+  const {limited: authRateLimited, cookieHeader: rlCookieHeader} =
+    await isAuthRateLimited(request, context.env);
+  if (authRateLimited) {
+    const headers = new Headers();
+    if (rlCookieHeader) headers.append('Set-Cookie', rlCookieHeader);
     return data(
       {
         ok: false,
         error: 'Too many attempts. Please wait a minute and try again.',
       },
-      {status: 429},
+      {status: 429, headers},
     );
   }
 
   const form = await request.formData();
   const firstName = String(form.get('firstName') || '').trim();
   const email = String(form.get('email') || '').trim().toLowerCase();
-  const password = String(form.get('password') || '');
+  const primaryInterest = String(form.get('primaryInterest') || '').trim();
   const gender = String(form.get('gender') || '').trim();
   const ageRange = String(form.get('ageRange') || '').trim();
-  const interests = String(form.get('interests') || '').trim();
 
-  if (!firstName || !email || !password) {
+  if (!firstName || !email || !primaryInterest) {
     return data(
       {ok: false, error: 'Please complete all required fields.'},
-      {status: 400},
-    );
-  }
-
-  if (password.length < 8) {
-    return data(
-      {ok: false, error: 'Password must be at least 8 characters.'},
       {status: 400},
     );
   }
@@ -93,29 +88,24 @@ export async function action({request, context}) {
     );
   }
 
-  const created = await storefrontCustomerCreate(context.storefront, {
-    email,
-    password,
+  // New Customer Accounts flow (Customer Account API):
+  // Storefront `customerCreate` is not compatible with passwordless/OAuth accounts.
+  // We collect profile fields here, stash them in session, then start OAuth login.
+  context.session.set('pendingProfile', {
     firstName,
-    acceptsMarketing: false,
+    primaryInterest,
+    gender,
+    ageRange,
+    email,
   });
 
-  if (!created.ok) {
-    const msg = created.errors
-      .map((e) => (e && e.message) || String(e))
-      .join(' ');
-    return data({ok: false, error: mapSignupError(msg)}, {status: 400});
+  // Ensure rate-limit cookie is preserved through the redirect.
+  if (rlCookieHeader) {
+    context.session.flash('join_rl_cookie', rlCookieHeader);
   }
 
-  if (gender && ageRange && interests) {
-    await setCustomerQuizMetafields(context.env, created.customerId, {
-      gender,
-      ageRange,
-      interests,
-    });
-  }
-
-  return data({ok: true, loginHint: email});
+  // Redirect to the OAuth login entry route with an email hint.
+  return redirect(`/account/login?login_hint=${encodeURIComponent(email)}`);
 }
 
 export default function JoinPage() {

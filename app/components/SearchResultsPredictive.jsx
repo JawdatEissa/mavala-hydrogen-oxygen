@@ -95,13 +95,16 @@ function SearchResultsPredictiveArticles({term, articles, closeSearch}) {
  * @param {PartialPredictiveSearchResult<'collections'>}
  */
 function SearchResultsPredictiveCollections({term, collections, closeSearch}) {
-  if (!collections.length) return null;
+  const visibleCollections = collections.filter(
+    (c) => String(c?.handle || '').toLowerCase() !== 'sparkly-shades',
+  );
+  if (!visibleCollections.length) return null;
 
   return (
     <div className="predictive-search-result" key="collections">
       <h5>Collections</h5>
       <ul>
-        {collections.map((collection) => {
+        {visibleCollections.map((collection) => {
           const collectionUrl = urlWithTrackingParams({
             baseUrl: `/collections/${collection.handle}`,
             trackingParams: collection.trackingParameters,

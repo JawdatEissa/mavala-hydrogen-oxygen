@@ -4,13 +4,13 @@
  * Resource route handling:
  *   1. Customer auth check via `context.customerAccount`
  *   2. Anonymous 5-turn cap via signed cookie
- *   3. In-memory per-identifier rate limit (20 / 60s)
+ *   3. KV-backed per-identifier rate limit (20 / 60s, cross-isolate)
  *   4. Supabase semantic cache lookup
  *   5. Supabase vector retrieval
  *   6. OpenAI response generation
  *   7. Product recommendation extraction
  *
- * Ported from mavala-hydrogen/app/routes/api.chat.tsx with these changes:
+ * Ported from legacy-reference/mavala-hydrogen/app/routes/api.chat.tsx with these changes:
  *   - `process.env` -> `context.env` via factories (openai.server, supabase.server)
  *   - Remix `json()` -> React Router 7 `data()`
  *   - Custom OAuth resolver replaced by Hydrogen's native `context.customerAccount`
@@ -19,6 +19,7 @@
 
 import {data} from 'react-router';
 import {CHAT_CONSTANTS} from '~/lib/chat-constants.js';
+import {isRateLimited, getRateLimitId} from '~/lib/rate-limit.server.js';
 import {createChatAnonCookie} from '~/lib/chat-anon-cookie.server.js';
 import {createOpenAiClient} from '~/lib/openai.server.js';
 import {createSupabaseClients} from '~/lib/supabase.server.js';
@@ -27,56 +28,6 @@ import {CUSTOMER_DETAILS_QUERY} from '~/graphql/customer-account/CustomerDetails
 
 const REQUIRE_AUTH_IN_PRODUCTION = false;
 const ANON_CHAT_MAX_TURNS = 5;
-
-// =========================================
-// Rate Limiting (In-Memory, per Worker isolate)
-// =========================================
-
-const rateLimitBuckets = new Map();
-
-/**
- * @param {string} identifier
- * @returns {boolean} true when the identifier has exceeded the window limit
- */
-function checkRateLimit(identifier) {
-  const now = Date.now();
-  const bucket = rateLimitBuckets.get(identifier);
-
-  if (!bucket || now - bucket.timestamp > CHAT_CONSTANTS.RATE_LIMIT_WINDOW_MS) {
-    rateLimitBuckets.set(identifier, {timestamp: now, count: 1});
-    return false;
-  }
-
-  bucket.count += 1;
-  return bucket.count > CHAT_CONSTANTS.RATE_LIMIT_MAX_CALLS;
-}
-
-/**
- * Build a stable rate-limit key: `customer:<id>` when authenticated, else the
- * best available client IP header, else `ip:unknown`.
- *
- * @param {Request} request
- * @param {string | null} customerId
- */
-function getRateLimitIdentifier(request, customerId) {
-  if (customerId) {
-    return `customer:${customerId}`;
-  }
-
-  const cfIp = request.headers.get('CF-Connecting-IP');
-  if (cfIp) return `ip:${cfIp}`;
-
-  const xff = request.headers.get('x-forwarded-for');
-  if (xff) {
-    const first = xff.split(',')[0]?.trim();
-    if (first) return `ip:${first}`;
-  }
-
-  const xRealIp = request.headers.get('x-real-ip');
-  if (xRealIp) return `ip:${xRealIp}`;
-
-  return 'ip:unknown';
-}
 
 // =========================================
 // Product Lookup (hardcoded for serverless reliability)
@@ -101,7 +52,6 @@ const PRODUCT_CATALOG = {
   'pink-shades': {handle: 'pink-shades', title: 'PINK SHADES', price: 'from $11.95', image: '/images/pink-shades/01_set-of-3-Pink-minis.png', category: 'Nail Colour'},
   'purple-shades': {handle: 'purple-shades', title: 'PURPLE SHADES', price: 'from $11.95', image: '/images/purple-shades/01_Purples.png', category: 'Nail Colour'},
   'red-shades': {handle: 'red-shades', title: 'RED SHADES', price: 'from $11.95', image: '/images/red-shades/01_Reds.png', category: 'Nail Colour'},
-  'sparkly-shades': {handle: 'sparkly-shades', title: 'SPARKLY SHADES', price: '$11.95', image: '/images/sparkly-shades/01_set-of-3-Sparkle-minis.png', category: 'Nail Colour'},
   'star-top-coat': {handle: 'star-top-coat', title: 'STAR TOP COAT', price: '$29.95', image: '/images/star-top-coat/Star+Top+Coat.png', category: 'Nail Colour'},
   'the-basics': {handle: 'the-basics', title: 'THE BASICS', price: '$11.95', image: '/images/the-basics/01_set-of-3-Clear-minis.png', category: 'Nail Colour'},
   'white-shades': {handle: 'white-shades', title: 'WHITE SHADES', price: '$11.95', image: '/images/white-shades/01_Whites.png', category: 'Nail Colour'},
@@ -368,6 +318,21 @@ export async function action({request, context}) {
   }
 
   try {
+    // Emit at the very start so we can verify which Supabase project this
+    // deployed Worker is pointing at (no secrets; host only).
+    try {
+      const host = env?.SUPABASE_URL ? new URL(env.SUPABASE_URL).host : null;
+      console.warn('[api/chat] Runtime env', {
+        supabaseHost: host || 'missing',
+        hasAnonKey: Boolean(env?.SUPABASE_ANON_KEY),
+      });
+    } catch {
+      console.warn('[api/chat] Runtime env', {
+        supabaseHost: 'unparsed',
+        hasAnonKey: Boolean(env?.SUPABASE_ANON_KEY),
+      });
+    }
+
     const customerId = await resolveCustomerId(context);
     const isAnonymous = !customerId;
 
@@ -401,11 +366,16 @@ export async function action({request, context}) {
       );
     }
 
-    const rateLimitId = getRateLimitIdentifier(request, customerId);
-    if (checkRateLimit(rateLimitId)) {
+    const {id: rateLimitId, cookieHeader: rlCookieHeader} = customerId
+      ? {id: `customer:${customerId}`, cookieHeader: null}
+      : getRateLimitId(request);
+
+    if (await isRateLimited(env, rateLimitId, CHAT_CONSTANTS.RATE_LIMIT_WINDOW_MS, CHAT_CONSTANTS.RATE_LIMIT_MAX_CALLS)) {
+      const rlHeaders = new Headers();
+      if (rlCookieHeader) rlHeaders.append('Set-Cookie', rlCookieHeader);
       return data(
         {error: 'Too many requests. Please wait a moment and try again.'},
-        {status: 429},
+        {status: 429, headers: rlHeaders},
       );
     }
 
@@ -416,7 +386,7 @@ export async function action({request, context}) {
       return data({error: 'Invalid JSON body'}, {status: 400});
     }
 
-    const question = body?.question?.trim();
+    let question = body?.question?.trim();
     if (!question) {
       return data({error: 'Question is required'}, {status: 400});
     }
@@ -426,6 +396,14 @@ export async function action({request, context}) {
         {status: 400},
       );
     }
+    // Strip null bytes and non-printable control characters (keep tab + newline).
+    // Remove prompt-structure markers that could be used to inject fake sections
+    // into the LLM prompt (### headers and <<<...>>> sentinel delimiters).
+    question = question
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+      .replace(/#{2,}/g, '')
+      .replace(/<<<|>>>/g, '')
+      .trim();
 
     console.log(
       `[api/chat] Processing question: "${question.slice(0, 100)}..."`,
@@ -452,7 +430,13 @@ export async function action({request, context}) {
 
     if (cacheResult.hit && cacheResult.id) {
       console.log('[api/chat] Cache HIT - returning cached response');
-      incrementCacheHit(cacheResult.id).catch(() => {});
+      // Best-effort, non-blocking. On Workers/Oxygen, background tasks can be
+      // canceled when the request ends unless attached to `waitUntil`.
+      if (typeof context?.waitUntil === 'function') {
+        context.waitUntil(incrementCacheHit(cacheResult.id));
+      } else {
+        void incrementCacheHit(cacheResult.id);
+      }
 
       const headers = new Headers();
       if (isAnonymous) {
@@ -461,6 +445,7 @@ export async function action({request, context}) {
           await anonCookie.serialize(anonCount + 1),
         );
       }
+      if (rlCookieHeader) headers.append('Set-Cookie', rlCookieHeader);
 
       return data(
         {
@@ -549,9 +534,16 @@ export async function action({request, context}) {
 
     const suggestedProducts = getProductDetails(allProductHandles);
 
-    upsertCache(question, questionEmbedding, answer, suggestedProducts).catch(
-      () => {},
-    );
+    // WARN so it shows up in Oxygen "Warnings" log view.
+    console.warn('[api/chat] Cache MISS - calling upsertCache');
+    // Best-effort, non-blocking. Attach to waitUntil so it finishes after response.
+    if (typeof context?.waitUntil === 'function') {
+      context.waitUntil(
+        upsertCache(question, questionEmbedding, answer, suggestedProducts),
+      );
+    } else {
+      void upsertCache(question, questionEmbedding, answer, suggestedProducts);
+    }
 
     const headers = new Headers();
     if (isAnonymous) {
@@ -560,6 +552,7 @@ export async function action({request, context}) {
         await anonCookie.serialize(anonCount + 1),
       );
     }
+    if (rlCookieHeader) headers.append('Set-Cookie', rlCookieHeader);
 
     return data(
       {

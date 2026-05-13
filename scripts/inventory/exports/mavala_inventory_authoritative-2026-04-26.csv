@@ -1,0 +1,203 @@
+shopify_handle,title,primary_category,categories,in_stock,price_cad,compare_at_price_cad,warehouse_match_name,warehouse_qty,match_confidence,json_flag_oos,site_status_before,notes
+10ml-bottles,10ML SIZE BOTTLES,Nail Colour,Nail Colour,false,,,,0,LOW,false,In stock,10ml = full-size shades; warehouse has only 5ml minis. Likely OUT or out of scope
+a-rose-by-any-other-name,A ROSE BY ANY OTHER NAME,Gift Sets,Gift Sets,false,,,,0,NONE,,Unknown,Themed gift set; not in warehouse list
+anti-spot-cream-for-hands,ANTI-SPOT CREAM FOR HANDS,Hand care,Hand care,true,48.99,,MAVALA SWISS ANTI-SPOT CREAM FOR HANDS 30ML,171,HIGH,false,In stock,
+baby-nail-scissors,BABY NAIL SCISSORS,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,,Unknown,No warehouse match for baby nail scissors
+hydra-base-coat,HYDRA-BASE COAT,Nail Repair,Nail Repair,true,29.99,,"Mavala Barrier-Base Coat for Sensitive, Delicate, and Dry Nails 0.34 Ounces",57,MEDIUM,false,In stock,"App ""HYDRA-BASE COAT"" likely = warehouse ""Barrier-Base Coat""; verify"
+bb-cream,BB CREAM,Complexion,Complexion,false,,,,0,NONE,,Unknown,No warehouse match
+bi-phase-make-up-remover,TOTAL BI-PHASE MAKEUP REMOVER,Makeup Removers,Makeup Removers,false,,,,0,NONE,,Unknown,No warehouse match
+bio-colors,BIO COLORS,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,BIO COLORS collection; mapping to specific shades unclear
+black-shades,BLACK SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR BLACK | MAVALA MINI COLOR BLACK OYSTER 5ML | MAVALA MINI COLOR ONYX,55,MEDIUM,false,In stock,Shade category aggregator over 3 matching mini colors
+blue-nail-polish-remover,BLUE NAIL POLISH REMOVER,Nail Polish Removers,Nail Polish Removers,true,19.99,,BLUE DISSOLVANT 100ML | BLUE DISSOLVANT 50ML,95,HIGH,,Unknown,
+blue-shades,BLUE SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR BLUE CURACAO 5ML | MAVALA MINI COLOR BLUE MINT (+4 more),305,MEDIUM,false,In stock,Shade category aggregator over 8 matching mini colors
+blush-colors,BLUSH COLOR'S,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+brown-shades,BROWN SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR BAGDHAD | MAVALA MINI COLOR HAVANA | MAVALA MINI COLOR MARRON GLACE,29,MEDIUM,false,In stock,Shade category aggregator over 3 matching mini colors
+bubble-gum,BUBBLE GUM,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+burgundy-shades,BURGUNDY SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR BORDEAUX 5ML | MAVALA MINI COLOR BURGUNDY | MAVALA MINI COLOR MARRON GLACE,62,MEDIUM,false,In stock,Shade category aggregator over 3 matching mini colors
+caress-toning-lotion,CARESS TONING LOTION,Makeup Removers,Makeup Removers | Skincare,true,,,MAVALA SKIN SOLUTION CLEAN & COMFORT CARESS TONING LOTION 100ML | MAVALA SKIN SOLUTION CLEAN & COMFORT CARESS TONING LOTION 200ML,43,HIGH,,Unknown,
+charming,CHARMING,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+chili-spice,CHILI & SPICE,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+chill-relax,CHILL & RELAX,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+chronobiological-cream,CHRONOBIOLOGICAL DAY CREAM,Skincare,Skincare,false,,,,0,NONE,true,Out of stock,JSON marks OUT; not in warehouse list
+chronobiological-serum,CHRONOBIOLOGICAL DAY SERUM,Skincare,Skincare,false,,,,0,NONE,true,Out of stock,JSON marks OUT; not in warehouse list
+cleansing-milk,CARESS CLEANSING MILK,Makeup Removers,Makeup Removers | Skincare,true,39.99,,MAVALA SKIN SOLUTION CLEAN & COMFORT CARESS CLEANSING MILK 200ML,22,HIGH,,Unknown,
+clippers,NAIL CLIPPERS,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,false,In stock,No warehouse match for clippers (NAIL CLIPPERS)
+color-block,COLOR BLOCK,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+color-vibe,COLOR VIBE,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+colorfix,COLORFIX,Manicure Essentials,Manicure Essentials,true,24.49,,Colorfix,333,HIGH,false,In stock,
+concentrated-foot-bath,CONCENTRATED FOOT BATH,Foot Care,Foot Care,true,39.99,,MAVALA Concentrated Foot Bath,12,HIGH,,Unknown,
+conditioning-foot-moisturiser,CONDITIONING MOISTURISER FOR FEET,Foot Care,Foot Care,true,39.99,,MAVALA CONDITIONING FOOT MOISTURIZER 75ML,35,HIGH,,Unknown,
+coral-shades,CORAL SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR CORAL BAY | MAVALA MINI COLOR FRESH MELON | MAVALA MINI COLOR WAIKIKI ORANGE,11,MEDIUM,false,In stock,Shade category aggregator over 3 matching mini colors
+correcteur-pen,CORRECTEUR PEN,Nail Polish Removers,Nail Polish Removers,false,,,,0,NONE,,Unknown,No warehouse match
+cosmetic-pencil-sharpener,COSMETIC PENCIL SHARPENER,Eye Colour,Eye Colour,false,,,,0,NONE,,Unknown,No warehouse match
+cosmic,COSMIC,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+cotton-gloves,COTTON GLOVES,Hand care,Hand care,false,,,,0,NONE,false,In stock,No warehouse match
+cream-colors,CREAM COLOR's,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,MEDIUM,false,In stock,All cream-finish minis; very broad
+creamy-mascara,CREAMY MASCARA,Eyebrows & Lashes,Eyebrows & Lashes,false,,,,0,NONE,,Unknown,No warehouse match
+crystal-nail-polish-remover,CRYSTAL NAIL POLISH REMOVER,Nail Polish Removers,Nail Polish Removers,true,19.99,,DISSOLVANT GREEN CRYSTAL 100ML | DISSOLVANT GREEN CRYSTAL 50ML,193,HIGH,false,In stock,Multiple sizes; price = lowest
+cube,4 COLOR'S CUBE,Gift Sets,Gift Sets | Nail Colour,false,,,,0,NONE,,Unknown,4 shade gift cube; not in warehouse list
+cuticle-care,CUTICLE CARE KIT,Cuticle Care,Cuticle Care | Gift Sets,false,,,,0,MEDIUM,,Unknown,Bundle (cream+oil+remover); see individual SKUs
+cuticle-cream,CUTICLE CREAM,Cuticle Care,Cuticle Care,true,24.99,,Cuticle Cream,552,HIGH,false,In stock,
+cuticle-nippers,CUTICLE NIPPERS,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,,Unknown,No warehouse match
+cuticle-oil,CUTICLE OIL,Cuticle Care,Cuticle Care,true,29.99,,Cuticle Oil,94,HIGH,false,In stock,
+cuticle-remover,CUTICLE REMOVER,Cuticle Care,Cuticle Care,true,25.99,,Cuticle Remover (variant 1) | Cuticle Remover (variant 2),404,HIGH,false,In stock,
+cyber-chic,CYBER CHIC,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+dash-splash,DASH & SPLASH,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+delight,DELIGHT,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+delightful,DELIGHTFUL KIT,Gift Sets,Gift Sets | Nail Colour,false,,,,0,NONE,false,In stock,Gift kit; not in warehouse list
+deodorising-foot-gel,DEODORISING FOOT GEL,Foot Care,Foot Care,true,34.99,,MAVALA DEODORIZING FOOT GEL 75ML,49,HIGH,,Unknown,
+digital-art,DIGITAL ART,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+double-brow,DOUBLE-BROW,Eyebrows & Lashes,Eyebrows & Lashes,true,39.99,,Double Brow,105,HIGH,false,In stock,
+double-lash,DOUBLE-LASH,Eyebrows & Lashes,Eyebrows & Lashes,true,39.99,,Double Lash (variant 1) | Double Lash (variant 2) | Double Lash (variant 3),1468,HIGH,false,In stock,
+dream-foundation,DREAM FOUNDATION,Complexion,Complexion,false,,,,0,NONE,,Unknown,No warehouse match
+duo-satin-eye-shadow-powder,DUO SATIN EYELID POWDER,Eye Colour,Eye Colour,false,,,,0,NONE,,Unknown,No warehouse match
+eclectic-colors,ECLECTIC,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+emery-boards,EMERY BOARDS,Manicure Essentials,Manicure Essentials,true,13.99,,Emery Boards Carded (8),147,HIGH,false,In stock,
+extra-soft-foot-care,EXTRA SOFT FOOT CARE DUO PACK,Foot Care,Foot Care | Gift Sets,false,,,,0,NONE,,Unknown,Foot duo pack; not in warehouse list
+eye-base,EYE BASE,Eye Colour,Eye Colour | Skincare,false,,,,0,NONE,,Unknown,No warehouse match
+eye-contour-double-cream,EYE CONTOUR DOUBLE CREAM,Skincare,Skincare,true,39.99,,Mavala Eye-Lite Eye Contour Double Cream 0.5 Ounces,24,HIGH,false,In stock,
+eye-contour-gel,EYE CONTOUR GEL,Skincare,Skincare,true,39.99,,Mavala Eye-Lite Eye Contour Gel 0.5 Ounces,23,HIGH,false,In stock,
+eye-make-up-remover-lotion,REMOVER LOTION,Makeup Removers,Makeup Removers,false,,,,0,NONE,,Unknown,No warehouse match
+eye-shadow-crayon,EYE SHADOW CRAYON,Eye Colour,Eye Colour,false,,,,0,NONE,,Unknown,No warehouse match
+eyebrow-pencil,EYEBROW PENCIL,Eyebrows & Lashes,Eyebrows & Lashes,false,,,,0,NONE,,Unknown,No warehouse match
+featherlight-cream,MULTI-MOISTURIZING FEATHERLIGHT CREAM,Skincare,Skincare,true,39.99,,MAVALA SKIN SOLUTION AQ+ MULTI-MOISTURIZING FEATHERLIGHT CREAM 45ML FEATHERLIGHT CREAM 45ML,31,HIGH,,Unknown,
+first-class,FIRST CLASS,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+flower-magic,FLOWER MAGIC,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+foaming-cleanser,PERFECTING FOAMING CLEANSER,Makeup Removers,Makeup Removers | Skincare,true,,,MAVALA SKIN SOLUTION PORE DETOX PERFECTING FOAMING CLEANSER 165ML | MAVALA SKIN SOLUTION PORE DETOX PERFECTING FOAMING CLEANSER 50ML,31,HIGH,,Unknown,
+foot-bath-salts,SOOTHING FOOT BATH SALTS,Foot Care,Foot Care,true,38.99,,MAVALA SOOTHING FOOT BATH SALTS 300G,25,HIGH,,Unknown,
+french-manicure-kit,FRENCH MANICURE KIT,Gift Sets,Gift Sets | Manicure Essentials,true,11.99,,MAVALA MINI FRENCH MANICURE SET,5,HIGH,false,In stock,
+french-manicure-stickers,FRENCH MANICURE STICKER GUIDES,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,,Unknown,No matching warehouse SKU
+gel-finish-top-coat,GEL FINISH TOP COAT,Manicure Essentials,Manicure Essentials,true,29.99,,Mavala Gel Finish Top Coat,232,HIGH,false,In stock,
+gift-card,GIFT CARD,Gift Sets,Gift Sets,false,,,,0,NONE,,Unknown,"Digital — handle separately, not inventory-tracked"
+gold-shades,GOLD SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR GOLD,4,MEDIUM,false,In stock,Shade category aggregator over 1 matching mini colors
+green-shades,GREEN SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR GLACIER | MAVALA MINI COLOR KHAKI VILLAGE,14,MEDIUM,false,In stock,Shade category aggregator over 2 matching mini colors
+grey-shades,GREY SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR MOON GREY | MAVALA MINI COLOR SPITZBERG,7,MEDIUM,false,In stock,Shade category aggregator over 2 matching mini colors
+hand-cream,HAND CREAM,Hand care,Hand care,true,25.99,,MAVALA Hand Cream,155,HIGH,false,In stock,
+healthy-glow-cream,VITALIZING HEALTHY GLOW DAY CREAM,Skincare,Skincare,false,,,,0,NONE,,Unknown,No warehouse match
+healthy-glow-kit,THE ESSENTIALS HEALTHY GLOW KIT,Gift Sets,Gift Sets | Skincare,false,,,,0,NONE,,Unknown,Skincare kit; not in warehouse list
+healthy-glow-serum,VITALIZING HEALTHY GLOW SERUM,Skincare,Skincare,false,,,,0,NONE,,Unknown,No warehouse match
+heritage,HERITAGE,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+hoofstick,HOOFSTICK,Manicure Essentials,Manicure Essentials,true,19.99,,"Mavala Hoof Stick, Pack of1",18,HIGH,false,In stock,
+hydra-matt-fluid,PERFECTING HYDRA-MATT FLUID,Skincare,Skincare,true,39.99,,MAVALA SKIN SOLUTION PORE DETOX PERFECTING HYDRA-MATT FLUID 45ML,16,HIGH,,Unknown,
+hydro-repairing-foot-care,HYDRO-REPAIRING FOOT CARE,Foot Care,Foot Care,true,39.99,,MAVALA HYDRO-REPAIRING CARE 50ML,31,HIGH,,Unknown,
+i-love-mini-colors,I LOVE MINI COLOR'S,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,MEDIUM,false,In stock,Collection page; aggregate stock
+iconic,ICONIC,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+kabuki-brush,KABUKI BRUSH,Complexion,Complexion,false,,,,0,NONE,,Unknown,No warehouse match
+khol-kajal-eye-contour-pencil,KHOL-KAJAL EYE CONTOUR PENCIL,Eye Colour,Eye Colour,false,,,,0,NONE,,Unknown,No warehouse match
+lash-party,LASH PARTY POUCH,Eyebrows & Lashes,Eyebrows & Lashes | Gift Sets,false,,,,0,NONE,false,In stock,Lash gift pouch; not in warehouse list
+lightening-nail-scrub,LIGHTENING SCRUB MASK,Cuticle Care,Cuticle Care,true,29.99,,MAVALA LIGHTENING NAIL SCRUB 15ML,27,HIGH,false,In stock,
+lip-balm,LIP BALM,Lip balm,Lip balm,true,19.99,,SPF15 Lip Balm,151,HIGH,false,In stock,
+lip-gloss,LIP GLOSS,Lip Colour,Lip Colour,false,,,,0,NONE,,Unknown,No warehouse match
+lip-liner-pencil,LIP LINER PENCIL,Lip Colour,Lip Colour,false,,,,0,NONE,false,In stock,No warehouse match
+lip-shine,LIP-SHINE LIPSTICK,Lip Colour,Lip Colour,false,,,,0,NONE,,Unknown,No warehouse match (LIP-SHINE LIPSTICK)
+liquid-eye-liner,LIQUID EYE LINER,Eye Colour,Eye Colour,false,,,,0,NONE,false,In stock,No warehouse match
+magic-powder,MAGIC POWDER,Complexion,Complexion,false,,,,0,NONE,,Unknown,No warehouse match
+magic-tree,CHRISTMAS MAGIC TREE KIT,Gift Sets,Gift Sets,false,,,,0,NONE,false,In stock,Christmas kit; not in warehouse list
+make-up-remover-cotton-pads,MAKE-UP REMOVER COTTON PADS,Makeup Removers,Makeup Removers | Nail Polish Removers,true,14.99,,Mavala Double Sided Cotton Pads for Makeup and Nail Polish Removal 80 Count,2538,HIGH,false,In stock,
+makeup-corrector,MAKEUP CORRECTOR PEN,Makeup Removers,Makeup Removers,false,,,,0,NONE,,Unknown,No warehouse match
+manicure-bowl,MANICURE BOWL,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,,Unknown,No warehouse match
+manicure-pill,MANICURE PILL,Manicure Essentials,Manicure Essentials,true,,,MANICURE PILL (4PK),4,HIGH,false,In stock,
+manicure-sticks,MANICURE STICKS,Manicure Essentials,Manicure Essentials,true,13.99,,Manicure Sticks,59,HIGH,false,In stock,
+mava-clear,MAVA-CLEAR,Hand care,Hand care,true,44.99,,MAVAMED Anti Fungal Solution,29,LOW,,Unknown,"App ""MAVA-CLEAR"" — no warehouse match; possibly antifungal? VERIFY"
+mava-flex-1,MAVA-FLEX,Nail Repair,Nail Repair,true,30.99,,MavaFLEX,35,HIGH,false,In stock,
+mava-hand-cream-1,MAVA+ HAND CREAM,Hand care,Hand care,true,32.49,,MAVALA MAVA+ HAND CREAM 50ML,115,HIGH,false,In stock,
+mava-strong,MAVA-STRONG,Nail Repair,Nail Repair,true,27.99,,MAVA-Strong,464,HIGH,false,In stock,
+mava-white,MAVA-WHITE,Nail Repair,Nail Repair,true,26.99,,MAVA-WHITE BLANQUEADOR PARA UÑAS 10 ml.,152,HIGH,false,In stock,
+mavaderma,MAVADERMA,Nail Repair,Nail Repair,true,30.49,,MavaDERMA (variant 1) | MavaDERMA (variant 2),324,HIGH,false,In stock,
+mavadry,MAVADRY,Manicure Essentials,Manicure Essentials,true,24.99,,MavaDRY (variant 1) | MavaDRY (variant 2),168,HIGH,false,In stock,
+mavadry-spray,MAVADRY SPRAY,Manicure Essentials,Manicure Essentials,true,24.49,,MAVADRY Spray,184,HIGH,,Unknown,
+mavala-002-protective-base-coat,MAVALA 002 PROTECTIVE BASE COAT,Manicure Essentials,Manicure Essentials,true,25.99,,Mavala 002 (variant 1) | Mavala 002 (variant 2) + SLICIUM,86,HIGH,false,In stock,
+mavala-lipstick,MAVALA LIPSTICK,Lip Colour,Lip Colour,true,29.99,,LIPSTICK - No. 501 CORAIL,13,HIGH,false,In stock,
+mavala-scientifique-1,MAVALA SCIENTIFIQUE,Nail Repair,Nail Repair,true,33.99,,Scientifique Original  (Variant 2) | Scientifique Original (variant 1),756,HIGH,false,In stock,
+mavala-scientifique-k,MAVALA SCIENTIFIQUE K+,Nail Repair,Nail Repair,true,33.49,,Scientifique K+,3164,HIGH,false,In stock,
+mavala-scientifique-pen,MAVALA SCIENTIFIQUE PEN,Nail Repair,Nail Repair,true,33.99,,Scientifique Original  (Variant 2) | Scientifique Original (variant 1),756,LOW,false,In stock,"No ""Original Pen"" SKU in warehouse; verify"
+mavala-scientifique-k-pen,MAVALA SCIENTIFIQUE K+ PEN,Nail Repair,Nail Repair,true,34.99,,Scientifique K+ Applicator,157,HIGH,false,In stock,"Warehouse calls this ""Applicator"""
+mavala-stop,MAVALA STOP,Nail Repair,Nail Repair,true,24.49,,STOP (variant 1) (manufacture label) | STOP (variant 1) (seller FNSKU label) | STOP (variant 2),11906,HIGH,false,In stock,Multiple variants; treats any in-stock as in-stock
+mavala-stop-pen,MAVALA STOP PEN,Cuticle Care,Cuticle Care | Nail Repair,true,29.99,,STOP PEN 4.4ML,1601,HIGH,false,In stock,
+mavalia-concealer,PERFECT CONCEALER,Complexion,Complexion,false,,,,0,NONE,,Unknown,No warehouse match (PERFECT CONCEALER)
+mavalip-lipstick,MAVALIP LIPSTICK,Lip Colour,Lip Colour,false,,,,0,NONE,,Unknown,No warehouse match (MAVALIP)
+mavapen,MAVAPEN,Cuticle Care,Cuticle Care,true,29.99,,Mavapen Cuticle Pen,184,HIGH,false,In stock,
+micellar-water,ALPINE SOFTNESS MICELLAR WATER,Makeup Removers,Makeup Removers | Skincare,true,,,MAVALA SKIN SOLUTION CLEAN&COMFORT ALPINE SOFTNESS MICELLAR WATER 100ML | MAVALA SKIN SOLUTION CLEAN&COMFORT ALPINE SOFTNESS MICELLAR WATER 200ML,54,HIGH,,Unknown,
+micro-mist,VITALIZING ALPINE MICRO-MIST,Skincare,Skincare,true,39.99,,MAVALA SKIN SOLUTION VITALITY VITALIZING ALPINE MICRO-MIST 125ML,15,HIGH,,Unknown,
+micro-peel,BEAUTY ENHANCING MICRO-PEEL,Skincare,Skincare,true,39.99,,MAVALA SKIN SOLUTION VITALITY BEAUTY ENHANCING MICRO-PEEL 65ML,3,HIGH,,Unknown,
+mini-colors-collection-set,MINI COLOR'S COLLECTION SET,Gift Sets,Gift Sets | Nail Polish Collections,true,,,Mavala 6pc Coffret,122,MEDIUM,,Unknown,Collection page; aggregate stock
+mini-emery-boards,MINI EMERY BOARDS EMOJI,Manicure Essentials,Manicure Essentials,true,,,Display 56 Mini Emery Boards | Display 56 Mini Emery Boards A,2,MEDIUM,,Unknown,Probably wholesaler display
+mini-manicure-coffret,MINI MANICURE COFFRET,Gift Sets,Gift Sets | Manicure Essentials,true,,,Mavala 6pc Coffret,122,MEDIUM,,Unknown,
+multi-moisturizing-kit,THE ESSENTIALS MULTI-MOISTURIZING KIT,Gift Sets,Gift Sets | Skincare,false,,,,0,NONE,,Unknown,Skincare kit; not in warehouse list
+multi-moisturizing-serum,MULTI-MOISTURIZING INTENSIVE SERUM,Skincare,Skincare,true,39.99,,MAVALA SKIN SOLUTION AQ+ MULTI-MOISTURIZING INTENSIVE SERUM 30ML,15,HIGH,,Unknown,
+nail-brush,NAIL BRUSH,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,,Unknown,No warehouse match for nail brush
+nail-buffer-kit,NAIL BUFFER KIT,Manicure Essentials,Manicure Essentials,true,29.99,,Nail Buffer Kit,287,HIGH,false,In stock,
+nail-nippers,NAIL NIPPERS,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,false,In stock,No warehouse match
+nail-polish-remover-pads,NAIL POLISH REMOVER PADS,Nail Polish Removers,Nail Polish Removers,true,19.99,,Nail Polish Remover Pads,233,HIGH,false,In stock,
+nail-shield,NAIL SHIELD,Nail Repair,Nail Repair,true,33.99,,Double Nail Shield,505,HIGH,false,In stock,
+nail-white-crayon,NAIL WHITE CRAYON,Manicure Essentials,Manicure Essentials,true,13.99,,White Nail Crayon,3298,HIGH,false,In stock,
+nailactan-1,NAILACTAN,Nail Repair,Nail Repair,true,38.50,,Nailactan (Tube) | Nailactan - jar (variant 1) | Nailactan - jar (variant 2),1710,HIGH,false,In stock,Tube + jar variants
+neo-nudes,NEO NUDES,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+new-look,NEW LOOK,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+nude-shades,NUDE SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR INCOLORE | MAVALA MINI COLOR IVORY BEIGE | MAVALA MINI COLOR MAUVE CENDRE (+4 more),30,MEDIUM,false,In stock,Shade category aggregator over 7 matching mini colors
+nutri-elixir-kit-e6dml,CHRONOBIOLOGY THE SECRET OF YOUTH KIT,Gift Sets,Gift Sets | Skincare,false,,,,0,NONE,true,Out of stock,Marked OOS in JSON; chronobiology kit not in warehouse
+nutrition-absolute-night-balm,ANTI-AGE NUTRITION ABSOLUTE NIGHT BALM,Skincare,Skincare,true,,,MAVALA SKIN SOLUTION NUTRI-ELIXIR ABSOLUTE NIGHT BALM 65ML,21,HIGH,,Unknown,
+nutrition-essential-serum,ANTI-AGE NUTRITION ESSENTIAL SERUM,Skincare,Skincare,true,,,MAVALA SKIN SOLUTION NUTRI-ELIXIR ESSENTIAL SERUM 30ML,21,HIGH,,Unknown,
+nutrition-ultimate-cream,ANTI-AGE NUTRITION ULTIMATE CREAM,Skincare,Skincare,true,64.99,,MAVALA SKIN SOLUTION NUTRI-ELIXIR ULTIMATE DAY CREAM 45ML | NUTRI-ELIXIR Ultimate Cream,219,HIGH,,Unknown,
+oil-seal-dryer,OIL SEAL DRYER,Manicure Essentials,Manicure Essentials,true,24.99,,Oil Seal Dryer (Huile Serche Vernis),51,HIGH,false,In stock,
+orange-shades,ORANGE SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR VOLCANIC ORANGE | MAVALA MINI COLOR WAIKIKI ORANGE,24,MEDIUM,false,In stock,Shade category aggregator over 3 matching mini colors
+pastel-fiesta,PASTEL FIESTA,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+pearl-colors,PEARL COLOR's,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR GLACIER | MAVALA MINI COLOR PURE DIAMOND 5ML,57,LOW,false,In stock,Pearl finish not labeled in warehouse names
+pedi-pads,PEDI-PADS,Foot Care,Foot Care | Manicure Essentials,false,,,,0,NONE,,Unknown,No warehouse match
+perfect-manicure,PERFECT MANICURE KIT,Gift Sets,Gift Sets | Manicure Essentials,false,,,,0,NONE,,Unknown,Mani kit; not in warehouse list
+perfecting-toning-lotion,PERFECTING TONING LOTION,Makeup Removers,Makeup Removers | Skincare,true,,,MAVALA SKIN SOLUTION PORE DETOX PERFECTING TONING LOTION 100ML | MAVALA SKIN SOLUTION PORE DETOX PERFECTING TONING LOTION 200ML,34,HIGH,,Unknown,
+pink-nail-polish-remover,PINK NAIL POLISH REMOVER,Nail Polish Removers,Nail Polish Removers,false,,,MAVALA NAIL POLISH REMOVER PINK 100ML | MAVALA NAIL POLISH REMOVER PINK 50ML,0,HIGH,,Unknown,Both warehouse pink rows show qty=0 → OUT
+pink-shades,PINK SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR BLUSH PINK | MAVALA MINI COLOR CANDY FLOSS | MAVALA MINI COLOR DUCHESS ROSE (+7 more),140,MEDIUM,false,In stock,Shade category aggregator over 10 matching mini colors
+poolside,POOLSIDE,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+pop-wave,POP WAVE,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+post-artificial-kit,POST ARTIFICIAL NAILS KIT,Gift Sets,Gift Sets | Nail Repair,false,,,,0,NONE,,Unknown,Post-acrylic kit; not in warehouse list
+prebiotic-hand-cream,PREBIOTIC HAND CREAM,Hand care,Hand care,true,29.99,,MAVALA PREBIOTIC HAND CREAM 50ML,51,HIGH,false,In stock,
+pressed-powder,PRESSED POWDER,Complexion,Complexion,false,,,,0,NONE,,Unknown,No warehouse match
+prismatic,PRISMATIC,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+professional-manicure-tray,PROFESSIONAL MANICURE TRAY,Gift Sets,Gift Sets | Manicure Essentials,false,,,,0,NONE,false,In stock,Pro tray; not in warehouse list
+purifying-mask,PERFECTING PURIFYING MASK,Skincare,Skincare,true,,,MAVALA SKIN SOLUTION PORE DETOX PERFECTING PURIFYING MASK 65ML,16,HIGH,,Unknown,
+purple-shades,PURPLE SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR CYCLADE BLUE | MAVALA MINI COLOR IRIS ORCHID 5ML,70,MEDIUM,false,In stock,Shade category aggregator over 2 matching mini colors
+red-shades,RED SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR RENO | MAVALA MINI COLOR ROCOCO RED | MAVALA MINI COLOR ROUGE FOREVER (+1 more),53,MEDIUM,false,In stock,Shade category aggregator over 4 matching mini colors
+refreshing-foot-gel,REFRESHING FOOT GEL,Foot Care,Foot Care,true,37.49,,MAVALA REFRESHING FOOT GEL 75ML,16,HIGH,,Unknown,
+rejuvinating-mask,REJUVENATING MASK,Hand care,Hand care,false,,,,0,NONE,,Unknown,Only sample in warehouse
+remover-gel,REMOVER GEL,Makeup Removers,Makeup Removers,false,,,,0,NONE,,Unknown,No warehouse match
+remover-pads,EYE MAKEUP REMOVER PADS,Makeup Removers,Makeup Removers,false,,,,0,NONE,,Unknown,No warehouse match
+repairing-night-cream,REPAIRING NIGHT CREAM,Hand care,Hand care,false,,,,0,NONE,,Unknown,Only sample in warehouse
+retro,RETRO,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+revitalising-leg-emulsion,REVITALISING EMULSION FOR LEGS,Foot Care,Foot Care,true,39.99,,MAVALA REVITALIZING EMULSION FOR LEGS 75ML,18,HIGH,,Unknown,
+ridge-filler,RIDGE FILLER,Manicure Essentials,Manicure Essentials,true,24.99,,Ridge Filler (variant 1) | Ridge Filler (variant 2),277,HIGH,false,In stock,
+satin-eyelid-powder,SATIN EYELID POWDER,Eye Colour,Eye Colour,false,,,,0,NONE,,Unknown,No warehouse match
+scissors,NAIL SCISSORS,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,false,In stock,No warehouse match for nail scissors
+select,SELECT,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+serum-foundation,SERUM FOUNDATION,Complexion,Complexion,false,,,,0,NONE,,Unknown,No warehouse match
+silky-eye-shadow-waterproof,SILKY EYE SHADOW WATERPROOF,Eye Colour,Eye Colour,false,,,,0,NONE,,Unknown,No warehouse match
+sleeping-mask,MULTI-MOISTURIZING SLEEPING MASK,Skincare,Skincare,true,39.99,,MAVALA SKIN SOLUTION AQ+ MULTI-MOISTURIZING SLEEPING MASK 75ML,22,HIGH,,Unknown,
+sleeping-mask-baby-skin,"SLEEPING MASK ""BABY SKIN"" RADIANCE",Skincare,Skincare,true,39.99,,MAVALA SKIN SOLUTION VITALITY SLEEPING MASK BABY SKIN RADIANCE 65ML,16,HIGH,,Unknown,
+smoothing-foot-scrub,SMOOTHING SCRUB CREAM FOR FEET,Foot Care,Foot Care,true,35.49,,MAVALA SMOOTHING SCRUB CREAM FOR FEET / FOOT 75ML,47,HIGH,,Unknown,
+snow-mask,MULTI-MOISTURIZING SNOW MASK,Skincare,Skincare,false,,,,0,NONE,,Unknown,Only sample box in warehouse
+soft-khol-pencil,SOFT KHOL EYE CONTOUR PENCIL,Eye Colour,Eye Colour,false,,,,0,NONE,,Unknown,No warehouse match
+sofuture,SO FUTURE,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+solaris,SOLARIS,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+sparkly-shades,SPARKLY SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR PURE DIAMOND 5ML,47,LOW,false,In stock,Glitter finish not labeled in warehouse names
+star-top-coat,STAR TOP COAT,Manicure Essentials,Manicure Essentials | Nail Colour,false,,,,0,NONE,,Unknown,No warehouse match — possibly discontinued
+straight-cuticle-scissors,CUTICLE SCISSORS,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,,Unknown,No warehouse match
+straight-tweezers,GOLD TIP TWEEZERS,Eyebrows & Lashes,Eyebrows & Lashes,false,,,,0,NONE,,Unknown,No warehouse match
+talcum-powder,FOOT TALCUM POWDER,Foot Care,Foot Care,true,39.99,,MAVALA Talcum Powder,24,HIGH,,Unknown,
+tandem,TANDEM,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+tanoa-oil-tiare,TANOA HAIR & BODY OIL,Hair & Body,Hair & Body,false,,,,0,NONE,,Unknown,No warehouse match
+terra-topia,TERRA TOPIA COLORS,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+the-basics,THE BASICS,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+thinner-for-nail-polish,THINNER FOR NAIL POLISH,Manicure Essentials,Manicure Essentials,true,23.99,,MAVALA Thinner (variant 1) | MAVALA Thinner (variant 2),895,HIGH,false,In stock,
+time-release-system,TIME RELEASE SYSTEM NIGHT CARE,Skincare,Skincare,false,,,,0,NONE,true,Out of stock,JSON marks OUT; not in warehouse list
+timeless,TIMELESS COLORS,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+tinted-lip-balm,TINTED LIP BALM,Lip balm,Lip balm,true,12.99,,Tinted Lip Balm - Berry | Tinted Lip Balm - Candy | Tinted Lip Balm - Peach (+1 more),229,HIGH,false,In stock,Multi-flavor; price = lowest variant
+toenail-nippers,TOENAIL NIPPERS,Manicure Essentials,Manicure Essentials,false,,,,0,NONE,false,In stock,No warehouse match
+twist-shine,TWIST & SHINE,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,false,In stock,Collection page; aggregate stock
+vl-mascara-waterproof,VL MASCARA WATERPROOF,Eyebrows & Lashes,Eyebrows & Lashes,true,34.99,,MASCARA VL WP BLEU MINUIT (MIDNIGHT BLUE) | MASCARA VL WP BRUN (BROWN) | MASCARA VL WP NOIR (BLACK) (+1 more),331,HIGH,,Unknown,
+waterproof-mascara,WATERPROOF MASCARA,Eyebrows & Lashes,Eyebrows & Lashes,true,34.99,,MASCARA VL WP BLEU MINUIT (MIDNIGHT BLUE) | MASCARA VL WP BRUN (BROWN) | MASCARA VL WP NOIR (BLACK) (+1 more),331,MEDIUM,,Unknown,WP mascara family — multiple colors
+wet-and-dry-powder,WET AND DRY POWDER,Complexion,Complexion,false,,,,0,NONE,,Unknown,No warehouse match
+whisper,WHISPER COLORS,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+white-shades,WHITE SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR PURE DIAMOND 5ML | MAVALA MINI COLOR WHITE,71,MEDIUM,false,In stock,Shade category aggregator over 2 matching mini colors
+yellow-shades,YELLOW SHADES,Nail Colour,Nail Colour,true,11.99,,MAVALA MINI COLOR LEMON CREAM,4,MEDIUM,false,In stock,Shade category aggregator over 1 matching mini colors
+yummy,YUMMY COLORS,Nail Polish Collections,Nail Polish Collections,true,11.99,,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),3358,LOW,,Unknown,Collection page; aggregate stock
+mava-med,MAVA-MED,Nail Care,Nail Care,true,44.99,,MAVAMED Anti Fungal Solution,29,HIGH,false,In stock,

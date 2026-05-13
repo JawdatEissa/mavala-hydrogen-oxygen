@@ -1,0 +1,1069 @@
+{
+  "generatedAt": "2026-04-30T04:30:38.644Z",
+  "primaryLocationId": "gid://shopify/Location/113230446891",
+  "inStockShadeCount": 32,
+  "inStockShadeHandles": [
+    "mavala-shade-1-ankara",
+    "mavala-shade-11-hanoi",
+    "mavala-shade-12-berlin",
+    "mavala-shade-132-duchess-rose",
+    "mavala-shade-14-st-tropez",
+    "mavala-shade-163-black-oyster",
+    "mavala-shade-187-roma",
+    "mavala-shade-189-montevideo",
+    "mavala-shade-190-honolulu",
+    "mavala-shade-2-madrid",
+    "mavala-shade-213-pure-diamond",
+    "mavala-shade-218-minsk",
+    "mavala-shade-22-geneve",
+    "mavala-shade-3-paris",
+    "mavala-shade-33-las-vegas",
+    "mavala-shade-367-feminine",
+    "mavala-shade-396-velvet",
+    "mavala-shade-4-abu-dhabi",
+    "mavala-shade-52-toulouse",
+    "mavala-shade-53-london",
+    "mavala-shade-59-phuket",
+    "mavala-shade-6-osaka",
+    "mavala-shade-62-milano",
+    "mavala-shade-69-bordeaux",
+    "mavala-shade-71-la-paz",
+    "mavala-shade-72-nice",
+    "mavala-shade-74-los-angeles",
+    "mavala-shade-75-miami",
+    "mavala-shade-9-lisboa",
+    "mavala-shade-92-new-delhi",
+    "mavala-shade-991-quebec",
+    "mavala-shade-993-windsor"
+  ],
+  "oosCollectionHandles": [
+    "the-basics",
+    "blue-shades",
+    "yellow-shades",
+    "brown-shades"
+  ],
+  "perCollection": {
+    "the-basics": {
+      "expectedHandles": [
+        "mavala-shade-43-incolore"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "cream-colors": {
+      "expectedHandles": [
+        "mavala-shade-49-white",
+        "mavala-shade-47-izmir",
+        "mavala-shade-90-arosa",
+        "mavala-shade-91-reno",
+        "mavala-shade-182-fresh-melon",
+        "mavala-shade-302-jaipur",
+        "mavala-shade-72-nice",
+        "mavala-shade-169-waikiki-orange",
+        "mavala-shade-188-victoria",
+        "mavala-shade-3-paris",
+        "mavala-shade-2-madrid",
+        "mavala-shade-74-los-angeles",
+        "mavala-shade-185-moscow",
+        "mavala-shade-53-london",
+        "mavala-shade-206-french-cancan",
+        "mavala-shade-187-roma",
+        "mavala-shade-69-bordeaux",
+        "mavala-shade-63-acapulco",
+        "mavala-shade-33-las-vegas",
+        "mavala-shade-189-montevideo",
+        "mavala-shade-92-new-delhi",
+        "mavala-shade-64-bilbao",
+        "mavala-shade-7-macao",
+        "mavala-shade-98-marrakech",
+        "mavala-shade-1-ankara",
+        "mavala-shade-75-miami",
+        "mavala-shade-168-south-beach-pink",
+        "mavala-shade-190-honolulu",
+        "mavala-shade-71-la-paz",
+        "mavala-shade-52-toulouse",
+        "mavala-shade-56-riga",
+        "mavala-shade-97-wichita",
+        "mavala-shade-132-duchess-rose",
+        "mavala-shade-186-sapporo",
+        "mavala-shade-396-velvet",
+        "mavala-shade-288-ginza",
+        "mavala-shade-62-milano",
+        "mavala-shade-292-st-germain",
+        "mavala-shade-30-mexico",
+        "mavala-shade-24-tokyo",
+        "mavala-shade-152-mauve-cendr",
+        "mavala-shade-151-marron-glac",
+        "mavala-shade-12-berlin",
+        "mavala-shade-217-new-york",
+        "mavala-shade-218-minsk",
+        "mavala-shade-181-blue-mint",
+        "mavala-shade-171-blue-curacao",
+        "mavala-shade-59-phuket",
+        "mavala-shade-25-copenhagen",
+        "mavala-shade-240-jasper",
+        "mavala-shade-248-burgundy",
+        "mavala-shade-48-black"
+      ],
+      "inStockHandles": [
+        "mavala-shade-72-nice",
+        "mavala-shade-3-paris",
+        "mavala-shade-2-madrid",
+        "mavala-shade-74-los-angeles",
+        "mavala-shade-53-london",
+        "mavala-shade-187-roma",
+        "mavala-shade-69-bordeaux",
+        "mavala-shade-33-las-vegas",
+        "mavala-shade-189-montevideo",
+        "mavala-shade-92-new-delhi",
+        "mavala-shade-1-ankara",
+        "mavala-shade-75-miami",
+        "mavala-shade-190-honolulu",
+        "mavala-shade-71-la-paz",
+        "mavala-shade-52-toulouse",
+        "mavala-shade-132-duchess-rose",
+        "mavala-shade-396-velvet",
+        "mavala-shade-62-milano",
+        "mavala-shade-12-berlin",
+        "mavala-shade-218-minsk",
+        "mavala-shade-59-phuket"
+      ],
+      "inStockCount": 21,
+      "zeroStock": false
+    },
+    "pearl-colors": {
+      "expectedHandles": [
+        "mavala-shade-399-lotus",
+        "mavala-shade-22-geneve",
+        "mavala-shade-20-cairo",
+        "mavala-shade-16-baghdad",
+        "mavala-shade-19-hong-kong",
+        "mavala-shade-14-st-tropez",
+        "mavala-shade-46-cadiz",
+        "mavala-shade-78-tobago",
+        "mavala-shade-55-dakar",
+        "mavala-shade-65-adelaide",
+        "mavala-shade-9-lisboa",
+        "mavala-shade-6-osaka",
+        "mavala-shade-328-rose",
+        "mavala-shade-17-athens",
+        "mavala-shade-114-sand-rose",
+        "mavala-shade-34-nicosia",
+        "mavala-shade-366-glamour",
+        "mavala-shade-29-glasgow",
+        "mavala-shade-370-elegance",
+        "mavala-shade-367-feminine",
+        "mavala-shade-32-bangkok",
+        "mavala-shade-269-deep-blue"
+      ],
+      "inStockHandles": [
+        "mavala-shade-22-geneve",
+        "mavala-shade-14-st-tropez",
+        "mavala-shade-9-lisboa",
+        "mavala-shade-6-osaka",
+        "mavala-shade-367-feminine"
+      ],
+      "inStockCount": 5,
+      "zeroStock": false
+    },
+    "white-shades": {
+      "expectedHandles": [
+        "mavala-shade-49-white",
+        "mavala-shade-22-geneve",
+        "mavala-shade-47-izmir",
+        "mavala-shade-399-lotus",
+        "mavala-shade-324-iceberg",
+        "mavala-shade-465-blizzardville",
+        "mavala-shade-461-yummy-coco",
+        "mavala-shade-4-abu-dhabi",
+        "mavala-shade-318-spitzberg"
+      ],
+      "inStockHandles": [
+        "mavala-shade-22-geneve",
+        "mavala-shade-4-abu-dhabi"
+      ],
+      "inStockCount": 2,
+      "zeroStock": false
+    },
+    "nude-shades": {
+      "expectedHandles": [
+        "mavala-shade-472-santorini",
+        "mavala-shade-165-vanilla",
+        "mavala-shade-91-reno",
+        "mavala-shade-406-salamanca",
+        "mavala-shade-366-glamour",
+        "mavala-shade-464-breezefield",
+        "mavala-shade-34-nicosia",
+        "mavala-shade-90-arosa",
+        "mavala-shade-132-duchess-rose",
+        "mavala-shade-475-ottawa",
+        "mavala-shade-162-rose-shell",
+        "mavala-shade-469-luxor",
+        "mavala-shade-97-wichita",
+        "mavala-shade-17-athens",
+        "mavala-shade-6-osaka",
+        "mavala-shade-328-rose",
+        "mavala-shade-993-windsor",
+        "mavala-shade-114-sand-rose",
+        "mavala-shade-186-sapporo",
+        "mavala-shade-448-jerash",
+        "mavala-shade-477-panama",
+        "mavala-shade-164-rose-dust",
+        "mavala-shade-396-velvet",
+        "mavala-shade-370-elegance",
+        "mavala-shade-476-marbella",
+        "mavala-shade-20-cairo",
+        "mavala-shade-479-djibouti",
+        "mavala-shade-268-budapest",
+        "mavala-shade-83-dublin",
+        "mavala-shade-84-tallinn",
+        "mavala-shade-478-safi",
+        "mavala-shade-480-durban"
+      ],
+      "inStockHandles": [
+        "mavala-shade-132-duchess-rose",
+        "mavala-shade-6-osaka",
+        "mavala-shade-993-windsor",
+        "mavala-shade-396-velvet"
+      ],
+      "inStockCount": 4,
+      "zeroStock": false
+    },
+    "pink-shades": {
+      "expectedHandles": [
+        "mavala-shade-56-riga",
+        "mavala-shade-450-power-of-pink-pastel",
+        "mavala-shade-157-blush-pink",
+        "mavala-shade-322-hamptons",
+        "mavala-shade-459-yummy-pomelo",
+        "mavala-shade-253-pink-orchid",
+        "mavala-shade-316-fiji",
+        "mavala-shade-52-toulouse",
+        "mavala-shade-225-rose-nap",
+        "mavala-shade-473-sedona",
+        "mavala-shade-9-lisboa",
+        "mavala-shade-367-feminine",
+        "mavala-shade-429-sydney",
+        "mavala-shade-444-erevan",
+        "mavala-shade-455-babylon",
+        "mavala-shade-71-la-paz",
+        "mavala-shade-168-south-beach-pink",
+        "mavala-shade-338-my-darling",
+        "mavala-shade-303-bali",
+        "mavala-shade-172-vegas-pink",
+        "mavala-shade-431-power-of-pink-fuchsia",
+        "mavala-shade-190-honolulu",
+        "mavala-shade-285-rose-hill",
+        "mavala-shade-418-party-pink",
+        "mavala-shade-481-rose-pop",
+        "mavala-shade-425-budva",
+        "mavala-shade-98-marrakech",
+        "mavala-shade-65-adelaide",
+        "mavala-shade-55-dakar",
+        "mavala-shade-430-vancouver",
+        "mavala-shade-75-miami",
+        "mavala-shade-435-portland",
+        "mavala-shade-239-barcelona",
+        "mavala-shade-11-hanoi"
+      ],
+      "inStockHandles": [
+        "mavala-shade-52-toulouse",
+        "mavala-shade-9-lisboa",
+        "mavala-shade-367-feminine",
+        "mavala-shade-71-la-paz",
+        "mavala-shade-190-honolulu",
+        "mavala-shade-75-miami",
+        "mavala-shade-11-hanoi"
+      ],
+      "inStockCount": 7,
+      "zeroStock": false
+    },
+    "red-shades": {
+      "expectedHandles": [
+        "mavala-shade-7-macao",
+        "mavala-shade-462-yummy-diabolo",
+        "mavala-shade-3-paris",
+        "mavala-shade-2-madrid",
+        "mavala-shade-46-cadiz",
+        "mavala-shade-78-tobago",
+        "mavala-shade-74-los-angeles",
+        "mavala-shade-50-toronto",
+        "mavala-shade-286-red-river",
+        "mavala-shade-306-cuzco",
+        "mavala-shade-364-cape-town",
+        "mavala-shade-185-moscow",
+        "mavala-shade-339-mon-amour",
+        "mavala-shade-449-verona",
+        "mavala-shade-206-french-cancan",
+        "mavala-shade-156-rococo-red",
+        "mavala-shade-372-my-passion",
+        "mavala-shade-53-london",
+        "mavala-shade-187-roma",
+        "mavala-shade-69-bordeaux",
+        "mavala-shade-266-singapore"
+      ],
+      "inStockHandles": [
+        "mavala-shade-3-paris",
+        "mavala-shade-2-madrid",
+        "mavala-shade-74-los-angeles",
+        "mavala-shade-53-london",
+        "mavala-shade-187-roma",
+        "mavala-shade-69-bordeaux"
+      ],
+      "inStockCount": 6,
+      "zeroStock": false
+    },
+    "coral-shades": {
+      "expectedHandles": [
+        "mavala-shade-427-figueira",
+        "mavala-shade-16-baghdad",
+        "mavala-shade-19-hong-kong",
+        "mavala-shade-14-st-tropez",
+        "mavala-shade-188-victoria",
+        "mavala-shade-426-tamarindo",
+        "mavala-shade-458-yummy-mango",
+        "mavala-shade-317-tahiti",
+        "mavala-shade-283-coral-bay"
+      ],
+      "inStockHandles": [
+        "mavala-shade-14-st-tropez"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "orange-shades": {
+      "expectedHandles": [
+        "mavala-shade-345-orange-sherbet",
+        "mavala-shade-182-fresh-melon",
+        "mavala-shade-169-waikiki-orange",
+        "mavala-shade-302-jaipur",
+        "mavala-shade-482-orange-pop",
+        "mavala-shade-72-nice",
+        "mavala-shade-445-moab"
+      ],
+      "inStockHandles": [
+        "mavala-shade-72-nice"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "purple-shades": {
+      "expectedHandles": [
+        "mavala-shade-29-glasgow",
+        "mavala-shade-395-rimini",
+        "mavala-shade-319-brighton",
+        "mavala-shade-152-mauve-cendre",
+        "mavala-shade-288-ginza",
+        "mavala-shade-446-bikaner",
+        "mavala-shade-62-milano",
+        "mavala-shade-305-samarkand",
+        "mavala-shade-467-whisperwood",
+        "mavala-shade-415-pushy-purple",
+        "mavala-shade-30-mexico",
+        "mavala-shade-24-tokyo"
+      ],
+      "inStockHandles": [
+        "mavala-shade-62-milano"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "burgundy-shades": {
+      "expectedHandles": [
+        "mavala-shade-327-my-love",
+        "mavala-shade-13-riyadh",
+        "mavala-shade-1-ankara",
+        "mavala-shade-292-st-germain",
+        "mavala-shade-452-bombay",
+        "mavala-shade-27-munich",
+        "mavala-shade-189-montevideo",
+        "mavala-shade-92-new-dehli",
+        "mavala-shade-64-bilbao",
+        "mavala-shade-33-las-vegas",
+        "mavala-shade-63-acapulco",
+        "mavala-shade-326-my-angel",
+        "mavala-shade-403-manaus",
+        "mavala-shade-248-burgundy"
+      ],
+      "inStockHandles": [
+        "mavala-shade-1-ankara",
+        "mavala-shade-189-montevideo",
+        "mavala-shade-33-las-vegas"
+      ],
+      "inStockCount": 3,
+      "zeroStock": false
+    },
+    "blue-shades": {
+      "expectedHandles": [
+        "mavala-shade-181-blue-mint",
+        "mavala-shade-219-blue-siesta",
+        "mavala-shade-321-gotland",
+        "mavala-shade-466-ventosa-springs",
+        "mavala-shade-115-sky-blue",
+        "mavala-shade-171-blue-curacao",
+        "mavala-shade-447-moorea",
+        "mavala-shade-287-blue-mountains",
+        "mavala-shade-167-cyclades-blue",
+        "mavala-shade-457-yummy-berry",
+        "mavala-shade-975-santa-monica",
+        "mavala-shade-486-blue-pop",
+        "mavala-shade-301-trinidad",
+        "mavala-shade-343-blueberry",
+        "mavala-shade-417-bold-blue",
+        "mavala-shade-269-deep-blue",
+        "mavala-shade-158-smoky-blue",
+        "mavala-shade-402-detroit",
+        "mavala-shade-238-sao-paulo"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "green-shades": {
+      "expectedHandles": [
+        "mavala-shade-123-edinburgh",
+        "mavala-shade-166-khaki-vintage",
+        "mavala-shade-982-naive-mint",
+        "mavala-shade-59-phuket",
+        "mavala-shade-304-bamako",
+        "mavala-shade-414-grass-green",
+        "mavala-shade-25-copenhagen"
+      ],
+      "inStockHandles": [
+        "mavala-shade-59-phuket"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "yellow-shades": {
+      "expectedHandles": [
+        "mavala-shade-985-psychedelic-lime",
+        "mavala-shade-483-yellow-pop",
+        "mavala-shade-416-mellow-yellow",
+        "mavala-shade-428-malapascua"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "gold-shades": {
+      "expectedHandles": [
+        "mavala-shade-991-quebec",
+        "mavala-shade-32-bangkok",
+        "mavala-shade-454-constantinople",
+        "mavala-shade-468-zephyropolis"
+      ],
+      "inStockHandles": [
+        "mavala-shade-991-quebec"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "brown-shades": {
+      "expectedHandles": [
+        "mavala-shade-474-fez",
+        "mavala-shade-240-jasper",
+        "mavala-shade-81-buenos-aires"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "grey-shades": {
+      "expectedHandles": [
+        "mavala-shade-463-sirocco-city",
+        "mavala-shade-12-berlin",
+        "mavala-shade-39-bruxelles",
+        "mavala-shade-453-christiania",
+        "mavala-shade-217-new-york",
+        "mavala-shade-401-inverness",
+        "mavala-shade-471-tbilisi",
+        "mavala-shade-237-basel",
+        "mavala-shade-451-saigon",
+        "mavala-shade-151-marron-glace",
+        "mavala-shade-218-minsk"
+      ],
+      "inStockHandles": [
+        "mavala-shade-12-berlin",
+        "mavala-shade-218-minsk"
+      ],
+      "inStockCount": 2,
+      "zeroStock": false
+    },
+    "black-shades": {
+      "expectedHandles": [
+        "mavala-shade-48-black",
+        "mavala-shade-163-black-oyster"
+      ],
+      "inStockHandles": [
+        "mavala-shade-163-black-oyster"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "pop-wave": {
+      "expectedHandles": [
+        "mavala-shade-481-rose-pop",
+        "mavala-shade-482-orange-pop",
+        "mavala-shade-483-yellow-pop",
+        "mavala-shade-486-blue-pop"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "neo-nudes": {
+      "expectedHandles": [
+        "mavala-shade-475-ottawa",
+        "mavala-shade-476-marbella",
+        "mavala-shade-477-panama",
+        "mavala-shade-478-safi",
+        "mavala-shade-479-djibouti",
+        "mavala-shade-480-durban"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "terra-topia": {
+      "expectedHandles": [
+        "mavala-shade-469-luxor",
+        "mavala-shade-471-tbilisi",
+        "mavala-shade-472-santorini",
+        "mavala-shade-473-sedona",
+        "mavala-shade-474-fez"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "yummy": {
+      "expectedHandles": [
+        "mavala-shade-457-yummy-berry",
+        "mavala-shade-458-yummy-mango",
+        "mavala-shade-459-yummy-pomelo",
+        "mavala-shade-461-yummy-coco",
+        "mavala-shade-462-yummy-diabolo"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "whisper": {
+      "expectedHandles": [
+        "mavala-shade-463-sirocco-city",
+        "mavala-shade-464-breezefield",
+        "mavala-shade-465-blizzardville",
+        "mavala-shade-466-ventosa-springs",
+        "mavala-shade-467-whisperwood",
+        "mavala-shade-468-zephyropolis"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "timeless": {
+      "expectedHandles": [
+        "mavala-shade-451-saigon",
+        "mavala-shade-452-bombay",
+        "mavala-shade-453-christiania",
+        "mavala-shade-454-constantinople",
+        "mavala-shade-455-babylon"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "color-block": {
+      "expectedHandles": [
+        "mavala-shade-444-erevan",
+        "mavala-shade-445-moab",
+        "mavala-shade-446-bikaner",
+        "mavala-shade-447-moorea",
+        "mavala-shade-448-jerash",
+        "mavala-shade-449-verona"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "digital-art": {
+      "expectedHandles": [],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "bio-colors": {
+      "expectedHandles": [
+        "mavala-shade-701-rio-grande",
+        "mavala-shade-702-mississippi",
+        "mavala-shade-703-nile",
+        "mavala-shade-704-rh-ne",
+        "mavala-shade-705-volta",
+        "mavala-shade-706-thames",
+        "mavala-shade-707-colorado",
+        "mavala-shade-708-murray",
+        "mavala-shade-709-amazonas",
+        "mavala-shade-710-mekong",
+        "mavala-shade-711-shannon",
+        "mavala-shade-712-indus"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "tandem": {
+      "expectedHandles": [
+        "mavala-shade-435-portland"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "delight": {
+      "expectedHandles": [
+        "mavala-shade-425-budva",
+        "mavala-shade-426-tamarindo",
+        "mavala-shade-427-figueira",
+        "mavala-shade-429-sydney",
+        "mavala-shade-428-malapascua",
+        "mavala-shade-430-vancouver"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "sofuture": {
+      "expectedHandles": [],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "prismatic": {
+      "expectedHandles": [],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "color-vibe": {
+      "expectedHandles": [
+        "mavala-shade-414-grass-green",
+        "mavala-shade-415-pushy-purple",
+        "mavala-shade-416-mellow-yellow",
+        "mavala-shade-417-bold-blue",
+        "mavala-shade-418-party-pink"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "iconic": {
+      "expectedHandles": [
+        "mavala-shade-401-inverness",
+        "mavala-shade-402-detroit",
+        "mavala-shade-403-manaus",
+        "mavala-shade-406-salamanca"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "bubble-gum": {
+      "expectedHandles": [
+        "mavala-shade-343-blueberry",
+        "mavala-shade-345-orange-sherbet"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "cyber-chic": {
+      "expectedHandles": [],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "blush-colors": {
+      "expectedHandles": [
+        "mavala-shade-11-hanoi",
+        "mavala-shade-13-riyadh",
+        "mavala-shade-17-athens"
+      ],
+      "inStockHandles": [
+        "mavala-shade-11-hanoi"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "new-look": {
+      "expectedHandles": [
+        "mavala-shade-25-copenhagen",
+        "mavala-shade-27-munich",
+        "mavala-shade-50-toronto"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "cosmic": {
+      "expectedHandles": [],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "chill-relax": {
+      "expectedHandles": [
+        "mavala-shade-219-blue-siesta",
+        "mavala-shade-225-rose-nap"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "heritage": {
+      "expectedHandles": [
+        "mavala-shade-991-quebec",
+        "mavala-shade-993-windsor"
+      ],
+      "inStockHandles": [
+        "mavala-shade-991-quebec",
+        "mavala-shade-993-windsor"
+      ],
+      "inStockCount": 2,
+      "zeroStock": false
+    },
+    "pastel-fiesta": {
+      "expectedHandles": [
+        "mavala-shade-319-brighton",
+        "mavala-shade-321-gotland",
+        "mavala-shade-322-hamptons",
+        "mavala-shade-395-rimini"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "solaris": {
+      "expectedHandles": [],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "10ml-bottles": {
+      "expectedHandles": [
+        "mavala-shade-43-incolore",
+        "mavala-shade-49-white",
+        "mavala-shade-22-geneve",
+        "mavala-shade-91-reno",
+        "mavala-shade-90-arosa",
+        "mavala-shade-16-baghdad",
+        "mavala-shade-19-hong-kong",
+        "mavala-shade-20-cairo",
+        "mavala-shade-46-cadiz",
+        "mavala-shade-14-st-tropez",
+        "mavala-shade-72-nice",
+        "mavala-shade-74-los-angeles",
+        "mavala-shade-2-madrid",
+        "mavala-shade-69-bordeaux",
+        "mavala-shade-64-bilbao",
+        "mavala-shade-7-macao",
+        "mavala-shade-65-adelaide",
+        "mavala-shade-78-tobago",
+        "mavala-shade-1-ankara",
+        "mavala-shade-92-new-delhi",
+        "mavala-shade-63-acapulco",
+        "mavala-shade-33-las-vegas",
+        "mavala-shade-32-bangkok",
+        "mavala-shade-370-elegance",
+        "mavala-shade-29-glasgow",
+        "mavala-shade-75-miami",
+        "mavala-shade-62-milano",
+        "mavala-shade-30-mexico",
+        "mavala-shade-24-tokyo",
+        "mavala-shade-48-black"
+      ],
+      "inStockHandles": [
+        "mavala-shade-22-geneve",
+        "mavala-shade-14-st-tropez",
+        "mavala-shade-72-nice",
+        "mavala-shade-74-los-angeles",
+        "mavala-shade-2-madrid",
+        "mavala-shade-69-bordeaux",
+        "mavala-shade-1-ankara",
+        "mavala-shade-92-new-delhi",
+        "mavala-shade-33-las-vegas",
+        "mavala-shade-75-miami",
+        "mavala-shade-62-milano"
+      ],
+      "inStockCount": 11,
+      "zeroStock": false
+    },
+    "charming": {
+      "expectedHandles": [
+        "mavala-shade-122-tadoussac",
+        "mavala-shade-123-edinburgh",
+        "mavala-shade-124-salzburg",
+        "mavala-shade-125-new-orleans",
+        "mavala-shade-371-bruges",
+        "mavala-shade-384-nikko"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "chili-spice": {
+      "expectedHandles": [
+        "mavala-shade-301-trinidad",
+        "mavala-shade-302-jaipur",
+        "mavala-shade-303-bali",
+        "mavala-shade-304-bamako",
+        "mavala-shade-305-samarkand",
+        "mavala-shade-306-cuzco"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "cube": {
+      "expectedHandles": [
+        "mavala-shade-40-super-base",
+        "mavala-shade-42-top-coat-fixator",
+        "mavala-shade-215-pink-diamond",
+        "mavala-shade-132-duchess-rose",
+        "mavala-shade-455-babylon",
+        "mavala-shade-97-wichita",
+        "mavala-shade-339-monamour",
+        "mavala-shade-53-london",
+        "mavala-shade-25-copenhagen",
+        "mavala-shade-22-geneve",
+        "mavala-shade-59-phuket",
+        "mavala-shade-114-sand-rose",
+        "mavala-shade-428-malapascua",
+        "mavala-shade-317-tahiti",
+        "mavala-shade-151-marron-glac"
+      ],
+      "inStockHandles": [
+        "mavala-shade-132-duchess-rose",
+        "mavala-shade-53-london",
+        "mavala-shade-22-geneve",
+        "mavala-shade-59-phuket"
+      ],
+      "inStockCount": 4,
+      "zeroStock": false
+    },
+    "dash-splash": {
+      "expectedHandles": [
+        "mavala-shade-982-naive-mint",
+        "mavala-shade-985-psychedelic-lime"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "eclectic-colors": {
+      "expectedHandles": [
+        "mavala-shade-237-basel",
+        "mavala-shade-238-sao-paulo",
+        "mavala-shade-239-barcelona",
+        "mavala-shade-266-singapore",
+        "mavala-shade-268-budapest"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "first-class": {
+      "expectedHandles": [
+        "mavala-shade-316-fiji",
+        "mavala-shade-317-tahiti",
+        "mavala-shade-318-spitzberg",
+        "mavala-shade-364-cape-town"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "flower-magic": {
+      "expectedHandles": [],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "french-manicure-kit": {
+      "expectedHandles": [
+        "mavala-shade-49-white",
+        "mavala-shade-91-reno",
+        "mavala-shade-22-geneve",
+        "mavala-shade-90-arosa",
+        "mavala-shade-399-lotus",
+        "mavala-shade-324-iceberg",
+        "mavala-shade-56-riga"
+      ],
+      "inStockHandles": [
+        "mavala-shade-22-geneve"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "i-love-mini-colors": {
+      "expectedHandles": [
+        "mavala-shade-326-myangel",
+        "mavala-shade-327-mylove",
+        "mavala-shade-338-mydarling",
+        "mavala-shade-339-monamour",
+        "mavala-shade-372-mypassion"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "mini-color": {
+      "expectedHandles": [
+        "mavala-shade-048",
+        "mavala-shade-163",
+        "mavala-shade-059",
+        "mavala-shade-115",
+        "mavala-shade-158",
+        "mavala-shade-167",
+        "mavala-shade-171",
+        "mavala-shade-181",
+        "mavala-shade-032",
+        "mavala-shade-034",
+        "mavala-shade-081",
+        "mavala-shade-151",
+        "mavala-shade-310",
+        "mavala-shade-370",
+        "mavala-shade-970",
+        "mavala-shade-025",
+        "mavala-shade-123",
+        "mavala-shade-166",
+        "mavala-shade-183",
+        "mavala-shade-304",
+        "mavala-shade-414",
+        "mavala-shade-012",
+        "mavala-shade-039",
+        "mavala-shade-217",
+        "mavala-shade-218",
+        "mavala-shade-229",
+        "mavala-shade-401",
+        "mavala-shade-475",
+        "mavala-shade-476",
+        "mavala-shade-477",
+        "mavala-shade-478",
+        "mavala-shade-479",
+        "mavala-shade-480",
+        "mavala-shade-020",
+        "mavala-shade-050",
+        "mavala-shade-088",
+        "mavala-shade-127",
+        "mavala-shade-182",
+        "mavala-shade-302",
+        "mavala-shade-009",
+        "mavala-shade-011",
+        "mavala-shade-013",
+        "mavala-shade-014",
+        "mavala-shade-016",
+        "mavala-shade-019",
+        "mavala-shade-024",
+        "mavala-shade-029",
+        "mavala-shade-030",
+        "mavala-shade-062",
+        "mavala-shade-152",
+        "mavala-shade-184",
+        "mavala-shade-001",
+        "mavala-shade-002",
+        "mavala-shade-003",
+        "mavala-shade-007",
+        "mavala-shade-027",
+        "mavala-shade-033",
+        "mavala-shade-213",
+        "mavala-shade-947",
+        "mavala-shade-040",
+        "mavala-shade-041",
+        "mavala-shade-042",
+        "mavala-shade-043",
+        "mavala-shade-004",
+        "mavala-shade-022",
+        "mavala-shade-047",
+        "mavala-shade-049",
+        "mavala-shade-324",
+        "mavala-shade-399",
+        "mavala-shade-179",
+        "mavala-shade-416",
+        "mavala-shade-428",
+        "mavala-shade-472",
+        "mavala-shade-483",
+        "mavala-shade-985"
+      ],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    },
+    "mini-manicure-coffret": {
+      "expectedHandles": [
+        "mavala-shade-97-wichita",
+        "mavala-shade-189-montevideo",
+        "mavala-shade-364-cape-town"
+      ],
+      "inStockHandles": [
+        "mavala-shade-189-montevideo"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "poolside": {
+      "expectedHandles": [
+        "mavala-shade-975-santa-monica",
+        "mavala-shade-59-phuket"
+      ],
+      "inStockHandles": [
+        "mavala-shade-59-phuket"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "retro": {
+      "expectedHandles": [
+        "mavala-shade-4-abu-dhabi",
+        "mavala-shade-39-bruxelles"
+      ],
+      "inStockHandles": [
+        "mavala-shade-4-abu-dhabi"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "select": {
+      "expectedHandles": [
+        "mavala-shade-162-rose-shell",
+        "mavala-shade-163-black-oyster",
+        "mavala-shade-164-rose-dust",
+        "mavala-shade-165-vanilla",
+        "mavala-shade-166-khaki-vintage"
+      ],
+      "inStockHandles": [
+        "mavala-shade-163-black-oyster"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "sparkly-shades": {
+      "expectedHandles": [
+        "mavala-shade-213-pure-diamond",
+        "mavala-shade-215-pink-diamond"
+      ],
+      "inStockHandles": [
+        "mavala-shade-213-pure-diamond"
+      ],
+      "inStockCount": 1,
+      "zeroStock": false
+    },
+    "twist-shine": {
+      "expectedHandles": [],
+      "inStockHandles": [],
+      "inStockCount": 0,
+      "zeroStock": true
+    }
+  }
+}

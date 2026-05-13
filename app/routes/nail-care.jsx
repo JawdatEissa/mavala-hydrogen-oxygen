@@ -8,6 +8,10 @@ import {
   getAllScrapedProducts,
   getScrapedProductsBySlugPatterns,
 } from '~/lib/scraped-products.server';
+import {
+  getProductAvailableForSaleByHandles,
+  withStorefrontOutOfStockOverride,
+} from '~/lib/storefront-availability.server';
 
 const NAIL_CONCERN_PREVIEWS = [
   {name: 'DRY NAIL?', image: '/diagnosis/dry-nail.png'},
@@ -28,7 +32,8 @@ const PENETRATING_CARE_SLUGS = [
 
 const CUTICLE_CARE_SLUGS = [
   'mavapen',
-  'lightening-scrub-mask',
+  // Scraped handle is `lightening-nail-scrub` (LIGHTENING SCRUB MASK)
+  'lightening-nail-scrub',
   'cuticle-remover',
   'cuticle-cream',
   'cuticle-oil',
@@ -92,7 +97,7 @@ const NAIL_POLISH_REMOVERS_SLUGS = [
 /**
  * @param {Route.LoaderArgs} args
  */
-export async function loader({request}) {
+export async function loader({request, context}) {
   const allProducts = await getAllScrapedProducts(request);
 
   const penetratingCare = getScrapedProductsBySlugPatterns(
@@ -118,7 +123,7 @@ export async function loader({request}) {
     NAIL_POLISH_REMOVERS_SLUGS,
   );
 
-  return {
+  const sections = [
     penetratingCare,
     cuticleCare,
     nailCamouflage,
@@ -126,16 +131,40 @@ export async function loader({request}) {
     nailBeauty,
     manicureInstruments,
     nailPolishRemovers,
+  ];
+  const handles = sections.flat().map((p) => p.slug);
+  const live = await getProductAvailableForSaleByHandles(
+    context.storefront,
+    /** @type {string[]} */ (handles),
+  );
+
+  return {
+    penetratingCare: withStorefrontOutOfStockOverride(
+      penetratingCare,
+      live,
+    ),
+    cuticleCare: withStorefrontOutOfStockOverride(cuticleCare, live),
+    nailCamouflage: withStorefrontOutOfStockOverride(nailCamouflage, live),
+    nailAlert: withStorefrontOutOfStockOverride(nailAlert, live),
+    nailBeauty: withStorefrontOutOfStockOverride(nailBeauty, live),
+    manicureInstruments: withStorefrontOutOfStockOverride(
+      manicureInstruments,
+      live,
+    ),
+    nailPolishRemovers: withStorefrontOutOfStockOverride(
+      nailPolishRemovers,
+      live,
+    ),
   };
 }
 
 /** @type {Route.MetaFunction} */
 export const meta = () => [
-  {title: 'Swiss Quality Nail Care | Mavala Switzerland'},
+  {title: 'Swiss Nail Care Products | MAVALA Switzerland Canada'},
   {
     name: 'description',
     content:
-      "Discover Mavala's premium nail care products for damaged nails. Penetrating treatments, cuticle care, nail camouflage, and beauty products.",
+      "Shop MAVALA nail care in Canada: penetrating treatments, cuticle care, nail camouflage and beauty products from the Swiss laboratory founded in 1959.",
   },
 ];
 
@@ -229,14 +258,14 @@ export default function NailCarePage() {
         objectPosition="50% 49%"
       />
 
-      <section className="pt-5 pb-6 md:pt-7 md:pb-7 px-4 md:px-8 bg-[#fafafa]">
+      <section className="pt-5 pb-6 md:pt-7 md:pb-7 px-4 md:px-8 bg-gradient-to-b from-white to-[#fafafa]">
         <div className="max-w-5xl mx-auto">
-          <div className="bg-white border border-solid border-gray-200 rounded-2xl shadow-sm px-4 py-6 md:px-8 md:py-9">
+          <div className="bg-white border border-gray-200 rounded-2xl shadow-sm px-4 py-6 md:px-8 md:py-9">
             <div className="text-center max-w-3xl mx-auto">
-              <h2 className="font-['Archivo'] text-[20px] md:text-[26px] font-bold text-[#ae1932] uppercase tracking-[1px] mb-3">
+              <h2 className="nail-care-concern-title font-['Archivo'] text-[20px] md:text-[26px] font-bold text-[#ae1932] uppercase tracking-[1px] mb-3">
                 WHAT IS YOUR NAIL CONCERN?
               </h2>
-              <p className="font-['Archivo'] text-[15px] md:text-[15px] text-gray-600 mb-5 md:mb-7 leading-relaxed">
+              <p className="nail-care-concern-copy font-['Archivo'] text-[15px] md:text-[15px] text-gray-600 mb-5 md:mb-7 leading-relaxed">
                 Let us help you choose the products adapted to your nails.
               </p>
 
@@ -257,7 +286,7 @@ export default function NailCarePage() {
                           decoding="async"
                         />
                       </div>
-                      <p className="mt-2 font-['Archivo'] text-[10px] font-semibold uppercase tracking-widest text-gray-900 leading-[1.15] text-center max-w-[7.5rem] line-clamp-2 min-h-[24px]">
+                      <p className="nail-care-concern-label mt-2 font-['Archivo'] text-[10px] font-semibold uppercase tracking-widest text-gray-900 leading-[1.15] text-center max-w-[7.5rem] line-clamp-2 min-h-[24px]">
                         {concern.name}
                       </p>
                     </div>

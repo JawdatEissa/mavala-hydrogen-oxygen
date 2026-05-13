@@ -55,7 +55,10 @@ export default {
       return response;
     } catch (error) {
       console.error(error);
-      return new Response('An unexpected error occurred', {status: 500});
+      return new Response('An unexpected error occurred', {
+        status: 500,
+        headers: {'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'},
+      });
     }
   },
 };

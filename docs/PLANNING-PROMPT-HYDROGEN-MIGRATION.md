@@ -20,12 +20,12 @@ You are helping migrate the **Mavala** custom storefront from **Remix + Vite on 
 | **`mavala-hydrogen-oxygen`** | Migration / Oxygen target | **Yes** — all Hydrogen migration **code** edits go here. |
 
 - **GitHub (oxygen):** `https://github.com/JawdatEissa/mavala-hydrogen-oxygen` branch **`main`** (~916 MB; large assets).
-- **Local paths (typical):** `Mavala_Project/mavala-hydrogen` and `Mavala_Project/mavala-hydrogen-oxygen`.
+- **Local paths (typical):** `Mavala_Project/legacy-reference/mavala-hydrogen` and `Mavala_Project/mavala-hydrogen-oxygen`.
 
 ### What is already achieved (as of 2026-04-04)
 
 1. **Separate oxygen repo** with its own Git history; Vercel repo untouched for app code.
-2. **Living migration plan** + runbooks in `mavala-hydrogen-oxygen/docs/` (and synced copies under `mavala-hydrogen/docs/` where noted).
+2. **Living migration plan** + runbooks in `mavala-hydrogen-oxygen/docs/` (and synced copies under `legacy-reference/mavala-hydrogen/docs/` where noted).
 3. **Hydrogen storefront “Mavala”** in Shopify Admin (**Sales channels → Hydrogen**), created with **“CI/CD later”** (GitHub not connected to oxygen repo yet due to earlier identity friction).
 4. **CLI helper project** on disk (not in Mavala monorepo): **`C:\dev\mavala-h2-cli-helper`** — official **`npm create @shopify/hydrogen@latest`** quickstart, used only so Shopify CLI accepts commands.
 5. **`shopify hydrogen login`** + **`shopify hydrogen link --storefront "Mavala"`** completed from that helper; **`shopify hydrogen env pull`** applied to helper `.env`.
@@ -46,8 +46,8 @@ You are helping migrate the **Mavala** custom storefront from **Remix + Vite on 
 | File | Purpose |
 |------|---------|
 | [`mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md`](./HYDROGEN-OXYGEN-MIGRATION.md) | **Living plan** — update checklists; **append only** to [Revision log](./HYDROGEN-OXYGEN-MIGRATION.md#revision-log-append-only). |
-| [`mavala-hydrogen/docs/HYDROGEN-OXYGEN-MIGRATION.md`](../mavala-hydrogen/docs/HYDROGEN-OXYGEN-MIGRATION.md) | **Sync** from oxygen copy after edits (or edit one and copy per doc instructions). |
-| [`mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md`](../mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md) | Deep reference: Storefront, Admin, cart, **Customer Account OAuth** (Remix callback path). |
+| [`legacy-reference/mavala-hydrogen/docs/HYDROGEN-OXYGEN-MIGRATION.md`](../legacy-reference/mavala-hydrogen/docs/HYDROGEN-OXYGEN-MIGRATION.md) | **Sync** from oxygen copy after edits (or edit one and copy per doc instructions). |
+| [`legacy-reference/mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md`](../legacy-reference/mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md) | Deep reference: Storefront, Admin, cart, **Customer Account OAuth** (Remix callback path). |
 | [`mavala-hydrogen-oxygen/docs/OXYGEN-HYDROGEN-PORT.md`](./OXYGEN-HYDROGEN-PORT.md) | Remix vs Hydrogen (React Router 7) / why `shopify hydrogen check` fails on oxygen repo today. |
 | [`mavala-hydrogen-oxygen/docs/OXYGEN-SHOPIFY-ADMIN.md`](./OXYGEN-SHOPIFY-ADMIN.md) | Admin: GitHub connect, env parity, OAuth parallel run. |
 | [`mavala-hydrogen-oxygen/docs/OXYGEN-SMOKE-TEST.md`](./OXYGEN-SMOKE-TEST.md) | Post-deploy smoke checklist. |
@@ -57,7 +57,7 @@ You are helping migrate the **Mavala** custom storefront from **Remix + Vite on 
 
 ### Implementation rules
 
-- **Code changes:** **`mavala-hydrogen-oxygen/`** by default. **`mavala-hydrogen/`** only if the user asks for a Vercel fix or backport.
+- **Code changes:** **`mavala-hydrogen-oxygen/`** by default. **`legacy-reference/mavala-hydrogen/`** only if the user asks for a Vercel fix or backport.
 - **OAuth during parallel run:** Always **add** Oxygen/preview URLs; **never remove** Vercel until go-live.
 - **Hydrogen vs Remix auth paths:** Hydrogen quickstart uses **`/account/authorize`**; Mavala Remix uses **`/auth/customer/callback`** — register **both** if one Customer Account client serves both surfaces.
 - **`.npmrc`:** `legacy-peer-deps=true` was used for the old Remix tree on **`main`**; branch **`hydrogen-scaffold`** removes it (standard Hydrogen `npm install`).
@@ -94,4 +94,4 @@ The workspace may expose the **Shopify plugin MCP** (`plugin-shopify-plugin-shop
 
 ### Maintenance
 
-When this prompt or migration state changes, **append** a row to [HYDROGEN-OXYGEN-MIGRATION.md](./HYDROGEN-OXYGEN-MIGRATION.md) **Revision log** and link this file from **Appendix A** if not already listed. Sync `HYDROGEN-OXYGEN-MIGRATION.md` to `mavala-hydrogen/docs/`.
+When this prompt or migration state changes, **append** a row to [HYDROGEN-OXYGEN-MIGRATION.md](./HYDROGEN-OXYGEN-MIGRATION.md) **Revision log** and link this file from **Appendix A** if not already listed. Sync `HYDROGEN-OXYGEN-MIGRATION.md` to `legacy-reference/mavala-hydrogen/docs/`.

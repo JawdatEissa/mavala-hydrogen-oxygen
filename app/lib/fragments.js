@@ -22,6 +22,12 @@ export const CART_QUERY_FRAGMENT = `#graphql
         ...Money
       }
     }
+    discountAllocations {
+      discountedAmount {
+        amount
+        currencyCode
+      }
+    }
     merchandise {
       ... on ProductVariant {
         id
@@ -32,6 +38,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
         price {
           ...Money
         }
+        sku
         requiresShipping
         title
         image {
@@ -89,6 +96,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
         price {
           ...Money
         }
+        sku
         requiresShipping
         title
         image {

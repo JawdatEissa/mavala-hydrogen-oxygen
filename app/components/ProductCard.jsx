@@ -3,6 +3,7 @@ import {formatPriceToCad} from '~/lib/currency';
 import {getListingMeta} from '~/lib/product-meta';
 import {isBestsellerSlug} from '~/lib/bestsellers';
 import {BestsellerBadge} from '~/components/BestsellerBadge';
+import {isProductListingOutOfStock} from '~/lib/listing-merch';
 
 /**
  * @param {object} product
@@ -51,7 +52,13 @@ export function ProductCard({product, imageScale: baseImageScale}) {
 
   const getProductImage = () => {
     if (product.local_images && product.local_images.length > 0) {
-      return product.local_images[0];
+      const raw = String(product.local_images[0] || '');
+      const cleaned = raw.replace(/\\/g, '/').trim();
+      if (!cleaned) return '/category-nail-care.png';
+      // scraped paths look like `images\\foo\\bar.png` — normalize for the public folder
+      if (cleaned.startsWith('images/')) return `/${cleaned}`;
+      if (cleaned.startsWith('/images/')) return cleaned;
+      return cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
     }
     if (Array.isArray(product.images) && product.images.length > 0) {
       return product.images[0];
@@ -106,6 +113,8 @@ export function ProductCard({product, imageScale: baseImageScale}) {
     'blue-nail-polish-remover': '-6.5%',
     'micellar-water': '2%',
     'anti-spot-cream-for-hands': '5%',
+    // packshot has lots of whitespace; match PDP framing
+    'lightening-nail-scrub': '2%',
     'rejuvinating-mask': '9%',
   };
   const imageOffset = imageOffsetAdjustments[slug] || null;
@@ -118,53 +127,54 @@ export function ProductCard({product, imageScale: baseImageScale}) {
     'micellar-water': 1.35,
     'anti-spot-cream-for-hands': 1.22,
     'repairing-night-cream': 1.18,
+    // packshot needs a tighter crop on tiles
+    'lightening-nail-scrub': 1.28,
   };
   const perProductScale = imageScaleAdjustments[slug] || null;
   const imageScale = perProductScale ?? baseImageScale ?? null;
 
   const reflectionSlugs = new Set(['mavala-stop-pen']);
-  const isOutOfStock = Boolean(product.out_of_stock);
+  const blendWhiteBgSlugs = new Set(['lightening-nail-scrub']);
+  /** Align with `/color` + search sort: hidden/mini-unavailable, merch list, JSON OOS */
+  const isUnavailable = isProductListingOutOfStock(product);
+  const merchBlocked = isUnavailable;
+  const isOutOfStock = isUnavailable;
 
-  return (
-    <div className="product-card group relative flex flex-col w-full">
-      <Link to={`/products/${slug}`} className="flex flex-col h-full">
-        <div className="relative overflow-hidden bg-[#f5f5f5] rounded-[3px] aspect-[4/5] flex items-center justify-center p-6 border-none outline-none shadow-none transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
-          {showBestsellerBadge ? <BestsellerBadge /> : null}
-          {isOutOfStock ? (
-            <div className="absolute top-2 left-2 z-10 bg-[#272724] text-white text-[10px] font-['Archivo'] font-semibold uppercase tracking-widest px-2 py-1 rounded-sm">
-              Out of Stock
-            </div>
-          ) : null}
-          <div
-            className={`w-full h-full flex items-center justify-center${
-              reflectionSlugs.has(slug) ? ' product-image-reflection' : ''
-            }`}
-            style={{
-              ...(imageOffset || imageScale
-                ? {
-                    transform: [
-                      imageOffset ? `translateY(${imageOffset})` : '',
-                      imageScale ? `scale(${imageScale})` : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' '),
-                  }
-                : {}),
-            }}
-          >
-            <img
-              src={productImage}
-              alt={displayTitle}
-              className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105 border-none outline-none"
-              loading="lazy"
-              onError={(e) => {
-                e.target.src = '/category-nail-care.png';
-              }}
-            />
-          </div>
-        </div>
+  const media = (
+    <div
+      className={`w-full h-full flex items-center justify-center${
+        reflectionSlugs.has(slug) ? ' product-image-reflection' : ''
+      }`}
+      style={{
+        ...(imageOffset || imageScale
+          ? {
+              transform: [
+                imageOffset ? `translateY(${imageOffset})` : '',
+                imageScale ? `scale(${imageScale})` : '',
+              ]
+                .filter(Boolean)
+                .join(' '),
+            }
+          : {}),
+      }}
+    >
+      <img
+        src={productImage}
+        alt={displayTitle}
+        className={
+          'w-full h-full object-contain transition-transform duration-300 group-hover:scale-105 border-none outline-none' +
+          (blendWhiteBgSlugs.has(slug) ? ' mix-blend-multiply' : '')
+        }
+        loading="lazy"
+        onError={(e) => {
+          e.target.src = '/category-nail-care.png';
+        }}
+      />
+    </div>
+  );
 
-        <div className="mt-3 text-left w-full min-w-0 flex flex-col" style={{fontFamily: 'var(--bs-font-family)', paddingLeft: 0}}>
+  const textBlock = (
+    <div className="mt-3 text-left w-full min-w-0 flex flex-col" style={{fontFamily: 'var(--bs-font-family)', paddingLeft: 0}}>
           <p
             className="break-words"
             style={{
@@ -243,7 +253,58 @@ export function ProductCard({product, imageScale: baseImageScale}) {
             </div>
           ) : null}
         </div>
-      </Link>
+  );
+
+  const imagePanel = (
+    <div
+      className={
+        'relative overflow-hidden bg-[#f5f5f5] rounded-[3px] aspect-[4/5] flex items-center justify-center p-6 border-none outline-none shadow-none transition-shadow duration-300 ' +
+        (merchBlocked
+          ? ''
+          : 'group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]')
+      }
+    >
+      {showBestsellerBadge ? <BestsellerBadge /> : null}
+      {isOutOfStock ? (
+        <div
+          className={
+            'absolute z-10 bg-[#272724] text-white text-[10px] font-[\'Archivo\'] font-semibold uppercase tracking-widest px-2 py-1 rounded-sm ' +
+            (showBestsellerBadge ? 'top-2 right-2' : 'top-2 left-2')
+          }
+        >
+          Out of Stock
+        </div>
+      ) : null}
+      {media}
+    </div>
+  );
+
+  return (
+    <div
+      className={
+        'product-card group relative flex flex-col w-full' +
+        (merchBlocked ? ' border-0 outline-none ring-0' : '')
+      }
+    >
+      {merchBlocked ? (
+        <div
+          className="flex flex-col h-full cursor-not-allowed opacity-80 border-0 outline-none ring-0 ring-offset-0 focus:outline-none focus-visible:outline-none"
+          role="group"
+          aria-label={`${displayTitle} — out of stock — unavailable`}
+        >
+          {imagePanel}
+          {textBlock}
+        </div>
+      ) : (
+        <Link
+          to={`/products/${slug}`}
+          prefetch="intent"
+          className="flex flex-col h-full"
+        >
+          {imagePanel}
+          {textBlock}
+        </Link>
+      )}
     </div>
   );
 }

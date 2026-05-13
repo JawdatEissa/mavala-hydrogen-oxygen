@@ -7,7 +7,7 @@ export const meta = () => {
     {
       name: "description",
       content:
-        "Free shipping on orders over $50. Learn about our shipping times and returns policy for Mavala Canada.",
+        "Free shipping on orders over $75. Learn about our shipping times and returns policy for Mavala Canada.",
     },
   ];
 };
@@ -51,15 +51,15 @@ export default function ShippingInfoPage() {
                   <span className="text-[#ae1932] mr-2">•</span>
                   <span>
                     <strong className="text-[#1c1c1c]">Free</strong> for orders
-                    over $50. In addition, orders over $100 receive a free trial
+                    over $75. In addition, orders over $100 receive a free trial
                     size product.
                   </span>
                 </li>
                 <li className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7] flex items-start">
                   <span className="text-[#ae1932] mr-2">•</span>
                   <span>
-                    <strong className="text-[#1c1c1c]">$9.95 Flat rate</strong>{" "}
-                    Canada wide for orders below $50.
+                    <strong className="text-[#1c1c1c]">$9.99 Flat rate</strong>{" "}
+                    Canada wide for orders below $75.
                   </span>
                 </li>
               </ul>
@@ -72,7 +72,7 @@ export default function ShippingInfoPage() {
               </h2>
               <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7] mb-3">
                 All orders are dispatched within 2 business days and are shipped
-                from Burnaby, BC, Canada.
+                from within Canada.
               </p>
               <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
                 Shipping times vary depending on your location. Indicative
@@ -115,12 +115,12 @@ export default function ShippingInfoPage() {
             </p>
             <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7] mb-4">
               To return a product under this policy, please contact our customer
-              service manager via email at{" "}
+              service manager by{" "}
               <a
-                href="mailto:info@mavala.ca"
-                className="text-[#ae1932] hover:underline"
+                href="mailto:info@mavala-canada.ca"
+                className="text-[#ae1932] hover:underline font-semibold tracking-wide"
               >
-                info@mavala.ca
+                contacting us
               </a>{" "}
               or by calling{" "}
               <a
@@ -185,12 +185,12 @@ export default function ShippingInfoPage() {
 
             <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7] mb-4">
               To return damaged or faulty goods under this policy, please
-              contact our customer service manager via email at{" "}
+              contact our customer service manager by{" "}
               <a
-                href="mailto:info@mavala.ca"
-                className="text-[#ae1932] hover:underline"
+                href="mailto:info@mavala-canada.ca"
+                className="text-[#ae1932] hover:underline font-semibold tracking-wide"
               >
-                info@mavala.ca
+                contacting us
               </a>{" "}
               or by calling{" "}
               <a
@@ -236,12 +236,12 @@ export default function ShippingInfoPage() {
             >
               +1 236 246 6090
             </a>{" "}
-            or by email at{" "}
+            or{" "}
             <a
-              href="mailto:info@mavala.ca"
-              className="text-[#ae1932] hover:underline"
+              href="mailto:info@mavala-canada.ca"
+              className="text-[#ae1932] hover:underline font-semibold tracking-wide"
             >
-              info@mavala.ca
+              contact us
             </a>
           </p>
         </div>

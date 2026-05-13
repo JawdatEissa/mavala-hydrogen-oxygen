@@ -38,14 +38,17 @@ export function ShadeDrawer({
   useEffect(() => {
     if (isOpen) {
       setAnimationStage(1);
+      document.body.classList.add('shade-drawer-open');
       const expandTimer = setTimeout(() => {
         setAnimationStage(2);
       }, 250);
       return () => {
         clearTimeout(expandTimer);
+        document.body.classList.remove('shade-drawer-open');
       };
     }
     setAnimationStage(0);
+    document.body.classList.remove('shade-drawer-open');
   }, [isOpen]);
 
   useEffect(() => {
@@ -83,15 +86,30 @@ export function ShadeDrawer({
 
     if (isOpen) {
       document.addEventListener('keydown', handleEscape);
+      // Reliable cross-browser scroll lock (including iOS Safari).
+      // Saving scrollY and using position:fixed prevents rubber-band scroll
+      // leakage; restoring scrollTo on cleanup avoids the visual jump.
+      const scrollY = window.scrollY;
       document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = '100%';
       window.dispatchEvent(new CustomEvent('shadeDrawerOpen'));
-    } else {
-      window.dispatchEvent(new CustomEvent('shadeDrawerClose'));
+
+      return () => {
+        document.removeEventListener('keydown', handleEscape);
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.width = '';
+        window.scrollTo(0, scrollY);
+        window.dispatchEvent(new CustomEvent('shadeDrawerClose'));
+      };
     }
 
+    window.dispatchEvent(new CustomEvent('shadeDrawerClose'));
     return () => {
       document.removeEventListener('keydown', handleEscape);
-      document.body.style.overflow = '';
     };
   }, [isOpen, onClose]);
 
@@ -345,6 +363,7 @@ export function ShadeDrawer({
             ref={shadeListRef}
             className="flex-shrink-0 overflow-y-auto border-l border-gray-100 bg-white"
             style={{
+              overscrollBehaviorY: 'contain',
               width: animationStage >= 1 ? 'min(280px, 55%)' : '0px',
               opacity: animationStage >= 1 ? 1 : 0,
               transition:

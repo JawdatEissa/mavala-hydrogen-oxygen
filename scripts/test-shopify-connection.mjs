@@ -1,5 +1,5 @@
 /**
- * Loads mavala-hydrogen/.env.local and tests Shopify APIs.
+ * Loads this repo’s `.env.local` (project root) and tests Shopify APIs.
  * Does not print any tokens or secrets.
  */
 import dotenv from 'dotenv';

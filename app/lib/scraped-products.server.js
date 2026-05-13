@@ -135,7 +135,7 @@ let cachedProducts = null;
 
 /**
  * Processed catalog: titles from slug when empty; images/local_images from manifest when present.
- * Mirrors mavala-hydrogen/app/lib/scraped-products.server.ts loadScrapedProducts().
+ * Mirrors legacy-reference/mavala-hydrogen/app/lib/scraped-products.server.ts loadScrapedProducts().
  */
 function loadProcessedProducts() {
   if (cachedProducts) {

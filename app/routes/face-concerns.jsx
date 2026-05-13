@@ -8,7 +8,7 @@ export const meta = () => {
     {
       name: "description",
       content:
-        "Identify your face concerns and find the perfect skincare solution. Expert advice for wrinkles, radiance, complexion, and more.",
+        "Every skin tells a story. Discover your concern and find the Swiss skincare solution crafted to restore, protect, and reveal your skin's natural radiance.",
     },
   ];
 };

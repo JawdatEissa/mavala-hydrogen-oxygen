@@ -8,6 +8,7 @@ import {useEffect, useRef, useState} from 'react';
  *   disabled?: boolean;
  *   lines: Array<OptimisticCartLineInput>;
  *   onClick?: () => void;
+ *   onAdded?: () => void;
  *   className?: string;
  * }}
  */
@@ -17,11 +18,15 @@ export function AddToCartButton({
   disabled,
   lines,
   onClick,
+  onAdded,
   className,
   plain = false,
 }) {
   const [showAdded, setShowAdded] = useState(false);
   const prevStateRef = useRef('idle');
+  // Stable ref so the effect doesn't need onAdded in its dependency array
+  const onAddedRef = useRef(onAdded);
+  onAddedRef.current = onAdded;
 
   return (
     <CartForm route="/cart" inputs={{lines}} action={CartForm.ACTIONS.LinesAdd}>
@@ -31,6 +36,7 @@ export function AddToCartButton({
         useEffect(() => {
           if (prevStateRef.current !== 'idle' && fetcher.state === 'idle') {
             setShowAdded(true);
+            onAddedRef.current?.();
             const timer = setTimeout(() => setShowAdded(false), 1500);
             return () => clearTimeout(timer);
           }
@@ -48,7 +54,7 @@ export function AddToCartButton({
               type="submit"
               onClick={onClick}
               disabled={disabled ?? isAdding}
-              className={`group cursor-pointer disabled:cursor-not-allowed ${className} ${isAdding ? 'animate-pulse' : ''} ${showAdded ? '!bg-green-700' : ''} active:scale-[0.98] transition-all duration-150`}
+              className={`group cursor-pointer disabled:cursor-not-allowed ${className} ${isAdding ? 'animate-pulse' : ''} ${showAdded ? '!bg-green-700' : ''} transition-all duration-150`}
             >
               {isAdding ? (
                 <>

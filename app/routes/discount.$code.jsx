@@ -21,8 +21,16 @@ export async function loader({request, context, params}) {
   let redirectParam =
     searchParams.get('redirect') || searchParams.get('return_to') || '/';
 
-  if (redirectParam.includes('//')) {
-    // Avoid redirecting to external URLs to prevent phishing attacks
+  // Reject any redirect that does not stay on the same origin.
+  // Parsing with new URL() catches bypasses like /\evil.com, ///evil.com,
+  // and protocol-relative URLs that the old includes('//') check missed.
+  try {
+    const requestOrigin = new URL(request.url).origin;
+    const parsed = new URL(redirectParam, requestOrigin);
+    if (parsed.origin !== requestOrigin) {
+      redirectParam = '/';
+    }
+  } catch {
     redirectParam = '/';
   }
 

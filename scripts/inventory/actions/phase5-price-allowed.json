@@ -1,0 +1,337 @@
+{
+  "sourceCsv": "C:\\Users\\Incre\\OneDrive\\Desktop\\courses\\Mavala_Project\\mavala-hydrogen-oxygen\\scripts\\inventory\\exports\\mavala_inventory_authoritative-2026-04-26.csv",
+  "generatedAt": "2026-04-26T21:20:31.491Z",
+  "blocklist": [
+    "mava-clear",
+    "hydra-base-coat"
+  ],
+  "policy": "HIGH + non-empty price_cad + not blocklisted",
+  "count": 65,
+  "items": [
+    {
+      "shopify_handle": "anti-spot-cream-for-hands",
+      "price_cad": "48.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "blue-nail-polish-remover",
+      "price_cad": "19.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "cleansing-milk",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "colorfix",
+      "price_cad": "24.49",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "concentrated-foot-bath",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "conditioning-foot-moisturiser",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "crystal-nail-polish-remover",
+      "price_cad": "19.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "cuticle-cream",
+      "price_cad": "24.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "cuticle-oil",
+      "price_cad": "29.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "cuticle-remover",
+      "price_cad": "25.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "deodorising-foot-gel",
+      "price_cad": "34.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "double-brow",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "double-lash",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "emery-boards",
+      "price_cad": "13.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "eye-contour-double-cream",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "eye-contour-gel",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "featherlight-cream",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "foot-bath-salts",
+      "price_cad": "38.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "french-manicure-kit",
+      "price_cad": "11.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "gel-finish-top-coat",
+      "price_cad": "29.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "hand-cream",
+      "price_cad": "25.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "hoofstick",
+      "price_cad": "19.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "hydra-matt-fluid",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "hydro-repairing-foot-care",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "lightening-nail-scrub",
+      "price_cad": "29.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "lip-balm",
+      "price_cad": "19.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "make-up-remover-cotton-pads",
+      "price_cad": "14.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "manicure-sticks",
+      "price_cad": "13.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mava-flex-1",
+      "price_cad": "30.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mava-hand-cream-1",
+      "price_cad": "32.49",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mava-strong",
+      "price_cad": "27.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mava-white",
+      "price_cad": "26.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavaderma",
+      "price_cad": "30.49",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavadry",
+      "price_cad": "24.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavadry-spray",
+      "price_cad": "24.49",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavala-002-protective-base-coat",
+      "price_cad": "25.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavala-lipstick",
+      "price_cad": "29.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavala-scientifique-1",
+      "price_cad": "33.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavala-scientifique-k",
+      "price_cad": "33.49",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavala-scientifique-k-pen",
+      "price_cad": "34.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavala-stop",
+      "price_cad": "24.49",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavala-stop-pen",
+      "price_cad": "29.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mavapen",
+      "price_cad": "29.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "micro-mist",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "micro-peel",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "multi-moisturizing-serum",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "nail-buffer-kit",
+      "price_cad": "29.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "nail-polish-remover-pads",
+      "price_cad": "19.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "nail-shield",
+      "price_cad": "33.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "nail-white-crayon",
+      "price_cad": "13.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "nailactan-1",
+      "price_cad": "38.50",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "nutrition-ultimate-cream",
+      "price_cad": "64.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "oil-seal-dryer",
+      "price_cad": "24.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "prebiotic-hand-cream",
+      "price_cad": "29.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "refreshing-foot-gel",
+      "price_cad": "37.49",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "revitalising-leg-emulsion",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "ridge-filler",
+      "price_cad": "24.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "sleeping-mask",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "sleeping-mask-baby-skin",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "smoothing-foot-scrub",
+      "price_cad": "35.49",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "talcum-powder",
+      "price_cad": "39.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "thinner-for-nail-polish",
+      "price_cad": "23.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "tinted-lip-balm",
+      "price_cad": "12.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "vl-mascara-waterproof",
+      "price_cad": "34.99",
+      "compare_at_price_cad": ""
+    },
+    {
+      "shopify_handle": "mava-med",
+      "price_cad": "44.99",
+      "compare_at_price_cad": ""
+    }
+  ]
+}

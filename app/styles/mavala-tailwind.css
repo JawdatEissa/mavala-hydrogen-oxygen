@@ -52,11 +52,16 @@
     color: var(--color-dark, #272724);
   }
 
-  /* Exclude .auth-flow-heading (/login, /join) so font-bold / font-semibold utilities apply. */
+  /* Exclude .auth-flow-heading (/login, /join) so font-bold / font-semibold utilities apply.
+   Exclude .blog-typography-h1 / .blog-typography-h2 for Marcellus + Tailwind sizes. */
   h1:not(.product-page-title):not(.the-brand-hero-title):not(.blog-hero-title):not(
       .auth-flow-heading
-    ),
-  h2,
+    ):not(.blog-typography-h1):not(.about-page-title):not(.home-hero-tagline),
+  h2:not(.blog-typography-h2):not(.the-brand-section-title):not(
+      .about-section-title
+    ):not(.nail-care-concern-title):not(.home-hero-tagline):not(
+      .home-bestsellers-heading
+    ):not(.home-shopbycategory-heading):not(.home-latest-blog-heading),
   h3,
   h4,
   h5,
@@ -297,7 +302,7 @@ details summary::marker {
   display: none;
 }
 
-/* Premium Product Page Styles - Matching mavala.com.au */
+/* Premium Product Page Styles */
 @layer components {
 
   /* Product Gallery - Clean, spacious layout */

@@ -1,0 +1,125 @@
+shopify_handle,title,in_stock,price,currency,match_confidence,price_source,warehouse_match_name,notes
+anti-spot-cream-for-hands,ANTI-SPOT CREAM FOR HANDS,true,48.99,CAD,HIGH,amazon_B0013BVO82,MAVALA SWISS ANTI-SPOT CREAM FOR HANDS 30ML,
+hydra-base-coat,HYDRA-BASE COAT,true,29.99,CAD,MEDIUM,amazon_B001619GFM,"Mavala Barrier-Base Coat for Sensitive, Delicate, and Dry Nails 0.34 Ounces","App ""HYDRA-BASE COAT"" likely = warehouse ""Barrier-Base Coat""; verify"
+bio-colors,BIO COLORS,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),BIO COLORS collection; mapping to specific shades unclear
+black-shades,BLACK SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR BLACK | MAVALA MINI COLOR BLACK OYSTER 5ML | MAVALA MINI COLOR ONYX,Shade category aggregator over 3 matching mini colors
+blue-nail-polish-remover,BLUE NAIL POLISH REMOVER,true,19.99,CAD,HIGH,amazon_B001JEB8VG,BLUE DISSOLVANT 100ML | BLUE DISSOLVANT 50ML,
+blue-shades,BLUE SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR BLUE CURACAO 5ML | MAVALA MINI COLOR BLUE MINT (+4 more),Shade category aggregator over 8 matching mini colors
+blush-colors,BLUSH COLOR'S,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+brown-shades,BROWN SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR BAGDHAD | MAVALA MINI COLOR HAVANA | MAVALA MINI COLOR MARRON GLACE,Shade category aggregator over 3 matching mini colors
+bubble-gum,BUBBLE GUM,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+burgundy-shades,BURGUNDY SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR BORDEAUX 5ML | MAVALA MINI COLOR BURGUNDY | MAVALA MINI COLOR MARRON GLACE,Shade category aggregator over 3 matching mini colors
+charming,CHARMING,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+chili-spice,CHILI & SPICE,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+chill-relax,CHILL & RELAX,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+cleansing-milk,CARESS CLEANSING MILK,true,39.99,CAD,HIGH,amazon_B073ZCW2PS,MAVALA SKIN SOLUTION CLEAN & COMFORT CARESS CLEANSING MILK 200ML,
+color-block,COLOR BLOCK,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+color-vibe,COLOR VIBE,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+colorfix,COLORFIX,true,24.99,CAD,HIGH,amazon_B009K0GB0O,Colorfix,
+concentrated-foot-bath,CONCENTRATED FOOT BATH,true,39.99,USD?,HIGH,warehouse_retail,MAVALA Concentrated Foot Bath,
+conditioning-foot-moisturiser,CONDITIONING MOISTURISER FOR FEET,true,39.99,CAD,HIGH,amazon_B004M2FH6E,MAVALA CONDITIONING FOOT MOISTURIZER 75ML,
+coral-shades,CORAL SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR CORAL BAY | MAVALA MINI COLOR FRESH MELON | MAVALA MINI COLOR WAIKIKI ORANGE,Shade category aggregator over 3 matching mini colors
+cosmic,COSMIC,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+cream-colors,CREAM COLOR's,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),All cream-finish minis; very broad
+crystal-nail-polish-remover,CRYSTAL NAIL POLISH REMOVER,true,19.99,CAD,HIGH,amazon_B01I3MDTZ4,DISSOLVANT GREEN CRYSTAL 100ML | DISSOLVANT GREEN CRYSTAL 50ML,Multiple sizes; price = lowest
+cuticle-cream,CUTICLE CREAM,true,24.99,CAD,HIGH,amazon_B000RE96FO,Cuticle Cream,
+cuticle-oil,CUTICLE OIL,true,27.95,CAD,HIGH,amazon_B00ZESLVVU,Cuticle Oil,
+cuticle-remover,CUTICLE REMOVER,true,25.99,CAD,HIGH,amazon_B0013ASBZC,Cuticle Remover (variant 1) | Cuticle Remover (variant 2),
+cyber-chic,CYBER CHIC,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+dash-splash,DASH & SPLASH,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+delight,DELIGHT,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+deodorising-foot-gel,DEODORISING FOOT GEL,true,34.99,CAD,HIGH,amazon_B07NTQN8VM,MAVALA DEODORIZING FOOT GEL 75ML,
+digital-art,DIGITAL ART,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+double-brow,DOUBLE-BROW,true,39.99,CAD,HIGH,amazon_B0F9G9BC4F,Double Brow,
+double-lash,DOUBLE-LASH,true,39.99,CAD,HIGH,amazon_B006ZUEMSA,Double Lash (variant 1) | Double Lash (variant 2) | Double Lash (variant 3),
+eclectic-colors,ECLECTIC,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+emery-boards,EMERY BOARDS,true,13.99,CAD,HIGH,amazon_B002M41NNK,Emery Boards Carded (8),
+eye-contour-double-cream,EYE CONTOUR DOUBLE CREAM,true,39.99,CAD,HIGH,amazon_B000FQVR56,Mavala Eye-Lite Eye Contour Double Cream 0.5 Ounces,
+eye-contour-gel,EYE CONTOUR GEL,true,39.99,CAD,HIGH,amazon_B000FQVR5Q,Mavala Eye-Lite Eye Contour Gel 0.5 Ounces,
+featherlight-cream,MULTI-MOISTURIZING FEATHERLIGHT CREAM,true,39.99,CAD,HIGH,amazon_B073ZD9RD2,MAVALA SKIN SOLUTION AQ+ MULTI-MOISTURIZING FEATHERLIGHT CREAM 45ML FEATHERLIGHT CREAM 45ML,
+first-class,FIRST CLASS,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+flower-magic,FLOWER MAGIC,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+foot-bath-salts,SOOTHING FOOT BATH SALTS,true,38.99,USD?,HIGH,warehouse_retail,MAVALA SOOTHING FOOT BATH SALTS 300G,
+french-manicure-kit,FRENCH MANICURE KIT,true,13.99,CAD,HIGH,amazon_universal_shade,MAVALA MINI FRENCH MANICURE SET,
+gel-finish-top-coat,GEL FINISH TOP COAT,true,29.99,CAD,HIGH,amazon_B00PPGWFSE,Mavala Gel Finish Top Coat,
+gold-shades,GOLD SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR GOLD,Shade category aggregator over 1 matching mini colors
+green-shades,GREEN SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR GLACIER | MAVALA MINI COLOR KHAKI VILLAGE,Shade category aggregator over 2 matching mini colors
+grey-shades,GREY SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR MOON GREY | MAVALA MINI COLOR SPITZBERG,Shade category aggregator over 2 matching mini colors
+hand-cream,HAND CREAM,true,25.99,USD?,HIGH,warehouse_retail,MAVALA Hand Cream,
+heritage,HERITAGE,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+hoofstick,HOOFSTICK,true,13.99,CAD,HIGH,amazon_B0042ODEZI,"Mavala Hoof Stick, Pack of1",
+hydra-matt-fluid,PERFECTING HYDRA-MATT FLUID,true,39.99,USD?,HIGH,warehouse_retail,MAVALA SKIN SOLUTION PORE DETOX PERFECTING HYDRA-MATT FLUID 45ML,
+hydro-repairing-foot-care,HYDRO-REPAIRING FOOT CARE,true,39.99,CAD,HIGH,amazon_B008DVD4BU,MAVALA HYDRO-REPAIRING CARE 50ML,
+i-love-mini-colors,I LOVE MINI COLOR'S,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+iconic,ICONIC,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+lightening-nail-scrub,LIGHTENING SCRUB MASK,true,29.99,CAD,HIGH,amazon_B01593XM2U,MAVALA LIGHTENING NAIL SCRUB 15ML,
+lip-balm,LIP BALM,true,19.99,USD?,HIGH,warehouse_retail,SPF15 Lip Balm,
+make-up-remover-cotton-pads,MAKE-UP REMOVER COTTON PADS,true,13.99,CAD,HIGH,amazon_B00164SJ48,Mavala Double Sided Cotton Pads for Makeup and Nail Polish Removal 80 Count,
+manicure-sticks,MANICURE STICKS,true,13.99,CAD,HIGH,amazon_B00I6E19DY,Manicure Sticks,
+mava-clear,MAVA-CLEAR,true,44.99,USD?,LOW,warehouse_retail,MAVAMED Anti Fungal Solution,"App ""MAVA-CLEAR"" — no warehouse match; possibly antifungal? VERIFY"
+mava-flex-1,MAVA-FLEX,true,30.99,CAD,HIGH,amazon_B002LNC3Z4,MavaFLEX,
+mava-hand-cream-1,MAVA+ HAND CREAM,true,32.99,CAD,HIGH,amazon_B00164S2A4,MAVALA MAVA+ HAND CREAM 50ML,
+mava-strong,MAVA-STRONG,true,27.99,USD?,HIGH,warehouse_retail,MAVA-Strong,
+mava-white,MAVA-WHITE,true,26.99,CAD,HIGH,amazon_B003FEIJKG,MAVA-WHITE BLANQUEADOR PARA UÑAS 10 ml.,
+mavaderma,MAVADERMA,true,30.49,CAD,HIGH,amazon_B00NGKIDFA,MavaDERMA (variant 1) | MavaDERMA (variant 2),
+mavadry,MAVADRY,true,29.99,CAD,HIGH,amazon_B000N2OE2K,MavaDRY (variant 1) | MavaDRY (variant 2),
+mavadry-spray,MAVADRY SPRAY,true,27.99,CAD,HIGH,amazon_B000V6Y16M,MAVADRY Spray,
+mavala-002-protective-base-coat,MAVALA 002 PROTECTIVE BASE COAT,true,25.99,USD?,HIGH,warehouse_retail,Mavala 002 (variant 1) | Mavala 002 (variant 2) + SLICIUM,
+mavala-lipstick,MAVALA LIPSTICK,true,29.99,CAD,HIGH,amazon_B00HZHQS02,LIPSTICK - No. 501 CORAIL,
+mavala-scientifique-1,MAVALA SCIENTIFIQUE,true,33.99,CAD,HIGH,amazon_B01BLEUXEQ,Scientifique Original  (Variant 2) | Scientifique Original (variant 1),
+mavala-scientifique-k,MAVALA SCIENTIFIQUE K+,true,33.49,CAD,HIGH,amazon_B076DJRBFP,Scientifique K+,
+mavala-scientifique-pen,MAVALA SCIENTIFIQUE PEN,true,33.99,USD?,LOW,warehouse_retail,Scientifique Original  (Variant 2) | Scientifique Original (variant 1),"No ""Original Pen"" SKU in warehouse; verify"
+mavala-scientifique-k-pen,MAVALA SCIENTIFIQUE K+ PEN,true,34.99,USD?,HIGH,warehouse_retail,Scientifique K+ Applicator,"Warehouse calls this ""Applicator"""
+mavala-stop,MAVALA STOP,true,24.49,CAD,HIGH,amazon_B0000YUXI0,STOP (variant 1) (manufacture label) | STOP (variant 1) (seller FNSKU label) | STOP (variant 2),Multiple variants; treats any in-stock as in-stock
+mavala-stop-pen,MAVALA STOP PEN,true,29.99,CAD,HIGH,amazon_B09PGNY38N,STOP PEN 4.4ML,
+mavapen,MAVAPEN,true,29.99,CAD,HIGH,amazon_B01591433O,Mavapen Cuticle Pen,
+micro-mist,VITALIZING ALPINE MICRO-MIST,true,39.99,USD?,HIGH,warehouse_retail,MAVALA SKIN SOLUTION VITALITY VITALIZING ALPINE MICRO-MIST 125ML,
+micro-peel,BEAUTY ENHANCING MICRO-PEEL,true,39.99,USD?,HIGH,warehouse_retail,MAVALA SKIN SOLUTION VITALITY BEAUTY ENHANCING MICRO-PEEL 65ML,
+mini-colors-collection-set,MINI COLOR'S COLLECTION SET,true,13.99,CAD,MEDIUM,amazon_universal_shade,Mavala 6pc Coffret,Collection page; aggregate stock
+multi-moisturizing-serum,MULTI-MOISTURIZING INTENSIVE SERUM,true,39.99,USD?,HIGH,warehouse_retail,MAVALA SKIN SOLUTION AQ+ MULTI-MOISTURIZING INTENSIVE SERUM 30ML,
+nail-buffer-kit,NAIL BUFFER KIT,true,29.99,CAD,HIGH,amazon_B000FQVR3I,Nail Buffer Kit,
+nail-polish-remover-pads,NAIL POLISH REMOVER PADS,true,21.99,CAD,HIGH,amazon_B001JE81MA,Nail Polish Remover Pads,
+nail-shield,NAIL SHIELD,true,33.99,CAD,HIGH,amazon_B000V6T2XY,Double Nail Shield,
+nail-white-crayon,NAIL WHITE CRAYON,true,13.99,CAD,HIGH,amazon_B004YQW176,White Nail Crayon,
+nailactan-1,NAILACTAN,true,38.50,CAD,HIGH,amazon_B0018JB9WU,Nailactan (Tube) | Nailactan - jar (variant 1) | Nailactan - jar (variant 2),Tube + jar variants
+neo-nudes,NEO NUDES,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+new-look,NEW LOOK,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+nude-shades,NUDE SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR INCOLORE | MAVALA MINI COLOR IVORY BEIGE | MAVALA MINI COLOR MAUVE CENDRE (+4 more),Shade category aggregator over 7 matching mini colors
+nutrition-ultimate-cream,ANTI-AGE NUTRITION ULTIMATE CREAM,true,64.99,USD?,HIGH,warehouse_retail,MAVALA SKIN SOLUTION NUTRI-ELIXIR ULTIMATE DAY CREAM 45ML | NUTRI-ELIXIR Ultimate Cream,
+oil-seal-dryer,OIL SEAL DRYER,true,26.49,CAD,HIGH,amazon_B00A1A5JTQ,Oil Seal Dryer (Huile Serche Vernis),
+orange-shades,ORANGE SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR VOLCANIC ORANGE | MAVALA MINI COLOR WAIKIKI ORANGE,Shade category aggregator over 3 matching mini colors
+pastel-fiesta,PASTEL FIESTA,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+pearl-colors,PEARL COLOR's,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR GLACIER | MAVALA MINI COLOR PURE DIAMOND 5ML,Pearl finish not labeled in warehouse names
+pink-shades,PINK SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR BLUSH PINK | MAVALA MINI COLOR CANDY FLOSS | MAVALA MINI COLOR DUCHESS ROSE (+7 more),Shade category aggregator over 10 matching mini colors
+poolside,POOLSIDE,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+pop-wave,POP WAVE,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+prebiotic-hand-cream,PREBIOTIC HAND CREAM,true,29.99,CAD,HIGH,amazon_B0B1D4TDY7,MAVALA PREBIOTIC HAND CREAM 50ML,
+prismatic,PRISMATIC,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+purple-shades,PURPLE SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR CYCLADE BLUE | MAVALA MINI COLOR IRIS ORCHID 5ML,Shade category aggregator over 2 matching mini colors
+red-shades,RED SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR RENO | MAVALA MINI COLOR ROCOCO RED | MAVALA MINI COLOR ROUGE FOREVER (+1 more),Shade category aggregator over 4 matching mini colors
+refreshing-foot-gel,REFRESHING FOOT GEL,true,37.49,USD?,HIGH,warehouse_retail,MAVALA REFRESHING FOOT GEL 75ML,
+retro,RETRO,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+revitalising-leg-emulsion,REVITALISING EMULSION FOR LEGS,true,39.99,USD?,HIGH,warehouse_retail,MAVALA REVITALIZING EMULSION FOR LEGS 75ML,
+ridge-filler,RIDGE FILLER,true,26.99,CAD,HIGH,amazon_B000RE7OP8,Ridge Filler (variant 1) | Ridge Filler (variant 2),
+select,SELECT,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+sleeping-mask,MULTI-MOISTURIZING SLEEPING MASK,true,39.99,USD?,HIGH,warehouse_retail,MAVALA SKIN SOLUTION AQ+ MULTI-MOISTURIZING SLEEPING MASK 75ML,
+sleeping-mask-baby-skin,"SLEEPING MASK ""BABY SKIN"" RADIANCE",true,39.99,CAD,HIGH,amazon_B073ZDNN8D,MAVALA SKIN SOLUTION VITALITY SLEEPING MASK BABY SKIN RADIANCE 65ML,
+smoothing-foot-scrub,SMOOTHING SCRUB CREAM FOR FEET,true,35.49,CAD,HIGH,amazon_B004YQW0MW,MAVALA SMOOTHING SCRUB CREAM FOR FEET / FOOT 75ML,
+sofuture,SO FUTURE,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+solaris,SOLARIS,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+sparkly-shades,SPARKLY SHADES,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR PURE DIAMOND 5ML,Glitter finish not labeled in warehouse names
+talcum-powder,FOOT TALCUM POWDER,true,39.99,CAD,HIGH,amazon_B004M2DQ1M,MAVALA Talcum Powder,
+tandem,TANDEM,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+terra-topia,TERRA TOPIA COLORS,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+the-basics,THE BASICS,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+thinner-for-nail-polish,THINNER FOR NAIL POLISH,true,23.99,CAD,HIGH,amazon_B01LYCIE54,MAVALA Thinner (variant 1) | MAVALA Thinner (variant 2),
+timeless,TIMELESS COLORS,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+tinted-lip-balm,TINTED LIP BALM,true,19.99,CAD,HIGH,amazon_B08HNWDLX5,Tinted Lip Balm - Berry | Tinted Lip Balm - Candy | Tinted Lip Balm - Peach (+1 more),Multi-flavor; price = lowest variant
+twist-shine,TWIST & SHINE,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+vl-mascara-waterproof,VL MASCARA WATERPROOF,true,34.99,CAD,HIGH,amazon_B007TSRN6U,MASCARA VL WP BLEU MINUIT (MIDNIGHT BLUE) | MASCARA VL WP BRUN (BROWN) | MASCARA VL WP NOIR (BLACK) (+1 more),
+waterproof-mascara,WATERPROOF MASCARA,true,34.99,USD?,MEDIUM,warehouse_retail,MASCARA VL WP BLEU MINUIT (MIDNIGHT BLUE) | MASCARA VL WP BRUN (BROWN) | MASCARA VL WP NOIR (BLACK) (+1 more),WP mascara family — multiple colors
+whisper,WHISPER COLORS,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+white-shades,WHITE SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR PURE DIAMOND 5ML | MAVALA MINI COLOR WHITE,Shade category aggregator over 2 matching mini colors
+yellow-shades,YELLOW SHADES,true,13.99,CAD,MEDIUM,amazon_universal_shade,MAVALA MINI COLOR LEMON CREAM,Shade category aggregator over 1 matching mini colors
+yummy,YUMMY COLORS,true,13.99,CAD,LOW,amazon_universal_shade,MAVALA MINI COLOR ABU DHABI 5ML | MAVALA MINI COLOR ACAPULCO | MAVALA MINI COLOR ANKARA 5ML (+135 more),Collection page; aggregate stock
+mava-med,MAVA-MED,true,44.99,CAD,HIGH,amazon_B07FKLKKHS,MAVAMED Anti Fungal Solution,

@@ -191,7 +191,7 @@ export function loadScrapedProducts(): ScrapedProduct[] {
 After the fix, the relevant files are:
 
 ```
-mavala-hydrogen/
+legacy-reference/mavala-hydrogen/
 ├── app/
 │   ├── data/
 │   │   ├── all-products.json          # Products data (bundled)

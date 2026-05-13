@@ -504,11 +504,14 @@ button.reset:hover:not(:has(> *)) {
 */
 .product-page {
   /* --- PDP typography tokens: only used by rules below in this block; edit here --- */
+  /* H1: same as Remix `tailwind.css` --pp-title-size (32px). Do not multiply by
+   * --product-page-title-scale; Remix defines that var but .product-page-title still uses 32px. */
   --pp-title-size: 32px;
   --pp-title-weight: 200;
   --pp-title-color: #000000;
   --pp-title-line-height: 1.25;
 
+  /* From Remix `mavala-hydrogen/app/styles/tailwind.css` :root --pp-* (same for volume + body copy). */
   --pp-volume-size: 14px;
   --pp-volume-weight: 200;
   --pp-volume-color: #9e1b32;
@@ -535,15 +538,14 @@ button.reset:hover:not(:has(> *)) {
   --pp-add-to-cart-padding-y: 0.75rem;
 
   font-family: 'Archivo', sans-serif;
-  /* Mobile / tablet: no horizontal inset so gallery is full-bleed (Remix PDP parity). */
+  /* Horizontal + max-width for the split row: see `products.$handle.jsx` Remix-matching shell
+   * (`max-w-[2000px] mx-auto ...`). YMAL and tabs keep their own widths. */
   padding: 0 0 2rem;
-  max-width: 2000px;
-  margin: 0 auto;
 }
 
 @media (min-width: 1024px) {
   .product-page {
-    padding: 1rem 2rem 2rem;
+    padding: 0 0 2rem;
   }
 }
 
@@ -559,6 +561,7 @@ button.reset:hover:not(:has(> *)) {
 }
 
 @media (min-width: 1024px) {
+  /* Remix: `lg:grid-cols-[60%_40%] lg:gap-8` — `fr` tracks share space with gap correctly. */
   .product-page-split {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -710,8 +713,10 @@ button.reset:hover:not(:has(> *)) {
 }
 
 /* CartForm inside PDP buy box should not inherit the global 400px form max-width.
-   This keeps the CTA spanning the full right-column width (Remix parity). */
-.product-page .product-form form {
+   This keeps the CTA spanning the full right-column width (Remix parity).
+   Also applies to the shade qty+add row where AddToCartButton is inside a flex-1 div. */
+.product-page .product-form form,
+.product-page form {
   width: 100%;
   max-width: none !important;
 }
@@ -731,6 +736,14 @@ button.reset:hover:not(:has(> *)) {
 * routes/blog._index.tsx
 * --------------------------------------------------
 */
+/* Remix tailwind @layer base sets h1-h6 to font-weight: 300. Our .blog-typography-h1/2
+  opt out of that @layer for font-size (see reset.css); without this, UA h1/h2 default
+   (~700) makes Marcellus titles look much bolder than the Remix app. */
+.blog-typography-h1,
+.blog-typography-h2 {
+  font-weight: 300;
+}
+
 .blog-grid {
   display: grid;
   grid-gap: 1.5rem;
@@ -818,4 +831,58 @@ button.reset:hover:not(:has(> *)) {
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
+}
+
+/* Home (routes/_index): unlayered; global h2/reset and @layer h2:300 were overriding Tailwind font-* on
+   h2, and body font-light thinned the bestseller chip. Use stable classes + explicit Archivo weight. */
+h1.home-hero-tagline,
+h2.home-hero-tagline,
+h2.home-bestsellers-heading,
+h2.home-shopbycategory-heading,
+h2.home-latest-blog-heading {
+  font-family: 'Archivo', sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 600;
+}
+
+p.home-hero-mission,
+p.home-hero-label {
+  font-family: 'Archivo', sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+p.home-hero-mission {
+  font-weight: 400;
+}
+p.home-hero-label {
+  font-weight: 600;
+}
+
+.bestseller-badge-text {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Lift the Beauty Assistant FAB above the sticky add-to-cart bar on mobile.
+ * The class is toggled on <body> by products.$handle.jsx when the bar slides in.
+ * Transition matches the bar's own duration-300 ease-out so both move together.
+ */
+@media (max-width: 767px) {
+  .chat-fab {
+    transition: bottom 300ms cubic-bezier(0, 0, 0.2, 1), background-color 200ms, box-shadow 200ms;
+  }
+
+  body.sticky-cart-visible .chat-fab {
+    bottom: calc(68px + 1rem);
+  }
+}
+
+/* Hide the Beauty Assistant FAB while the shade picker drawer is open
+   (applies on all breakpoints — the drawer covers the bottom-right corner). */
+body.shade-drawer-open .chat-fab {
+  display: none;
 }

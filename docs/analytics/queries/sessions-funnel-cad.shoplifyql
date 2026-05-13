@@ -1,0 +1,56 @@
+-- =============================================================================
+-- Mavala (Canada) – Sessions funnel in ShopifyQL
+-- Data source: sessions
+-- Use in: Admin → Analytics → New exploration → (open ShopifyQL / code if available)
+-- Timezone: adjust to match store settings (e.g. America/Toronto)
+-- =============================================================================
+
+-- 1) Daily: sessions vs add_to_carts, views, checkouts, orders
+FROM sessions
+  SHOW
+    day,
+    sessions,
+    add_to_carts,
+    product_views,
+    checkouts,
+    orders
+  TIMESERIES day
+  SINCE -30d UNTIL today
+  WITH TIMEZONE 'America/Toronto'
+  ORDER BY day
+VISUALIZE sessions, add_to_carts, checkouts TYPE line
+
+-- -----------------------------------------------------------------------------
+-- 2) Weekly: optional ratio (validate that add_to_carts ÷ sessions matches
+--    “Added to cart rate” in behaviour reports; if it does, the numerator is
+--    session-based, not “line items per session”.)
+-- -----------------------------------------------------------------------------
+-- FROM sessions
+--   SHOW
+--     week,
+--     sessions,
+--     add_to_carts,
+--     (add_to_carts / sessions) AS "add_to_carts_per_session"
+--   TIMESERIES week
+--   SINCE startOfYear(-1y) UNTIL today
+--   WITH TIMEZONE 'America/Toronto'
+--   ORDER BY week
+-- VISUALIZE "add_to_carts_per_session" TYPE line
+
+-- -----------------------------------------------------------------------------
+-- 3) By product: funnel (official pattern from About ShopifyQL)
+-- -----------------------------------------------------------------------------
+-- FROM sessions
+--   SHOW
+--     product_title,
+--     sessions,
+--     product_views,
+--     add_to_carts,
+--     checkouts,
+--     orders
+--   WHERE product_title IS NOT NULL
+--   GROUP BY product_title
+--   SINCE -30d UNTIL today
+--   ORDER BY add_to_carts DESC
+--   LIMIT 30
+-- VISUALIZE add_to_carts TYPE bar MAX 20

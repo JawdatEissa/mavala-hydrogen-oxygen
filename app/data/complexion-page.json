@@ -14,7 +14,7 @@
           "price": "A$49.95",
           "description": "Moisturizing, protecting, unifying, correcting and illuminating tinted cream.",
           "image": null,
-          "url": "https://mavala.com.au/bb-cream"
+          "url": "https://mavala.ca/bb-cream"
         },
         {
           "name": "SERUM FOUNDATION",
@@ -22,7 +22,7 @@
           "price": "A$54.95",
           "description": "Radiance serum in a second-skin foundation.",
           "image": null,
-          "url": "https://mavala.com.au/serum-foundation"
+          "url": "https://mavala.ca/serum-foundation"
         },
         {
           "name": "DREAM FOUNDATION",
@@ -30,7 +30,7 @@
           "price": "A$59.95",
           "description": "For a flawless complexion.",
           "image": null,
-          "url": "https://mavala.com.au/dream-foundation"
+          "url": "https://mavala.ca/dream-foundation"
         },
         {
           "name": "PERFECT CONCEALER",
@@ -38,7 +38,7 @@
           "price": "A$34.95",
           "description": "Anti-dark circles, spots & imperfections.",
           "image": null,
-          "url": "https://mavala.com.au/mavalia-concealer"
+          "url": "https://mavala.ca/mavalia-concealer"
         },
         {
           "name": "WET AND DRY POWDER",
@@ -46,7 +46,7 @@
           "price": "A$79.95",
           "description": "Very fine and non-greasy pressed powder.",
           "image": null,
-          "url": "https://mavala.com.au/wet-and-dry-powder"
+          "url": "https://mavala.ca/wet-and-dry-powder"
         },
         {
           "name": "PRESSED POWDER",
@@ -54,7 +54,7 @@
           "price": "A$69.95",
           "description": "Fine and light.",
           "image": null,
-          "url": "https://mavala.com.au/pressed-powder"
+          "url": "https://mavala.ca/pressed-powder"
         },
         {
           "name": "MAGIC POWDER",
@@ -62,7 +62,7 @@
           "price": "A$54.95",
           "description": "Universal powder with 5 superpowers.",
           "image": null,
-          "url": "https://mavala.com.au/magic-powder"
+          "url": "https://mavala.ca/magic-powder"
         },
         {
           "name": "KABUKI BRUSH",
@@ -70,7 +70,7 @@
           "price": "A$39.95",
           "description": "Silky Powder Brush.",
           "image": null,
-          "url": "https://mavala.com.au/kabuki-brush"
+          "url": "https://mavala.ca/kabuki-brush"
         }
       ]
     }

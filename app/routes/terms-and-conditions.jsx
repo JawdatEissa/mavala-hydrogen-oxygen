@@ -1,5 +1,5 @@
 /**
- * Remix parity: cloned from `mavala-hydrogen/app/routes/terms-and-conditions.tsx`.
+ * Remix parity: cloned from `legacy-reference/mavala-hydrogen/app/routes/terms-and-conditions.tsx`.
  *
  * NOTE: `PageLayout` already applies `pt-[90px]` to `<main>`, so this route does
  * not repeat that padding here (avoids double top gap).
@@ -73,10 +73,10 @@ export default function TermsAndConditionsPage() {
                   enquiries or complaints relating to the Services can be
                   communicated to Vanir Merchants Incorporated at{' '}
                   <a
-                    href="mailto:info@mavala.ca"
+                    href="mailto:info@mavala-canada.ca"
                     className="text-[#ae1932] hover:underline"
                   >
-                    info@mavala.ca
+                    info@mavala-canada.ca
                   </a>
                   .
                 </p>
@@ -524,10 +524,10 @@ export default function TermsAndConditionsPage() {
                   policy, please contact our customer service manager via email
                   at{' '}
                   <a
-                    href="mailto:info@mavala.ca"
+                    href="mailto:info@mavala-canada.ca"
                     className="text-[#ae1932] hover:underline"
                   >
-                    info@mavala.ca
+                    info@mavala-canada.ca
                   </a>{' '}
                   or by calling{' '}
                   <a

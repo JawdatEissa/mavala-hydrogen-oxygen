@@ -14,7 +14,7 @@
           "price": "A$25.95",
           "description": "Caring Lip Oil Perfector.",
           "image": null,
-          "url": "https://mavala.com.au/lip-gloss"
+          "url": "https://mavala.ca/lip-gloss"
         },
         {
           "name": "MAVALIP LIPSTICK",
@@ -22,7 +22,7 @@
           "price": "A$25.95",
           "description": "Long-lasting and protective.",
           "image": null,
-          "url": "https://mavala.com.au/mavalip-lipstick"
+          "url": "https://mavala.ca/mavalip-lipstick"
         },
         {
           "name": "MAVALA LIPSTICK",
@@ -30,7 +30,7 @@
           "price": "A$35.95",
           "description": "Moisturising, comfortable satin lipstick.",
           "image": null,
-          "url": "https://mavala.com.au/mavala-lipstick"
+          "url": "https://mavala.ca/mavala-lipstick"
         },
         {
           "name": "LIP-SHINE LIPSTICK",
@@ -38,7 +38,7 @@
           "price": "A$35.95",
           "description": "Hydrating, protective and volumizing lipstick.",
           "image": null,
-          "url": "https://mavala.com.au/lip-shine"
+          "url": "https://mavala.ca/lip-shine"
         },
         {
           "name": "LIP LINER PENCIL",
@@ -46,7 +46,7 @@
           "price": "A$17.95",
           "description": "Extra-smooth.",
           "image": null,
-          "url": "https://mavala.com.au/lip-liner-pencil"
+          "url": "https://mavala.ca/lip-liner-pencil"
         }
       ]
     },
@@ -59,7 +59,7 @@
           "price": "A$19.95",
           "description": "Protecting and repairing.",
           "image": null,
-          "url": "https://mavala.com.au/lip-balm"
+          "url": "https://mavala.ca/lip-balm"
         },
         {
           "name": "TINTED LIP BALM",
@@ -67,7 +67,7 @@
           "price": "A$17.95",
           "description": "Moisturising and nourishing.",
           "image": null,
-          "url": "https://mavala.com.au/tinted-lip-balm"
+          "url": "https://mavala.ca/tinted-lip-balm"
         }
       ]
     }

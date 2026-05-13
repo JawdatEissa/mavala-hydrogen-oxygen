@@ -1,35 +1,88 @@
 import {Link} from 'react-router';
 import {HeroVideo} from '~/components/HeroVideo';
+import {ABOUT_AND_BRAND_HERO_VIDEO_URL} from '~/config/hero-video-urls';
 import {MavalaCares} from '~/components/MavalaCares';
+import {
+  buildMeta as seoBuildMeta,
+  breadcrumbJsonLd as seoBreadcrumbJsonLd,
+  faqJsonLd as seoFaqJsonLd,
+  PROD_ORIGIN,
+} from '~/lib/seo';
+
+// REVIEW BEFORE LAUNCH
+const ABOUT_FAQS = [
+  {
+    question: 'Is MAVALA cruelty-free?',
+    answer: 'Yes. MAVALA does not test any of its products on animals, anywhere in the world.',
+  },
+  {
+    question: 'Where are MAVALA products made?',
+    answer: 'MAVALA products are developed and manufactured in Switzerland, at the brand\'s laboratory in Geneva.',
+  },
+  {
+    question: 'When was MAVALA founded?',
+    answer: 'MAVALA was founded in 1959 in Geneva, Switzerland by Madeleine Van Landeghem, a beautician, together with a chemist co-formulator.',
+  },
+  {
+    question: 'What does MAVALA specialise in?',
+    answer: 'MAVALA specialises in nail care, nail colour (including the iconic 5ml Mini Color polishes), hand care, foot care, and eye/lash care. The brand follows a care-first philosophy: care, then beautify.',
+  },
+  {
+    question: 'How many countries is MAVALA sold in?',
+    answer: 'MAVALA products are sold in approximately 100 countries worldwide.',
+  },
+];
 
 /**
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
+  const faqLd = seoFaqJsonLd(ABOUT_FAQS);
+  const thumbnailUrl = `${PROD_ORIGIN}/brand-mission-2.jpg`;
   return [
-    {title: 'About Us | Mavala Switzerland'},
-    {
-      name: 'description',
-      content:
-        'MAVALA is a philosophy dedicated to care and beauty. For more than 60 years, the name MAVALA has become synonymous with quality cosmetics.',
-    },
+    ...seoBuildMeta({
+      title: 'About MAVALA Canada | Swiss Nail & Eye Care Since 1959',
+      description: 'About MAVALA Canada: official Canadian store for the independent Swiss laboratory founded in 1959. Nail care, hand care and eye care made in Geneva.',
+      url: 'https://mavala.ca/about',
+      ogImage: thumbnailUrl,
+    }),
+    {'script:ld+json': seoBreadcrumbJsonLd([
+      {name: 'Home', url: '/'},
+      {name: 'About', url: '/about'},
+    ])},
+    ...(faqLd ? [{'script:ld+json': faqLd}] : []),
+    {'script:ld+json': {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: 'About MAVALA Switzerland Canada | Independent Swiss Beauty Laboratory Since 1959',
+      description: 'MAVALA Switzerland reinvents itself in Canada. Learn about the independent Geneva laboratory founded in 1959, dedicated to Swiss nail care, hand care and eye beauty. Cruelty-free, vegan-friendly formulas, available across Canada through Vanir Merchants.',
+      thumbnailUrl,
+      uploadDate: '2025-01-01',
+      contentUrl: ABOUT_AND_BRAND_HERO_VIDEO_URL,
+      embedUrl: ABOUT_AND_BRAND_HERO_VIDEO_URL,
+      publisher: {
+        '@type': 'Organization',
+        name: 'MAVALA Switzerland',
+        url: PROD_ORIGIN,
+      },
+    }},
   ];
 };
 
 export default function AboutPage() {
   return (
     <div>
-      <HeroVideo videoId="fNGAmWwRx6Y" />
+      <HeroVideo src={ABOUT_AND_BRAND_HERO_VIDEO_URL} />
 
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="font-['Archivo'] text-[36px] md:text-[42px] font-semibold text-[#ae1932] uppercase tracking-[2px] leading-tight">
+          <h1 className="about-page-title font-['Archivo'] text-[36px] md:text-[42px] font-semibold text-[#ae1932] uppercase tracking-[2px] leading-tight">
             ABOUT
           </h1>
-          <h2 className="font-['Archivo'] text-[20px] md:text-[24px] font-medium text-[#1c1c1c] mt-6 leading-relaxed">
+          <h2 className="about-section-title font-['Archivo'] text-[20px] md:text-[24px] font-medium text-[#1c1c1c] mt-6 leading-relaxed">
             MAVALA is a philosophy dedicated to care and beauty.
           </h2>
-          <p className="font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] mt-6 leading-[1.7]">
+          <p className="about-copy font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] mt-6 leading-[1.7]">
             Throughout the world and for more than 60 years, the name MAVALA has
             become synonymous with quality cosmetics thanks to our specific and
             high performing care and beauty products, concentrating our efforts
@@ -52,7 +105,7 @@ export default function AboutPage() {
                   Nail care and beauty
                 </h3>
               </Link>
-              <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
+              <p className="about-copy font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
                 We are specialists in the care and beauty of nails, offering a
                 complete range of products that respond to all nail problems,
                 from uneven nail surfaces, splitting and flaking due to lack of
@@ -71,7 +124,7 @@ export default function AboutPage() {
                   Hand care and beauty
                 </h3>
               </Link>
-              <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
+              <p className="about-copy font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
                 As a natural extension to our nail care and beauty line of
                 products, we offer a range of specific hand care products,
                 collectively referred to as the MAVALA Swiss Hand Care
@@ -87,7 +140,7 @@ export default function AboutPage() {
                   Skin care and beauty
                 </h3>
               </Link>
-              <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
+              <p className="about-copy font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
                 After many years of research and development, we created a line
                 of face care and beauty, blending our scientific expertise and a
                 natural ingredient commonly found in Switzerland, the Mallow,
@@ -105,7 +158,7 @@ export default function AboutPage() {
                   Eye contour and eyelashes care
                 </h3>
               </Link>
-              <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
+              <p className="about-copy font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
                 With the same enthusiasm, professionalism and savoir-faire as
                 for all our other lines of products, we have been developing a
                 range of beauty and care products for the eye contour and
@@ -122,7 +175,7 @@ export default function AboutPage() {
                   Foot care and beauty
                 </h3>
               </Link>
-              <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
+              <p className="about-copy font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
                 With the aim of constant innovation, we have expanded our field
                 of action and experience to foot care. In perfect harmony with
                 our existing ranges, the foot care and beauty line is composed
@@ -132,12 +185,12 @@ export default function AboutPage() {
             </div>
 
             <div className="border-b border-gray-200 pb-8">
-              <Link to="/the-brand" className="group">
+              <Link to="/the-brand" className="group" prefetch="intent">
                 <h3 className="font-['Archivo'] text-[20px] font-semibold text-[#ae1932] mb-3 group-hover:underline">
                   Hair and body care
                 </h3>
               </Link>
-              <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
+              <p className="about-copy font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">
                 Body and hair have also drawn the attention of our laboratories
                 which have developed a smooth shampoo and two subtle oils for
                 hair and body, all blended with a south Pacific Island scent.
@@ -150,21 +203,21 @@ export default function AboutPage() {
 
       <section className="py-12 md:py-16 bg-[#f6f3ef]">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="font-['Archivo'] text-[28px] md:text-[32px] font-semibold text-[#ae1932] uppercase tracking-[1px] mb-8">
+          <h2 className="about-section-title font-['Archivo'] text-[28px] md:text-[32px] font-semibold text-[#ae1932] uppercase tracking-[1px] mb-8">
             Mavala&apos;s history
           </h2>
-          <p className="font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] leading-[1.8] mb-6">
+          <p className="about-copy font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] leading-[1.8] mb-6">
             MAVALA was founded in Switzerland in 1959 by Mrs Madeleine VAN
             LANDEGHEM with the introduction of the Scientifique Nail Hardener,
             which remains one of MAVALA&apos;s best selling products.
           </p>
-          <p className="font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] leading-[1.8] mb-6">
+          <p className="about-copy font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] leading-[1.8] mb-6">
             In 1969, we opened our first professional manicure school in London,
             and since 1994, we have been working in close collaboration with
             thirty French beauty schools, which use our products and manicure
             techniques as part of their curriculum.
           </p>
-          <p className="font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] leading-[1.8] mb-10">
+          <p className="about-copy font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] leading-[1.8] mb-10">
             Today, MAVALA is distributed in 110 countries around the world, in
             department stores, cosmetic stores, perfumeries, pharmacies, beauty
             salons and spas.
@@ -173,6 +226,7 @@ export default function AboutPage() {
             <Link
               to="/the-brand"
               className="inline-block px-8 py-4 border-2 border-[#ae1932] bg-[#ae1932] text-white font-['Archivo'] text-[14px] font-normal uppercase tracking-[1px] hover:bg-transparent hover:text-[#ae1932] transition-colors duration-150"
+              prefetch="intent"
             >
               Explore Our Brand Story →
             </Link>
@@ -190,10 +244,10 @@ export default function AboutPage() {
 
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="font-['Archivo'] text-[28px] md:text-[32px] font-semibold text-[#1c1c1c] uppercase tracking-[1px] mb-8">
+          <h2 className="about-section-title font-['Archivo'] text-[28px] md:text-[32px] font-semibold text-[#1c1c1c] uppercase tracking-[1px] mb-8">
             MAVALA CANADA
           </h2>
-          <p className="font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] leading-[1.8] mb-10">
+          <p className="about-copy font-['Archivo'] text-[16px] md:text-[17px] text-[#5c666f] leading-[1.8] mb-10">
             Mavala Canada is operated by Vanir Merchants Incorporated,
             independent Canadian based importer and distributor of beauty and
             care products. Mavala products are imported in Canada by Vanir

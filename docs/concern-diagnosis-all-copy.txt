@@ -1,0 +1,246 @@
+================================================================================
+MAVALA FACE + NAIL CONCERN / DIAGNOSIS COPY (source: app/data/*.json)
+Use URLs: https://mavala.ca/face-concern/<slug>  and  https://mavala.ca/nail-concern/<slug>
+Hub: https://mavala.ca/face-concerns  |  https://mavala.ca/nail-diagnosis
+================================================================================
+
+--- HUB: FACE CONCERNS (page title + meta) ---
+Page H1: FACE CONCERNS
+Meta title: Face Concerns | Mavala Switzerland
+Meta description: Identify your face concerns and find the perfect skincare solution. Expert advice for wrinkles, radiance, complexion, and more.
+
+--- HUB: NAIL DIAGNOSIS (page title + meta) ---
+Page H1: NAIL CONCERNS
+Meta title: Nail Concerns - Mavacademy | Mavala Switzerland
+Meta description: Identify your nail concern and discover the best Mavala products for your needs.
+
+================================================================================
+FACE CONCERNS (12 pages)
+Each block: URL, display title, CONCERN paragraph, SOLUTION paragraph(s)
+================================================================================
+
+--- https://mavala.ca/face-concern/wrinkles ---
+Title: WRINKLES?
+CONCERN:
+Lack of sleep, stress, pollution, or smoking can disrupt your skin's natural biorhythm. When weakened, the skin becomes dehydrated and wrinkles set in, losing its youthful glow.
+SOLUTION:
+Cleanse with Caress Cleansing Milk and Toning Lotion to prepare your skin. Apply ANTI-AGE PRO Day Serum in the morning to maximize skin's protective potential with chronopeptides and Alpine Rose stem cells, followed by ANTI-AGE PRO Day Cream for antioxidant protection. At night, use ANTI-AGE PRO Night Care to support skin renewal with its time-release formula and AQUA PLUS Multi-Moisturizing Sleeping Mask to restore water reserves. Spray SKIN VITALITY Alpine Micro-Mist throughout the day to hydrate and refresh.
+
+--- https://mavala.ca/face-concern/lack-of-radiance ---
+Title: LACK OF RADIANCE?
+CONCERN:
+After age 40, skin naturally loses radiance. External aggressions like sun and pollution, or internal factors, can affect cell renewal and exacerbate this loss of luminosity.
+SOLUTION:
+Cleanse with Caress Cleansing Milk and Toning Lotion. Apply SKIN VITALITY Healthy Glow Serum each morning for instant radiance, followed by SKIN VITALITY Healthy Glow Day Cream enriched with Swiss Apricot extract. Use Beauty-Enhancing Micro-Peel weekly to remove dead cells and improve product penetration. Use SKIN VITALITY Sleeping Mask "Baby Skin" Radiance overnight to detoxify and smooth skin. Eating beta-carotene rich foods and moderate exercise also help maintain a healthy glow.
+
+--- https://mavala.ca/face-concern/uneven-complexion ---
+Title: UNEVEN COMPLEXION?
+CONCERN:
+Stress, lack of sleep, and environmental factors can damage skin's balance. The complexion loses radiance, becomes uneven, and may turn greyish or develop dark spots, making skin appear older.
+SOLUTION:
+Remove makeup with Alpine Softness Micellar Water. Apply SKIN VITALITY Healthy Glow Serum each morning for instant radiance, followed by Healthy Glow Day Cream. Use SKIN VITALITY Sleeping Mask overnight to detoxify and unify skin. Weekly use of Beauty-Enhancing Micro-Peel removes dead cells and improves product penetration. Spray Alpine Micro-Mist to refresh throughout the day.
+
+--- https://mavala.ca/face-concern/dehydrated-skin ---
+Title: DEHYDRATED SKIN?
+CONCERN:
+Dehydrated skin lacks moisture, feels tight, and shows premature wrinkles. Unlike dry skin, it may still produce sebum in the T-zone while feeling uncomfortable elsewhere.
+SOLUTION:
+Cleanse with Alpine Softness Micellar Water or Caress Cleansing Milk and Toning Lotion. Apply AQUA PLUS Intensive Serum each morning for deep hydration with hyaluronic acids, followed by AQUA PLUS Multi-Moisturizing Featherlight Cream for 24h protection. Use AQUA PLUS Sleeping Mask at night to restore water reserves. Weekly Micro-Peel improves product absorption. Spray Alpine Micro-Mist to refresh skin throughout the day.
+
+--- https://mavala.ca/face-concern/dry-skin ---
+Title: DRY SKIN?
+CONCERN:
+Very dry skin is thin with insufficient moisture, a dull complexion, and lacks tonicity. Blemishes like roughness, flakiness, lines, and redness are common.
+SOLUTION:
+Cleanse with Caress Cleansing Milk and Toning Lotion. Apply NUTRI ELIXIR Essential Serum each morning to revitalize with Swiss Linseed oil rich in omega 3, 6 and 9, followed by NUTRI ELIXIR Ultimate Cream with pro-lipid booster. At night, use NUTRI ELIXIR Absolute Night Balm to replenish lipids and re-densify skin. Spray SKIN VITALITY Alpine Micro-Mist to refresh throughout the day.
+
+--- https://mavala.ca/face-concern/tired-dull-skin ---
+Title: TIRED, DULL SKIN?
+CONCERN:
+Fatigue, stress, and environmental factors leave skin looking tired and dull. The complexion loses its natural radiance, appearing lackluster with more pronounced fine lines.
+SOLUTION:
+Cleanse with Caress Cleansing Milk and Toning Lotion. Apply SKIN VITALITY Healthy Glow Serum each morning to restore radiance, followed by Healthy Glow Day Cream enriched with Swiss Apricot extract. Use SKIN VITALITY Sleeping Mask overnight to detoxify and smooth skin. Spray Alpine Micro-Mist throughout the day to hydrate and energize.
+
+--- https://mavala.ca/face-concern/clogged-skin ---
+Title: CLOGGED SKIN?
+CONCERN:
+Oily skin produces excessive sebum, creating a shiny film with dilated pores often clogged with blackheads. The complexion appears blotchy, yellowish or greyish.
+SOLUTION:
+Cleanse with PORE DETOX Foaming Cleanser to absorb excess sebum, followed by PORE DETOX Toning Lotion to balance oil and close pores. Apply AQUA PLUS Intensive Serum for hydration, then PORE DETOX Hydra Matt Fluid to regulate sebum and minimize pores. Use PORE DETOX Purifying Mask once or twice weekly to unblock pores. Weekly Micro-Peel removes dead cells and improves product penetration.
+
+--- https://mavala.ca/face-concern/dilated-pores ---
+Title: DILATED PORES?
+CONCERN:
+Mixed skin has an oily T-zone (forehead, nose, chin) while the rest remains normal. This leads to shine and dilated pores in the median zone.
+SOLUTION:
+Cleanse with PORE DETOX Foaming Cleanser to eliminate excess sebum without drying, followed by PORE DETOX Toning Lotion to balance oil and close pores. Apply AQUA PLUS Intensive Serum for hydration, then PORE DETOX Hydra Matt Fluid to minimize pores with its soft-focus micro-pigments. Use PORE DETOX Purifying Mask once or twice weekly to tighten pores and remove shine.
+
+--- https://mavala.ca/face-concern/clear-complexion ---
+Title: CLEAR COMPLEXION?
+CONCERN:
+A clear complexion reflects healthy, balanced skin. However, tiredness, inadequate protection, or wrong products can cause temporary loss of freshness and radiance.
+SOLUTION:
+Mavala Moisturizing Tinted Cream protects against environmental damage while maintaining ideal moisture and diminishing skin irregularities. Mavala Transparent Pressed Powder provides a uniform, matt, and velvety finish while regulating the skin's hydrolipidic balance. For a flawless finish, use Magic Powder to set your makeup with a translucent, weightless layer. Mavala Serum Foundation combines skincare and coverage for a natural, luminous look. Use treatment products adapted to your skin type from the MAVALA face care range.
+
+--- https://mavala.ca/face-concern/dull-complexion ---
+Title: DULL COMPLEXION?
+CONCERN:
+A dull complexion lacks freshness and luminosity. Tiredness, health conditions, lack of proper care, or wrong products can make skin lose its radiance.
+SOLUTION:
+Revitalize a dull complexion with the SKIN VITALITY range. Apply SKIN VITALITY Healthy Glow Serum each morning for an instant boost of radiance, followed by SKIN VITALITY Healthy Glow Day Cream enriched with Swiss Apricot extract. Use Beauty-Enhancing Micro-Peel weekly to remove dead cells and reveal fresher skin. Spray SKIN VITALITY Alpine Micro-Mist throughout the day to hydrate and refresh. At night, use SKIN VITALITY Sleeping Mask "Baby Skin" Radiance to detoxify and smooth skin overnight.
+
+--- https://mavala.ca/face-concern/blotchy-complexion ---
+Title: BLOTCHY COMPLEXION?
+CONCERN:
+A blotchy complexion is characteristic of oily or mixed skin. Excess sebum forms a shiny film and blackheads make the complexion unclear and yellowish or greyish.
+SOLUTION:
+Address a blotchy complexion with the PORE DETOX range to regulate excess sebum. Cleanse with PORE DETOX Perfecting Foaming Cleanser to purify without drying. Apply PORE DETOX Perfecting Toning Lotion to refine pores, and PORE DETOX Hydra-Matt Fluid daily to reduce shine while maintaining hydration. Use PORE DETOX Perfecting Purifying Mask weekly for a deep cleanse. For coverage, Magic Powder provides a translucent, mattifying finish, while Serum Foundation offers natural-looking coverage with skincare benefits.
+
+--- https://mavala.ca/face-concern/complexion-with-irregularities ---
+Title: COMPLEXION WITH IRREGULARITIES?
+CONCERN:
+Minor imperfections like redness, pigmentary blemishes, dark circles, or light acne scars create irregularities that make the complexion lack clarity. Tiredness and environmental factors can accentuate these issues.
+SOLUTION:
+Mavala Dream Foundation uses micronized pigments for modular coverage and photo-active powders for a soft-focus effect that smoothes lines and imperfections. Mavala Wet and Dry Powder provides excellent coverage—apply with a wet sponge for best results. Mavala Transparent Pressed Powder gives a uniform, velvety finish. All products come in different shades. Use treatment products adapted to your skin type from the MAVALA face care range.
+
+================================================================================
+NAIL CONCERNS / NAIL DIAGNOSIS (19 pages)
+Each block: URL, display name, CONCERN paragraph, SOLUTION paragraph
+================================================================================
+
+--- https://mavala.ca/nail-concern/healthy-nail ---
+Name: HEALTHY NAIL?
+CONCERN:
+A healthy nail is firm yet flexible, and can absorb normal shocks without splitting or chipping. Its surface is smooth with a subtle sheen and doesn't peel or flake at the tip.
+SOLUTION:
+Even healthy nails benefit from proper nail care and protection during a manicure. Apply Mavala 002 Protective Base Coat before your nail polish to shield the nail plate and extend the life of your colour. Finish with Colorfix top coat over dry polish for added protection against chipping and flaking. For fast drying, use Mavadry Spray for a quick-dry finish, or Oil Seal Dryer for a moisturising treatment that nourishes cuticles while setting your manicure.
+
+--- https://mavala.ca/nail-concern/dry-nail ---
+Name: DRY NAIL?
+CONCERN:
+A dry nail breaks and flakes. This type of nail has to be nourished and reinforced. The problem is frequently due to insufficient nutrients in the diet, but can also be caused by contact with harsh substances such as detergents.
+SOLUTION:
+Dry, flaking nails require deep nourishment and a protective moisture barrier. Massage Nailactan nutritive cream into the nail base each night to deliver essential proteins and vitamins that restore flexibility and strength. Before applying nail polish, use Hydra-Base Coat to seal in moisture and protect the nail plate from further dehydration caused by detergents and harsh substances. Apply Mava-Flex serum twice a week for deep hydration, and finish with Colorfix top coat for lasting protection.
+
+--- https://mavala.ca/nail-concern/soft-nail ---
+Name: SOFT NAIL?
+CONCERN:
+A soft nail bends and tears easily, and needs extra protection. The cause of this problem is often a lack of proper vitamins and minerals in the daily diet. It can also be caused by illness.
+SOLUTION:
+Soft nails that bend and tear easily need targeted nail strengthening treatment from within. Apply Mavala Scientifique K+ to the nail tips to harden and fortify the free edge. Use Mava-Strong fortifying base coat before your manicure to reinforce and protect the nail plate. Massage Nailactan nourishing cream into the nail base each night to stimulate the growth of stronger, healthier nails.
+
+--- https://mavala.ca/nail-concern/thin-nail ---
+Name: THIN NAIL?
+CONCERN:
+A thin nail is subject to breaking and splitting, and should be reinforced. It is usually caused by dietary deficiencies of calcium, minerals and vitamins, but also can be brought on by illness.
+SOLUTION:
+Thin nails prone to breaking and splitting need intensive nourishment to rebuild their strength. Use Mava-Strong fortifying base coat before your manicure to reinforce the nail plate and protect against splitting. Apply Nailactan nutritive cream to the nail base each night to provide the essential proteins and vitamins required for healthy nail growth. Finish with Gel Finish Top Coat for a thicker, more protective layer that adds strength and shine.
+
+--- https://mavala.ca/nail-concern/damaged-brittle-nail ---
+Name: DAMAGED, BRITTLE NAIL?
+CONCERN:
+The nail lackes sheen, elasticity and resistance to impact. It is frequently due to insufficient nutrients in the diet, but also can be caused by contact with harsh substances such as detergents.
+SOLUTION:
+Brittle nails that lack elasticity and sheen require a combined nail repair approach. Massage Nailactan cream into the nail base each night to counteract dryness and restore suppleness by delivering essential nourishing elements to the nail roots. For daily protection during manicures, apply Hydra-Base Coat as a moisturising base to shield damaged nails from further breakage, and finish with Colorfix top coat for added protection.
+
+--- https://mavala.ca/nail-concern/lightly-ridged-nail ---
+Name: LIGHTLY RIDGED NAIL?
+CONCERN:
+A ridged nail has surface irregularities, usually in the form of ridges which run the length of the nail from the matrix to the tip. This condition has been linked to various dermatological disorders as well as illness.
+SOLUTION:
+Ridged nails with surface irregularities benefit from consistent nourishment at the nail root to promote smoother growth. Apply Nailactan treatment cream to the nail base each night to deliver the nutrients needed for healthier nail development. Its rich formula supports proper keratin formation, gradually improving the appearance of ridged nails over time.
+
+--- https://mavala.ca/nail-concern/splitting-breaking-nail ---
+Name: SPLITTING, BREAKING NAIL?
+CONCERN:
+Nails with fragile tips can easily split or break off. It is often due to dietary deficiencies or overexposure to water and strong cleaning substances.
+SOLUTION:
+Nails with fragile tips that split or break easily need both strengthening and nourishment. Apply Mavala Scientifique K+ to the nail tips to harden and fortify the free edge. Use Mava-Strong fortifying base coat before your manicure to reinforce and protect the nail plate against splitting and breakage. Complement this with Nailactan nourishing cream, massaged into the nail base each night, to improve suppleness and elasticity from the root for lasting nail repair.
+
+--- https://mavala.ca/nail-concern/bitten-nail ---
+Name: BITTEN NAIL?
+CONCERN:
+Nail biting is an uncontrollable reflex, frequently originating in childhood and is a reflection of nervousness. It usually occurs during a particular situation such as waiting at a red light, talking on the phone, during a moment of reflexion, when looking for an answer, etc.
+SOLUTION:
+Breaking the nail biting habit starts with Mavala Stop, a bitter-tasting treatment applied to the nails that discourages biting through its unpleasant taste. Once nails begin to grow, apply Nail Shield to mechanically reinforce the nail with nylon fibres, creating a protective lattice that strengthens like a second nail. Use Mavaderma nutritive oil on the nail base and cuticle area daily to stimulate blood circulation and promote healthy nail growth.
+
+--- https://mavala.ca/nail-concern/slow-growing-nail ---
+Name: SLOW GROWING NAIL?
+CONCERN:
+The nail takes longer to reach its mature length; therefore, any damage or irregularity is longer lasting. This condition can be hereditary or brought on by ill-health or improper diet.
+SOLUTION:
+Slow-growing nails need stimulation at the nail matrix to encourage faster, healthier growth. Apply Mavaderma nutritive oil to the nail base and cuticle area daily, massaging gently to stimulate blood circulation and promote nail growth. Its nourishing formula provides essential nutrients that support the development of strong, healthy nails over time.
+
+--- https://mavala.ca/nail-concern/lightly-stained-or-yellow-nail ---
+Name: LIGHTLY STAINED OR YELLOW NAIL?
+CONCERN:
+Nails are generally yellow or stained due to tobacco or the application of nail polish directly onto the nail plate, without a protective base coat.
+SOLUTION:
+Nail staining and yellowing is commonly caused by applying nail polish directly to the nail plate without adequate protection. Prevent further discolouration by always applying Mavala 002 Protective Base Coat before your manicure. This double-action base coat creates a protective barrier between the nail and coloured pigments, keeping nails clear and healthy while extending the life of your nail colour.
+
+--- https://mavala.ca/nail-concern/yellow-stained-dull-nail ---
+Name: YELLOW, STAINED, DULL NAIL?
+CONCERN:
+Yellow, stained, dull nails offer an unsightly aspect. Besides, this condition can affect the colour of your nail polish, turning it into a dirty beige, a yellow or a dull red, when applied. This phenomenon is generally due to tobacco or the application of nail polish directly onto the nail plate, without a base coat.
+SOLUTION:
+Yellow, stained nails that lack lustre require deep nourishment at the nail root to promote the growth of clear, healthy nails. Massage Nailactan treatment cream into the nail base each night to deliver essential nutrients that support healthy nail renewal. With consistent use, new nail growth will gradually replace the discoloured portion, restoring a natural, healthy appearance.
+
+--- https://mavala.ca/nail-concern/overgrown-cuticles ---
+Name: OVERGROWN CUTICLES?
+CONCERN:
+Overgrown cuticles detract from the neat outline of the nail, and can split to form annoying hangnails. Excessive growth of the cuticle can be systematic, but it is more frequently caused by a lack of attention to regular moisturizing and removal of excess tissue.
+SOLUTION:
+Overgrown cuticles can be softened and managed with a regular cuticle care routine. Apply Cuticle Remover to dissolve excess cuticle tissue, making it easy to gently push back without damage. Follow with Cuticle Cream to soften and nourish, and Cuticle Oil to moisturise the cuticle area, preventing dryness and hangnails while keeping the nail contour neat and healthy.
+
+--- https://mavala.ca/nail-concern/thick-inflexible-nail ---
+Name: THICK, INFLEXIBLE NAIL?
+CONCERN:
+This condition occurs because the keratin has become impregnated with calcium or silicon. This type of nail is often associated with persons suffering from arteriosclerosis. Frequent hard manual labour can also produce excessive keratinization and thick nails.
+SOLUTION:
+Thick, inflexible nails with excessive keratinisation require targeted moisturising nail treatment. Brush Mava-Flex moisturising serum onto the entire nail surface twice a week, massage in, and leave to penetrate overnight for deep hydration. For your manicure routine, apply Hydra-Base Coat to hydrate and protect the nail plate, and finish with Colorfix top coat for additional protection against flaking. Use Oil Seal Dryer to fast dry your manicure without adding extra thickness to already thick nails.
+
+--- https://mavala.ca/nail-concern/nail-with-longitudinal-grooves ---
+Name: NAIL WITH LONGITUDINAL GROOVES?
+CONCERN:
+Longitudinal grooves are parallel furrows running the length of the nail which, when they reach the free edge, can crack and give an irregular appearance. They frequently appear in older people and can be evidence of certain illnesses such as lichen planus, renal failure, etc.
+SOLUTION:
+Longitudinal grooves are parallel furrows that run the length of the nail and may crack at the free edge, giving an irregular appearance. Apply Nailactan treatment cream to the nail base each night to nourish the nail root and promote the growth of smoother, healthier nails. If grooves persist or worsen, we recommend consulting a dermatologist for a complete diagnosis and appropriate treatment plan.
+
+--- https://mavala.ca/nail-concern/nail-with-transversal-grooves ---
+Name: NAIL WITH TRANSVERSAL GROOVES?
+CONCERN:
+This condition can be caused by severe infection which harms the matrix and shows up as a deep groove running across the nail, which grows out with time. In certain chronic conditions, such as eczema, "manicure trauma", etc. waves may appear, separated by expanses of normal nail.
+SOLUTION:
+Transversal grooves are horizontal ridges that can result from trauma or illness affecting the nail matrix. Massage Nailactan treatment cream into the nail base each night to support healthy nail renewal and promote smoother growth from the root. If the condition persists, we recommend consulting a dermatologist for a thorough diagnosis and treatment plan.
+
+--- https://mavala.ca/nail-concern/nail-with-spotted-erosion ---
+Name: NAIL WITH SPOTTED EROSION?
+CONCERN:
+Spotted erosion consists in small depressions on the nail surface, varying in number, size and placement, and are frequently associated with skin disorders.
+SOLUTION:
+Spotted erosion appears as small depressions on the nail surface, often associated with skin conditions or minor trauma. Apply Nailactan nourishing cream to the nail base each night to support the growth of healthier, smoother nails from the root. For persistent or worsening cases, we recommend consulting a dermatologist for a complete diagnosis and appropriate nail treatment.
+
+--- https://mavala.ca/nail-concern/white-or-white-spotted-nail ---
+Name: WHITE OR WHITE SPOTTED NAIL?
+CONCERN:
+Leuconychia (from the Greek leukos=white) can be due to a blow to the nail plate, heredity factors, or over-zealous manicures. Internal causes can be linked to menstruation or severe illness.
+SOLUTION:
+White spots on nails (leuconychia) can result from minor trauma to the nail plate and typically grow out with time. Massage Nailactan nutritive cream into the nail base each night to support healthy nail renewal. Apply Mavala 002 Protective Base Coat for nail protection, followed by your chosen nail colour, and finish with Colorfix top coat to extend the life of your manicure and add a lasting shine.
+
+--- https://mavala.ca/nail-concern/black-or-brown-nail ---
+Name: BLACK OR BROWN NAIL?
+CONCERN:
+This problem frequently results from professional hazards, i.e. hair-dressers, carpenters, bakers, and photographers who come in contact with damaging products such as potassium permanganate, silver nitrate, abusive cosmetics (nail enamel containing many pigments), hair dyes, tobacco, etc. It can also be caused by general illness, mycosis infections, etc.
+SOLUTION:
+Brown or black nail discolouration can result from contact with damaging substances or may indicate an underlying condition requiring medical attention. If caused by illness, we recommend consulting a dermatologist for proper diagnosis and treatment. For cosmetic coverage, apply Mavala 002 Protective Base Coat to shield the nail, followed by your preferred nail colour, and finish with Colorfix top coat for lasting protection and shine.
+
+--- https://mavala.ca/nail-concern/nail-fungus ---
+Name: NAIL FUNGUS?
+CONCERN:
+Nail fungus (onychomycosis) is a common fungal infection that affects the nail plate, causing discoloration, thickening, and brittleness. The nail may turn yellow, brown, or white, and can become crumbly or distorted over time. Fungal infections thrive in warm, moist environments and can spread from one nail to another. They are often contracted in public places like swimming pools, gyms, or through shared footwear. If left untreated, the infection can worsen and become painful.
+SOLUTION:
+MAVA-MED is a powerful antifungal nail solution specifically formulated to tackle fungal nail infections effectively. Its unique "Instant Killer" complex stops fungi from spreading and aids in nail healing. Enriched with lavender and eucalyptus essential oils, lactic acid and urea, it creates an environment that deters fungal growth while nourishing the nail plate. Apply MAVA-MED twice daily to the affected nails after cleaning and drying them thoroughly. Continue treatment for several weeks until the infection clears and healthy nail growth is visible. For severe or persistent infections, we recommend consulting a dermatologist for a complete diagnosis.
+
+================================================================================
+END. Product lists per page are in JSON; rewrites typically keep product names as proper nouns.
+================================================================================

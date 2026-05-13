@@ -21,7 +21,7 @@
 | Shopify APIs | Storefront, Admin, Customer Account (OAuth) | Same; Hydrogen uses template Storefront + Customer Account routes under `/account/*` |
 | Cart / checkout | Remix cart routes | Hydrogen `/cart` + template checkout redirect |
 | Auth | `/auth/customer/callback` | Hydrogen **`/account/authorize`** (register **both** URLs in Customer Account API during parallel run) |
-| Deep reference | Vercel repo: `mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md` | [SHOPIFY-INTEGRATION.md](./SHOPIFY-INTEGRATION.md), [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md) |
+| Deep reference | Vercel repo: `legacy-reference/mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md` | [SHOPIFY-INTEGRATION.md](./SHOPIFY-INTEGRATION.md), [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md) |
 
 ---
 
@@ -85,7 +85,7 @@ From **Sales channels → Hydrogen → Create storefront**:
 
 **Vercel / production repo (unchanged):**
 
-- Path: `Mavala_Project/mavala-hydrogen/`
+- Path: `Mavala_Project/legacy-reference/mavala-hydrogen/`
 - Same `origin`, same deployments — **no application code was modified** for this setup; only this doc was updated.
 
 **Oxygen-only repo (new):**
@@ -104,9 +104,9 @@ From **Sales channels → Hydrogen → Create storefront**:
 
 **Build note (2026-04-04):** Branch **`hydrogen-scaffold`** runs **`shopify hydrogen build`**; `npx shopify hydrogen check routes` passes; **`npm run build`** verified locally. Remix-era **`.npmrc` `legacy-peer-deps`** was removed on that branch (no longer required). Merge to **`main`** when ready, then point Oxygen CD at **`main`**.
 
-**Syncing planning docs:** After editing this file under `mavala-hydrogen/docs/`, copy to the oxygen repo if you want both copies aligned:
-
-`copy mavala-hydrogen\docs\HYDROGEN-OXYGEN-MIGRATION.md mavala-hydrogen-oxygen\docs\`
+**Syncing planning docs:** **Canonical:** `mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md` (this file in the active repo). To sync into the Remix reference tree under `Mavala_Project/legacy-reference/mavala-hydrogen/docs/`, from the workspace root run:  
+`copy mavala-hydrogen-oxygen\docs\HYDROGEN-OXYGEN-MIGRATION.md legacy-reference\mavala-hydrogen\docs\`  
+If you edited only the Remix copy first, reverse the source and destination.
 
 ---
 
@@ -234,7 +234,7 @@ References in **`app/`** (loaders, `*.server.ts`, routes):
 | Date (UTC) | Author / session | Change summary |
 |------------|------------------|----------------|
 | 2026-04-04 | Initial | Created living doc scaffold, repo strategy, phases, continuation prompt appendix |
-| 2026-04-04 | Cursor | Created sibling `mavala-hydrogen-oxygen/` with new `git init` + 2 commits; added `OXYGEN-REPOSITORY.md`; untracked `.claude`; documented GitHub push + Shopify connect; **no code changes** in `mavala-hydrogen/` except this doc |
+| 2026-04-04 | Cursor | Created sibling `mavala-hydrogen-oxygen/` with new `git init` + 2 commits; added `OXYGEN-REPOSITORY.md`; untracked `.claude`; documented GitHub push + Shopify connect; **no code changes** in `legacy-reference/mavala-hydrogen/` except this doc |
 | 2026-04-04 | Jawdat | Pushed `main` to `https://github.com/JawdatEissa/mavala-hydrogen-oxygen.git` (~916 MiB); doc updated with active workspace + Phase 0 checklist |
 | 2026-04-04 | Cursor session | Phase 0 runbooks: [OXYGEN-SHOPIFY-ADMIN.md](./OXYGEN-SHOPIFY-ADMIN.md), [OXYGEN-SMOKE-TEST.md](./OXYGEN-SMOKE-TEST.md), [OXYGEN-HYDROGEN-PORT.md](./OXYGEN-HYDROGEN-PORT.md); expanded env parity + `process.env` inventory; template decision (Hydrogen RR7 target); `.npmrc` `legacy-peer-deps`; verified `npm run build`. Shopify Admin connect + preview URL + OAuth additions remain **operator** steps. |
 | 2026-04-04 | Cursor session | Added [HYDROGEN-CLI-LOGIN-AND-LINK.md](./HYDROGEN-CLI-LOGIN-AND-LINK.md) — Step 1 detail: `hydrogen login` + `hydrogen link --storefront "Mavala"` via a small **Hydrogen helper** folder (`--path`); Remix repo cannot run these commands until Hydrogen migration. |
@@ -265,16 +265,16 @@ References in **`app/`** (loaders, `*.server.ts`, routes):
 **Context — two workspaces**
 
 1. **`mavala-hydrogen`** — **Production / Vercel** Remix storefront. Do **not** treat as the default folder for Oxygen migration **implementation** unless the user explicitly says so. Planning doc may be edited here: `docs/HYDROGEN-OXYGEN-MIGRATION.md`.
-2. **`mavala-hydrogen-oxygen`** — **Default workspace for migration work.** GitHub: [`https://github.com/JawdatEissa/mavala-hydrogen-oxygen`](https://github.com/JawdatEissa/mavala-hydrogen-oxygen). **Hydrogen implementation:** branch **`hydrogen-scaffold`** (merge to **`main`** when ready). Shopify Hydrogen admin should connect to **this** repo. Copy of plan: `mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md` — keep in sync with `mavala-hydrogen/docs/` when you edit.
+2. **`mavala-hydrogen-oxygen`** — **Default workspace for migration work.** GitHub: [`https://github.com/JawdatEissa/mavala-hydrogen-oxygen`](https://github.com/JawdatEissa/mavala-hydrogen-oxygen). **Hydrogen implementation:** branch **`hydrogen-scaffold`** (merge to **`main`** when ready). Shopify Hydrogen admin should connect to **this** repo. Copy of plan: `mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md` — keep in sync with `legacy-reference/mavala-hydrogen/docs/` when you edit.
 
 - Production stays on **Vercel** until explicit DNS/OAuth cutover. Add **extra** Customer Account API redirect URLs for Oxygen preview; do **not** remove Vercel URLs until go-live.
 - **Living document:** **`docs/HYDROGEN-OXYGEN-MIGRATION.md`** (either repo). **Append** revision-log rows only; update Phase 0–4 checklists.
 
 **Your job this session**
 
-1. Open **`mavala-hydrogen/docs/HYDROGEN-OXYGEN-MIGRATION.md`** (and/or **`mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md`**) end-to-end.
-2. Read **`mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md`** for OAuth, env, cart, checkout.
-3. **Implementation** (if asked): work in **`mavala-hydrogen-oxygen/`** by default; never change **`mavala-hydrogen/`** unless the user orders a backport or Vercel fix.
+1. Open **`legacy-reference/mavala-hydrogen/docs/HYDROGEN-OXYGEN-MIGRATION.md`** (and/or **`mavala-hydrogen-oxygen/docs/HYDROGEN-OXYGEN-MIGRATION.md`**) end-to-end.
+2. Read **`legacy-reference/mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md`** for OAuth, env, cart, checkout.
+3. **Implementation** (if asked): work in **`mavala-hydrogen-oxygen/`** by default; never change **`legacy-reference/mavala-hydrogen/`** unless the user orders a backport or Vercel fix.
 4. If the user gave new facts (Oxygen preview URL, Shopify connect done, env on Oxygen, blockers), **merge** into:
    - [Git and repository strategy](#git-and-repository-strategy) — **Decision** checkboxes and narrative.
    - [Phased execution plan](#phased-execution-plan) — checkboxes and dates.

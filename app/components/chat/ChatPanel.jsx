@@ -24,11 +24,11 @@ function newId() {
 }
 
 const SUGGESTIONS = [
-  {emoji: '💅', text: 'How to strengthen weak nails?'},
-  {emoji: '🌿', text: 'Best products for dry skin?'},
-  {emoji: '✨', text: 'Nail polish application tips'},
-  {emoji: '🛑', text: 'How to stop nail biting?'},
-  {emoji: '🧴', text: 'Products for oily skin?'},
+  'How to strengthen weak nails?',
+  'Best products for dry skin?',
+  'Nail polish application tips',
+  'How to stop nail biting?',
+  'Products for oily skin?',
 ];
 
 /**
@@ -160,6 +160,8 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
 
   const inputDisabled = isLoading || limitReached;
   const isEmpty = messages.length === 0 && !isLoading;
+  /** One anonymous turn left: show compact warning in scroll area and bottom nudge */
+  const isLastFreePrompt = !isLoggedIn && !limitReached && remainingTurns === 1;
 
   return (
     <motion.div
@@ -168,13 +170,13 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
       exit={{opacity: 0, y: 50}}
       transition={{type: 'spring', stiffness: 380, damping: 34}}
       className={[
-        /* Mobile: full-width bottom sheet */
+        /* Mobile: full-width bottom sheet, respects header height */
         'fixed left-0 right-0 bottom-0 z-50',
-        'h-[92vh]',
+        'h-[calc(100dvh-64px)] max-h-[calc(100dvh-64px)]',
         'rounded-t-3xl',
         /* Desktop: floating panel */
         'sm:left-auto sm:right-6 sm:bottom-6',
-        'sm:h-[590px] sm:w-[400px]',
+        'sm:h-[530px] sm:max-h-[530px] sm:w-[400px]',
         'sm:rounded-2xl',
         /* Shared */
         'bg-white shadow-2xl flex flex-col overflow-hidden',
@@ -185,8 +187,8 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
       <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-10 h-1 bg-gray-300 rounded-full sm:hidden shrink-0 z-10" />
 
       {/* ── Header ── */}
-      <div className="flex items-center gap-3 px-4 pt-6 pb-3 sm:pt-3 bg-gradient-to-r from-[#E31837] to-[#C4152F] text-white shrink-0">
-        <div className="relative w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 shadow-inner">
+      <div className="flex items-center justify-between px-4 py-3 w-full bg-[#E31837] text-white rounded-t-2xl shrink-0">
+        <div className="w-9 h-9 rounded-full flex items-center justify-center bg-white/20 flex-shrink-0">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -201,24 +203,21 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
               d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"
             />
           </svg>
-          <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#C4152F] rounded-full" />
         </div>
 
-        <div className="flex-1 min-w-0">
-          <h3 className="text-sm font-bold leading-tight tracking-wide">
-            Mavala Beauty Assistant
-          </h3>
-          <p className="text-[10px] text-white/70 leading-tight mt-0.5">
+        <div className="flex flex-col flex-grow ml-3 justify-center min-w-0">
+          <p className="text-[15px] font-bold text-white leading-tight">Mavala Beauty Assistant</p>
+          <p className="text-[12px] font-normal text-white/70 leading-tight mt-0.5">
             Ask me about nail care &amp; beauty
           </p>
         </div>
 
-        <div className="flex items-center gap-0.5">
+        <div className="flex flex-shrink-0 items-center gap-0.5">
           {messages.length > 0 && (
             <button
               type="button"
               onClick={clearChat}
-              className="p-2 hover:bg-white/15 rounded-xl transition-colors"
+              className="cursor-pointer rounded-xl p-2 transition-colors hover:bg-white/15"
               title="Clear conversation"
             >
               <svg
@@ -227,7 +226,7 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-4 h-4"
+                className="h-4 w-4"
               >
                 <path
                   strokeLinecap="round"
@@ -240,7 +239,7 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 hover:bg-white/15 rounded-xl transition-colors"
+            className="cursor-pointer rounded-xl p-2 transition-colors hover:bg-white/15"
             title="Close chat"
           >
             <svg
@@ -249,7 +248,7 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
               viewBox="0 0 24 24"
               strokeWidth={2.5}
               stroke="currentColor"
-              className="w-4 h-4"
+              className="h-4 w-4"
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
             </svg>
@@ -286,9 +285,16 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
         className="flex-1 min-h-0 overflow-y-auto bg-[#F8F9FB]"
         style={{scrollbarWidth: 'thin', scrollbarColor: '#E2E4E8 transparent'}}
       >
+        {isLastFreePrompt && (
+          <div className="w-full text-center text-xs text-gray-500 py-2 border-b border-gray-100 mb-2">
+            {`You have ${remainingTurns} free question${
+              remainingTurns === 1 ? '' : 's'
+            } remaining — sign in for unlimited chat.`}
+          </div>
+        )}
         {isEmpty ? (
           /* Empty state */
-          <div className="flex flex-col items-center justify-center min-h-full text-center px-6 py-10">
+          <div className="flex flex-col items-center justify-start text-center px-4 pt-3 pb-8">
             <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#E31837] to-[#C4152F] flex items-center justify-center mb-5 shadow-lg shadow-[#E31837]/30">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -311,17 +317,16 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
               Ask me about nail care, skincare, or Mavala products.
             </p>
 
-            <div className="flex flex-wrap gap-2 justify-center">
-              {SUGGESTIONS.map(({emoji, text}) => (
+            <div className="flex flex-wrap justify-center gap-2 w-full">
+              {SUGGESTIONS.map((text) => (
                 <button
                   type="button"
                   key={text}
                   onClick={() => sendMessage(text)}
                   disabled={inputDisabled}
-                  className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white border border-gray-200 rounded-full hover:border-[#E31837] hover:text-[#E31837] hover:bg-[#FEF2F4] active:scale-95 transition-all disabled:opacity-40 disabled:pointer-events-none shadow-sm"
+                  className="w-fit cursor-pointer px-2.5 py-1.5 border border-gray-200 rounded-lg text-xs text-gray-600 bg-white hover:bg-gray-50 hover:ring-2 hover:ring-[#E31837]/20 transition-all shadow-sm whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none disabled:cursor-not-allowed"
                 >
-                  <span className="text-sm leading-none">{emoji}</span>
-                  <span>{text}</span>
+                  {text}
                 </button>
               ))}
             </div>
@@ -337,7 +342,7 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
       </div>
 
       {/* ── Last-turn nudge (shown only when 1 free question remains) ── */}
-      {!isLoggedIn && !limitReached && remainingTurns === 1 && (
+      {isLastFreePrompt && (
         <div className="flex items-center gap-2.5 px-4 py-2.5 bg-amber-50 border-t border-amber-200 shrink-0">
           <span className="text-base leading-none shrink-0">✨</span>
           <p className="text-[11px] text-amber-900 leading-snug">

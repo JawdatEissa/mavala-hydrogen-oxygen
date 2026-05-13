@@ -13,7 +13,7 @@ You are working on **Mavala** storefront **parity**: the live target is **Shopif
 Local paths:
 
 - **Target (edit):** `Mavala_Project/mavala-hydrogen-oxygen`
-- **Reference (read-only):** `Mavala_Project/mavala-hydrogen`
+- **Reference (read-only):** `Mavala_Project/legacy-reference/mavala-hydrogen`
 
 ### How to work (non-negotiable)
 

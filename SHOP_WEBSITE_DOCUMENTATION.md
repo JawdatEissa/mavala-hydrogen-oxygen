@@ -19,6 +19,14 @@ The Mavala shop website is built with **Remix** (React Router) and **Tailwind CS
 
 **Base URL**: `http://localhost:5173`
 
+### Route change: `/collections/all` (April 2026)
+
+The legacy URL **`/collections/all`** no longer renders the full-product grid. The route [`app/routes/collections.all.jsx`](app/routes/collections.all.jsx) issues a **301 redirect** to **`/#shop-by-category`** on the homepage (the "SHOP BY CATEGORY" section in [`app/routes/_index.jsx`](app/routes/_index.jsx)). Bookmarks and external links to `/collections/all` still resolve; users land on the homepage at the category tiles.
+
+The Canada **Shop now** button on [`/where-to-buy`](app/routes/where-to-buy.jsx) also targets **`/#shop-by-category`**.
+
+> Sections below that still mention `/collections/all` as the "main shop page" describe **older behaviour** before this redirect.
+
 ---
 
 ## Website Structure
@@ -228,7 +236,7 @@ If you build a new product card component that doesn’t use `ProductCard`, you 
 ### Key Files for Shop Functionality
 
 ```
-mavala-hydrogen/
+legacy-reference/mavala-hydrogen/
 ├── app/
 │   ├── routes/
 │   │   ├── _index.tsx                    # Homepage
@@ -290,6 +298,8 @@ mavala-hydrogen/
   - `images[]` - Array of image URLs
   - `main_description`, `key_ingredients`, `how_to_use`
   - `sizes[]` - Available sizes
+
+**Hydrogen storefront (`mavala-hydrogen-oxygen`):** the live catalog copy is `app/data/all_products_new.json`. List prices in CAD can be refreshed from an Amazon.ca crawler export; see [docs/AMAZON-CAD-CATALOG-PRICES.md](docs/AMAZON-CAD-CATALOG-PRICES.md) and `npm run catalog:amazon-cad-prices`.
 
 ### Product Images
 - **Local Path**: `scraped_data/images/{product-slug}/`

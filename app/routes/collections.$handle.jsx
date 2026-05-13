@@ -3,12 +3,38 @@ import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {ProductItem} from '~/components/ProductItem';
+import {Breadcrumbs} from '~/components/Breadcrumbs';
+import {
+  originFor,
+  titleTemplate as seoTitleTemplate,
+  stripHtml as seoStripHtml,
+  buildMeta as seoBuildMeta,
+  collectionJsonLd as seoCollectionJsonLd,
+  breadcrumbJsonLd as seoBreadcrumbJsonLd,
+} from '~/lib/seo';
 
 /**
  * @type {Route.MetaFunction}
  */
 export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.collection.title ?? ''} Collection`}];
+  const collection = data?.collection;
+  if (!collection) return [{title: 'Collection | MAVALA Switzerland'}];
+
+  const origin = data?.seoOrigin || 'https://mavala.ca';
+  const seoTitle = collection.seo?.title || collection.title;
+  const title = seoTitleTemplate(seoTitle);
+  const desc = seoStripHtml(collection.seo?.description || collection.description || '', 155) ||
+    `Shop ${collection.title} from MAVALA Switzerland: Swiss-made nail, hand and eye care.`;
+  const url = `${origin}/collections/${collection.handle}`;
+
+  return [
+    ...seoBuildMeta({title, description: desc, url}),
+    {'script:ld+json': seoCollectionJsonLd({collection, url})},
+    {'script:ld+json': seoBreadcrumbJsonLd([
+      {name: 'Home', url: '/'},
+      {name: collection.title, url: `/collections/${collection.handle}`},
+    ])},
+  ];
 };
 
 /**
@@ -21,7 +47,7 @@ export async function loader(args) {
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
 
-  return {...deferredData, ...criticalData};
+  return {...deferredData, ...criticalData, seoOrigin: originFor(args.request)};
 }
 
 /**
@@ -38,6 +64,11 @@ async function loadCriticalData({context, params, request}) {
 
   if (!handle) {
     throw redirect('/collections');
+  }
+
+  // Sparkly collection was removed; keep old links working.
+  if (String(handle).toLowerCase() === 'sparkly-shades') {
+    throw redirect('/color', 302);
   }
 
   const [{collection}] = await Promise.all([
@@ -78,7 +109,10 @@ export default function Collection() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Collection Header */}
+      <Breadcrumbs items={[
+        {name: 'Home', url: '/'},
+        {name: collection.title, url: `/collections/${collection.handle}`},
+      ]} />
       <div className="bg-gray-50 py-12 md:py-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-3xl md:text-4xl font-['Archivo'] font-bold tracking-[0.15em] uppercase text-gray-900">
@@ -166,6 +200,10 @@ const COLLECTION_QUERY = `#graphql
       handle
       title
       description
+      seo {
+        title
+        description
+      }
       products(
         first: $first,
         last: $last,

@@ -1,8 +1,8 @@
 /**
- * Sync all-products.json → Shopify via Admin GraphQL `productSet` (idempotent upsert by handle).
+ * Sync app/data/all_products_new.json → Shopify via Admin GraphQL `productSet` (idempotent upsert by handle).
  *
  * Images per product:
- *   - Primary CDN images from all-products.json (included on first create)
+ *   - Primary CDN images from all_products_new.json (included on first create)
  *   - Extra product photos from public/images/{slug}/ via image-manifest.json
  *     (stage-uploaded via stagedUploadsCreate; the first manifest image is
  *     skipped to avoid duplicating the CDN primary)
@@ -323,7 +323,7 @@ async function main() {
 
   // Load catalog
   const dataDir = join(__dirname, '..', 'app', 'data');
-  const jsonPath = join(dataDir, 'all-products.json');
+  const jsonPath = join(dataDir, 'all_products_new.json');
   const allProducts = JSON.parse(readFileSync(jsonPath, 'utf8'));
   const products = LIMIT > 0 ? allProducts.slice(0, LIMIT) : allProducts;
 

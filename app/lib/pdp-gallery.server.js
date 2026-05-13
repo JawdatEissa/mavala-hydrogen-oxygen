@@ -1,4 +1,3 @@
-import imageManifest from '~/data/image-manifest.json';
 import {getManifestImagesForProductHandle} from '~/lib/scraped-products.server';
 
 const CERT_KEYWORDS = [
@@ -20,9 +19,28 @@ const CERT_KEYWORDS = [
 export function filterCertificationImages(imgs) {
   return imgs.filter((img) => {
     const lower = String(img).toLowerCase();
-    return !CERT_KEYWORDS.some((k) => lower.includes(k));
+    return !CERT_KEYWORDS.some((k) => {
+      if (k === 'cares' && lower.includes('caress')) {
+        // "cares" matches inside "care**ss**" (e.g. caress-toning-lotion) — not Mavala+cares cert art
+        return false;
+      }
+      return lower.includes(k);
+    });
   });
 }
+
+/** Only first packshot is valid on PDP; extra manifest rows 404 or broken. */
+const SINGLE_IMAGE_PDP_HANDLES = new Set([
+  'caress-toning-lotion',
+  'cleansing-milk',
+  'conditioning-foot-moisturiser',
+  'french-manicure-kit',
+  'mavalip-lipstick',
+  'micro-mist',
+  'purifying-mask',
+  'revitalising-leg-emulsion',
+  'tinted-lip-balm',
+]);
 
 /**
  * Remix: strip shade-specific filenames from manifest when product has shades.
@@ -120,7 +138,7 @@ export function buildPdpGallery({handle, shopifyProduct, scraped}) {
     shopifyNodes.filter((n) => n?.url).map((n) => [n.url, n]),
   );
 
-  return urls.map((url, i) => {
+  const nodes = urls.map((url, i) => {
     const node = urlToNode.get(url);
     if (node) return node;
     return {
@@ -128,4 +146,9 @@ export function buildPdpGallery({handle, shopifyProduct, scraped}) {
       altText: `${productTitle} - ${i + 1}`,
     };
   });
+  const h = String(handle || '').toLowerCase();
+  if (SINGLE_IMAGE_PDP_HANDLES.has(h) && nodes.length > 0) {
+    return nodes.slice(0, 1);
+  }
+  return nodes;
 }

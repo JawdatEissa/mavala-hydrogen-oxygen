@@ -1,24 +1,44 @@
 import {useLoaderData} from 'react-router';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+import {
+  originFor,
+  titleTemplate as seoTitleTemplate,
+  stripHtml as seoStripHtml,
+  buildMeta as seoBuildMeta,
+  breadcrumbJsonLd as seoBreadcrumbJsonLd,
+} from '~/lib/seo';
 
 /**
  * @type {Route.MetaFunction}
  */
 export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.page.title ?? ''}`}];
+  const page = data?.page;
+  if (!page) return [{title: 'Page | MAVALA Switzerland'}];
+
+  const origin = data?.seoOrigin || 'https://mavala.ca';
+  const seoTitle = page.seo?.title || page.title;
+  const title = seoTitleTemplate(seoTitle);
+  const desc = seoStripHtml(page.seo?.description || page.body || '', 155) ||
+    `${page.title} | MAVALA Switzerland Canada`;
+  const url = `${origin}/pages/${page.handle}`;
+
+  return [
+    ...seoBuildMeta({title, description: desc, url}),
+    {'script:ld+json': seoBreadcrumbJsonLd([
+      {name: 'Home', url: '/'},
+      {name: page.title, url: `/pages/${page.handle}`},
+    ])},
+  ];
 };
 
 /**
  * @param {Route.LoaderArgs} args
  */
 export async function loader(args) {
-  // Start fetching non-critical data without blocking time to first byte
   const deferredData = loadDeferredData(args);
-
-  // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
 
-  return {...deferredData, ...criticalData};
+  return {...deferredData, ...criticalData, seoOrigin: originFor(args.request)};
 }
 
 /**

@@ -8,15 +8,15 @@
 
 **Cause:** [`PageLayout.jsx`](../app/components/PageLayout.jsx) applies `pt-[90px]` on `<main>`, and many routes also wrapped content in `pt-[90px]`, stacking ~180px under the fixed header.
 
-**Remix reference:** [`mavala-hydrogen/app/root.tsx`](../../mavala-hydrogen/app/root.tsx) uses `<main>{children}</main>` with **no** padding; each route supplies `pt-[90px]` once. Hydrogen centralizes offset on `<main>`, so routes must not repeat it.
+**Remix reference:** [`legacy-reference/mavala-hydrogen/app/root.tsx`](../../legacy-reference/mavala-hydrogen/app/root.tsx) uses `<main>{children}</main>` with **no** padding; each route supplies `pt-[90px]` once. Hydrogen centralizes offset on `<main>`, so routes must not repeat it.
 
 **Change:** Removed redundant `pt-[90px]` from route wrappers: `_index.jsx`, `nail-care.jsx`, `face-lips.jsx`, `eye-beauty.jsx`, `search.jsx`, `nail-concern.$slug.jsx`, `nail-diagnosis.jsx`, `face-concern.$slug.jsx`, `face-concerns.jsx`, `the-brand.jsx`, `collections.$handle.jsx`, `shipping-info.jsx`, `where-to-buy.jsx`, `about.jsx`. Single offset remains on `PageLayout` `<main>`.
 
 ## 2. Best sellers horizontal spacing
 
-**Remix:** [`_index.tsx`](../../mavala-hydrogen/app/routes/_index.tsx) uses `gap-1.5 md:gap-2` on the flex row; each [`BestsellerCard`](../../mavala-hydrogen/app/components/BestsellerCard.tsx) is a `flex-shrink-0` link with lane widths, grey tile `w-[98%] mx-auto`, text block aligned the same.
+**Remix:** [`_index.tsx`](../../legacy-reference/mavala-hydrogen/app/routes/_index.tsx) uses `gap-1.5 md:gap-2` on the flex row; each [`BestsellerCard`](../../legacy-reference/mavala-hydrogen/app/components/BestsellerCard.tsx) is a `flex-shrink-0` link with lane widths, grey tile `w-[98%] mx-auto`, text block aligned the same.
 
-**Follow-up (row alignment):** Wrapper lanes with `items-stretch` + full-width grey tiles made adjacent greys read as one block and allowed cross-axis stretch quirks. Reverted to Remix-shaped structure: widths + `snap-*` on [`BestsellerCard`](../app/components/BestsellerCard.jsx) `Link`, tile/text `w-[98%] mx-auto`, row gap matches Remix `gap-1.5 md:gap-2` ([`_index.tsx`](../../mavala-hydrogen/app/routes/_index.tsx)).
+**Follow-up (row alignment):** Wrapper lanes with `items-stretch` + full-width grey tiles made adjacent greys read as one block and allowed cross-axis stretch quirks. Reverted to Remix-shaped structure: widths + `snap-*` on [`BestsellerCard`](../app/components/BestsellerCard.jsx) `Link`, tile/text `w-[98%] mx-auto`, row gap matches Remix `gap-1.5 md:gap-2` ([`_index.tsx`](../../legacy-reference/mavala-hydrogen/app/routes/_index.tsx)).
 
 **Reference layout (price baseline):** Row uses `items-stretch`; each card `Link` is `h-full flex flex-col` with a `flex-1` block for title/category and a `shrink-0` price row so sale prices align across cards like the design reference. [`BestsellerBadge`](../app/components/BestsellerBadge.jsx) matches Remix pixel values (`top-1` mobile, `md:top-2`, `8.5px` label, `#e4e4e4` border).
 

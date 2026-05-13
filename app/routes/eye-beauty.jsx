@@ -50,11 +50,11 @@ export async function loader({request}) {
 
 /** @type {Route.MetaFunction} */
 export const meta = () => [
-  {title: 'Eye Beauty | Mavala Switzerland'},
+  {title: 'Eye Beauty & Lash Care | MAVALA Switzerland Canada'},
   {
     name: 'description',
     content:
-      'Ophthalmologically tested eye care and makeup for sensitive eyes. Eye contour, lashes, brows, eyelids, and eye care serums.',
+      'Shop MAVALA eye care in Canada: ophthalmologically tested products for sensitive eyes. Double-Lash, eye contour, brow care and serums.',
   },
 ];
 

@@ -7,7 +7,12 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
  * @type {Route.MetaFunction}
  */
 export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.blog.title ?? ''} blog`}];
+  const blog = data?.blog;
+  const title = blog?.seo?.title || blog?.title || 'Blog';
+  return [
+    {title: `${title} | MAVALA Switzerland`},
+    ...(blog?.seo?.description ? [{name: 'description', content: blog.seo.description}] : []),
+  ];
 };
 
 /**
@@ -103,7 +108,10 @@ function ArticleItem({article, loading}) {
   }).format(new Date(article.publishedAt));
   return (
     <div className="blog-article" key={article.id}>
-      <Link to={`/blogs/${article.blog.handle}/${article.handle}`}>
+      <Link
+        to={`/blogs/${article.blog.handle}/${article.handle}`}
+        prefetch="intent"
+      >
         {article.image && (
           <div className="blog-article-image">
             <Image

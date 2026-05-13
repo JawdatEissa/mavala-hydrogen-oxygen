@@ -5,11 +5,11 @@ import {Link} from 'react-router';
  */
 export const meta = () => {
   return [
-    { title: "Where to Buy | Mavala Switzerland" },
+    { title: "Where to Buy MAVALA in Canada | MAVALA Switzerland" },
     {
       name: "description",
       content:
-        "Shop MAVALA products internationally through our official online stores worldwide. Find authentic Swiss nail care and beauty products.",
+        "Find where to buy authentic MAVALA products in Canada and internationally. Official online stores for Swiss nail care, hand care and eye care.",
     },
   ];
 };
@@ -177,11 +177,11 @@ export default function WhereToBuyPage() {
             </div>
             <p className="font-['Archivo'] text-[15px] text-[#5c666f] mb-6 leading-[1.7]">
               Shop our complete range of genuine Mavala products with free
-              shipping over $50, free gift over $100, and buy now pay later
+              shipping over $75, free gift over $100, and buy now pay later
               options.
             </p>
             <Link
-              to="/collections/all"
+              to="/#shop-by-category"
               className="inline-block px-8 py-4 bg-[#ae1932] text-white font-['Archivo'] text-[14px] font-normal uppercase tracking-[1px] hover:bg-[#8a1428] transition-colors duration-150"
             >
               Shop Now
@@ -279,7 +279,7 @@ export default function WhereToBuyPage() {
               +1 236 246 6090
             </a>
             <a
-              href="mailto:info@mavala.ca"
+              href="mailto:info@mavala-canada.ca"
               className="inline-flex items-center gap-2 px-6 py-3 border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[14px] font-normal uppercase tracking-[1px] hover:bg-[#ae1932] hover:text-white transition-colors duration-150"
             >
               <svg
@@ -295,7 +295,7 @@ export default function WhereToBuyPage() {
                   d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                 />
               </svg>
-              info@mavala.ca
+              Contact Us
             </a>
           </div>
         </div>

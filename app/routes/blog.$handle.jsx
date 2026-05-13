@@ -6,31 +6,57 @@ import {
   getLocalImagePath,
 } from '~/lib/blog-types';
 import {getProductLink, getProductTitle} from '~/lib/product-mapping';
+import {
+  originFor,
+  titleTemplate as seoTitleTemplateRaw,
+  buildMeta as seoBuildMeta,
+  articleJsonLd as seoArticleJsonLd,
+  breadcrumbJsonLd as seoBreadcrumbJsonLd,
+} from '~/lib/seo';
+
+/** @param {string} raw */
+function seoBuildTitle(raw) {
+  const t = raw.split(' ')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(' ');
+  return seoTitleTemplateRaw(t);
+}
 
 /** @type {Route.MetaFunction} */
 export const meta = ({data}) => {
   if (!data?.blog) {
-    return [{title: 'Blog Post Not Found | Mavala Switzerland'}];
+    return [{title: 'Blog Post Not Found | MAVALA Switzerland'}];
   }
 
-  const title = data.blog.metadata.title
-    .split(' ')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-    .join(' ');
+  const blog = data.blog;
+  const origin = data.seoOrigin || 'https://mavala.ca';
+  const title = seoBuildTitle(blog.metadata.title);
+  const desc = blog.metadata.excerpt || '';
+  const url = `${origin}/blog/${blog.slug}`;
+  const ogImage = blog.metadata.featured_image || null;
 
   return [
-    {title: `${title} | Mavala Switzerland`},
-    {name: 'description', content: data.blog.metadata.excerpt},
-    {property: 'og:title', content: title},
-    {property: 'og:description', content: data.blog.metadata.excerpt},
-    {property: 'og:image', content: data.blog.metadata.featured_image},
+    ...seoBuildMeta({title, description: desc, url, ogImage, ogType: 'article'}),
+    {'script:ld+json': seoArticleJsonLd({
+      title: blog.metadata.title,
+      description: desc,
+      image: ogImage,
+      datePublished: blog.metadata.date,
+      authorName: blog.metadata.author,
+      url,
+    })},
+    {'script:ld+json': seoBreadcrumbJsonLd([
+      {name: 'Home', url: '/'},
+      {name: 'Blog', url: '/blog'},
+      {name: blog.metadata.title, url: `/blog/${blog.slug}`},
+    ])},
   ];
 };
 
 /**
  * @param {Route.LoaderArgs} args
  */
-export async function loader({params}) {
+export async function loader({params, request}) {
   const handle = params.handle;
   const data = blogData;
 
@@ -42,7 +68,7 @@ export async function loader({params}) {
 
   const relatedPosts = data.blogs.filter((b) => b.slug !== handle).slice(0, 3);
 
-  return {blog, relatedPosts};
+  return {blog, relatedPosts, seoOrigin: originFor(request)};
 }
 
 /**
@@ -78,7 +104,7 @@ function ParagraphBlock({block}) {
   if (isCaption) {
     return (
       <p
-        className="text-sm text-gray-500 italic mb-8"
+        className="blog-route-copy text-sm font-light text-gray-500 italic mb-8"
         dangerouslySetInnerHTML={{__html: formatLinks(html)}}
       />
     );
@@ -86,7 +112,7 @@ function ParagraphBlock({block}) {
 
   return (
     <p
-      className="text-sm md:text-base text-gray-600 leading-relaxed mb-5"
+      className="blog-route-copy text-sm md:text-base font-light text-gray-600 leading-relaxed mb-5"
       dangerouslySetInnerHTML={{__html: formatLinks(html)}}
     />
   );
@@ -102,13 +128,13 @@ function HeadingBlock({block}) {
   switch (level) {
     case 1:
       return (
-        <h1 className="font-marcellus text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-6 mt-12">
+        <h1 className="blog-typography-h1 font-marcellus text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-6 mt-12">
           {content}
         </h1>
       );
     case 2:
       return (
-        <h2 className="font-marcellus text-xl md:text-2xl lg:text-3xl text-gray-900 mb-5 mt-10">
+        <h2 className="blog-typography-h2 font-marcellus text-xl md:text-2xl lg:text-3xl text-gray-900 mb-5 mt-10">
           {content}
         </h2>
       );
@@ -252,7 +278,7 @@ function ImageBlock({block, blogSlug}) {
   );
 
   if (productLink) {
-    return <Link to={productLink}>{contentImage}</Link>;
+    return <Link to={productLink} prefetch="intent">{contentImage}</Link>;
   }
 
   return contentImage;
@@ -303,6 +329,7 @@ function RelatedPostCard({blog}) {
     <Link
       to={`/blog/${blog.slug}`}
       className="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
+      prefetch="intent"
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
@@ -325,7 +352,8 @@ function RelatedPostCard({blog}) {
 }
 
 export default function BlogPost() {
-  const {blog, relatedPosts} = useLoaderData();
+  const {blog, relatedPosts, seoOrigin} = useLoaderData();
+  const shareUrl = `${seoOrigin || 'https://mavala.ca'}/blog/${blog.slug}`;
   const primaryTag = blog.metadata.tags[0] || 'NEWS';
 
   const blocks = [...blog.content_blocks].sort((a, b) => {
@@ -338,15 +366,15 @@ export default function BlogPost() {
     <div className="min-h-screen bg-white">
       <header className="py-10 md:py-16 text-center border-b border-gray-100">
         <div className="container mx-auto px-4">
-          <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-gray-500 mb-4">
+          <p className="blog-route-copy text-xs md:text-sm font-light uppercase tracking-[0.2em] text-gray-500 mb-4">
             {formatBlogDate(blog.metadata.date).toUpperCase()}
           </p>
 
-          <h1 className="font-marcellus text-2xl md:text-3xl lg:text-4xl text-[#E31837] uppercase tracking-wide mb-4 max-w-5xl mx-auto leading-tight">
+          <h1 className="blog-typography-h1 font-marcellus text-2xl md:text-3xl lg:text-4xl text-[#E31837] uppercase tracking-wide mb-4 max-w-5xl mx-auto leading-tight">
             {blog.metadata.title}
           </h1>
 
-          <p className="text-xs md:text-sm uppercase tracking-[0.15em] text-gray-500">
+          <p className="blog-route-copy text-xs md:text-sm font-light uppercase tracking-[0.15em] text-gray-500">
             {primaryTag}
           </p>
         </div>
@@ -382,6 +410,7 @@ export default function BlogPost() {
             <Link
               to="/blog"
               className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#E31837] transition-colors"
+              prefetch="intent"
             >
               <svg
                 className="w-4 h-4"
@@ -403,7 +432,7 @@ export default function BlogPost() {
               <span className="text-sm text-gray-500">Share:</span>
               <a
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-                  blog.url,
+                  shareUrl,
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -420,7 +449,7 @@ export default function BlogPost() {
               </a>
               <a
                 href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
-                  blog.url,
+                  shareUrl,
                 )}&text=${encodeURIComponent(blog.metadata.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -437,7 +466,7 @@ export default function BlogPost() {
               </a>
               <a
                 href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(
-                  blog.url,
+                  shareUrl,
                 )}&description=${encodeURIComponent(blog.metadata.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -461,7 +490,7 @@ export default function BlogPost() {
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="font-marcellus text-2xl md:text-3xl text-gray-900">
+              <h2 className="blog-typography-h2 font-marcellus text-2xl md:text-3xl text-gray-900">
                 Related Articles
               </h2>
             </div>
@@ -480,7 +509,7 @@ export default function BlogPost() {
           <h3 className="font-marcellus text-2xl md:text-3xl text-gray-900 mb-4">
             Shop the Look
           </h3>
-          <p className="text-gray-600 mb-8 max-w-xl mx-auto">
+          <p className="blog-route-copy text-gray-600 font-light mb-8 max-w-xl mx-auto">
             Explore our range of Swiss beauty products for your nail care,
             skincare, and beauty routine.
           </p>

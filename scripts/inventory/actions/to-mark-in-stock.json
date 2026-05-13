@@ -1,0 +1,281 @@
+{
+  "mode": "authoritative-csv",
+  "generatedAt": "2026-04-26T21:23:36.601Z",
+  "sourceCsv": "C:\\Users\\Incre\\OneDrive\\Desktop\\courses\\Mavala_Project\\mavala-hydrogen-oxygen\\scripts\\inventory\\exports\\mavala_inventory_authoritative-2026-04-26.csv",
+  "snapshot": "C:\\Users\\Incre\\OneDrive\\Desktop\\courses\\Mavala_Project\\mavala-hydrogen-oxygen\\scripts\\inventory\\snapshot-2026-04-26.json",
+  "primaryLocationId": "gid://shopify/Location/113230446891",
+  "blocklist": [
+    "mava-clear",
+    "hydra-base-coat"
+  ],
+  "skippedShopifyProductsNoManage": 258,
+  "policy": {
+    "oos": "Authoritative: HIGH, not blocklisted, in_stock=false, had qty → set 0",
+    "restock": "to-mark-in-stock when HIGH+in stock but 0 at primary; default apply still OOS only",
+    "noRowOrNonHigh": "Products not in CSV or not HIGH or blocklisted are left unchanged in this run",
+    "unresolvedShopify": "Intentionally empty; see legacy mode for \"on Shopify, not in PDF\" rows"
+  },
+  "items": [
+    {
+      "productHandle": "blue-nail-polish-remover",
+      "productId": "gid://shopify/Product/10326770647339",
+      "variantId": "gid://shopify/ProductVariant/53062175457579",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145136029995",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "caress-toning-lotion",
+      "productId": "gid://shopify/Product/10326770843947",
+      "variantId": "gid://shopify/ProductVariant/53062175654187",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145136226603",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "cleansing-milk",
+      "productId": "gid://shopify/Product/10326771040555",
+      "variantId": "gid://shopify/ProductVariant/53062175850795",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145136423211",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "concentrated-foot-bath",
+      "productId": "gid://shopify/Product/10326771237163",
+      "variantId": "gid://shopify/ProductVariant/53062176080171",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145136652587",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "conditioning-foot-moisturiser",
+      "productId": "gid://shopify/Product/10326771269931",
+      "variantId": "gid://shopify/ProductVariant/53062176112939",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145136685355",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "deodorising-foot-gel",
+      "productId": "gid://shopify/Product/10326771892523",
+      "variantId": "gid://shopify/ProductVariant/53062176735531",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145137307947",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "featherlight-cream",
+      "productId": "gid://shopify/Product/10326772384043",
+      "variantId": "gid://shopify/ProductVariant/53062177227051",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145137799467",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "foaming-cleanser",
+      "productId": "gid://shopify/Product/10326772482347",
+      "variantId": "gid://shopify/ProductVariant/53062177325355",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145137897771",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "foot-bath-salts",
+      "productId": "gid://shopify/Product/10326772515115",
+      "variantId": "gid://shopify/ProductVariant/53062177358123",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145137930539",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "hydra-matt-fluid",
+      "productId": "gid://shopify/Product/10326773006635",
+      "variantId": "gid://shopify/ProductVariant/53062177849643",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145138422059",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "hydro-repairing-foot-care",
+      "productId": "gid://shopify/Product/10326773039403",
+      "variantId": "gid://shopify/ProductVariant/53062177882411",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145138454827",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "manicure-pill",
+      "productId": "gid://shopify/Product/10326773596459",
+      "variantId": "gid://shopify/ProductVariant/53062178439467",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145139011883",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "mavala-lipstick",
+      "productId": "gid://shopify/Product/10326773956907",
+      "variantId": "gid://shopify/ProductVariant/53062178799915",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145139372331",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "micellar-water",
+      "productId": "gid://shopify/Product/10326774284587",
+      "variantId": "gid://shopify/ProductVariant/53062179127595",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145139700011",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "micro-mist",
+      "productId": "gid://shopify/Product/10326774317355",
+      "variantId": "gid://shopify/ProductVariant/53062179160363",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145139732779",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "micro-peel",
+      "productId": "gid://shopify/Product/10326774350123",
+      "variantId": "gid://shopify/ProductVariant/53062179193131",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145139765547",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "multi-moisturizing-serum",
+      "productId": "gid://shopify/Product/10326774513963",
+      "variantId": "gid://shopify/ProductVariant/53062179356971",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145139929387",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "nutrition-absolute-night-balm",
+      "productId": "gid://shopify/Product/10326774939947",
+      "variantId": "gid://shopify/ProductVariant/53062179782955",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145140355371",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "nutrition-essential-serum",
+      "productId": "gid://shopify/Product/10326774972715",
+      "variantId": "gid://shopify/ProductVariant/53062179815723",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145140388139",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "nutrition-ultimate-cream",
+      "productId": "gid://shopify/Product/10326775005483",
+      "variantId": "gid://shopify/ProductVariant/53062179848491",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145140420907",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "perfecting-toning-lotion",
+      "productId": "gid://shopify/Product/10326775234859",
+      "variantId": "gid://shopify/ProductVariant/53062180143403",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145140715819",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "purifying-mask",
+      "productId": "gid://shopify/Product/10326775562539",
+      "variantId": "gid://shopify/ProductVariant/53062180471083",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145141043499",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "refreshing-foot-gel",
+      "productId": "gid://shopify/Product/10326775660843",
+      "variantId": "gid://shopify/ProductVariant/53062180569387",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145141141803",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "revitalising-leg-emulsion",
+      "productId": "gid://shopify/Product/10326775890219",
+      "variantId": "gid://shopify/ProductVariant/53062180798763",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145141371179",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "sleeping-mask",
+      "productId": "gid://shopify/Product/10326776152363",
+      "variantId": "gid://shopify/ProductVariant/53062181126443",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145141698859",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "sleeping-mask-baby-skin",
+      "productId": "gid://shopify/Product/10326776185131",
+      "variantId": "gid://shopify/ProductVariant/53062181159211",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145141731627",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "smoothing-foot-scrub",
+      "productId": "gid://shopify/Product/10326776217899",
+      "variantId": "gid://shopify/ProductVariant/53062181191979",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145141764395",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "talcum-powder",
+      "productId": "gid://shopify/Product/10326776512811",
+      "variantId": "gid://shopify/ProductVariant/53062181617963",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145142190379",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    },
+    {
+      "productHandle": "vl-mascara-waterproof",
+      "productId": "gid://shopify/Product/10326776873259",
+      "variantId": "gid://shopify/ProductVariant/53062181978411",
+      "inventoryItemId": "gid://shopify/InventoryItem/55145142550827",
+      "currentQuantity": 0,
+      "setQuantity": 5,
+      "note": "Authoritative: HIGH, in_stock=true; restock only with merchant flag in apply-actions"
+    }
+  ]
+}

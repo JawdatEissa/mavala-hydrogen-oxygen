@@ -17,7 +17,7 @@ You are porting **one specific route** from the **Remix reference storefront** t
 | Repo | Path (typical) | Role | Editable? |
 |------|----------------|------|-----------|
 | **`mavala-hydrogen-oxygen`** | `Mavala_Project/mavala-hydrogen-oxygen` | Hydrogen / React Router 7 / Oxygen deploy target | **Yes — all implementation** |
-| **`mavala-hydrogen`** | `Mavala_Project/mavala-hydrogen` | Remix (Vercel production until cutover) — **behaviour + layout source of truth** | **Read-only** unless the user explicitly asks for a Remix change |
+| **`mavala-hydrogen`** | `Mavala_Project/legacy-reference/mavala-hydrogen` | Remix (Vercel production until cutover) — **behaviour + layout source of truth** | **Read-only** unless the user explicitly asks for a Remix change |
 
 **GitHub (Oxygen):** `https://github.com/JawdatEissa/mavala-hydrogen-oxygen` — Hydrogen work often lives on branch **`hydrogen-scaffold`**; **Production** in Admin may track **`main`** (merge strategy is project-specific).
 
@@ -34,7 +34,7 @@ You are porting **one specific route** from the **Remix reference storefront** t
 
 1. **Prove the gap before coding** — Open Remix route + matching Hydrogen route side by side; state **root cause** (missing loader branch, wrong data merge, trimmed asset, etc.).
 2. **Port proven Remix behaviour** — Find exact branches (conditionals, manifest merge, filters). Reproduce decision rules in **loaders** / `*.server.js`, pass **normalized props** to UI.
-3. **Mirror data merge order** — Especially PDP galleries: Remix merges `gallery_images` / manifest / scraped / Shopify in a defined order; Hydrogen uses `app/lib/pdp-gallery.server.js` and related helpers—**keep order aligned** with Remix (`mavala-hydrogen/app/routes/products.$handle.tsx` loader + `enrichShopifyProductFromJson`).
+3. **Mirror data merge order** — Especially PDP galleries: Remix merges `gallery_images` / manifest / scraped / Shopify in a defined order; Hydrogen uses `app/lib/pdp-gallery.server.js` and related helpers—**keep order aligned** with Remix (`legacy-reference/mavala-hydrogen/app/routes/products.$handle.tsx` loader + `enrichShopifyProductFromJson`).
 4. **Scope** — One route (and its imported components) per task unless the user expands scope.
 5. **Do not edit `mavala-hydrogen`** unless the user explicitly requests it.
 
@@ -57,7 +57,7 @@ Use the full table in [ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md](./ROUTE-BY-ROUTE-PARIT
 
 - Cursor rule (when applicable): `.cursor/rules/product-image-rules.mdc` in the workspace.
 - Hydrogen helpers: `app/lib/pdp-gallery.server.js`, `app/components/ProductImage.jsx`.
-- Remix reference: `mavala-hydrogen/app/routes/products.$handle.tsx` (`ImageGallery`, `getContainerBgColor`, manifest merge in loader).
+- Remix reference: `legacy-reference/mavala-hydrogen/app/routes/products.$handle.tsx` (`ImageGallery`, `getContainerBgColor`, manifest merge in loader).
 - **Grey main / white secondaries** are **layout containers** in Remix; curated **packshot order** often comes from **`image-manifest.json`** + loader merge—not from Shopify CDN alone.
 
 ### Oxygen / Hydrogen operations (must-read)
@@ -92,7 +92,7 @@ If **git is dirty** after `prebuild` regenerates `image-manifest.json`, either *
 
 ### Sibling repo (`mavala-hydrogen`) — docs that mirror or complement Oxygen
 
-These live under `mavala-hydrogen/docs/` (same names as many Oxygen docs). **Prefer the Oxygen copy** for implementation truth; use Remix copy for **Vercel / production** context.
+These live under `legacy-reference/mavala-hydrogen/docs/` (same names as many Oxygen docs). **Prefer the Oxygen copy** for implementation truth; use Remix copy for **Vercel / production** context.
 
 - `HYDROGEN-OXYGEN-MIGRATION.md`, `PLANNING-PROMPT-HYDROGEN-MIGRATION.md`, `OXYGEN-*`, `SHOPIFY-INTEGRATION.md`, `SHOPIFY-CATALOG-SYNC-SCRIPTS.md`, product image docs, etc.
 
@@ -105,7 +105,7 @@ When official Shopify docs are needed for Hydrogen/Oxygen/API behaviour, use the
 ### Your task for this session (fill in)
 
 **Remix route file (source of truth):**  
-`mavala-hydrogen/app/routes/<PASTE_REMIX_ROUTE_FILE.tsx_OR_.tsx>`
+`legacy-reference/mavala-hydrogen/app/routes/<PASTE_REMIX_ROUTE_FILE.tsx_OR_.tsx>`
 
 **Public URL path on Remix (for comparison):**  
 `<PASTE_PATH e.g. /color or /products/nailactan-1>`
@@ -124,4 +124,4 @@ When official Shopify docs are needed for Hydrogen/Oxygen/API behaviour, use the
 
 ## Optional: one-line summary
 
-> Clone **one** Remix route from `mavala-hydrogen/app/routes/` into `mavala-hydrogen-oxygen/app/routes/` with identical URL, loader/data merge, UI, assets, and CSP; respect `docs/README.md` + `ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md`; run `npm run build` and deploy Preview per `OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md`.
+> Clone **one** Remix route from `legacy-reference/mavala-hydrogen/app/routes/` into `mavala-hydrogen-oxygen/app/routes/` with identical URL, loader/data merge, UI, assets, and CSP; respect `docs/README.md` + `ROUTE-BY-ROUTE-PARITY-PLAYBOOK.md`; run `npm run build` and deploy Preview per `OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md`.

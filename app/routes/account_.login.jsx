@@ -8,13 +8,26 @@ export async function loader({request, context}) {
   const loginHintMode = url.searchParams.get('login_hint_mode') || undefined;
   const locale = url.searchParams.get('locale') || undefined;
 
-  return context.customerAccount.login({
+  const response = await context.customerAccount.login({
     countryCode: context.storefront.i18n.country,
     acrValues,
     loginHint,
     loginHintMode,
     locale,
   });
+
+  // Preserve rate-limit cookie from /join (best-effort).
+  try {
+    const cookieHeader = context.session.get('join_rl_cookie');
+    if (cookieHeader) {
+      response.headers.append('Set-Cookie', cookieHeader);
+      context.session.unset('join_rl_cookie');
+    }
+  } catch {
+    // ignore
+  }
+
+  return response;
 }
 
 /** @typedef {import('./+types/account_.login').Route} Route */

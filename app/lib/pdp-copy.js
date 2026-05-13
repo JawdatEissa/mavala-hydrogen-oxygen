@@ -1,6 +1,6 @@
 /**
  * PDP title / volume / description / bullets — mirrors Remix
- * `mavala-hydrogen/app/routes/products.$handle.tsx` (formatTitle, volumeLabel,
+ * `legacy-reference/mavala-hydrogen/app/routes/products.$handle.tsx` (formatTitle, volumeLabel,
  * mainDescription cleanup, feature blocks).
  */
 

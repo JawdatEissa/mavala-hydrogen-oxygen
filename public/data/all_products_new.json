@@ -1,6 +1,6 @@
 [
   {
-    "url": "https://mavala.com.au/all-products/10ml-bottles",
+    "url": "https://mavala.ca/all-products/10ml-bottles",
     "slug": "10ml-bottles",
     "title": "10ML SIZE BOTTLES",
     "price": "",
@@ -99,7 +99,7 @@
     "scraped_at": "2025-12-18T16:02:06.890182"
   },
   {
-    "url": "https://mavala.com.au/all-products/a-rose-by-any-other-name",
+    "url": "https://mavala.ca/all-products/a-rose-by-any-other-name",
     "slug": "a-rose-by-any-other-name",
     "title": "A ROSE BY ANY OTHER NAME",
     "price": "$39.95",
@@ -131,11 +131,11 @@
     "scraped_at": "2025-12-18T16:02:29.801959"
   },
   {
-    "url": "https://mavala.com.au/all-products/anti-spot-cream-for-hands",
+    "url": "https://mavala.ca/all-products/anti-spot-cream-for-hands",
     "slug": "anti-spot-cream-for-hands",
     "title": "ANTI-SPOT CREAM FOR HANDS",
-    "price": "$39.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $48.99",
     "rating": 4.65,
     "review_count": 20,
     "tagline": "For smooth, young looking hands.",
@@ -161,7 +161,7 @@
     "scraped_at": "2025-12-18T16:02:36.576652"
   },
   {
-    "url": "https://mavala.com.au/all-products/baby-nail-scissors",
+    "url": "https://mavala.ca/all-products/baby-nail-scissors",
     "slug": "baby-nail-scissors",
     "title": "BABY NAIL SCISSORS",
     "price": "$59.95",
@@ -192,8 +192,8 @@
     "url": "/products/hydra-base-coat",
     "slug": "hydra-base-coat",
     "title": "HYDRA-BASE COAT",
-    "price": "$34.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $29.99",
     "rating": 4.454545454545454,
     "review_count": 11,
     "tagline": "Anti-drying base for dry, brittle and/or devitalized nails.",
@@ -203,7 +203,9 @@
     "note": "Hydra-Base Coat cannot be worn alone; always pair it with nail polish or a topcoat.",
     "safety_directions": "",
     "first_aid": "",
-    "sizes": ["10ml"],
+    "sizes": [
+      "10ml"
+    ],
     "images": [
       "/images/hydra-base-coat/01.webp",
       "/images/hydra-base-coat/02.webp",
@@ -221,7 +223,7 @@
     "scraped_at": "2026-03-17T00:00:00.000000"
   },
   {
-    "url": "https://mavala.com.au/all-products/bb-cream",
+    "url": "https://mavala.ca/all-products/bb-cream",
     "slug": "bb-cream",
     "title": "BB CREAM",
     "price": "$49.95",
@@ -268,7 +270,7 @@
     "scraped_at": "2025-12-18T16:02:53.848063"
   },
   {
-    "url": "https://mavala.com.au/all-products/bi-phase-make-up-remover",
+    "url": "https://mavala.ca/all-products/bi-phase-make-up-remover",
     "slug": "bi-phase-make-up-remover",
     "title": "TOTAL BI-PHASE MAKEUP REMOVER",
     "price": "$25.95",
@@ -296,11 +298,11 @@
     "scraped_at": "2025-12-18T16:03:03.913320"
   },
   {
-    "url": "https://mavala.com.au/all-products/bio-colors",
+    "url": "https://mavala.ca/all-products/bio-colors",
     "slug": "bio-colors",
     "title": "BIO COLORS",
-    "price": "$12.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 6,
     "tagline": "Bio sourced nail polishes with 85% natural ingredients",
@@ -355,11 +357,11 @@
     "scraped_at": "2025-12-18T16:03:09.211980"
   },
   {
-    "url": "https://mavala.com.au/all-products/black-shades",
+    "url": "https://mavala.ca/all-products/black-shades",
     "slug": "black-shades",
     "title": "BLACK SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "All shades of black.",
@@ -386,11 +388,11 @@
     "scraped_at": "2025-12-18T16:03:24.741452"
   },
   {
-    "url": "https://mavala.com.au/all-products/blue-nail-polish-remover",
+    "url": "https://mavala.ca/all-products/blue-nail-polish-remover",
     "slug": "blue-nail-polish-remover",
     "title": "BLUE NAIL POLISH REMOVER",
     "price": "",
-    "price_from": "from $7.95",
+    "price_from": "from $19.99",
     "rating": 5,
     "review_count": 6,
     "tagline": "Acetone based remover",
@@ -416,11 +418,11 @@
     "scraped_at": "2025-12-18T16:03:32.503186"
   },
   {
-    "url": "https://mavala.com.au/all-products/blue-shades",
+    "url": "https://mavala.ca/all-products/blue-shades",
     "slug": "blue-shades",
     "title": "BLUE SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.625,
     "review_count": 16,
     "tagline": "All shades of blue, azure and sapphire.",
@@ -495,11 +497,11 @@
     "scraped_at": "2025-12-18T16:03:38.895186"
   },
   {
-    "url": "https://mavala.com.au/all-products/blush-colors",
+    "url": "https://mavala.ca/all-products/blush-colors",
     "slug": "blush-colors",
     "title": "BLUSH COLOR'S",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "An imaginary voyage between dream and reality.",
@@ -536,11 +538,11 @@
     "scraped_at": "2025-12-18T16:04:03.136400"
   },
   {
-    "url": "https://mavala.com.au/all-products/brown-shades",
+    "url": "https://mavala.ca/all-products/brown-shades",
     "slug": "brown-shades",
     "title": "BROWN SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "All shades of brown, chocolate and caramel.",
@@ -601,11 +603,11 @@
     "scraped_at": "2025-12-18T16:04:12.085949"
   },
   {
-    "url": "https://mavala.com.au/all-products/bubble-gum",
+    "url": "https://mavala.ca/all-products/bubble-gum",
     "slug": "bubble-gum",
     "title": "BUBBLE GUM",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "Invent your own playful pop style fun.",
@@ -648,11 +650,11 @@
     "scraped_at": "2025-12-18T16:04:33.825506"
   },
   {
-    "url": "https://mavala.com.au/all-products/burgundy-shades",
+    "url": "https://mavala.ca/all-products/burgundy-shades",
     "slug": "burgundy-shades",
     "title": "BURGUNDY SHADES",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 4.8,
     "review_count": 5,
     "tagline": "All shades of carmine, plum and burgundy.",
@@ -715,7 +717,7 @@
     "scraped_at": "2025-12-18T16:04:45.721320"
   },
   {
-    "url": "https://mavala.com.au/all-products/caress-toning-lotion",
+    "url": "https://mavala.ca/all-products/caress-toning-lotion",
     "slug": "caress-toning-lotion",
     "title": "CARESS TONING LOTION",
     "price": "",
@@ -751,11 +753,11 @@
     "scraped_at": "2025-12-18T16:05:09.384476"
   },
   {
-    "url": "https://mavala.com.au/all-products/charming",
+    "url": "https://mavala.ca/all-products/charming",
     "slug": "charming",
     "title": "CHARMING",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 4.5,
     "review_count": 2,
     "tagline": "A palette of rich, authentic and serene colours",
@@ -799,11 +801,11 @@
     "scraped_at": "2025-12-18T16:05:16.457701"
   },
   {
-    "url": "https://mavala.com.au/all-products/chili-spice",
+    "url": "https://mavala.ca/all-products/chili-spice",
     "slug": "chili-spice",
     "title": "CHILI & SPICE",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "Bright and colourful spicy shades.",
@@ -846,11 +848,11 @@
     "scraped_at": "2025-12-18T16:05:28.810184"
   },
   {
-    "url": "https://mavala.com.au/all-products/chill-relax",
+    "url": "https://mavala.ca/all-products/chill-relax",
     "slug": "chill-relax",
     "title": "CHILL & RELAX",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Breathe in, breathe out… it’s time to take your time 💕",
@@ -896,7 +898,7 @@
     "scraped_at": "2025-12-18T16:05:38.324988"
   },
   {
-    "url": "https://mavala.com.au/all-products/chronobiological-cream",
+    "url": "https://mavala.ca/all-products/chronobiological-cream",
     "slug": "chronobiological-cream",
     "title": "CHRONOBIOLOGICAL DAY CREAM",
     "price": "$74.95",
@@ -927,7 +929,7 @@
     "scraped_at": "2025-12-18T16:05:51.118487"
   },
   {
-    "url": "https://mavala.com.au/all-products/chronobiological-serum",
+    "url": "https://mavala.ca/all-products/chronobiological-serum",
     "slug": "chronobiological-serum",
     "title": "CHRONOBIOLOGICAL DAY SERUM",
     "price": "$79.95",
@@ -958,11 +960,11 @@
     "scraped_at": "2025-12-18T16:05:57.314017"
   },
   {
-    "url": "https://mavala.com.au/all-products/cleansing-milk",
+    "url": "https://mavala.ca/all-products/cleansing-milk",
     "slug": "cleansing-milk",
     "title": "CARESS CLEANSING MILK",
-    "price": "$30.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 5,
     "tagline": "Removes make-up, hydrates and soothes.",
@@ -989,7 +991,7 @@
     "scraped_at": "2025-12-18T16:06:03.425514"
   },
   {
-    "url": "https://mavala.com.au/all-products/clippers",
+    "url": "https://mavala.ca/all-products/clippers",
     "slug": "clippers",
     "title": "NAIL CLIPPERS",
     "price": "$17.95",
@@ -1017,11 +1019,11 @@
     "scraped_at": "2025-12-18T16:06:09.642760"
   },
   {
-    "url": "https://mavala.com.au/all-products/color-block",
+    "url": "https://mavala.ca/all-products/color-block",
     "slug": "color-block",
     "title": "COLOR BLOCK",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 4,
     "review_count": 1,
     "tagline": "Color is the new block ◼️",
@@ -1058,11 +1060,11 @@
     "scraped_at": "2025-12-18T16:06:15.710273"
   },
   {
-    "url": "https://mavala.com.au/all-products/color-vibe",
+    "url": "https://mavala.ca/all-products/color-vibe",
     "slug": "color-vibe",
     "title": "COLOR VIBE",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "Dare the clash of colours",
@@ -1097,11 +1099,11 @@
     "scraped_at": "2025-12-18T16:06:26.465998"
   },
   {
-    "url": "https://mavala.com.au/all-products/colorfix",
+    "url": "https://mavala.ca/all-products/colorfix",
     "slug": "colorfix",
     "title": "COLORFIX",
     "price": "",
-    "price_from": "from $21.95",
+    "price_from": "from $24.99",
     "rating": 5,
     "review_count": 17,
     "tagline": "Strong, flexible top coat.",
@@ -1126,11 +1128,11 @@
     "scraped_at": "2025-12-18T16:06:38.199738"
   },
   {
-    "url": "https://mavala.com.au/all-products/concentrated-foot-bath",
+    "url": "https://mavala.ca/all-products/concentrated-foot-bath",
     "slug": "concentrated-foot-bath",
     "title": "CONCENTRATED FOOT BATH",
     "price": "",
-    "price_from": "from $31.95",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "Deodorising and toning pedicure preparation.",
@@ -1159,11 +1161,11 @@
     "scraped_at": "2025-12-18T16:06:44.436700"
   },
   {
-    "url": "https://mavala.com.au/all-products/conditioning-foot-moisturiser",
+    "url": "https://mavala.ca/all-products/conditioning-foot-moisturiser",
     "slug": "conditioning-foot-moisturiser",
     "title": "CONDITIONING MOISTURISER FOR FEET",
     "price": "",
-    "price_from": "from $34.95",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 4,
     "tagline": "Softens, moisturises and protects.",
@@ -1194,11 +1196,11 @@
     "scraped_at": "2025-12-18T16:06:52.450369"
   },
   {
-    "url": "https://mavala.com.au/all-products/coral-shades",
+    "url": "https://mavala.ca/all-products/coral-shades",
     "slug": "coral-shades",
     "title": "CORAL SHADES",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 4.571428571428571,
     "review_count": 7,
     "tagline": "All coral shades.",
@@ -1257,11 +1259,11 @@
     "scraped_at": "2025-12-18T16:07:00.716077"
   },
   {
-    "url": "https://mavala.com.au/all-products/correcteur-pen",
+    "url": "https://mavala.ca/all-products/correcteur-pen",
     "slug": "correcteur-pen",
     "title": "CORRECTEUR PEN",
-    "price": "$25.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $47.44",
     "rating": 4.888888888888889,
     "review_count": 9,
     "tagline": "Instantly corrects manicure errors.",
@@ -1289,7 +1291,7 @@
     "scraped_at": "2025-12-18T16:07:20.725729"
   },
   {
-    "url": "https://mavala.com.au/all-products/cosmetic-pencil-sharpener",
+    "url": "https://mavala.ca/all-products/cosmetic-pencil-sharpener",
     "slug": "cosmetic-pencil-sharpener",
     "title": "COSMETIC PENCIL SHARPENER",
     "price": "$19.95",
@@ -1317,11 +1319,11 @@
     "scraped_at": "2025-12-18T16:07:28.064845"
   },
   {
-    "url": "https://mavala.com.au/all-products/cosmic",
+    "url": "https://mavala.ca/all-products/cosmic",
     "slug": "cosmic",
     "title": "COSMIC",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "For a powdered, precious dust look.",
@@ -1366,7 +1368,7 @@
     "scraped_at": "2025-12-18T16:07:33.403237"
   },
   {
-    "url": "https://mavala.com.au/all-products/cotton-gloves",
+    "url": "https://mavala.ca/all-products/cotton-gloves",
     "slug": "cotton-gloves",
     "title": "COTTON GLOVES",
     "price": "$19.95",
@@ -1394,11 +1396,11 @@
     "scraped_at": "2025-12-18T16:07:45.536037"
   },
   {
-    "url": "https://mavala.com.au/all-products/cream-colors",
+    "url": "https://mavala.ca/all-products/cream-colors",
     "slug": "cream-colors",
     "title": "CREAM COLOR's",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.764705882352941,
     "review_count": 34,
     "tagline": "60 creamy shades.",
@@ -1549,11 +1551,11 @@
     "scraped_at": "2025-12-18T16:07:50.810405"
   },
   {
-    "url": "https://mavala.com.au/all-products/creamy-mascara",
+    "url": "https://mavala.ca/all-products/creamy-mascara",
     "slug": "creamy-mascara",
     "title": "CREAMY MASCARA",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $34.99",
     "rating": 4.75,
     "review_count": 20,
     "tagline": "Eye Lash Care Make-up enriched with silk proteins.",
@@ -1592,11 +1594,11 @@
     "scraped_at": "2025-12-18T16:08:25.686515"
   },
   {
-    "url": "https://mavala.com.au/all-products/crystal-nail-polish-remover",
+    "url": "https://mavala.ca/all-products/crystal-nail-polish-remover",
     "slug": "crystal-nail-polish-remover",
     "title": "CRYSTAL NAIL POLISH REMOVER",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $19.99",
     "rating": 5,
     "review_count": 11,
     "tagline": "Nail and environment friendly remover",
@@ -1621,7 +1623,7 @@
     "scraped_at": "2025-12-18T16:08:33.916941"
   },
   {
-    "url": "https://mavala.com.au/all-products/cube",
+    "url": "https://mavala.ca/all-products/cube",
     "slug": "cube",
     "title": "4 COLOR'S CUBE",
     "price": "$39.95",
@@ -1689,11 +1691,11 @@
     "scraped_at": "2025-12-18T16:08:39.895065"
   },
   {
-    "url": "https://mavala.com.au/all-products/cuticle-care",
+    "url": "https://mavala.ca/all-products/cuticle-care",
     "slug": "cuticle-care",
     "title": "CUTICLE CARE KIT",
-    "price": "$49.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $29.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "Cuticle care for a well groomed nail contour.",
@@ -1718,11 +1720,11 @@
     "scraped_at": "2025-12-18T16:09:00.550579"
   },
   {
-    "url": "https://mavala.com.au/all-products/cuticle-cream",
+    "url": "https://mavala.ca/all-products/cuticle-cream",
     "slug": "cuticle-cream",
     "title": "CUTICLE CREAM",
-    "price": "$27.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $24.99",
     "rating": 4.777777777777778,
     "review_count": 18,
     "tagline": "Softens and beautifies cuticles.",
@@ -1750,7 +1752,7 @@
     "scraped_at": "2025-12-18T16:09:06.053411"
   },
   {
-    "url": "https://mavala.com.au/all-products/cuticle-nippers",
+    "url": "https://mavala.ca/all-products/cuticle-nippers",
     "slug": "cuticle-nippers",
     "title": "CUTICLE NIPPERS",
     "price": "$74.95",
@@ -1778,11 +1780,11 @@
     "scraped_at": "2025-12-18T16:09:11.575147"
   },
   {
-    "url": "https://mavala.com.au/all-products/cuticle-oil",
+    "url": "https://mavala.ca/all-products/cuticle-oil",
     "slug": "cuticle-oil",
     "title": "CUTICLE OIL",
     "price": "",
-    "price_from": "from $21.95",
+    "price_from": "from $27.95",
     "rating": 5,
     "review_count": 8,
     "tagline": "Softens and beautifies cuticles.",
@@ -1813,11 +1815,11 @@
     "scraped_at": "2025-12-18T16:09:17.389163"
   },
   {
-    "url": "https://mavala.com.au/all-products/cuticle-remover",
+    "url": "https://mavala.ca/all-products/cuticle-remover",
     "slug": "cuticle-remover",
     "title": "CUTICLE REMOVER",
     "price": "",
-    "price_from": "from $21.95",
+    "price_from": "from $25.99",
     "rating": 4.125,
     "review_count": 8,
     "tagline": "Softens and helps remove overgrown cuticles",
@@ -1848,11 +1850,11 @@
     "scraped_at": "2025-12-18T16:09:23.280533"
   },
   {
-    "url": "https://mavala.com.au/all-products/cyber-chic",
+    "url": "https://mavala.ca/all-products/cyber-chic",
     "slug": "cyber-chic",
     "title": "CYBER CHIC",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 4.75,
     "review_count": 4,
     "tagline": "Sophisticated and high tech silver metallic nail polishes.",
@@ -1887,11 +1889,11 @@
     "scraped_at": "2025-12-18T16:09:29.556777"
   },
   {
-    "url": "https://mavala.com.au/all-products/dash-splash",
+    "url": "https://mavala.ca/all-products/dash-splash",
     "slug": "dash-splash",
     "title": "DASH & SPLASH",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "A Dash of colour for a creative Splash!",
@@ -1935,11 +1937,11 @@
     "scraped_at": "2025-12-18T16:09:38.298298"
   },
   {
-    "url": "https://mavala.com.au/all-products/delight",
+    "url": "https://mavala.ca/all-products/delight",
     "slug": "delight",
     "title": "DELIGHT",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 4,
     "tagline": "Daring and assuming colours",
@@ -1985,7 +1987,7 @@
     "scraped_at": "2025-12-18T16:09:47.808684"
   },
   {
-    "url": "https://mavala.com.au/all-products/delightful",
+    "url": "https://mavala.ca/all-products/delightful",
     "slug": "delightful",
     "title": "DELIGHTFUL KIT",
     "price": "$19.95",
@@ -2021,11 +2023,11 @@
     "scraped_at": "2025-12-18T16:09:57.591601"
   },
   {
-    "url": "https://mavala.com.au/all-products/deodorising-foot-gel",
+    "url": "https://mavala.ca/all-products/deodorising-foot-gel",
     "slug": "deodorising-foot-gel",
     "title": "DEODORISING FOOT GEL",
     "price": "",
-    "price_from": "from $31.95",
+    "price_from": "from $34.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "Provides long-lasting freshness and prevents foot odour.",
@@ -2054,11 +2056,11 @@
     "scraped_at": "2025-12-18T16:10:04.596334"
   },
   {
-    "url": "https://mavala.com.au/all-products/digital-art",
+    "url": "https://mavala.ca/all-products/digital-art",
     "slug": "digital-art",
     "title": "DIGITAL ART",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "The coloured algorithm for your nails",
@@ -2104,11 +2106,11 @@
     "scraped_at": "2025-12-18T16:10:12.619719"
   },
   {
-    "url": "https://mavala.com.au/all-products/double-brow",
+    "url": "https://mavala.ca/all-products/double-brow",
     "slug": "double-brow",
     "title": "DOUBLE-BROW",
-    "price": "$39.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Strength & Density Eyebrow Serum.",
@@ -2118,7 +2120,9 @@
     "note": "Ophthalmologically and dermatologically tested.",
     "safety_directions": "",
     "first_aid": "",
-    "sizes": [],
+    "sizes": [
+      "4.5ml"
+    ],
     "images": [
       "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/f704145d-550f-45d6-8f17-52fe6a466e1e/Double-Brow.webp?format=1500w",
       "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/8a29780e-40b7-430d-89c5-f86696a68209/DoubleBrowtexture.webp?format=1500w",
@@ -2138,11 +2142,11 @@
     "scraped_at": "2025-12-18T16:10:23.206737"
   },
   {
-    "url": "https://mavala.com.au/all-products/double-lash",
+    "url": "https://mavala.ca/all-products/double-lash",
     "slug": "double-lash",
     "title": "DOUBLE-LASH",
-    "price": "$39.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 4.444444444444445,
     "review_count": 27,
     "tagline": "A nutritive serum for longer, denser lashes and brows.",
@@ -2152,7 +2156,9 @@
     "note": "Ophtalmologically tested.",
     "safety_directions": "",
     "first_aid": "",
-    "sizes": ["10ml"],
+    "sizes": [
+      "10ml"
+    ],
     "images": [
       "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1501123217116-103W520DZFRJJ17V5OY1/Double-lash.png?format=1500w",
       "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1645687834269-NYQ5PBG2WBST3VPU550V/Double-Lash+and+Eye+Contour+Gel+without+fake+lashes.jpg?format=1500w",
@@ -2174,7 +2180,7 @@
     "scraped_at": "2025-12-18T16:10:30.331376"
   },
   {
-    "url": "https://mavala.com.au/all-products/dream-foundation",
+    "url": "https://mavala.ca/all-products/dream-foundation",
     "slug": "dream-foundation",
     "title": "DREAM FOUNDATION",
     "price": "$59.95",
@@ -2221,7 +2227,7 @@
     "scraped_at": "2025-12-18T16:10:38.354592"
   },
   {
-    "url": "https://mavala.com.au/all-products/duo-satin-eye-shadow-powder",
+    "url": "https://mavala.ca/all-products/duo-satin-eye-shadow-powder",
     "slug": "duo-satin-eye-shadow-powder",
     "title": "DUO SATIN EYELID POWDER",
     "price": "$36.95",
@@ -2264,11 +2270,11 @@
     "scraped_at": "2025-12-18T16:10:47.403021"
   },
   {
-    "url": "https://mavala.com.au/all-products/eclectic-colors",
+    "url": "https://mavala.ca/all-products/eclectic-colors",
     "slug": "eclectic-colors",
     "title": "ECLECTIC",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "Succumb to the charm of creativity!",
@@ -2311,11 +2317,11 @@
     "scraped_at": "2025-12-18T16:10:55.835587"
   },
   {
-    "url": "https://mavala.com.au/all-products/emery-boards",
+    "url": "https://mavala.ca/all-products/emery-boards",
     "slug": "emery-boards",
     "title": "EMERY BOARDS",
     "price": "",
-    "price_from": "from $4.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 9,
     "tagline": "Made of fine wood.",
@@ -2344,7 +2350,7 @@
     "scraped_at": "2025-12-18T16:11:07.772167"
   },
   {
-    "url": "https://mavala.com.au/all-products/extra-soft-foot-care",
+    "url": "https://mavala.ca/all-products/extra-soft-foot-care",
     "slug": "extra-soft-foot-care",
     "title": "EXTRA SOFT FOOT CARE DUO PACK",
     "price": "$49.95",
@@ -2373,11 +2379,11 @@
     "scraped_at": "2025-12-18T16:11:13.690583"
   },
   {
-    "url": "https://mavala.com.au/all-products/eye-base",
+    "url": "https://mavala.ca/all-products/eye-base",
     "slug": "eye-base",
     "title": "EYE BASE",
-    "price": "$25.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 4.6,
     "review_count": 5,
     "tagline": "Base for eye make-up.",
@@ -2404,11 +2410,11 @@
     "scraped_at": "2025-12-18T16:11:19.190681"
   },
   {
-    "url": "https://mavala.com.au/all-products/eye-contour-double-cream",
+    "url": "https://mavala.ca/all-products/eye-contour-double-cream",
     "slug": "eye-contour-double-cream",
     "title": "EYE CONTOUR DOUBLE CREAM",
-    "price": "$42.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 4.777777777777778,
     "review_count": 9,
     "tagline": "Active, moisturizing and revitalizing cream for eye contour.",
@@ -2434,11 +2440,11 @@
     "scraped_at": "2025-12-18T16:11:25.168599"
   },
   {
-    "url": "https://mavala.com.au/all-products/eye-contour-gel",
+    "url": "https://mavala.ca/all-products/eye-contour-gel",
     "slug": "eye-contour-gel",
     "title": "EYE CONTOUR GEL",
-    "price": "$39.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "Moisturizing eye make-up base. Light and refreshing gel for daytime.",
@@ -2462,7 +2468,7 @@
     "scraped_at": "2025-12-18T16:11:30.840725"
   },
   {
-    "url": "https://mavala.com.au/all-products/eye-make-up-remover-lotion",
+    "url": "https://mavala.ca/all-products/eye-make-up-remover-lotion",
     "slug": "eye-make-up-remover-lotion",
     "title": "REMOVER LOTION",
     "price": "$25.95",
@@ -2490,7 +2496,7 @@
     "scraped_at": "2025-12-18T16:11:36.229392"
   },
   {
-    "url": "https://mavala.com.au/all-products/eye-shadow-crayon",
+    "url": "https://mavala.ca/all-products/eye-shadow-crayon",
     "slug": "eye-shadow-crayon",
     "title": "EYE SHADOW CRAYON",
     "price": "$26.95",
@@ -2593,7 +2599,7 @@
     "scraped_at": "2025-12-18T16:11:42.226759"
   },
   {
-    "url": "https://mavala.com.au/all-products/eyebrow-pencil",
+    "url": "https://mavala.ca/all-products/eyebrow-pencil",
     "slug": "eyebrow-pencil",
     "title": "EYEBROW PENCIL",
     "price": "$23.95",
@@ -2643,11 +2649,11 @@
     "scraped_at": "2025-12-18T16:12:03.088346"
   },
   {
-    "url": "https://mavala.com.au/all-products/featherlight-cream",
+    "url": "https://mavala.ca/all-products/featherlight-cream",
     "slug": "featherlight-cream",
     "title": "MULTI-MOISTURIZING FEATHERLIGHT CREAM",
-    "price": "$59.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "24 hour non-stop hydration.",
@@ -2675,11 +2681,11 @@
     "scraped_at": "2025-12-18T16:12:12.705666"
   },
   {
-    "url": "https://mavala.com.au/all-products/first-class",
+    "url": "https://mavala.ca/all-products/first-class",
     "slug": "first-class",
     "title": "FIRST CLASS",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "Let's reinvent travelling around the world!",
@@ -2728,11 +2734,11 @@
     "scraped_at": "2025-12-18T16:12:18.964944"
   },
   {
-    "url": "https://mavala.com.au/all-products/flower-magic",
+    "url": "https://mavala.ca/all-products/flower-magic",
     "slug": "flower-magic",
     "title": "FLOWER MAGIC",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 3.5,
     "review_count": 2,
     "tagline": "Let the magic of colours and flowers blossom 🌺",
@@ -2780,7 +2786,7 @@
     "scraped_at": "2025-12-18T16:12:31.203447"
   },
   {
-    "url": "https://mavala.com.au/all-products/foaming-cleanser",
+    "url": "https://mavala.ca/all-products/foaming-cleanser",
     "slug": "foaming-cleanser",
     "title": "PERFECTING FOAMING CLEANSER",
     "price": "",
@@ -2816,11 +2822,11 @@
     "scraped_at": "2025-12-18T16:12:45.259328"
   },
   {
-    "url": "https://mavala.com.au/all-products/foot-bath-salts",
+    "url": "https://mavala.ca/all-products/foot-bath-salts",
     "slug": "foot-bath-salts",
     "title": "SOOTHING FOOT BATH SALTS",
-    "price": "$42.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $38.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Refreshing and relaxing.",
@@ -2844,11 +2850,11 @@
     "scraped_at": "2025-12-18T16:12:51.899877"
   },
   {
-    "url": "https://mavala.com.au/all-products/french-manicure-kit",
+    "url": "https://mavala.ca/all-products/french-manicure-kit",
     "slug": "french-manicure-kit",
     "title": "FRENCH MANICURE KIT",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.3125,
     "review_count": 16,
     "tagline": "The easy solution for an impeccable French manicure.",
@@ -2910,7 +2916,7 @@
     "scraped_at": "2025-12-18T16:12:57.279681"
   },
   {
-    "url": "https://mavala.com.au/all-products/french-manicure-stickers",
+    "url": "https://mavala.ca/all-products/french-manicure-stickers",
     "slug": "french-manicure-stickers",
     "title": "FRENCH MANICURE STICKER GUIDES",
     "price": "$9.95",
@@ -2938,11 +2944,11 @@
     "scraped_at": "2025-12-18T16:13:14.944891"
   },
   {
-    "url": "https://mavala.com.au/all-products/gel-finish-top-coat",
+    "url": "https://mavala.ca/all-products/gel-finish-top-coat",
     "slug": "gel-finish-top-coat",
     "title": "GEL FINISH TOP COAT",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $29.99",
     "rating": 4.533333333333333,
     "review_count": 15,
     "tagline": "Gel effect fixator that replicates the finish of a gel manicure without damaging the nail.",
@@ -2966,7 +2972,7 @@
     "scraped_at": "2025-12-18T16:13:20.448825"
   },
   {
-    "url": "https://mavala.com.au/all-products/gift-card",
+    "url": "https://mavala.ca/all-products/gift-card",
     "slug": "gift-card",
     "title": "GIFT CARD",
     "price": "",
@@ -2999,11 +3005,11 @@
     "scraped_at": "2025-12-18T16:13:25.742863"
   },
   {
-    "url": "https://mavala.com.au/all-products/gold-shades",
+    "url": "https://mavala.ca/all-products/gold-shades",
     "slug": "gold-shades",
     "title": "GOLD SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.5,
     "review_count": 4,
     "tagline": "All shades of gold, amber and copper.",
@@ -3050,11 +3056,11 @@
     "scraped_at": "2025-12-18T16:13:31.133951"
   },
   {
-    "url": "https://mavala.com.au/all-products/green-shades",
+    "url": "https://mavala.ca/all-products/green-shades",
     "slug": "green-shades",
     "title": "GREEN SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.545454545454546,
     "review_count": 11,
     "tagline": "All shades of khaki, green and emerald.",
@@ -3101,11 +3107,11 @@
     "scraped_at": "2025-12-18T16:13:48.075803"
   },
   {
-    "url": "https://mavala.com.au/all-products/grey-shades",
+    "url": "https://mavala.ca/all-products/grey-shades",
     "slug": "grey-shades",
     "title": "GREY SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 5,
     "tagline": "All shades of grey, silver and charcoal.",
@@ -3164,11 +3170,11 @@
     "scraped_at": "2025-12-18T16:14:04.520066"
   },
   {
-    "url": "https://mavala.com.au/all-products/hand-cream",
+    "url": "https://mavala.ca/all-products/hand-cream",
     "slug": "hand-cream",
     "title": "HAND CREAM",
-    "price": "$28.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $25.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "A daily care that moisturises and protects your hands.",
@@ -3196,7 +3202,7 @@
     "scraped_at": "2025-12-18T16:14:24.912709"
   },
   {
-    "url": "https://mavala.com.au/all-products/healthy-glow-cream",
+    "url": "https://mavala.ca/all-products/healthy-glow-cream",
     "slug": "healthy-glow-cream",
     "title": "VITALIZING HEALTHY GLOW DAY CREAM",
     "price": "$64.95",
@@ -3228,7 +3234,7 @@
     "scraped_at": "2025-12-18T16:14:31.386254"
   },
   {
-    "url": "https://mavala.com.au/all-products/healthy-glow-kit",
+    "url": "https://mavala.ca/all-products/healthy-glow-kit",
     "slug": "healthy-glow-kit",
     "title": "THE ESSENTIALS HEALTHY GLOW KIT",
     "price": "$71.95",
@@ -3259,7 +3265,7 @@
     "scraped_at": "2025-12-18T16:14:37.642753"
   },
   {
-    "url": "https://mavala.com.au/all-products/healthy-glow-serum",
+    "url": "https://mavala.ca/all-products/healthy-glow-serum",
     "slug": "healthy-glow-serum",
     "title": "VITALIZING HEALTHY GLOW SERUM",
     "price": "$71.95",
@@ -3289,11 +3295,11 @@
     "scraped_at": "2025-12-18T16:14:43.674066"
   },
   {
-    "url": "https://mavala.com.au/all-products/heritage",
+    "url": "https://mavala.ca/all-products/heritage",
     "slug": "heritage",
     "title": "HERITAGE",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "A masterful ode to autumnal nature.",
@@ -3337,11 +3343,11 @@
     "scraped_at": "2025-12-18T16:14:49.596004"
   },
   {
-    "url": "https://mavala.com.au/all-products/hoofstick",
+    "url": "https://mavala.ca/all-products/hoofstick",
     "slug": "hoofstick",
     "title": "HOOFSTICK",
-    "price": "$10.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 4,
     "tagline": "Manicure tool for a perfect nail contour",
@@ -3365,11 +3371,11 @@
     "scraped_at": "2025-12-18T16:14:59.603849"
   },
   {
-    "url": "https://mavala.com.au/all-products/hydra-matt-fluid",
+    "url": "https://mavala.ca/all-products/hydra-matt-fluid",
     "slug": "hydra-matt-fluid",
     "title": "PERFECTING HYDRA-MATT FLUID",
-    "price": "$49.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Hydrates and purifies the skin.",
@@ -3395,11 +3401,11 @@
     "scraped_at": "2025-12-18T16:15:05.170846"
   },
   {
-    "url": "https://mavala.com.au/all-products/hydro-repairing-foot-care",
+    "url": "https://mavala.ca/all-products/hydro-repairing-foot-care",
     "slug": "hydro-repairing-foot-care",
     "title": "HYDRO-REPAIRING FOOT CARE",
-    "price": "$34.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 8,
     "tagline": "For very dry, cracked heels.",
@@ -3423,11 +3429,11 @@
     "scraped_at": "2025-12-18T16:15:11.289190"
   },
   {
-    "url": "https://mavala.com.au/all-products/i-love-mini-colors",
+    "url": "https://mavala.ca/all-products/i-love-mini-colors",
     "slug": "i-love-mini-colors",
     "title": "I LOVE MINI COLOR'S",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "Warm and exciting colours to accompany the love season.",
@@ -3466,11 +3472,11 @@
     "scraped_at": "2025-12-18T16:15:16.588798"
   },
   {
-    "url": "https://mavala.com.au/all-products/iconic",
+    "url": "https://mavala.ca/all-products/iconic",
     "slug": "iconic",
     "title": "ICONIC",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "Iconic and timeless elegance, with a contemporary touch",
@@ -3514,7 +3520,7 @@
     "scraped_at": "2025-12-18T16:15:27.512224"
   },
   {
-    "url": "https://mavala.com.au/all-products/kabuki-brush",
+    "url": "https://mavala.ca/all-products/kabuki-brush",
     "slug": "kabuki-brush",
     "title": "KABUKI BRUSH",
     "price": "$39.95",
@@ -3548,7 +3554,7 @@
     "scraped_at": "2025-12-18T16:15:39.566563"
   },
   {
-    "url": "https://mavala.com.au/all-products/khol-kajal-eye-contour-pencil",
+    "url": "https://mavala.ca/all-products/khol-kajal-eye-contour-pencil",
     "slug": "khol-kajal-eye-contour-pencil",
     "title": "KHOL-KAJAL EYE CONTOUR PENCIL",
     "price": "$19.95",
@@ -3616,7 +3622,7 @@
     "scraped_at": "2025-12-18T16:15:47.321315"
   },
   {
-    "url": "https://mavala.com.au/all-products/lash-party",
+    "url": "https://mavala.ca/all-products/lash-party",
     "slug": "lash-party",
     "title": "LASH PARTY POUCH",
     "price": "$69.95",
@@ -3647,11 +3653,11 @@
     "scraped_at": "2025-12-18T16:16:00.551132"
   },
   {
-    "url": "https://mavala.com.au/all-products/lightening-nail-scrub",
+    "url": "https://mavala.ca/all-products/lightening-nail-scrub",
     "slug": "lightening-nail-scrub",
     "title": "LIGHTENING SCRUB MASK",
-    "price": "$34.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $29.99",
     "rating": 5,
     "review_count": 6,
     "tagline": "For tidy and bright nails and cuticles.",
@@ -3675,11 +3681,11 @@
     "scraped_at": "2025-12-18T16:16:06.797971"
   },
   {
-    "url": "https://mavala.com.au/all-products/lip-balm",
+    "url": "https://mavala.ca/all-products/lip-balm",
     "slug": "lip-balm",
     "title": "LIP BALM",
-    "price": "$19.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $19.99",
     "rating": 4.75,
     "review_count": 4,
     "tagline": "Protecting and repairing.",
@@ -3705,7 +3711,7 @@
     "scraped_at": "2025-12-18T16:16:12.090577"
   },
   {
-    "url": "https://mavala.com.au/all-products/lip-gloss",
+    "url": "https://mavala.ca/all-products/lip-gloss",
     "slug": "lip-gloss",
     "title": "LIP GLOSS",
     "price": "$25.95",
@@ -3810,7 +3816,7 @@
     "scraped_at": "2025-12-18T16:16:17.949557"
   },
   {
-    "url": "https://mavala.com.au/all-products/lip-liner-pencil",
+    "url": "https://mavala.ca/all-products/lip-liner-pencil",
     "slug": "lip-liner-pencil",
     "title": "LIP LINER PENCIL",
     "price": "$17.95",
@@ -3863,7 +3869,7 @@
     "scraped_at": "2025-12-18T16:16:40.887867"
   },
   {
-    "url": "https://mavala.com.au/all-products/lip-shine",
+    "url": "https://mavala.ca/all-products/lip-shine",
     "slug": "lip-shine",
     "title": "LIP-SHINE LIPSTICK",
     "price": "$35.95",
@@ -3991,7 +3997,7 @@
     "scraped_at": "2025-12-18T16:16:51.511146"
   },
   {
-    "url": "https://mavala.com.au/all-products/liquid-eye-liner",
+    "url": "https://mavala.ca/all-products/liquid-eye-liner",
     "slug": "liquid-eye-liner",
     "title": "LIQUID EYE LINER",
     "price": "$29.95",
@@ -4038,7 +4044,7 @@
     "scraped_at": "2025-12-18T16:17:21.830887"
   },
   {
-    "url": "https://mavala.com.au/all-products/magic-powder",
+    "url": "https://mavala.ca/all-products/magic-powder",
     "slug": "magic-powder",
     "title": "MAGIC POWDER",
     "price": "$54.95",
@@ -4070,7 +4076,7 @@
     "scraped_at": "2025-12-18T16:17:31.046090"
   },
   {
-    "url": "https://mavala.com.au/all-products/magic-tree",
+    "url": "https://mavala.ca/all-products/magic-tree",
     "slug": "magic-tree",
     "title": "CHRISTMAS MAGIC TREE KIT",
     "price": "$39.95",
@@ -4102,11 +4108,11 @@
     "scraped_at": "2025-12-18T16:17:38.495286"
   },
   {
-    "url": "https://mavala.com.au/all-products/make-up-remover-cotton-pads",
+    "url": "https://mavala.ca/all-products/make-up-remover-cotton-pads",
     "slug": "make-up-remover-cotton-pads",
     "title": "MAKE-UP REMOVER COTTON PADS",
     "price": "",
-    "price_from": "from $7.95",
+    "price_from": "from $13.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Eases eye make-up and nail polish removal.",
@@ -4134,7 +4140,7 @@
     "scraped_at": "2025-12-18T16:17:45.973894"
   },
   {
-    "url": "https://mavala.com.au/all-products/makeup-corrector",
+    "url": "https://mavala.ca/all-products/makeup-corrector",
     "slug": "makeup-corrector",
     "title": "MAKEUP CORRECTOR PEN",
     "price": "$29.95",
@@ -4162,7 +4168,7 @@
     "scraped_at": "2025-12-18T16:17:51.565227"
   },
   {
-    "url": "https://mavala.com.au/all-products/manicure-bowl",
+    "url": "https://mavala.ca/all-products/manicure-bowl",
     "slug": "manicure-bowl",
     "title": "MANICURE BOWL",
     "price": "$49.95",
@@ -4190,7 +4196,7 @@
     "scraped_at": "2025-12-18T16:17:57.111935"
   },
   {
-    "url": "https://mavala.com.au/all-products/manicure-pill",
+    "url": "https://mavala.ca/all-products/manicure-pill",
     "slug": "manicure-pill",
     "title": "MANICURE PILL",
     "price": "",
@@ -4225,11 +4231,11 @@
     "scraped_at": "2025-12-18T16:18:02.471428"
   },
   {
-    "url": "https://mavala.com.au/all-products/manicure-sticks",
+    "url": "https://mavala.ca/all-products/manicure-sticks",
     "slug": "manicure-sticks",
     "title": "MANICURE STICKS",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 6,
     "tagline": "Made of birch wood.",
@@ -4258,11 +4264,11 @@
     "scraped_at": "2025-12-18T16:18:09.704229"
   },
   {
-    "url": "https://mavala.com.au/all-products/mava-clear",
+    "url": "https://mavala.ca/all-products/mava-clear",
     "slug": "mava-clear",
     "title": "MAVA-CLEAR",
     "price": "",
-    "price_from": "from $9.95",
+    "price_from": "from $44.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "Anti-Drying Lemon Scented Hand Sanitiser.",
@@ -4294,11 +4300,11 @@
     "scraped_at": "2025-12-18T16:18:16.230558"
   },
   {
-    "url": "https://mavala.com.au/all-products/mava-flex-1",
+    "url": "https://mavala.ca/all-products/mava-flex-1",
     "slug": "mava-flex-1",
     "title": "MAVA-FLEX",
-    "price": "$37.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $30.99",
     "rating": 4.75,
     "review_count": 4,
     "tagline": "Moisturising serum for nails.",
@@ -4322,11 +4328,11 @@
     "scraped_at": "2025-12-18T16:18:23.279116"
   },
   {
-    "url": "https://mavala.com.au/all-products/mava-hand-cream-1",
+    "url": "https://mavala.ca/all-products/mava-hand-cream-1",
     "slug": "mava-hand-cream-1",
     "title": "MAVA+ HAND CREAM",
-    "price": "$33.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $32.99",
     "rating": 5,
     "review_count": 12,
     "tagline": "Extreme hand care for very dry, very stressed hands.",
@@ -4350,11 +4356,11 @@
     "scraped_at": "2025-12-18T16:18:28.525028"
   },
   {
-    "url": "https://mavala.com.au/all-products/mava-strong",
+    "url": "https://mavala.ca/all-products/mava-strong",
     "slug": "mava-strong",
     "title": "MAVA-STRONG",
-    "price": "$34.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $27.99",
     "rating": 4.75,
     "review_count": 12,
     "tagline": "Fortifying and protective base coat.",
@@ -4378,11 +4384,11 @@
     "scraped_at": "2025-12-18T16:18:34.095626"
   },
   {
-    "url": "https://mavala.com.au/all-products/mava-white",
+    "url": "https://mavala.ca/all-products/mava-white",
     "slug": "mava-white",
     "title": "MAVA-WHITE",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $26.99",
     "rating": 4.8,
     "review_count": 15,
     "tagline": "Optical nail whitener.",
@@ -4406,11 +4412,11 @@
     "scraped_at": "2025-12-18T16:18:39.476470"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavaderma",
+    "url": "https://mavala.ca/all-products/mavaderma",
     "slug": "mavaderma",
     "title": "MAVADERMA",
     "price": "",
-    "price_from": "from $27.95",
+    "price_from": "from $30.49",
     "rating": 4.75,
     "review_count": 4,
     "tagline": "Nourishing massage oil for nails.",
@@ -4441,11 +4447,11 @@
     "scraped_at": "2025-12-18T16:18:44.760412"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavadry",
+    "url": "https://mavala.ca/all-products/mavadry",
     "slug": "mavadry",
     "title": "MAVADRY",
     "price": "",
-    "price_from": "from $21.95",
+    "price_from": "from $29.99",
     "rating": 5,
     "review_count": 17,
     "tagline": "Fast drying nail polish finish. Enhances colour.",
@@ -4474,11 +4480,11 @@
     "scraped_at": "2025-12-18T16:18:51.736735"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavadry-spray",
+    "url": "https://mavala.ca/all-products/mavadry-spray",
     "slug": "mavadry-spray",
     "title": "MAVADRY SPRAY",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $27.99",
     "rating": 4.8,
     "review_count": 15,
     "tagline": "Dries nail polish.",
@@ -4488,7 +4494,9 @@
     "note": "Contains no ozone-depleting chlorofluorocarbons (CFCs). Protect jewels as they might turn dull (in case of contact with jewels, wash with soap).",
     "safety_directions": "",
     "first_aid": "",
-    "sizes": [],
+    "sizes": [
+      "150ml"
+    ],
     "images": [
       "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1501218327425-UNHCBZLNUPXI12OQFOPN/Mavadry+Spray.png?format=1500w",
       "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1621480505371-2B7HOQF94DA7P1KY1NKD/JP+Mavadry+Spray.jpg?format=1500w"
@@ -4504,11 +4512,11 @@
     "scraped_at": "2025-12-18T16:18:58.132068"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavala-002-protective-base-coat",
+    "url": "https://mavala.ca/all-products/mavala-002-protective-base-coat",
     "slug": "mavala-002-protective-base-coat",
     "title": "MAVALA 002 PROTECTIVE BASE COAT",
     "price": "",
-    "price_from": "from $21.95",
+    "price_from": "from $25.99",
     "rating": 4.9,
     "review_count": 10,
     "tagline": "Double action base coat which protects the nail and extends your manicure.",
@@ -4537,11 +4545,11 @@
     "scraped_at": "2025-12-18T16:19:03.807670"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavala-lipstick",
+    "url": "https://mavala.ca/all-products/mavala-lipstick",
     "slug": "mavala-lipstick",
     "title": "MAVALA LIPSTICK",
-    "price": "$35.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $29.99",
     "rating": 4.724137931034483,
     "review_count": 29,
     "tagline": "Moisturising, comfortable satin lipstick.",
@@ -4761,11 +4769,11 @@
     "scraped_at": "2025-12-18T16:19:10.006956"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavala-scientifique-1",
+    "url": "https://mavala.ca/all-products/mavala-scientifique-1",
     "slug": "mavala-scientifique-1",
     "title": "MAVALA SCIENTIFIQUE",
     "price": "",
-    "price_from": "from $24.95",
+    "price_from": "from $33.99",
     "rating": 4.72,
     "review_count": 75,
     "tagline": "Penetrating nail hardener",
@@ -4797,11 +4805,11 @@
     "scraped_at": "2025-12-18T16:20:17.233676"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavala-scientifique-k",
+    "url": "https://mavala.ca/all-products/mavala-scientifique-k",
     "slug": "mavala-scientifique-k",
     "title": "MAVALA SCIENTIFIQUE K+",
     "price": "",
-    "price_from": "from $37.95",
+    "price_from": "from $33.49",
     "rating": 4.698412698412699,
     "review_count": 63,
     "tagline": "Penetrating nail hardener without formaldehyde.",
@@ -4833,8 +4841,8 @@
     "url": "",
     "slug": "mavala-scientifique-pen",
     "title": "MAVALA SCIENTIFIQUE PEN",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $33.99",
     "rating": 4.72,
     "review_count": 0,
     "tagline": "Penetrating nail hardener in a convenient pen applicator.",
@@ -4862,8 +4870,8 @@
     "url": "",
     "slug": "mavala-scientifique-k-pen",
     "title": "MAVALA SCIENTIFIQUE K+ PEN",
-    "price": "$39.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $34.99",
     "rating": 4.7,
     "review_count": 0,
     "tagline": "Penetrating nail hardener without formaldehyde in a convenient pen applicator.",
@@ -4888,11 +4896,11 @@
     ]
   },
   {
-    "url": "https://mavala.com.au/all-products/mavala-stop",
+    "url": "https://mavala.ca/all-products/mavala-stop",
     "slug": "mavala-stop",
     "title": "MAVALA STOP",
     "price": "",
-    "price_from": "from $21.95",
+    "price_from": "from $24.49",
     "rating": 4.794117647058823,
     "review_count": 34,
     "tagline": "Discourages nail biting and thumb sucking.",
@@ -4921,11 +4929,11 @@
     "scraped_at": "2025-12-18T16:20:29.203049"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavala-stop-pen",
+    "url": "https://mavala.ca/all-products/mavala-stop-pen",
     "slug": "mavala-stop-pen",
     "title": "MAVALA STOP PEN",
-    "price": "$37.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $29.99",
     "rating": 4,
     "review_count": 8,
     "tagline": "The applicator pen for bitten nails and cuticles.",
@@ -4950,7 +4958,7 @@
     "scraped_at": "2025-12-18T16:20:35.499332"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavalia-concealer",
+    "url": "https://mavala.ca/all-products/mavalia-concealer",
     "slug": "mavalia-concealer",
     "title": "PERFECT CONCEALER",
     "price": "$34.95",
@@ -4988,7 +4996,7 @@
     "scraped_at": "2025-12-18T16:20:40.689484"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavalip-lipstick",
+    "url": "https://mavala.ca/all-products/mavalip-lipstick",
     "slug": "mavalip-lipstick",
     "title": "MAVALIP LIPSTICK",
     "price": "$25.95",
@@ -5055,11 +5063,11 @@
     "scraped_at": "2025-12-18T16:20:48.579768"
   },
   {
-    "url": "https://mavala.com.au/all-products/mavapen",
+    "url": "https://mavala.ca/all-products/mavapen",
     "slug": "mavapen",
     "title": "MAVAPEN",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $29.99",
     "rating": 4.333333333333333,
     "review_count": 3,
     "tagline": "Nutritive oil for cuticles.",
@@ -5083,7 +5091,7 @@
     "scraped_at": "2025-12-18T16:21:01.691531"
   },
   {
-    "url": "https://mavala.com.au/all-products/micellar-water",
+    "url": "https://mavala.ca/all-products/micellar-water",
     "slug": "micellar-water",
     "title": "ALPINE SOFTNESS MICELLAR WATER",
     "price": "",
@@ -5121,11 +5129,11 @@
     "scraped_at": "2025-12-18T16:21:06.940161"
   },
   {
-    "url": "https://mavala.com.au/all-products/micro-mist",
+    "url": "https://mavala.ca/all-products/micro-mist",
     "slug": "micro-mist",
     "title": "VITALIZING ALPINE MICRO-MIST",
     "price": "",
-    "price_from": "from $21.95",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "Hydrates and energizes skin.",
@@ -5156,11 +5164,11 @@
     "scraped_at": "2025-12-18T16:21:14.059019"
   },
   {
-    "url": "https://mavala.com.au/all-products/micro-peel",
+    "url": "https://mavala.ca/all-products/micro-peel",
     "slug": "micro-peel",
     "title": "BEAUTY ENHANCING MICRO-PEEL",
-    "price": "$34.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 4,
     "tagline": "Liberates skin from dead cells and reveals its radiance.",
@@ -5186,11 +5194,11 @@
     "scraped_at": "2025-12-18T16:21:21.941373"
   },
   {
-    "url": "https://mavala.com.au/all-products/mini-colors-collection-set",
+    "url": "https://mavala.ca/all-products/mini-colors-collection-set",
     "slug": "mini-colors-collection-set",
     "title": "MINI COLOR'S COLLECTION SET",
-    "price": "$54.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 4,
     "tagline": "A complete nail polish collection in a stunning Mavala gift box.",
@@ -5518,7 +5526,7 @@
     "scraped_at": "2025-12-18T16:21:27.842483"
   },
   {
-    "url": "https://mavala.com.au/all-products/mini-emery-boards",
+    "url": "https://mavala.ca/all-products/mini-emery-boards",
     "slug": "mini-emery-boards",
     "title": "MINI EMERY BOARDS EMOJI",
     "price": "$4.95",
@@ -5551,7 +5559,7 @@
     "scraped_at": "2025-12-18T16:22:49.840412"
   },
   {
-    "url": "https://mavala.com.au/all-products/mini-manicure-coffret",
+    "url": "https://mavala.ca/all-products/mini-manicure-coffret",
     "slug": "mini-manicure-coffret",
     "title": "MINI MANICURE COFFRET",
     "price": "$54.95",
@@ -5592,11 +5600,11 @@
     "scraped_at": "2025-12-18T16:22:58.128362"
   },
   {
-    "url": "https://mavala.com.au/all-products/multi-moisturizing-kit",
+    "url": "https://mavala.ca/all-products/multi-moisturizing-kit",
     "slug": "multi-moisturizing-kit",
     "title": "THE ESSENTIALS MULTI-MOISTURIZING KIT",
-    "price": "$69.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "The complete skin routine for dehydrated skin.",
@@ -5623,11 +5631,11 @@
     "scraped_at": "2025-12-18T16:23:08.727074"
   },
   {
-    "url": "https://mavala.com.au/all-products/multi-moisturizing-serum",
+    "url": "https://mavala.ca/all-products/multi-moisturizing-serum",
     "slug": "multi-moisturizing-serum",
     "title": "MULTI-MOISTURIZING INTENSIVE SERUM",
-    "price": "$69.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "Intensely moisturizes, replenishes and comforts.",
@@ -5653,7 +5661,7 @@
     "scraped_at": "2025-12-18T16:23:15.464623"
   },
   {
-    "url": "https://mavala.com.au/all-products/nail-brush",
+    "url": "https://mavala.ca/all-products/nail-brush",
     "slug": "nail-brush",
     "title": "NAIL BRUSH",
     "price": "$11.95",
@@ -5681,11 +5689,11 @@
     "scraped_at": "2025-12-18T16:23:21.458893"
   },
   {
-    "url": "https://mavala.com.au/all-products/nail-buffer-kit",
+    "url": "https://mavala.ca/all-products/nail-buffer-kit",
     "slug": "nail-buffer-kit",
     "title": "NAIL BUFFER KIT",
-    "price": "$39.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $29.99",
     "rating": 4.888888888888889,
     "review_count": 9,
     "tagline": "A smoothing and stimulating beauty kit for nails.",
@@ -5709,7 +5717,7 @@
     "scraped_at": "2025-12-18T16:23:27.051486"
   },
   {
-    "url": "https://mavala.com.au/all-products/nail-nippers",
+    "url": "https://mavala.ca/all-products/nail-nippers",
     "slug": "nail-nippers",
     "title": "NAIL NIPPERS",
     "price": "$74.95",
@@ -5737,11 +5745,11 @@
     "scraped_at": "2025-12-18T16:23:32.403198"
   },
   {
-    "url": "https://mavala.com.au/all-products/nail-polish-remover-pads",
+    "url": "https://mavala.ca/all-products/nail-polish-remover-pads",
     "slug": "nail-polish-remover-pads",
     "title": "NAIL POLISH REMOVER PADS",
-    "price": "$14.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $21.99",
     "rating": 5,
     "review_count": 4,
     "tagline": "Acetone-free. Practical for travel and make-up kit",
@@ -5765,11 +5773,11 @@
     "scraped_at": "2025-12-18T16:23:37.728945"
   },
   {
-    "url": "https://mavala.com.au/all-products/nail-shield",
+    "url": "https://mavala.ca/all-products/nail-shield",
     "slug": "nail-shield",
     "title": "NAIL SHIELD",
     "price": "",
-    "price_from": "from $27.95",
+    "price_from": "from $33.99",
     "rating": 4.297872340425532,
     "review_count": 47,
     "tagline": "Two phase system that reinforces, adds elasticity and supports soft, fragile nails",
@@ -5798,11 +5806,11 @@
     "scraped_at": "2025-12-18T16:23:43.912905"
   },
   {
-    "url": "https://mavala.com.au/all-products/nail-white-crayon",
+    "url": "https://mavala.ca/all-products/nail-white-crayon",
     "slug": "nail-white-crayon",
     "title": "NAIL WHITE CRAYON",
-    "price": "$14.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.388888888888889,
     "review_count": 18,
     "tagline": "For a classic \"French Manicure\".",
@@ -5826,11 +5834,11 @@
     "scraped_at": "2025-12-18T16:23:50.126617"
   },
   {
-    "url": "https://mavala.com.au/all-products/nailactan-1",
+    "url": "https://mavala.ca/all-products/nailactan-1",
     "slug": "nailactan-1",
     "title": "NAILACTAN",
-    "price": "$39.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $38.50",
     "rating": 4.821428571428571,
     "review_count": 28,
     "tagline": "Nutritive cream for brittle and damaged nails.",
@@ -5840,7 +5848,9 @@
     "note": "Can be applied over nail polish. Nevertheless apply NAILACTAN at least once a week directly onto bare nails for best results.",
     "safety_directions": "",
     "first_aid": "",
-    "sizes": ["15ml"],
+    "sizes": [
+      "15ml"
+    ],
     "images": [
       "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1516864012967-8R001OAPZBVBOMWDGZ32/Nailactan.jpg?format=1500w",
       "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/0941ec3c-7322-4687-be0e-238fb0349219/Mavala+cares.jpg"
@@ -5856,11 +5866,11 @@
     "scraped_at": "2025-12-18T16:23:55.453284"
   },
   {
-    "url": "https://mavala.com.au/all-products/neo-nudes",
+    "url": "https://mavala.ca/all-products/neo-nudes",
     "slug": "neo-nudes",
     "title": "NEO NUDES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "Affirm your natural beauty",
@@ -5909,11 +5919,11 @@
     "scraped_at": "2025-12-18T16:24:01.060703"
   },
   {
-    "url": "https://mavala.com.au/all-products/new-look",
+    "url": "https://mavala.ca/all-products/new-look",
     "slug": "new-look",
     "title": "NEW LOOK",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Give yourself a vibrant distinction of trendy modernity!",
@@ -5960,11 +5970,11 @@
     "scraped_at": "2025-12-18T16:24:13.117775"
   },
   {
-    "url": "https://mavala.com.au/all-products/nude-shades",
+    "url": "https://mavala.ca/all-products/nude-shades",
     "slug": "nude-shades",
     "title": "NUDE SHADES",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 4.612903225806452,
     "review_count": 31,
     "tagline": "All skin tone shades.",
@@ -6077,7 +6087,7 @@
     "scraped_at": "2025-12-18T16:24:25.185514"
   },
   {
-    "url": "https://mavala.com.au/all-products/nutri-elixir-kit-e6dml",
+    "url": "https://mavala.ca/all-products/nutri-elixir-kit-e6dml",
     "slug": "nutri-elixir-kit-e6dml",
     "title": "CHRONOBIOLOGY THE SECRET OF YOUTH KIT",
     "price": "$74.95",
@@ -6107,7 +6117,7 @@
     "scraped_at": "2025-12-18T16:25:00.721080"
   },
   {
-    "url": "https://mavala.com.au/all-products/nutrition-absolute-night-balm",
+    "url": "https://mavala.ca/all-products/nutrition-absolute-night-balm",
     "slug": "nutrition-absolute-night-balm",
     "title": "ANTI-AGE NUTRITION ABSOLUTE NIGHT BALM",
     "price": "$69.95",
@@ -6137,7 +6147,7 @@
     "scraped_at": "2025-12-18T16:25:06.608094"
   },
   {
-    "url": "https://mavala.com.au/all-products/nutrition-essential-serum",
+    "url": "https://mavala.ca/all-products/nutrition-essential-serum",
     "slug": "nutrition-essential-serum",
     "title": "ANTI-AGE NUTRITION ESSENTIAL SERUM",
     "price": "$71.95",
@@ -6167,11 +6177,11 @@
     "scraped_at": "2025-12-18T16:25:12.536410"
   },
   {
-    "url": "https://mavala.com.au/all-products/nutrition-ultimate-cream",
+    "url": "https://mavala.ca/all-products/nutrition-ultimate-cream",
     "slug": "nutrition-ultimate-cream",
     "title": "ANTI-AGE NUTRITION ULTIMATE CREAM",
-    "price": "$64.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $64.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "Provides silkiness, glow and elasticity to the skin.",
@@ -6199,11 +6209,11 @@
     "scraped_at": "2025-12-18T16:25:18.333187"
   },
   {
-    "url": "https://mavala.com.au/all-products/oil-seal-dryer",
+    "url": "https://mavala.ca/all-products/oil-seal-dryer",
     "slug": "oil-seal-dryer",
     "title": "OIL SEAL DRYER",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $26.49",
     "rating": 4.625,
     "review_count": 8,
     "tagline": "Touch-dry manicure in seconds, while taking care of your cuticles.",
@@ -6227,11 +6237,11 @@
     "scraped_at": "2025-12-18T16:25:24.680552"
   },
   {
-    "url": "https://mavala.com.au/all-products/orange-shades",
+    "url": "https://mavala.ca/all-products/orange-shades",
     "slug": "orange-shades",
     "title": "ORANGE SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.5,
     "review_count": 2,
     "tagline": "All shades of orange.",
@@ -6280,11 +6290,11 @@
     "scraped_at": "2025-12-18T16:25:30.261458"
   },
   {
-    "url": "https://mavala.com.au/all-products/pastel-fiesta",
+    "url": "https://mavala.ca/all-products/pastel-fiesta",
     "slug": "pastel-fiesta",
     "title": "PASTEL FIESTA",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "A sweet celebration of beauty and lightness!",
@@ -6330,11 +6340,11 @@
     "scraped_at": "2025-12-18T16:25:43.164833"
   },
   {
-    "url": "https://mavala.com.au/all-products/pearl-colors",
+    "url": "https://mavala.ca/all-products/pearl-colors",
     "slug": "pearl-colors",
     "title": "PEARL COLOR's",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 35,
     "tagline": "30 pearl shades.",
@@ -6423,7 +6433,7 @@
     "scraped_at": "2025-12-18T16:25:51.327353"
   },
   {
-    "url": "https://mavala.com.au/all-products/pedi-pads",
+    "url": "https://mavala.ca/all-products/pedi-pads",
     "slug": "pedi-pads",
     "title": "PEDI-PADS",
     "price": "$9.95",
@@ -6452,11 +6462,11 @@
     "scraped_at": "2025-12-18T16:26:18.300450"
   },
   {
-    "url": "https://mavala.com.au/all-products/perfect-manicure",
+    "url": "https://mavala.ca/all-products/perfect-manicure",
     "slug": "perfect-manicure",
     "title": "PERFECT MANICURE KIT",
-    "price": "$49.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $26.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Nail your manicure every time.",
@@ -6481,7 +6491,7 @@
     "scraped_at": "2025-12-18T16:26:23.692159"
   },
   {
-    "url": "https://mavala.com.au/all-products/perfecting-toning-lotion",
+    "url": "https://mavala.ca/all-products/perfecting-toning-lotion",
     "slug": "perfecting-toning-lotion",
     "title": "PERFECTING TONING LOTION",
     "price": "",
@@ -6522,7 +6532,7 @@
     "scraped_at": "2025-12-18T16:26:28.930623"
   },
   {
-    "url": "https://mavala.com.au/all-products/pink-nail-polish-remover",
+    "url": "https://mavala.ca/all-products/pink-nail-polish-remover",
     "slug": "pink-nail-polish-remover",
     "title": "PINK NAIL POLISH REMOVER",
     "price": "",
@@ -6551,11 +6561,11 @@
     "scraped_at": "2025-12-18T16:26:36.815616"
   },
   {
-    "url": "https://mavala.com.au/all-products/pink-shades",
+    "url": "https://mavala.ca/all-products/pink-shades",
     "slug": "pink-shades",
     "title": "PINK SHADES",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 17,
     "tagline": "All shades of rose, pink and fuchsia.",
@@ -6672,11 +6682,11 @@
     "scraped_at": "2025-12-18T16:26:44.697808"
   },
   {
-    "url": "https://mavala.com.au/all-products/poolside",
+    "url": "https://mavala.ca/all-products/poolside",
     "slug": "poolside",
     "title": "POOLSIDE",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "Be bright, be bold, be strong and positive!",
@@ -6726,11 +6736,11 @@
     "scraped_at": "2025-12-18T16:27:23.587788"
   },
   {
-    "url": "https://mavala.com.au/all-products/pop-wave",
+    "url": "https://mavala.ca/all-products/pop-wave",
     "slug": "pop-wave",
     "title": "POP WAVE",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "A wave of freshness and colourful energy",
@@ -6765,7 +6775,7 @@
     "scraped_at": "2025-12-18T16:27:34.548530"
   },
   {
-    "url": "https://mavala.com.au/all-products/post-artificial-kit",
+    "url": "https://mavala.ca/all-products/post-artificial-kit",
     "slug": "post-artificial-kit",
     "title": "POST ARTIFICIAL NAILS KIT",
     "price": "$39.95",
@@ -6794,11 +6804,11 @@
     "scraped_at": "2025-12-18T16:27:42.874424"
   },
   {
-    "url": "https://mavala.com.au/all-products/prebiotic-hand-cream",
+    "url": "https://mavala.ca/all-products/prebiotic-hand-cream",
     "slug": "prebiotic-hand-cream",
     "title": "PREBIOTIC HAND CREAM",
-    "price": "$30.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $29.99",
     "rating": 4.6,
     "review_count": 5,
     "tagline": "The concentrate of efficiency for a strengthened skin barrier.",
@@ -6824,11 +6834,11 @@
     "scraped_at": "2025-12-18T16:27:48.201214"
   },
   {
-    "url": "https://mavala.com.au/all-products/pressed-powder",
+    "url": "https://mavala.ca/all-products/pressed-powder",
     "slug": "pressed-powder",
     "title": "PRESSED POWDER",
-    "price": "$69.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $20.54",
     "rating": 5,
     "review_count": 2,
     "tagline": "Fine and light.",
@@ -6862,11 +6872,11 @@
     "scraped_at": "2025-12-18T16:27:54.090124"
   },
   {
-    "url": "https://mavala.com.au/all-products/prismatic",
+    "url": "https://mavala.ca/all-products/prismatic",
     "slug": "prismatic",
     "title": "PRISMATIC",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 12,
     "tagline": "Holographic colours through the prism of light",
@@ -6912,7 +6922,7 @@
     "scraped_at": "2025-12-18T16:28:02.199297"
   },
   {
-    "url": "https://mavala.com.au/all-products/professional-manicure-tray",
+    "url": "https://mavala.ca/all-products/professional-manicure-tray",
     "slug": "professional-manicure-tray",
     "title": "PROFESSIONAL MANICURE TRAY",
     "price": "$399.95",
@@ -6941,7 +6951,7 @@
     "scraped_at": "2025-12-18T16:28:09.898320"
   },
   {
-    "url": "https://mavala.com.au/all-products/purifying-mask",
+    "url": "https://mavala.ca/all-products/purifying-mask",
     "slug": "purifying-mask",
     "title": "PERFECTING PURIFYING MASK",
     "price": "$39.95",
@@ -6971,11 +6981,11 @@
     "scraped_at": "2025-12-18T16:28:15.391066"
   },
   {
-    "url": "https://mavala.com.au/all-products/purple-shades",
+    "url": "https://mavala.ca/all-products/purple-shades",
     "slug": "purple-shades",
     "title": "PURPLE SHADES",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 4.823529411764706,
     "review_count": 17,
     "tagline": "All shades of mauve, purple and violet.",
@@ -7042,11 +7052,11 @@
     "scraped_at": "2025-12-18T16:28:21.322997"
   },
   {
-    "url": "https://mavala.com.au/all-products/red-shades",
+    "url": "https://mavala.ca/all-products/red-shades",
     "slug": "red-shades",
     "title": "RED SHADES",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 15,
     "tagline": "All shades of red, crimson and vermilion.",
@@ -7143,11 +7153,11 @@
     "scraped_at": "2025-12-18T16:28:41.622811"
   },
   {
-    "url": "https://mavala.com.au/all-products/refreshing-foot-gel",
+    "url": "https://mavala.ca/all-products/refreshing-foot-gel",
     "slug": "refreshing-foot-gel",
     "title": "REFRESHING FOOT GEL",
     "price": "",
-    "price_from": "from $31.95",
+    "price_from": "from $37.49",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Cools and relaxes.",
@@ -7176,7 +7186,7 @@
     "scraped_at": "2025-12-18T16:29:16.765817"
   },
   {
-    "url": "https://mavala.com.au/all-products/rejuvinating-mask",
+    "url": "https://mavala.ca/all-products/rejuvinating-mask",
     "slug": "rejuvinating-mask",
     "title": "REJUVENATING MASK",
     "price": "$59.95",
@@ -7204,7 +7214,7 @@
     "scraped_at": "2025-12-18T16:29:24.908021"
   },
   {
-    "url": "https://mavala.com.au/all-products/remover-gel",
+    "url": "https://mavala.ca/all-products/remover-gel",
     "slug": "remover-gel",
     "title": "REMOVER GEL",
     "price": "$19.95",
@@ -7232,11 +7242,11 @@
     "scraped_at": "2025-12-18T16:29:30.244607"
   },
   {
-    "url": "https://mavala.com.au/all-products/remover-pads",
+    "url": "https://mavala.ca/all-products/remover-pads",
     "slug": "remover-pads",
     "title": "EYE MAKEUP REMOVER PADS",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $21.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "Gentle make-up remover. Convenient for travel and make-up kits.",
@@ -7260,11 +7270,11 @@
     "scraped_at": "2025-12-18T16:29:35.862146"
   },
   {
-    "url": "https://mavala.com.au/all-products/repairing-night-cream",
+    "url": "https://mavala.ca/all-products/repairing-night-cream",
     "slug": "repairing-night-cream",
     "title": "REPAIRING NIGHT CREAM",
-    "price": "$79.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $79.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "Intensive 30-day cure for damaged hands.",
@@ -7290,11 +7300,11 @@
     "scraped_at": "2025-12-18T16:29:41.484706"
   },
   {
-    "url": "https://mavala.com.au/all-products/retro",
+    "url": "https://mavala.ca/all-products/retro",
     "slug": "retro",
     "title": "RETRO",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "Ultra modern, Ultra chic, Retro inspired",
@@ -7341,11 +7351,11 @@
     "scraped_at": "2025-12-18T16:29:47.116782"
   },
   {
-    "url": "https://mavala.com.au/all-products/revitalising-leg-emulsion",
+    "url": "https://mavala.ca/all-products/revitalising-leg-emulsion",
     "slug": "revitalising-leg-emulsion",
     "title": "REVITALISING EMULSION FOR LEGS",
     "price": "",
-    "price_from": "from $34.95",
+    "price_from": "from $39.99",
     "rating": 3.3333333333333335,
     "review_count": 3,
     "tagline": "Refreshes and relieves tired legs.",
@@ -7374,11 +7384,11 @@
     "scraped_at": "2025-12-18T16:29:59.894508"
   },
   {
-    "url": "https://mavala.com.au/all-products/ridge-filler",
+    "url": "https://mavala.ca/all-products/ridge-filler",
     "slug": "ridge-filler",
     "title": "RIDGE FILLER",
     "price": "",
-    "price_from": "from $21.95",
+    "price_from": "from $26.99",
     "rating": 4.733333333333333,
     "review_count": 30,
     "tagline": "Evens out nail surface.",
@@ -7407,7 +7417,7 @@
     "scraped_at": "2025-12-18T16:30:07.902130"
   },
   {
-    "url": "https://mavala.com.au/all-products/satin-eyelid-powder",
+    "url": "https://mavala.ca/all-products/satin-eyelid-powder",
     "slug": "satin-eyelid-powder",
     "title": "SATIN EYELID POWDER",
     "price": "$29.95",
@@ -7456,7 +7466,7 @@
     "scraped_at": "2025-12-18T16:30:13.953351"
   },
   {
-    "url": "https://mavala.com.au/all-products/scissors",
+    "url": "https://mavala.ca/all-products/scissors",
     "slug": "scissors",
     "title": "NAIL SCISSORS",
     "price": "$59.95",
@@ -7489,11 +7499,11 @@
     "scraped_at": "2025-12-18T16:30:24.772325"
   },
   {
-    "url": "https://mavala.com.au/all-products/select",
+    "url": "https://mavala.ca/all-products/select",
     "slug": "select",
     "title": "SELECT",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "Elegant and subdued.",
@@ -7540,7 +7550,7 @@
     "scraped_at": "2025-12-18T16:30:30.778779"
   },
   {
-    "url": "https://mavala.com.au/all-products/serum-foundation",
+    "url": "https://mavala.ca/all-products/serum-foundation",
     "slug": "serum-foundation",
     "title": "SERUM FOUNDATION",
     "price": "$54.95",
@@ -7594,7 +7604,7 @@
     "scraped_at": "2025-12-18T16:30:39.266345"
   },
   {
-    "url": "https://mavala.com.au/all-products/silky-eye-shadow-waterproof",
+    "url": "https://mavala.ca/all-products/silky-eye-shadow-waterproof",
     "slug": "silky-eye-shadow-waterproof",
     "title": "SILKY EYE SHADOW WATERPROOF",
     "price": "$29.95",
@@ -7646,11 +7656,11 @@
     "scraped_at": "2025-12-18T16:30:53.745485"
   },
   {
-    "url": "https://mavala.com.au/all-products/sleeping-mask",
+    "url": "https://mavala.ca/all-products/sleeping-mask",
     "slug": "sleeping-mask",
     "title": "MULTI-MOISTURIZING SLEEPING MASK",
-    "price": "$69.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 5,
     "review_count": 5,
     "tagline": "Overnight moisturizing infusion.",
@@ -7678,11 +7688,11 @@
     "scraped_at": "2025-12-18T16:31:03.734636"
   },
   {
-    "url": "https://mavala.com.au/all-products/sleeping-mask-baby-skin",
+    "url": "https://mavala.ca/all-products/sleeping-mask-baby-skin",
     "slug": "sleeping-mask-baby-skin",
     "title": "SLEEPING MASK \"BABY SKIN\" RADIANCE",
-    "price": "$67.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $39.99",
     "rating": 4.75,
     "review_count": 4,
     "tagline": "Restores radiant glow overnight.",
@@ -7708,11 +7718,11 @@
     "scraped_at": "2025-12-18T16:31:09.940518"
   },
   {
-    "url": "https://mavala.com.au/all-products/smoothing-foot-scrub",
+    "url": "https://mavala.ca/all-products/smoothing-foot-scrub",
     "slug": "smoothing-foot-scrub",
     "title": "SMOOTHING SCRUB CREAM FOR FEET",
     "price": "",
-    "price_from": "from $34.95",
+    "price_from": "from $35.49",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Eliminates callouses and softens skin.",
@@ -7743,7 +7753,7 @@
     "scraped_at": "2025-12-18T16:31:16.678565"
   },
   {
-    "url": "https://mavala.com.au/all-products/snow-mask",
+    "url": "https://mavala.ca/all-products/snow-mask",
     "slug": "snow-mask",
     "title": "MULTI-MOISTURIZING SNOW MASK",
     "price": "",
@@ -7780,7 +7790,7 @@
     "scraped_at": "2025-12-18T16:31:22.621735"
   },
   {
-    "url": "https://mavala.com.au/all-products/soft-khol-pencil",
+    "url": "https://mavala.ca/all-products/soft-khol-pencil",
     "slug": "soft-khol-pencil",
     "title": "SOFT KHOL EYE CONTOUR PENCIL",
     "price": "$19.95",
@@ -7827,11 +7837,11 @@
     "scraped_at": "2025-12-18T16:31:29.856441"
   },
   {
-    "url": "https://mavala.com.au/all-products/sofuture",
+    "url": "https://mavala.ca/all-products/sofuture",
     "slug": "sofuture",
     "title": "SO FUTURE",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 8,
     "tagline": "Dance, shine and express your party queen look!",
@@ -7879,11 +7889,11 @@
     "scraped_at": "2025-12-18T16:31:38.773695"
   },
   {
-    "url": "https://mavala.com.au/all-products/solaris",
+    "url": "https://mavala.ca/all-products/solaris",
     "slug": "solaris",
     "title": "SOLARIS",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 2,
     "tagline": "Celebrate life and energy with a palette of sunshine shades.",
@@ -7927,11 +7937,11 @@
     "scraped_at": "2025-12-18T16:31:47.816285"
   },
   {
-    "url": "https://mavala.com.au/all-products/sparkly-shades",
+    "url": "https://mavala.ca/all-products/sparkly-shades",
     "slug": "sparkly-shades",
     "title": "SPARKLY SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.882352941176471,
     "review_count": 17,
     "tagline": "All sparkle and diamond shades.",
@@ -7990,7 +8000,7 @@
     "scraped_at": "2025-12-18T16:31:55.096766"
   },
   {
-    "url": "https://mavala.com.au/all-products/star-top-coat",
+    "url": "https://mavala.ca/all-products/star-top-coat",
     "slug": "star-top-coat",
     "title": "STAR TOP COAT",
     "price": "$29.95",
@@ -8029,7 +8039,7 @@
     "scraped_at": "2025-12-18T16:32:13.186790"
   },
   {
-    "url": "https://mavala.com.au/all-products/straight-cuticle-scissors",
+    "url": "https://mavala.ca/all-products/straight-cuticle-scissors",
     "slug": "straight-cuticle-scissors",
     "title": "CUTICLE SCISSORS",
     "price": "$59.95",
@@ -8062,7 +8072,7 @@
     "scraped_at": "2025-12-18T16:32:24.079067"
   },
   {
-    "url": "https://mavala.com.au/all-products/straight-tweezers",
+    "url": "https://mavala.ca/all-products/straight-tweezers",
     "slug": "straight-tweezers",
     "title": "GOLD TIP TWEEZERS",
     "price": "$29.95",
@@ -8100,11 +8110,11 @@
     "scraped_at": "2025-12-18T16:32:30.113793"
   },
   {
-    "url": "https://mavala.com.au/all-products/talcum-powder",
+    "url": "https://mavala.ca/all-products/talcum-powder",
     "slug": "talcum-powder",
     "title": "FOOT TALCUM POWDER",
     "price": "",
-    "price_from": "from $34.95",
+    "price_from": "from $39.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "Absorbs moisture.",
@@ -8133,11 +8143,11 @@
     "scraped_at": "2025-12-18T16:32:37.974801"
   },
   {
-    "url": "https://mavala.com.au/all-products/tandem",
+    "url": "https://mavala.ca/all-products/tandem",
     "slug": "tandem",
     "title": "TANDEM",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "Romantic colours to cycle through the change of seasons",
@@ -8183,7 +8193,7 @@
     "scraped_at": "2025-12-18T16:32:45.265739"
   },
   {
-    "url": "https://mavala.com.au/all-products/tanoa-oil-tiare",
+    "url": "https://mavala.ca/all-products/tanoa-oil-tiare",
     "slug": "tanoa-oil-tiare",
     "title": "TANOA HAIR & BODY OIL",
     "price": "$29.95",
@@ -8217,11 +8227,11 @@
     "scraped_at": "2025-12-18T16:32:52.818283"
   },
   {
-    "url": "https://mavala.com.au/all-products/terra-topia",
+    "url": "https://mavala.ca/all-products/terra-topia",
     "slug": "terra-topia",
     "title": "TERRA TOPIA COLORS",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.74437627811861,
     "review_count": 95,
     "tagline": "The utopia of a sublime and reassuring earth",
@@ -8260,11 +8270,11 @@
     "scraped_at": "2025-12-18T16:32:59.474408"
   },
   {
-    "url": "https://mavala.com.au/all-products/the-basics",
+    "url": "https://mavala.ca/all-products/the-basics",
     "slug": "the-basics",
     "title": "THE BASICS",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.871794871794871,
     "review_count": 39,
     "tagline": "Your every day base, top and clear coats.",
@@ -8301,11 +8311,11 @@
     "scraped_at": "2025-12-18T16:33:10.063940"
   },
   {
-    "url": "https://mavala.com.au/all-products/thinner-for-nail-polish",
+    "url": "https://mavala.ca/all-products/thinner-for-nail-polish",
     "slug": "thinner-for-nail-polish",
     "title": "THINNER FOR NAIL POLISH",
-    "price": "$18.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $23.99",
     "rating": 4.5,
     "review_count": 16,
     "tagline": "A few drops will fluidify thickened nail polish",
@@ -8329,7 +8339,7 @@
     "scraped_at": "2025-12-18T16:33:17.197770"
   },
   {
-    "url": "https://mavala.com.au/all-products/time-release-system",
+    "url": "https://mavala.ca/all-products/time-release-system",
     "slug": "time-release-system",
     "title": "TIME RELEASE SYSTEM NIGHT CARE",
     "price": "$84.95",
@@ -8362,11 +8372,11 @@
     "scraped_at": "2025-12-18T16:33:22.482462"
   },
   {
-    "url": "https://mavala.com.au/all-products/timeless",
+    "url": "https://mavala.ca/all-products/timeless",
     "slug": "timeless",
     "title": "TIMELESS COLORS",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 3,
     "tagline": "The eternal power of elegance",
@@ -8403,11 +8413,11 @@
     "scraped_at": "2025-12-18T16:33:29.163332"
   },
   {
-    "url": "https://mavala.com.au/all-products/tinted-lip-balm",
+    "url": "https://mavala.ca/all-products/tinted-lip-balm",
     "slug": "tinted-lip-balm",
     "title": "TINTED LIP BALM",
-    "price": "$17.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $19.99",
     "rating": 4.933333333333334,
     "review_count": 15,
     "tagline": "Moisturising and nourishing.",
@@ -8466,7 +8476,7 @@
     "scraped_at": "2025-12-18T16:33:38.360413"
   },
   {
-    "url": "https://mavala.com.au/all-products/toenail-nippers",
+    "url": "https://mavala.ca/all-products/toenail-nippers",
     "slug": "toenail-nippers",
     "title": "TOENAIL NIPPERS",
     "price": "$89.95",
@@ -8494,11 +8504,11 @@
     "scraped_at": "2025-12-18T16:33:52.605775"
   },
   {
-    "url": "https://mavala.com.au/all-products/twist-shine",
+    "url": "https://mavala.ca/all-products/twist-shine",
     "slug": "twist-shine",
     "title": "TWIST & SHINE",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 3.6666666666666665,
     "review_count": 3,
     "tagline": "A touch of sparkling and glittering enchantment!",
@@ -8546,11 +8556,11 @@
     "scraped_at": "2025-12-18T16:33:58.140052"
   },
   {
-    "url": "https://mavala.com.au/all-products/vl-mascara-waterproof",
+    "url": "https://mavala.ca/all-products/vl-mascara-waterproof",
     "slug": "vl-mascara-waterproof",
     "title": "VL MASCARA WATERPROOF",
-    "price": "$33.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $34.99",
     "rating": 4.75,
     "review_count": 16,
     "tagline": "Volume and length. Care and beauty of lashes.",
@@ -8589,11 +8599,11 @@
     "scraped_at": "2025-12-18T16:34:07.209222"
   },
   {
-    "url": "https://mavala.com.au/all-products/waterproof-mascara",
+    "url": "https://mavala.ca/all-products/waterproof-mascara",
     "slug": "waterproof-mascara",
     "title": "WATERPROOF MASCARA",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $34.99",
     "rating": 4.928571428571429,
     "review_count": 14,
     "tagline": "Eye Lash Care Make-up enriched with silk proteins. Water resistant",
@@ -8635,7 +8645,7 @@
     "scraped_at": "2025-12-18T16:34:15.025026"
   },
   {
-    "url": "https://mavala.com.au/all-products/wet-and-dry-powder",
+    "url": "https://mavala.ca/all-products/wet-and-dry-powder",
     "slug": "wet-and-dry-powder",
     "title": "WET AND DRY POWDER",
     "price": "$79.95",
@@ -8682,11 +8692,11 @@
     "scraped_at": "2025-12-18T16:34:23.226718"
   },
   {
-    "url": "https://mavala.com.au/all-products/whisper",
+    "url": "https://mavala.ca/all-products/whisper",
     "slug": "whisper",
     "title": "WHISPER COLORS",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.75,
     "review_count": 4,
     "tagline": "The whisper of a new season with utmost delicacy",
@@ -8723,11 +8733,11 @@
     "scraped_at": "2025-12-18T16:34:32.443055"
   },
   {
-    "url": "https://mavala.com.au/all-products/white-shades",
+    "url": "https://mavala.ca/all-products/white-shades",
     "slug": "white-shades",
     "title": "WHITE SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 4.8,
     "review_count": 10,
     "tagline": "All shades of white, off white and pearly white.",
@@ -8780,11 +8790,11 @@
     "scraped_at": "2025-12-18T16:34:43.332131"
   },
   {
-    "url": "https://mavala.com.au/all-products/yellow-shades",
+    "url": "https://mavala.ca/all-products/yellow-shades",
     "slug": "yellow-shades",
     "title": "YELLOW SHADES",
-    "price": "$11.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $13.99",
     "rating": 1,
     "review_count": 1,
     "tagline": "All shades of yellow, canary and lemon.",
@@ -8819,11 +8829,11 @@
     "scraped_at": "2025-12-18T16:34:56.435404"
   },
   {
-    "url": "https://mavala.com.au/all-products/yummy",
+    "url": "https://mavala.ca/all-products/yummy",
     "slug": "yummy",
     "title": "YUMMY COLORS",
     "price": "",
-    "price_from": "from $11.95",
+    "price_from": "from $13.99",
     "rating": 5,
     "review_count": 1,
     "tagline": "For a sweet and elegant look",
@@ -8863,8 +8873,8 @@
     "url": "https://www.mavala.com/products/mavamed",
     "slug": "mava-med",
     "title": "MAVA-MED",
-    "price": "$29.95",
-    "price_from": "",
+    "price": "",
+    "price_from": "from $44.99",
     "tagline": "Solution for mycosis-infected nails",
     "main_description": "Tackle fungal nail infections effectively with MAVAMed, a powerful solution with an \"Instant Killer\" complex that stops fungi from spreading and aids nail healing. Enriched with lavender and eucalyptus essential oils, lactic acid and urea, it creates an environment that deters fungal growth while nourishing the nail plate.",
     "key_ingredients": "Lavender essential oil, Eucalyptus essential oil, Lactic acid, Urea, \"Instant Killer\" antifungal complex.",

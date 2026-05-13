@@ -1,21 +1,18 @@
 # Quick Start Guide - Mavala Shop
 
+> **2026 update:** The legacy URL `/collections/all` **301-redirects** to `/#shop-by-category` (homepage "Shop by category"). Use category routes (e.g. `/nail-care`) or the homepage tiles to browse products.
+
 ## 🎯 How to Access the Shop
 
-### Method 1: Click SHOP Button (Recommended)
-1. Go to homepage: `http://localhost:5173`
-2. Look at **top navigation bar** (left side)
-3. Click the **"SHOP"** button
-4. Should navigate to: `http://localhost:5173/collections/all`
+### Method 1: Homepage categories (recommended)
+1. Open `http://localhost:5173` (or `http://localhost:5173/#shop-by-category`)
+2. Scroll to **SHOP BY CATEGORY** and pick a category tile.
 
-### Method 2: Use Dropdown Menu
-1. Hover over **"SHOP"** button
-2. Dropdown menu appears
-3. Click **"ALL PRODUCTS"** (first item)
-4. Navigates to: `http://localhost:5173/collections/all`
+### Method 2: SHOP dropdown (header)
+1. Hover **SHOP** in the header and choose a category link (each goes to its own route, not `/collections/all`).
 
-### Method 3: Direct URL
-- Type in browser: `http://localhost:5173/collections/all`
+### Method 3: Legacy `/collections/all` URL
+- Visiting `http://localhost:5173/collections/all` **redirects** to `http://localhost:5173/#shop-by-category` (301).
 
 ---
 

@@ -1,108 +1,69 @@
-import {Link} from 'react-router';
-import {useEffect, useRef, useState} from 'react';
+import {Link, useLoaderData, useLocation} from 'react-router';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {BestsellerCard} from '~/components/BestsellerCard';
 import {HeroVideo} from '~/components/HeroVideo';
+import {LANDING_HERO_VIDEO_URL} from '~/config/hero-video-urls';
+import {loadHomeBestsellersData} from '~/lib/home-bestsellers.server';
+import {originFor} from '~/lib/seo';
 
-/**s
+/**
  * @type {Route.MetaFunction}
  */
-export const meta = () => {
+export const meta = ({data}) => {
+  const origin = data?.seoOrigin || 'https://mavala.ca';
+  const title = 'Mavala Canada | Swiss Nail Care, Nail Polish & Eye Beauty Since 1959';
+  const description = 'Shop Mavala in Canada: Swiss-made nail hardeners, nutritive nail creams, prostaglandin-free lash and brow serums, and 100+ nail polish shades. Family-run since 1959. Free shipping over $75.';
+  const thumbnailUrl = `${origin}/brand-mission-1.jpg`;
+
   return [
-    {
-      title:
-        'Mavala | Dedicated to care & beauty | Natural treatment cosmetics',
-    },
-    {
-      name: 'description',
-      content:
-        "Shop MAVALA Switzerland's high performing care and beauty products.",
-    },
+    {title},
+    {name: 'description', content: description},
+    {property: 'og:title', content: title},
+    {property: 'og:description', content: description},
+    {property: 'og:type', content: 'website'},
+    {property: 'og:video', content: LANDING_HERO_VIDEO_URL},
+    {property: 'og:video:type', content: 'video/mp4'},
+    {property: 'og:image', content: thumbnailUrl},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:image', content: thumbnailUrl},
+    {'script:ld+json': {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: 'MAVALA Switzerland Canada | Swiss Nail Care, Hand Care & Eye Beauty Since 1959',
+      description: 'MAVALA Switzerland reinvents itself in Canada. Discover Swiss-made nail care, nail polish, hand care and eye beauty products crafted with care, patience, and naturalness in Geneva since 1959. Shop Mavala Canada for nail hardeners, nutritive creams, prostaglandin-free lash serums and over 100 Mini Color shades.',
+      thumbnailUrl,
+      uploadDate: '2025-01-01',
+      contentUrl: LANDING_HERO_VIDEO_URL,
+      embedUrl: LANDING_HERO_VIDEO_URL,
+      publisher: {
+        '@type': 'Organization',
+        name: 'MAVALA Switzerland',
+        url: origin,
+      },
+    }},
   ];
 };
 
+/**
+ * Live Shopify prices for homepage bestsellers (same cheapest-variant logic as default PDP).
+ * @param {Route.LoaderArgs} args
+ */
+export async function loader(args) {
+  const bestSellers = await loadHomeBestsellersData({
+    storefront: args.context.storefront,
+    request: args.request,
+  });
+  return {bestSellers, seoOrigin: originFor(args.request)};
+}
+
 export default function Homepage() {
+  const {bestSellers} = useLoaderData();
+  const location = useLocation();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const scrollContainerRef = useRef(null);
-  const bestSellers = [
-    {
-      to: '/products/mavala-stop',
-      imageSrc: '/bestseller-stop.png',
-      imageAlt: 'Mavala Stop',
-      name: 'Mavala Stop',
-      category: 'Nail care',
-      priceCompare: '€23.00',
-      priceCurrent: '€21.00',
-      meta: '10ml',
-      // Mobile: −16% (1.35→1.13, hover 1.44→1.21); md+: original
-      imageClassName:
-        '!max-w-full !max-h-full !scale-[1.13] md:!scale-[1.35] group-hover:!scale-[1.21] md:group-hover:!scale-[1.44]',
-    },
-    {
-      to: '/products/mavala-scientifique-k',
-      imageSrc: '/bestseller-k-plus.png',
-      imageAlt: 'Scientifique K+',
-      name: 'Scientifique K+ Nail Hardener',
-      category: 'Nail care',
-      priceCompare: '€23.00',
-      priceCurrent: '€21.00',
-      meta: '5ml',
-      // Mobile: −5% (1.18→1.12, hover 1.28→1.22); md+: original
-      imageClassName:
-        '!max-w-full !max-h-full !scale-[1.12] md:!scale-[1.18] group-hover:!scale-[1.22] md:group-hover:!scale-[1.28]',
-    },
-    {
-      to: '/products/nailactan-1',
-      imageSrc: '/bestseller-nailactan.png',
-      imageAlt: 'Nailactan',
-      name: 'Nailactan Nutritive Nail Cream',
-      category: 'Nail care',
-      priceCompare: '€19.50',
-      priceCurrent: '€17.90',
-      meta: '15ml',
-      // Mobile: −10% (1.33→1.20, hover 1.43→1.29); md+: original
-      imageClassName:
-        '!max-w-full !max-h-full !scale-[1.20] md:!scale-[1.33] group-hover:!scale-[1.29] md:group-hover:!scale-[1.43]',
-    },
-    {
-      to: '/products/double-lash',
-      imageSrc: '/bestseller-double-lash.png',
-      imageAlt: 'Double Lash',
-      name: 'Double Lash Eyelash Serum',
-      category: 'Eye care',
-      priceCompare: '€23.00',
-      priceCurrent: '€21.00',
-      meta: '10ml',
-      // Mobile: −5% (1.7→1.62, hover 1.87→1.78); md+: original; -translate-y-12 kept both
-      imageClassName:
-        '!scale-[1.62] md:!scale-[1.7] -translate-y-12 group-hover:!scale-[1.78] md:group-hover:!scale-[1.87]',
-    },
-    {
-      to: '/products/nail-white-crayon',
-      imageSrc: '/bestseller-nail-white-crayon.png',
-      imageAlt: 'Nail White Crayon',
-      name: 'Nail White Crayon',
-      category: 'Makeup',
-      priceCompare: '€14.20',
-      priceCurrent: '€12.10',
-      meta: '1.6g',
-      // Mobile: −10% from default scale(1) → 0.9, hover 1.1→0.99; md+: restore originals
-      imageClassName:
-        '!scale-[0.9] md:!scale-100 group-hover:!scale-[0.99] md:group-hover:!scale-110',
-    },
-    {
-      to: '/products/double-brow',
-      imageSrc: '/bestseller-double-brow.png',
-      imageAlt: 'Double Brow',
-      name: 'Double-Brow Serum',
-      category: 'Eye care',
-      priceCompare: '€23.00',
-      priceCurrent: '€21.00',
-      meta: '4.5ml',
-      imageClassName: '!max-w-full !max-h-full !scale-[1.13] group-hover:!scale-[1.27]',
-    },
-  ];
 
   const totalProducts = bestSellers.length;
 
@@ -131,6 +92,17 @@ export default function Homepage() {
       window.removeEventListener('resize', handleScroll);
     };
   }, [totalProducts]);
+
+  // Scroll to "Shop by category" when linked from elsewhere (e.g. /where-to-buy Shop Now).
+  useLayoutEffect(() => {
+    if (location.hash !== '#shop-by-category') return;
+    const el = document.getElementById('shop-by-category');
+    if (!el) return;
+    const id = requestAnimationFrame(() => {
+      el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+    return () => cancelAnimationFrame(id);
+  }, [location.pathname, location.hash, location.key]);
 
   const blogPosts = [
     {
@@ -173,18 +145,23 @@ export default function Homepage() {
 
   return (
     <div>
-      <HeroVideo />
+      <HeroVideo src={LANDING_HERO_VIDEO_URL} />
 
       <section className="mt-8 md:mt-0 py-10 md:py-20 text-center bg-white px-6">
         <div className="mx-auto max-w-4xl">
-          <h2 className="font-['Archivo'] text-[30px] md:text-[34px] font-semibold text-[rgb(174,25,50)] uppercase text-center tracking-[2px] leading-[36px] md:leading-[40px]">
+          <h1
+            className="home-hero-tagline font-['Archivo'] text-[30px] md:text-[34px] font-semibold text-[rgb(174,25,50)] uppercase text-center tracking-[2px] leading-[36px] md:leading-[40px]"
+          >
             YOUR CARE. YOUR STYLE. SINCE 1959.
+          </h1>
+          <h2 className="font-['Archivo'] text-[16px] md:text-[18px] font-normal text-[#5c666f] text-center tracking-[0.5px] leading-[22px] md:leading-[26px] mt-[16px] mb-0">
+            Swiss Nail Care, Lash Care and Hand Care, Made in Geneva
           </h2>
-          <p className="font-['Archivo'] text-[#1C1C1C] text-[17px] md:text-[19px] font-normal tracking-[0.2px] leading-[24px] md:leading-[27px] text-center mt-[24px] mb-0 mx-[20px]">
+          <p className="home-hero-copy home-hero-mission font-['Archivo'] text-[#1C1C1C] text-[17px] md:text-[19px] font-normal tracking-[0.2px] leading-[24px] md:leading-[27px] text-center mt-[24px] mb-0 mx-[20px]">
             Our Mission: We continually contribute to the fulfilment of both
             beauty and wellbeing by crafting exceptional Swiss products.
           </p>
-          <p className="block font-['Archivo'] text-[17px] md:text-[19px] font-semibold uppercase tracking-[1px] leading-[21px] md:leading-[23px] text-[rgb(92,102,111)] text-center mt-[24px] mb-0">
+          <p className="home-hero-copy home-hero-label block font-['Archivo'] text-[17px] md:text-[19px] font-semibold uppercase tracking-[1px] leading-[21px] md:leading-[23px] text-[rgb(92,102,111)] text-center mt-[24px] mb-0">
             NEW PRODUCTS
           </p>
         </div>
@@ -236,7 +213,9 @@ export default function Homepage() {
 
       <section className="py-12 md:py-16 bg-white">
         <div className="w-full">
-          <h2 className="font-['Archivo'] text-[15px] font-semibold uppercase tracking-[1px] leading-[18.2px] text-[rgb(92,102,111)] text-center mb-10 md:mb-14">
+          <h2
+            className="home-bestsellers-heading font-['Archivo'] text-[15px] font-semibold uppercase tracking-[1px] leading-[18.2px] text-[rgb(92,102,111)] text-center mb-10 md:mb-14"
+          >
             BEST SELLERS
           </h2>
 
@@ -315,7 +294,7 @@ export default function Homepage() {
                 style={{WebkitOverflowScrolling: 'touch', gap: '18px'}}
               >
                 {bestSellers.map((p) => (
-                  <div key={p.to} className="shrink-0">
+                  <div key={p.key} className="shrink-0">
                     <BestsellerCard
                       to={p.to}
                       imageSrc={p.imageSrc}
@@ -361,9 +340,14 @@ export default function Homepage() {
         </div>
       </section>
 
-      <section className="py-12 md:py-16 bg-white">
+      <section
+        id="shop-by-category"
+        className="scroll-mt-24 py-12 md:py-16 bg-white"
+      >
         <div className="w-full">
-          <h2 className="font-['Archivo'] text-[25px] font-semibold text-[rgb(174,25,50)] uppercase text-center tracking-[2px] leading-[30px] mb-10 md:mb-14 px-4">
+          <h2
+            className="home-shopbycategory-heading font-['Archivo'] text-[25px] font-semibold text-[rgb(174,25,50)] uppercase text-center tracking-[2px] leading-[30px] mb-10 md:mb-14 px-4"
+          >
             SHOP BY CATEGORY
           </h2>
 
@@ -439,7 +423,9 @@ export default function Homepage() {
 
       <section className="py-14 md:py-16 bg-white">
         <div className="w-full max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12">
-          <h2 className="font-['Archivo'] text-[21px] md:text-[24px] font-semibold uppercase tracking-[1px] leading-tight text-[#ae1932] text-center mb-10 md:mb-14">
+          <h2
+            className="home-latest-blog-heading font-['Archivo'] text-[21px] md:text-[24px] font-semibold uppercase tracking-[1px] leading-tight text-[#ae1932] text-center mb-10 md:mb-14"
+          >
             OUR LATEST BLOG POSTS
           </h2>
 
@@ -449,6 +435,7 @@ export default function Homepage() {
                 key={post.to}
                 to={post.to}
                 className="group flex flex-col gap-4"
+                prefetch="intent"
               >
                 <div className="w-full overflow-hidden">
                   <div className="aspect-[4/3] w-full">
@@ -475,6 +462,7 @@ export default function Homepage() {
             <Link
               to="/blog"
               className="inline-block px-8 py-3 border-solid border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-xs font-normal uppercase tracking-widest hover:bg-[#ae1932] hover:text-white transition-colors duration-150"
+              prefetch="intent"
             >
               VISIT THE BLOG
             </Link>

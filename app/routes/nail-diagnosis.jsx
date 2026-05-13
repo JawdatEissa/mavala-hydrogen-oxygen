@@ -4,11 +4,11 @@ import {MavalaCares} from '~/components/MavalaCares';
 
 export const meta = () => {
   return [
-    { title: "Nail Concerns - Mavacademy | Mavala Switzerland" },
+    { title: "Nail Concerns & Diagnosis | MAVALA Switzerland Canada" },
     {
       name: "description",
       content:
-        "Identify your nail concern and discover the best Mavala products for your needs.",
+        "Over 65 years of Swiss nail expertise. Identify your nail concern and discover the targeted MAVALA treatment, available in Canada with free shipping over $75.",
     },
   ];
 };

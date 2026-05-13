@@ -9,14 +9,22 @@ import {
   ScrollRestoration,
   useRouteLoaderData,
 } from 'react-router';
-// Tab + home screen icon: same as Remix `mavala-hydrogen` (public/brand/mavala-m-favicon-512.png). `public/favicon.ico` is built in prebuild from that PNG.
 import {CUSTOMER_DETAILS_QUERY} from '~/graphql/customer-account/CustomerDetailsQuery';
 import {HEADER_QUERY} from '~/lib/fragments';
+import {
+  PROD_ORIGIN,
+  SITE,
+  originFor,
+  canonicalFor,
+  buildMeta,
+  rootGraphJsonLd,
+} from '~/lib/seo';
 import resetStyles from '~/styles/reset.css?url';
 import mavalaTailwind from '~/styles/mavala-tailwind.css?url';
 import appStyles from '~/styles/app.css?url';
 import {PageLayout} from './components/PageLayout';
 import {ChatWidget} from './components/chat';
+import {ShopifyPageView} from './components/ShopifyPageView';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -35,6 +43,26 @@ export const shouldRevalidate = ({formMethod, currentUrl, nextUrl}) => {
   // line below to `return defaultShouldRevalidate` instead.
   // For more details see: https://remix.run/docs/en/main/route/should-revalidate
   return false;
+};
+
+/**
+ * Root meta: site-wide defaults (title template, description, OG, Twitter,
+ * theme-color) plus the @graph JSON-LD containing Organization, Brand, and
+ * WebSite nodes. Route-level meta arrays merge on top of these.
+ * @type {Route.MetaFunction}
+ */
+export const meta = ({data}) => {
+  const origin = data?.seoOrigin || PROD_ORIGIN;
+
+  return [
+    ...buildMeta({
+      title: SITE.homeTitleFull,
+      description: SITE.defaultDescription,
+      url: origin,
+    }),
+    {name: 'theme-color', content: '#ae1932'},
+    {'script:ld+json': rootGraphJsonLd()},
+  ];
 };
 
 /**
@@ -90,10 +118,14 @@ export async function loader(args) {
   const criticalData = await loadCriticalData(args);
 
   const {storefront, env} = args.context;
+  const analyticsCookieDomain = getAnalyticsCookieDomain(args.request);
+
+  const seoOrigin = originFor(args.request);
 
   return {
     ...deferredData,
     ...criticalData,
+    seoOrigin,
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
     shop: getShopAnalytics({
       storefront,
@@ -105,11 +137,25 @@ export async function loader(args) {
         env.PUBLIC_STORE_DOMAIN ||
         'checkout.shopify.com',
       storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
-      withPrivacyBanner: false,
+      withPrivacyBanner: true,
       country: args.context.storefront.i18n.country,
       language: args.context.storefront.i18n.language,
     },
+    analyticsCookieDomain,
   };
+}
+
+/**
+ * Scope Shopify analytics cookies to the production Canada storefront domain.
+ * Localhost and Oxygen preview hosts should let Hydrogen choose the default scope.
+ * @param {Request} request
+ */
+function getAnalyticsCookieDomain(request) {
+  const host = new URL(request.url).hostname.toLowerCase();
+  if (host === 'mavala.ca' || host.endsWith('.mavala.ca')) {
+    return '.mavala.ca';
+  }
+  return undefined;
 }
 
 /**
@@ -212,7 +258,9 @@ export default function App() {
       cart={data.cart}
       shop={data.shop}
       consent={data.consent}
+      cookieDomain={data.analyticsCookieDomain}
     >
+      <ShopifyPageView />
       <PageLayout header={data.header}>
         <Outlet />
       </PageLayout>

@@ -1,6 +1,6 @@
 # Route-by-route parity playbook (Remix → Hydrogen)
 
-**Purpose:** List **every** route file in `mavala-hydrogen-oxygen`, size it, map it to **Remix** (`mavala-hydrogen/app/routes/`), and give a **repeatable checklist** so you (or another model) can clone **design + behaviour** deliberately—often **one route or a small batch per session**.
+**Purpose:** List **every** route file in `mavala-hydrogen-oxygen`, size it, map it to **Remix** (`legacy-reference/mavala-hydrogen/app/routes/`), and give a **repeatable checklist** so you (or another model) can clone **design + behaviour** deliberately—often **one route or a small batch per session**.
 
 **Companion:** [PARITY-SESSION-REPORT-OXYGEN-4338497.md](./PARITY-SESSION-REPORT-OXYGEN-4338497.md) (what deployed, why the home still looks wrong). **Preview deploy steps:** [OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](./OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md).
 
@@ -65,7 +65,7 @@ Line counts below are **non-blank line counts** from the repo at authoring time;
 |------|-----|------:|------|-----------------|----|-------|
 | `products.$handle.jsx` | `/products/:handle` | 310 | L | `products.$handle.tsx` (~3312) | **~3000** | **Largest gap.** Remix PDP is enormous; Hydrogen is template + extensions. |
 | `collections._index.jsx` | `/collections` | 142 | M | (theme / Remix nav) | | PLP index. |
-| `collections.all.jsx` | `/collections/all` | 134 | M | `all-products.tsx` (BACKUP only in repo) | | Confirm desired behaviour vs Remix “all products”. |
+| `collections.all.jsx` | `/collections/all` | (minimal) | — | Retired: **301 → `/#shop-by-category`**. Old grid removed April 2026. |
 | `collections.$handle.jsx` | `/collections/:handle` | 173 | M | `collections.$handle.tsx` (~170) | ≈ | Close in size — good candidate for strict diff. |
 | `collections.gifts.jsx` | `/collections/gifts` | 27 | XS | `collections.gifts.tsx` (~249) | +222 Remix | Thin marketing wrapper vs rich Remix page. |
 | `cart.jsx` | `/cart` | 127 | M | `cart.tsx` (~477) | +350 Remix | Cart UX may differ (lines, upsells). |

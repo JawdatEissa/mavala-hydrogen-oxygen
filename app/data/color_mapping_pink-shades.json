@@ -35,6 +35,7 @@
       "65 ADELAIDE*",
       "55 DAKAR*",
       "75 MIAMI",
+      "215 PINK DIAMOND",
       "11 HANOI"
     ],
     "Purple": [
@@ -44,6 +45,11 @@
     ]
   },
   "shade_details": [
+    {
+      "name": "215 PINK DIAMOND",
+      "color": "Pink",
+      "image": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1508976158499-UT614OK27EMUNWE08E2V/Pink+Diamond.png?format=500w"
+    },
     {
       "name": "56 RIGA",
       "color": "Pink",

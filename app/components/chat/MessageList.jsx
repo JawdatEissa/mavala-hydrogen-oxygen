@@ -1,6 +1,6 @@
 /**
  * MessageList - Renders the list of chat messages.
- * Ported from mavala-hydrogen/app/components/chat/MessageList.tsx.
+ * Ported from legacy-reference/mavala-hydrogen/app/components/chat/MessageList.tsx.
  */
 
 import MessageBubble from './MessageBubble.jsx';

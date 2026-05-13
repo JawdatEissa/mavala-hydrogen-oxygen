@@ -6,16 +6,21 @@ import {
   formatBlogDate,
   getReadingTime,
 } from '~/lib/blog-types';
+import {
+  originFor,
+  buildMeta as seoBuildMeta,
+} from '~/lib/seo';
 
 /** @type {Route.MetaFunction} */
-export const meta = () => [
-  {title: 'Blog | Beauty Tips & Nail Care | Mavala Switzerland'},
-  {
-    name: 'description',
-    content:
-      'Discover beauty tips, nail care advice, manicure tutorials, and skincare insights from Mavala Switzerland experts.',
-  },
-];
+export const meta = ({data}) => {
+  const origin = data?.seoOrigin || 'https://mavala.ca';
+  const title = 'Beauty Tips, Nail Care Advice & Tutorials | Mavala Canada Blog';
+  const description =
+    'Discover beauty tips, nail care advice, manicure tutorials, and skincare insights from Mavala Switzerland experts in Canada.';
+  const url = `${origin}/blog`;
+
+  return seoBuildMeta({title, description, url});
+};
 
 /**
  * @param {import('~/lib/blog-types.js').BlogPost[]} blogs
@@ -28,8 +33,8 @@ function getAllTags(blogs) {
   return Array.from(tagSet).sort();
 }
 
-export async function loader() {
-  return {blogs: blogData.blogs};
+export async function loader({request}) {
+  return {blogs: blogData.blogs, seoOrigin: originFor(request)};
 }
 
 export default function BlogIndex() {
@@ -52,20 +57,23 @@ export default function BlogIndex() {
   return (
     <div className="min-h-screen bg-gray-50">
       <section className="relative bg-gradient-to-b from-gray-50 to-white">
-        <div className="mx-auto px-6 md:px-10 lg:px-16 max-w-[1800px] pt-3 md:pt-5 pb-12 md:pb-16">
+        {/* `PageLayout` already adds main.pt-[90px] for the fixed header. Remix blog uses
+            pt-104/112 on the *page* only (no main padding) + pt-6/8 here. Match Remix’s
+            distance to the overline: 104+24=128, 112+32=144; minus 90 = 38px / 54px. */}
+        <div className="mx-auto px-6 md:px-10 lg:px-16 max-w-[1800px] pt-[38px] md:pt-[54px] pb-12 md:pb-16">
           <div className="text-center mb-10 md:mb-14 flex flex-col items-center">
-            <p className="blog-hero-overline font-['Archivo'] text-sm md:text-lg font-normal uppercase tracking-[0.3em] text-[#A71830] mb-3 md:mb-4 mt-0 pl-[0.3em] translate-x-[0em] md:-translate-x-[0.5em]">
-              THE MAVALA JOURNAL
+            <p className="blog-hero-overline text-sm md:text-lg font-light uppercase tracking-[0.3em] text-[#E31837] mb-3 md:mb-4 mt-0 pl-[0.3em] translate-x-[0em] md:-translate-x-[0.5em]">
+              The Mavala Journal
             </p>
             <h1 className="blog-hero-title font-['Archivo'] text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-semibold text-gray-900 mb-4 md:mb-5 mt-0 translate-x-[0em] md:translate-x-[0em]">
               Beauty & Wellness
             </h1>
             <div className="flex items-center justify-center gap-2 md:gap-3 mb-4 md:mb-5 translate-x-[0.5em] md:-translate-x-[1.7em]">
-              <div className="w-8 md:w-12 h-px bg-gray-300" />
+              <div className="w-8 md:w-12 h-px bg-[#E31837]/30" />
               <div className="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-[#E31837]" />
-              <div className="w-8 md:w-12 h-px bg-gray-300" />
+              <div className="w-8 md:w-12 h-px bg-[#E31837]/30" />
             </div>
-            <p className="blog-hero-description font-['Archivo'] text-base md:text-xl font-normal text-gray-600 max-w-2xl leading-relaxed px-4 md:px-0 mt-0 mb-0 translate-x-[0em] md:translate-x-[0em]">
+            <p className="blog-hero-description text-base md:text-xl text-gray-600 max-w-2xl leading-relaxed font-light px-4 md:px-0 mt-0 mb-0 translate-x-[0em] md:translate-x-[0em]">
               Expert tips, tutorials, and insights from Mavala Switzerland
             </p>
           </div>
@@ -74,6 +82,7 @@ export default function BlogIndex() {
             <Link
               to={`/blog/${featuredBlog.slug}`}
               className="group block max-w-[1400px] mx-auto"
+              prefetch="intent"
             >
               <div className="grid md:grid-cols-2 gap-6 md:gap-12 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100">
                 <div className="relative aspect-[4/3] md:aspect-[4/5] overflow-hidden">
@@ -83,7 +92,7 @@ export default function BlogIndex() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="inline-block bg-[#E31837] text-white text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full">
+                    <span className="inline-block bg-[#E31837] text-white text-[10px] font-light uppercase tracking-widest px-3 py-1.5 rounded-full">
                       Latest
                     </span>
                   </div>
@@ -94,14 +103,14 @@ export default function BlogIndex() {
                     {featuredBlog.metadata.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] uppercase tracking-wider text-[#E31837] bg-[#E31837]/5 px-2 py-1 rounded"
+                        className="text-[10px] font-light uppercase tracking-wider text-[#E31837] bg-[#E31837]/5 px-2 py-1 rounded"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <h2 className="font-marcellus text-xl md:text-2xl lg:text-3xl text-gray-900 mb-4 group-hover:text-[#E31837] transition-colors leading-tight">
+                  <h2 className="blog-typography-h2 font-marcellus text-xl md:text-2xl lg:text-3xl text-gray-900 mb-4 group-hover:text-[#E31837] transition-colors leading-tight">
                     {featuredBlog.metadata.title
                       .split(' ')
                       .map(
@@ -112,11 +121,11 @@ export default function BlogIndex() {
                       .join(' ')}
                   </h2>
 
-                  <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-6 line-clamp-3">
+                  <p className="blog-route-copy text-gray-600 text-sm md:text-base font-light leading-relaxed mb-6 line-clamp-3">
                     {featuredBlog.metadata.excerpt}
                   </p>
 
-                  <div className="flex items-center gap-4 text-xs text-gray-500">
+                  <div className="flex items-center gap-4 text-xs font-light text-gray-500">
                     <span>{formatBlogDate(featuredBlog.metadata.date)}</span>
                     <span className="w-1 h-1 rounded-full bg-gray-300" />
                     <span>{getReadingTime(featuredBlog)} min read</span>
@@ -153,10 +162,10 @@ export default function BlogIndex() {
             <button
               type="button"
               onClick={() => setSelectedTag(null)}
-              className={`px-3 md:px-5 py-1.5 md:py-2 text-[10px] md:text-xs uppercase tracking-wider rounded-full transition-all ${
+              className={`cursor-pointer px-3 md:px-5 py-1.5 md:py-2 text-[10px] md:text-xs uppercase tracking-wider rounded-full transition-all ${
                 selectedTag === null
-                  ? 'bg-[#E31837] text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  ? 'bg-[#E31837] text-white hover:ring-2 hover:ring-white/35'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:ring-2 hover:ring-[#E31837]/25'
               }`}
             >
               All
@@ -168,10 +177,10 @@ export default function BlogIndex() {
                 onClick={() =>
                   setSelectedTag(selectedTag === tag ? null : tag)
                 }
-                className={`px-3 md:px-5 py-1.5 md:py-2 text-[10px] md:text-xs uppercase tracking-wider rounded-full transition-all ${
+                className={`cursor-pointer px-3 md:px-5 py-1.5 md:py-2 text-[10px] md:text-xs uppercase tracking-wider rounded-full transition-all ${
                   selectedTag === tag
-                    ? 'bg-[#E31837] text-white'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    ? 'bg-[#E31837] text-white hover:ring-2 hover:ring-white/35'
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:ring-2 hover:ring-[#E31837]/25'
                 }`}
               >
                 {tag}
@@ -184,10 +193,10 @@ export default function BlogIndex() {
       <section className="py-12 md:py-16">
         <div className="mx-auto px-6 md:px-10 lg:px-16 max-w-[1800px]">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="font-marcellus text-xl md:text-2xl text-gray-900">
+            <h2 className="blog-typography-h2 font-marcellus text-xl md:text-2xl text-gray-900">
               {selectedTag ? `Posts tagged "${selectedTag}"` : 'More Articles'}
             </h2>
-            <span className="text-xs text-gray-400">
+            <span className="text-xs font-light text-gray-400">
               {filteredBlogs.length}{' '}
               {filteredBlogs.length === 1 ? 'post' : 'posts'}
             </span>
@@ -201,7 +210,7 @@ export default function BlogIndex() {
 
           {filteredBlogs.length === 0 && (
             <div className="text-center py-16">
-              <p className="text-gray-500 mb-4">
+              <p className="blog-route-copy text-gray-500 font-light mb-4">
                 No posts found with this tag.
               </p>
               <button
@@ -222,7 +231,7 @@ export default function BlogIndex() {
             <h3 className="font-marcellus text-2xl md:text-3xl text-gray-900 mb-4">
               Stay Beautiful
             </h3>
-            <p className="text-gray-600 mb-8">
+            <p className="blog-route-copy text-gray-600 font-light mb-8">
               Subscribe to receive the latest beauty tips, tutorials, and
               product news from Mavala Switzerland.
             </p>
@@ -230,12 +239,14 @@ export default function BlogIndex() {
               <Link
                 to="/the-brand"
                 className="inline-flex items-center justify-center gap-2 bg-[#E31837] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-gray-900 transition-colors"
+                prefetch="intent"
               >
                 Discover Mavala
               </Link>
               <Link
                 to="/all-products"
                 className="inline-flex items-center justify-center gap-2 border border-gray-900 text-gray-900 px-8 py-3 text-sm uppercase tracking-wider hover:bg-gray-900 hover:text-white transition-colors"
+                prefetch="intent"
               >
                 Shop Products
               </Link>
@@ -254,7 +265,11 @@ function BlogCard({blog}) {
   const featuredImage = getFeaturedImage(blog);
 
   return (
-    <Link to={`/blog/${blog.slug}`} className="group block">
+    <Link
+      to={`/blog/${blog.slug}`}
+      className="group block"
+      prefetch="intent"
+    >
       <div className="relative aspect-[4/3] md:aspect-square overflow-hidden rounded-xl bg-gray-100 mb-5">
         <img
           src={featuredImage}
@@ -276,7 +291,7 @@ function BlogCard({blog}) {
           {blog.metadata.tags.slice(0, 2).map((tag) => (
             <span
               key={tag}
-              className="text-[11px] uppercase tracking-wider text-[#E31837]"
+              className="text-[11px] font-light uppercase tracking-wider text-[#E31837]"
             >
               {tag}
             </span>
@@ -293,11 +308,11 @@ function BlogCard({blog}) {
             .join(' ')}
         </h3>
 
-        <p className="text-sm md:text-base text-gray-500 line-clamp-2 mb-3">
+        <p className="blog-route-copy text-sm md:text-base font-light text-gray-500 line-clamp-2 mb-3">
           {blog.metadata.excerpt}
         </p>
 
-        <span className="text-xs text-gray-400">
+        <span className="text-xs font-light text-gray-400">
           {formatBlogDate(blog.metadata.date)}
         </span>
       </div>

@@ -43,8 +43,8 @@ export async function createHydrogenRouterContext(
       cache,
       waitUntil,
       session,
-      // Or detect from URL path based on locale subpath, cookies, or any other strategy
-      i18n: {language: 'EN', country: 'US'},
+      // Canada storefront defaults used by analytics, consent, and Storefront API context.
+      i18n: {language: 'EN', country: 'CA'},
       cart: {
         queryFragment: CART_QUERY_FRAGMENT,
       },

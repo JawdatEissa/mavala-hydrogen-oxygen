@@ -14,7 +14,7 @@
           "price": "A$28.95",
           "description": "A daily care that moisturises and protects your hands.",
           "image": null,
-          "url": "https://mavala.com.au/hand-cream"
+          "url": "https://mavala.ca/hand-cream"
         }
       ]
     },
@@ -27,7 +27,7 @@
           "price": "A$30.95",
           "description": "The concentrate of efficiency for a strengthened skin barrier.",
           "image": null,
-          "url": "https://mavala.com.au/prebiotic-hand-cream"
+          "url": "https://mavala.ca/prebiotic-hand-cream"
         },
         {
           "name": "MAVA+ HAND CREAM",
@@ -35,7 +35,7 @@
           "price": "A$33.95",
           "description": "Extreme hand care for very dry, very stressed hands.",
           "image": null,
-          "url": "https://mavala.com.au/mava-hand-cream-1"
+          "url": "https://mavala.ca/mava-hand-cream-1"
         },
         {
           "name": "ANTI-SPOT CREAM FOR HANDS",
@@ -43,7 +43,7 @@
           "price": "A$39.95",
           "description": "For smooth, young looking hands.",
           "image": null,
-          "url": "https://mavala.com.au/anti-spot-cream-for-hands"
+          "url": "https://mavala.ca/anti-spot-cream-for-hands"
         },
         {
           "name": "REJUVENATING MASK",
@@ -51,7 +51,7 @@
           "price": "A$59.95",
           "description": "Exfoliating and moisturising care.",
           "image": null,
-          "url": "https://mavala.com.au/rejuvinating-mask"
+          "url": "https://mavala.ca/rejuvinating-mask"
         },
         {
           "name": "REPAIRING NIGHT CREAM",
@@ -59,7 +59,7 @@
           "price": "A$79.95",
           "description": "Intensive 30-day cure for damaged hands.",
           "image": null,
-          "url": "https://mavala.com.au/repairing-night-cream"
+          "url": "https://mavala.ca/repairing-night-cream"
         },
         {
           "name": "COTTON GLOVES",
@@ -67,7 +67,7 @@
           "price": "A$19.95",
           "description": "For cosmetic use.",
           "image": null,
-          "url": "https://mavala.com.au/cotton-gloves"
+          "url": "https://mavala.ca/cotton-gloves"
         }
       ]
     }

@@ -11,6 +11,7 @@
       "453 CHRISTIANIA",
       "217 NEW YORK",
       "401 INVERNESS*",
+      "213 PURE DIAMOND",
       "218 MINSK"
     ],
     "Nude": [
@@ -25,6 +26,11 @@
     ]
   },
   "shade_details": [
+    {
+      "name": "213 PURE DIAMOND",
+      "color": "Grey",
+      "image": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1508976110452-SI0UIIZ71R4XU2TN6CO3/Pure+Diamond.png?format=500w"
+    },
     {
       "name": "463 SIROCCO CITY*",
       "color": "Grey",

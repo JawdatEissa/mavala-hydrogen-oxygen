@@ -1,40 +1,23 @@
 import {Link, useLoaderData, data} from 'react-router';
-import {useState} from 'react';
+import {useMemo, useState} from 'react';
 import {getAllScrapedProducts} from '~/lib/scraped-products.server';
 import {formatPriceToCad} from '~/lib/currency';
 import {isBestsellerSlug} from '~/lib/bestsellers';
 import {BestsellerBadge} from '~/components/BestsellerBadge';
 import shadeColorsData from '~/data/shade_colors.json';
 import {COLOR_MAPPINGS} from '~/lib/color-mappings-data.js';
+import {
+  HIDDEN_COLLECTION_CATEGORY_HANDLES,
+} from '~/lib/hidden-collection-categories.js';
+import {isMiniColorCardDisabled} from '~/lib/mini-color-unavailable.js';
+import {
+  isListingForcedOutOfStock,
+  isProductListingOutOfStock,
+  sortProductsInStockFirst,
+} from '~/lib/listing-merch';
+import miniColorCollectionAvailability from '~/data/mini-color-collection-availability.json';
 
 const CLASSICS_SLUGS = ['the-basics', 'cream-colors', 'pearl-colors'];
-
-const COLLECTIONS_SLUGS = [
-  'pop-wave',
-  'neo-nudes',
-  'terra-topia',
-  'yummy',
-  'whisper',
-  'timeless',
-  'color-block',
-  'digital-art',
-  'bio-colors',
-  'tandem',
-  'delight',
-  'sofuture',
-  'prismatic',
-  'color-vibe',
-  'iconic',
-  'bubble-gum',
-  'cyber-chic',
-  'blush-colors',
-  'new-look',
-  'cosmic',
-  'chill-relax',
-  'heritage',
-  'pastel-fiesta',
-  'solaris',
-];
 
 const SHADES_SLUGS = [
   'white-shades',
@@ -91,12 +74,12 @@ export async function loader({request}) {
   };
 
   const classics = getProductsBySlug(CLASSICS_SLUGS);
-  const collections = getProductsBySlug(COLLECTIONS_SLUGS);
+  const collections = getProductsBySlug(HIDDEN_COLLECTION_CATEGORY_HANDLES);
   const shades = getProductsBySlug(SHADES_SLUGS);
 
   const predefinedSlugs = new Set([
     ...CLASSICS_SLUGS,
-    ...COLLECTIONS_SLUGS,
+    ...HIDDEN_COLLECTION_CATEGORY_HANDLES,
     ...SHADES_SLUGS,
   ]);
 
@@ -157,11 +140,11 @@ export async function loader({request}) {
 
 /** @type {Route.MetaFunction} */
 export const meta = () => [
-  {title: "Mini Color's Nail Polishes | Mavala Switzerland"},
+  {title: "Mini Color's Nail Polishes | MAVALA Switzerland Canada"},
   {
     name: 'description',
     content:
-      "Browse Mavala's breathable, 13-free and vegan Mini Color's nail polishes. Over 300 shades available in convenient 5ml format.",
+      "Shop MAVALA Mini Color nail polishes in Canada: breathable, 13-free, vegan formula. Over 300 shades in the iconic 5ml format. Free shipping over $75.",
   },
 ];
 
@@ -186,10 +169,23 @@ function getShadeColor(shadeName, shadeColors) {
 }
 
 /**
- * @param {{ count: number; colors?: string[] }} props
+ * @param {{
+ *   count: number;
+ *   colors?: string[];
+ *   inStockCount?: number;
+ * }} props
  */
-function ShadeCountIndicator({count, colors = ['#ae1932', '#f5cdb6', '#5c666f']}) {
+function ShadeCountIndicator({
+  count,
+  colors = ['#ae1932', '#f5cdb6', '#5c666f'],
+  inStockCount,
+}) {
   if (count <= 0) return null;
+
+  const label =
+    inStockCount != null
+      ? `${count} Shade${count === 1 ? '' : 's'}, ${inStockCount} in-stock`
+      : `${count} ${count === 1 ? 'SHADE' : 'SHADES'}`;
 
   return (
     <div className="flex items-center gap-2">
@@ -202,8 +198,13 @@ function ShadeCountIndicator({count, colors = ['#ae1932', '#f5cdb6', '#5c666f']}
           />
         ))}
       </div>
-      <span className="font-['Archivo'] text-[12px] font-medium text-gray-600 uppercase tracking-wide">
-        {count} {count === 1 ? 'SHADE' : 'SHADES'}
+      <span
+        className={
+          'font-[\'Archivo\'] text-[12px] font-medium text-gray-600 tracking-wide ' +
+          (inStockCount != null ? 'normal-case' : 'uppercase')
+        }
+      >
+        {label}
       </span>
     </div>
   );
@@ -220,6 +221,21 @@ function formatTitle(rawTitle) {
     return lower.replace(/\b([a-z])/g, (match) => match.toUpperCase());
   }
   return trimmed;
+}
+
+/**
+ * In-stock shade count for a family card (from `mini-color-collection-availability.json`).
+ * @param {string | undefined} slug
+ * @returns {number | undefined}
+ */
+function getShopifyInStockCountForFamily(slug) {
+  const s = String(slug || '');
+  const row =
+    miniColorCollectionAvailability.perCollection?.[
+      /** @type {keyof typeof miniColorCollectionAvailability.perCollection} */ (s)
+    ];
+  if (!row || typeof row.inStockCount !== 'number') return undefined;
+  return row.inStockCount;
 }
 
 /**
@@ -263,11 +279,29 @@ function ColorProductCard({product, shadeColors}) {
       ?.slice(0, 3)
       .map((shade) => getShadeColor(shade.name, shadeColors)) ||
     ['#ae1932', '#f5cdb6', '#5c666f'];
+  const isBestseller = isBestsellerSlug(product.slug);
+  const isCardDisabled = isMiniColorCardDisabled(slug);
+  const isMerchOos = isListingForcedOutOfStock(slug);
+  const isUnavailable = isCardDisabled || isMerchOos;
+  const showOutOfStockBadge =
+    isUnavailable || Boolean(product.out_of_stock);
+  const shopifyInStock = getShopifyInStockCountForFamily(slug);
+  const effectiveInStock = isMerchOos ? 0 : shopifyInStock;
 
-  return (
-    <Link to={`/products/${product.slug}`} className="product-card group block">
+  const cardInner = (
+    <>
       <div className="relative w-full bg-[#f5f5f5] rounded-[3px] aspect-[4/5] overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
-        {isBestsellerSlug(product.slug) ? <BestsellerBadge /> : null}
+        {isBestseller ? <BestsellerBadge /> : null}
+        {showOutOfStockBadge ? (
+          <div
+            className={
+              'absolute z-10 bg-[#272724] text-white text-[10px] font-[\'Archivo\'] font-semibold uppercase tracking-widest px-2 py-1 rounded-sm ' +
+              (isBestseller ? 'top-2 right-2' : 'top-2 left-2')
+            }
+          >
+            Out of Stock
+          </div>
+        ) : null}
         {image ? (
           <img
             src={image}
@@ -279,7 +313,11 @@ function ColorProductCard({product, shadeColors}) {
         ) : null}
         {shadeCount > 0 ? (
           <div className="absolute bottom-3 left-3">
-            <ShadeCountIndicator count={shadeCount} colors={sampleColors} />
+            <ShadeCountIndicator
+              count={shadeCount}
+              colors={sampleColors}
+              inStockCount={effectiveInStock}
+            />
           </div>
         ) : null}
       </div>
@@ -297,11 +335,39 @@ function ColorProductCard({product, shadeColors}) {
               {formatPriceToCad(displayPrice)}
             </span>
             {shadeCount > 0 ? (
-              <span className="product-card-meta">{shadeCount} shades</span>
+              <span className="product-card-meta">
+                {effectiveInStock != null
+                  ? `${shadeCount} shade${shadeCount === 1 ? '' : 's'}, ${effectiveInStock} in-stock`
+                  : `${shadeCount} shade${shadeCount === 1 ? '' : 's'}`}
+              </span>
             ) : null}
           </div>
         ) : null}
       </div>
+    </>
+  );
+
+  if (isUnavailable) {
+    return (
+      <div
+        className="product-card group block opacity-80 cursor-not-allowed"
+        role="link"
+        aria-disabled
+        tabIndex={-1}
+        title="Temporarily unavailable"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
+        {cardInner}
+      </div>
+    );
+  }
+
+  return (
+    <Link to={`/products/${product.slug}`} className="product-card group block">
+      {cardInner}
     </Link>
   );
 }
@@ -320,6 +386,8 @@ function CollectionCard({product, shadeColors}) {
       ? String(product.categories[0])
       : '';
   const displayTitle = formatTitle(product.title);
+  const slug = product.slug || '';
+  const shopifyInStock = getShopifyInStockCountForFamily(slug);
 
   const shadeCount = product.shades?.length || 0;
 
@@ -328,11 +396,44 @@ function CollectionCard({product, shadeColors}) {
       ?.slice(0, 3)
       .map((shade) => getShadeColor(shade.name, shadeColors)) ||
     ['#ae1932', '#f5cdb6', '#5c666f'];
+  const isBestseller = isBestsellerSlug(product.slug);
+  const isDisabled =
+    isMiniColorCardDisabled(product.slug) ||
+    isListingForcedOutOfStock(product.slug);
+  const isMerchOos = isListingForcedOutOfStock(product.slug);
+  const showOutOfStockBadge =
+    isDisabled || Boolean(product.out_of_stock);
+  const effectiveInStock = isMerchOos ? 0 : shopifyInStock;
 
   return (
-    <Link to={`/products/${product.slug}`} className="product-card group block">
+    <div
+      className={
+        'product-card group block ' +
+        (isDisabled ? 'opacity-80 cursor-not-allowed' : '')
+      }
+      role={isDisabled ? 'link' : undefined}
+      aria-disabled={isDisabled ? true : undefined}
+      tabIndex={isDisabled ? -1 : undefined}
+      title={isDisabled ? 'Temporarily unavailable' : undefined}
+      onClick={(e) => {
+        if (isDisabled) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+    >
       <div className="relative w-full bg-[#f5f5f5] rounded-[3px] aspect-[4/5] overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
-        {isBestsellerSlug(product.slug) ? <BestsellerBadge /> : null}
+        {isBestseller ? <BestsellerBadge /> : null}
+        {showOutOfStockBadge ? (
+          <div
+            className={
+              'absolute z-10 bg-[#272724] text-white text-[10px] font-[\'Archivo\'] font-semibold uppercase tracking-widest px-2 py-1 rounded-sm ' +
+              (isBestseller ? 'top-2 right-2' : 'top-2 left-2')
+            }
+          >
+            Out of Stock
+          </div>
+        ) : null}
         {image ? (
           <img
             src={image}
@@ -343,7 +444,11 @@ function CollectionCard({product, shadeColors}) {
         ) : null}
         {shadeCount > 0 ? (
           <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1.5 shadow-md">
-            <ShadeCountIndicator count={shadeCount} colors={sampleColors} />
+            <ShadeCountIndicator
+              count={shadeCount}
+              colors={sampleColors}
+              inStockCount={effectiveInStock}
+            />
           </div>
         ) : null}
       </div>
@@ -361,12 +466,16 @@ function CollectionCard({product, shadeColors}) {
               {formatPriceToCad(displayPrice)}
             </span>
             {shadeCount > 0 ? (
-              <span className="product-card-meta">{shadeCount} shades</span>
+              <span className="product-card-meta">
+                {effectiveInStock != null
+                  ? `${shadeCount} shade${shadeCount === 1 ? '' : 's'}, ${effectiveInStock} in-stock`
+                  : `${shadeCount} shade${shadeCount === 1 ? '' : 's'}`}
+              </span>
             ) : null}
           </div>
         ) : null}
       </div>
-    </Link>
+    </div>
   );
 }
 
@@ -417,7 +526,7 @@ function categorizeProduct(product) {
     return categories;
   }
 
-  if (COLLECTIONS_SLUGS.includes(product.slug)) {
+  if (HIDDEN_COLLECTION_CATEGORY_HANDLES.includes(product.slug)) {
     categories.push("Mini Color's Collection");
     return categories;
   }
@@ -455,10 +564,13 @@ export default function ColorPage() {
     });
   })();
 
-  const filteredProducts = allProducts.filter((p) => {
-    const categories = categorizeProduct(p);
-    return categories.includes(activeTab);
-  });
+  const filteredProducts = useMemo(() => {
+    const f = allProducts.filter((p) => {
+      const categories = categorizeProduct(p);
+      return categories.includes(activeTab);
+    });
+    return sortProductsInStockFirst(f, isProductListingOutOfStock);
+  }, [allProducts, activeTab]);
 
   const tabs = [
     {id: "Mini Color's", label: "Mini Color's"},
@@ -557,7 +669,9 @@ export default function ColorPage() {
                 if (!product?.slug || !product?.title) return null;
 
                 try {
-                  return COLLECTIONS_SLUGS.includes(product.slug) ? (
+                  return HIDDEN_COLLECTION_CATEGORY_HANDLES.includes(
+                    product.slug,
+                  ) ? (
                     <CollectionCard
                       key={product.slug}
                       product={product}

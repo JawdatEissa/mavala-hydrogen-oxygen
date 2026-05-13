@@ -1,0 +1,5322 @@
+{
+  "capturedAt": "2026-04-26T21:23:22.058Z",
+  "primaryLocationId": "gid://shopify/Location/113230446891",
+  "productQueries": {
+    "main": "mavala",
+    "backfill": "handle exact for each in-stock expected_handle not found in first pass"
+  },
+  "products": [
+    {
+      "id": "gid://shopify/Product/10326770352427",
+      "handle": "10ml-bottles",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175162667",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145135735083"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770417963",
+      "handle": "anti-spot-cream-for-hands",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175228203",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145135800619"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770581803",
+      "handle": "bio-colors",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175392043",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145135964459"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770614571",
+      "handle": "black-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175424811",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145135997227"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770647339",
+      "handle": "blue-nail-polish-remover",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175457579",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136029995"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770680107",
+      "handle": "blue-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175490347",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136062763"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770745643",
+      "handle": "brown-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175555883",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136128299"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770811179",
+      "handle": "burgundy-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175621419",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136193835"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770843947",
+      "handle": "caress-toning-lotion",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175654187",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136226603"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770876715",
+      "handle": "charming",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175686955",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136259371"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770909483",
+      "handle": "chili-spice",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175719723",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136292139"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770942251",
+      "handle": "chill-relax",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175752491",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136324907"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771040555",
+      "handle": "cleansing-milk",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175850795",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136423211"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771073323",
+      "handle": "clippers",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175883563",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136455979"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771106091",
+      "handle": "color-block",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175916331",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136488747"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771171627",
+      "handle": "color-vibe",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175981867",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136554283"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771204395",
+      "handle": "colorfix",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176047403",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136619819"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771237163",
+      "handle": "concentrated-foot-bath",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176080171",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136652587"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771269931",
+      "handle": "conditioning-foot-moisturiser",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176112939",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136685355"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771302699",
+      "handle": "coral-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176145707",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136718123"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771433771",
+      "handle": "cotton-gloves",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176276779",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136849195"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771466539",
+      "handle": "cream-colors",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176309547",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136881963"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771532075",
+      "handle": "crystal-nail-polish-remover",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176375083",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145136947499"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771630379",
+      "handle": "cuticle-cream",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176473387",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137045803"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771695915",
+      "handle": "cuticle-oil",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176538923",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137111339"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771728683",
+      "handle": "cuticle-remover",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176571691",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": -1,
+          "availableAtPrimaryLocation": -1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137144107"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771794219",
+      "handle": "dash-splash",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176637227",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137209643"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771826987",
+      "handle": "delight",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176669995",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137242411"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771859755",
+      "handle": "delightful",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176702763",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137275179"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771892523",
+      "handle": "deodorising-foot-gel",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176735531",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137307947"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771925291",
+      "handle": "digital-art",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176768299",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137340715"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771958059",
+      "handle": "double-brow",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176801067",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137373483"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326771990827",
+      "handle": "double-lash",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176833835",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137406251"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772121899",
+      "handle": "emery-boards",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062176964907",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137537323"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772220203",
+      "handle": "eye-contour-double-cream",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177063211",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137635627"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772252971",
+      "handle": "eye-contour-gel",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177095979",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137668395"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772384043",
+      "handle": "featherlight-cream",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177227051",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137799467"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772449579",
+      "handle": "flower-magic",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177292587",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137865003"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772482347",
+      "handle": "foaming-cleanser",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177325355",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137897771"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772515115",
+      "handle": "foot-bath-salts",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177358123",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137930539"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772547883",
+      "handle": "french-manicure-kit",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177390891",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145137963307"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772613419",
+      "handle": "gel-finish-top-coat",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177456427",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138028843"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772678955",
+      "handle": "gold-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177521963",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138094379"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772711723",
+      "handle": "green-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177554731",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138127147"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772744491",
+      "handle": "grey-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177587499",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138159915"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772777259",
+      "handle": "hand-cream",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177620267",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138192683"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326772973867",
+      "handle": "hoofstick",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177816875",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138389291"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326770483499",
+      "handle": "hydra-base-coat",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062175293739",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145135866155"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773006635",
+      "handle": "hydra-matt-fluid",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177849643",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138422059"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773039403",
+      "handle": "hydro-repairing-foot-care",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177882411",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138454827"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773072171",
+      "handle": "i-love-mini-colors",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177915179",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138487595"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773104939",
+      "handle": "iconic",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062177947947",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138520363"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773203243",
+      "handle": "lash-party",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178046251",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138618667"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773236011",
+      "handle": "lightening-nail-scrub",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178079019",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138651435"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773268779",
+      "handle": "lip-balm",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178111787",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138684203"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773334315",
+      "handle": "lip-liner-pencil",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178177323",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138749739"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773399851",
+      "handle": "liquid-eye-liner",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178242859",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138815275"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773465387",
+      "handle": "magic-tree",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178308395",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138880811"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773498155",
+      "handle": "make-up-remover-cotton-pads",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178341163",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145138913579"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773596459",
+      "handle": "manicure-pill",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178439467",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139011883"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773629227",
+      "handle": "manicure-sticks",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178472235",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139044651"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773694763",
+      "handle": "mava-flex-1",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178537771",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139110187"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773727531",
+      "handle": "mava-hand-cream-1",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178570539",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139142955"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326777102635",
+      "handle": "mava-med",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062182207787",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142780203"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773760299",
+      "handle": "mava-strong",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178603307",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139175723"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773793067",
+      "handle": "mava-white",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178636075",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139208491"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773825835",
+      "handle": "mavaderma",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178668843",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139241259"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773858603",
+      "handle": "mavadry",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178701611",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139274027"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773891371",
+      "handle": "mavadry-spray",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178734379",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": -1,
+          "availableAtPrimaryLocation": -1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139306795"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773924139",
+      "handle": "mavala-002-protective-base-coat",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178767147",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139339563"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773956907",
+      "handle": "mavala-lipstick",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178799915",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139372331"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326773989675",
+      "handle": "mavala-scientifique-1",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178832683",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139405099"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774022443",
+      "handle": "mavala-scientifique-k",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178865451",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": -4,
+          "availableAtPrimaryLocation": -4,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139437867"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774087979",
+      "handle": "mavala-scientifique-k-pen",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178930987",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139503403"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774055211",
+      "handle": "mavala-scientifique-pen",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178898219",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139470635"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824386859",
+      "handle": "mavala-shade-1-ankara",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062492848427",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145459515691"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824714539",
+      "handle": "mavala-shade-11-hanoi",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497632555",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468690731"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826582315",
+      "handle": "mavala-shade-114-sand-rose",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501368107",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472426283"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826615083",
+      "handle": "mavala-shade-115-sky-blue",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501466411",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472524587"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824747307",
+      "handle": "mavala-shade-12-berlin",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497730859",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468789035"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826647851",
+      "handle": "mavala-shade-123-edinburgh",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501499179",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472557355"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824780075",
+      "handle": "mavala-shade-13-riyadh",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497763627",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468821803"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826680619",
+      "handle": "mavala-shade-132-duchess-rose",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501531947",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472590123"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824812843",
+      "handle": "mavala-shade-14-st-tropez",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497796395",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468854571"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826746155",
+      "handle": "mavala-shade-151-marron-glac",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501597483",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472655659"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826811691",
+      "handle": "mavala-shade-152-mauve-cendr",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501663019",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472721195"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826844459",
+      "handle": "mavala-shade-156-rococo-red",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501695787",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472753963"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826877227",
+      "handle": "mavala-shade-157-blush-pink",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501728555",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472786731"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826909995",
+      "handle": "mavala-shade-158-smoky-blue",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501826859",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472885035"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824845611",
+      "handle": "mavala-shade-16-baghdad",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497829163",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468887339"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826942763",
+      "handle": "mavala-shade-162-rose-shell",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501859627",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472917803"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826975531",
+      "handle": "mavala-shade-163-black-oyster",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501892395",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472950571"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827008299",
+      "handle": "mavala-shade-164-rose-dust",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501957931",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473016107"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827073835",
+      "handle": "mavala-shade-165-vanilla",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502023467",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473081643"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827106603",
+      "handle": "mavala-shade-166-khaki-vintage",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502056235",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473114411"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827139371",
+      "handle": "mavala-shade-167-cyclades-blue",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502089003",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473147179"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827172139",
+      "handle": "mavala-shade-168-south-beach-pink",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502187307",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473245483"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827204907",
+      "handle": "mavala-shade-169-waikiki-orange",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502220075",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473278251"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824878379",
+      "handle": "mavala-shade-17-athens",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497927467",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468985643"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827237675",
+      "handle": "mavala-shade-171-blue-curacao",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502252843",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473311019"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827270443",
+      "handle": "mavala-shade-172-vegas-pink",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502318379",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473376555"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827303211",
+      "handle": "mavala-shade-181-blue-mint",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502383915",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473442091"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827368747",
+      "handle": "mavala-shade-182-fresh-melon",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502416683",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473474859"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827401515",
+      "handle": "mavala-shade-185-moscow",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502449451",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473507627"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827434283",
+      "handle": "mavala-shade-186-sapporo",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502547755",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473605931"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827467051",
+      "handle": "mavala-shade-187-roma",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502580523",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473638699"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827499819",
+      "handle": "mavala-shade-188-victoria",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502613291",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473671467"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827532587",
+      "handle": "mavala-shade-189-montevideo",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502678827",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473737003"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824943915",
+      "handle": "mavala-shade-19-hong-kong",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498025771",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469083947"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827565355",
+      "handle": "mavala-shade-190-honolulu",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502744363",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473802539"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824452395",
+      "handle": "mavala-shade-2-madrid",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497337643",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468363051"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824976683",
+      "handle": "mavala-shade-20-cairo",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498091307",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469149483"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827598123",
+      "handle": "mavala-shade-206-french-cancan",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502777131",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473835307"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827663659",
+      "handle": "mavala-shade-213-pure-diamond",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502809899",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473868075"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827696427",
+      "handle": "mavala-shade-215-pink-diamond",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502908203",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473966379"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827729195",
+      "handle": "mavala-shade-217-new-york",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502940971",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145473999147"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827761963",
+      "handle": "mavala-shade-218-minsk",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062502973739",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474031915"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827794731",
+      "handle": "mavala-shade-219-blue-siesta",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503039275",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474097451"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825042219",
+      "handle": "mavala-shade-22-geneve",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498222379",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469280555"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827827499",
+      "handle": "mavala-shade-225-rose-nap",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503104811",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474162987"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827860267",
+      "handle": "mavala-shade-237-basel",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503137579",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474195755"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827893035",
+      "handle": "mavala-shade-238-sao-paulo",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503170347",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474228523"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326827991339",
+      "handle": "mavala-shade-239-barcelona",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503268651",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474326827"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825074987",
+      "handle": "mavala-shade-24-tokyo",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498287915",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469346091"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828024107",
+      "handle": "mavala-shade-240-jasper",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503301419",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474359595"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828056875",
+      "handle": "mavala-shade-248-burgundy",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503334187",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474392363"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825107755",
+      "handle": "mavala-shade-25-copenhagen",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498320683",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469378859"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828089643",
+      "handle": "mavala-shade-253-pink-orchid",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503366955",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474425131"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828122411",
+      "handle": "mavala-shade-266-singapore",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503465259",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474523435"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828155179",
+      "handle": "mavala-shade-268-budapest",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503498027",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474556203"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828187947",
+      "handle": "mavala-shade-269-deep-blue",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503530795",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474588971"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825140523",
+      "handle": "mavala-shade-27-munich",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498386219",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469444395"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828253483",
+      "handle": "mavala-shade-283-coral-bay",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503596331",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474654507"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828319019",
+      "handle": "mavala-shade-285-rose-hill",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503661867",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474720043"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828351787",
+      "handle": "mavala-shade-286-red-river",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503694635",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474752811"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828384555",
+      "handle": "mavala-shade-287-blue-mountains",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503760171",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474818347"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828417323",
+      "handle": "mavala-shade-288-ginza",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503858475",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474916651"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825173291",
+      "handle": "mavala-shade-29-glasgow",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498451755",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469509931"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828450091",
+      "handle": "mavala-shade-292-st-germain",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503891243",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474949419"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824485163",
+      "handle": "mavala-shade-3-paris",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497370411",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468428587"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825206059",
+      "handle": "mavala-shade-30-mexico",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498484523",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469542699"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828482859",
+      "handle": "mavala-shade-301-trinidad",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062503924011",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145474982187"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828515627",
+      "handle": "mavala-shade-302-jaipur",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504022315",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475047723"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828548395",
+      "handle": "mavala-shade-303-bali",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504087851",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475113259"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828646699",
+      "handle": "mavala-shade-304-bamako",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504120619",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475178795"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828679467",
+      "handle": "mavala-shade-305-samarkand",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504153387",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475211563"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828712235",
+      "handle": "mavala-shade-306-cuzco",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504251691",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475309867"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828745003",
+      "handle": "mavala-shade-316-fiji",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504284459",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475342635"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828777771",
+      "handle": "mavala-shade-317-tahiti",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504317227",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475375403"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828810539",
+      "handle": "mavala-shade-318-spitzberg",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504415531",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475473707"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828843307",
+      "handle": "mavala-shade-319-brighton",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504448299",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475506475"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825271595",
+      "handle": "mavala-shade-32-bangkok",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498517291",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469575467"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828876075",
+      "handle": "mavala-shade-321-gotland",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504481067",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475539243"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828941611",
+      "handle": "mavala-shade-322-hamptons",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504546603",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475604779"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326828974379",
+      "handle": "mavala-shade-324-iceberg",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504612139",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475670315"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829007147",
+      "handle": "mavala-shade-326-my-angel",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504644907",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475703083"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829072683",
+      "handle": "mavala-shade-327-my-love",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504677675",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475735851"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829105451",
+      "handle": "mavala-shade-328-rose",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504775979",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475834155"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825304363",
+      "handle": "mavala-shade-33-las-vegas",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498615595",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469673771"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829138219",
+      "handle": "mavala-shade-338-mydarling",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504808747",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475866923"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829170987",
+      "handle": "mavala-shade-339-monamour",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504841515",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475899691"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825337131",
+      "handle": "mavala-shade-34-nicosia",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498648363",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469706539"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829236523",
+      "handle": "mavala-shade-343-blueberry",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504874283",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145475932459"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829302059",
+      "handle": "mavala-shade-345-orange-sherbet",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062504972587",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476030763"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829334827",
+      "handle": "mavala-shade-364-cape-town",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505005355",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476063531"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829367595",
+      "handle": "mavala-shade-366-glamour",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505038123",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476096299"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829400363",
+      "handle": "mavala-shade-367-feminine",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505136427",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476194603"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829433131",
+      "handle": "mavala-shade-370-elegance",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505169195",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476227371"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829465899",
+      "handle": "mavala-shade-372-mypassion",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505201963",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476260139"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825369899",
+      "handle": "mavala-shade-39-bruxelles",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498681131",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469739307"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829498667",
+      "handle": "mavala-shade-395-rimini",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505234731",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476292907"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829531435",
+      "handle": "mavala-shade-396-velvet",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505333035",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476391211"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829596971",
+      "handle": "mavala-shade-399-lotus",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505365803",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476423979"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824517931",
+      "handle": "mavala-shade-4-abu-dhabi",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497403179",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468461355"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825402667",
+      "handle": "mavala-shade-40-super-base",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498746667",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469804843"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829629739",
+      "handle": "mavala-shade-401-inverness",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505398571",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476456747"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829662507",
+      "handle": "mavala-shade-402-detroit",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505431339",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476489515"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829695275",
+      "handle": "mavala-shade-403-manaus",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505529643",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476587819"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829728043",
+      "handle": "mavala-shade-406-salamanca",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505562411",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476620587"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829760811",
+      "handle": "mavala-shade-414-grass-green",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505595179",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476653355"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829793579",
+      "handle": "mavala-shade-415-pushy-purple",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505693483",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476751659"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829859115",
+      "handle": "mavala-shade-416-mellow-yellow",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505726251",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476784427"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829924651",
+      "handle": "mavala-shade-417-bold-blue",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505759019",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476817195"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326829990187",
+      "handle": "mavala-shade-418-party-pink",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505791787",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476849963"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825435435",
+      "handle": "mavala-shade-42-top-coat-fixator",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498812203",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469870379"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830055723",
+      "handle": "mavala-shade-425-budva",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505890091",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476948267"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830088491",
+      "handle": "mavala-shade-426-tamarindo",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505922859",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145476981035"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830121259",
+      "handle": "mavala-shade-427-figueira",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505955627",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477013803"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830154027",
+      "handle": "mavala-shade-428-malapascua",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062505988395",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477046571"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830186795",
+      "handle": "mavala-shade-429-sydney",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506086699",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477144875"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825468203",
+      "handle": "mavala-shade-43-incolore",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498877739",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145469935915"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830219563",
+      "handle": "mavala-shade-430-vancouver",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506119467",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477177643"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830285099",
+      "handle": "mavala-shade-431-power-of-pink-fuchsia",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506152235",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477210411"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830350635",
+      "handle": "mavala-shade-435-portland",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506185003",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477243179"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830383403",
+      "handle": "mavala-shade-444-erevan",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506283307",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477341483"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830416171",
+      "handle": "mavala-shade-445-moab",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506316075",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477374251"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830448939",
+      "handle": "mavala-shade-446-bikaner",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506643755",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477701931"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830481707",
+      "handle": "mavala-shade-447-moorea",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506676523",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477734699"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830514475",
+      "handle": "mavala-shade-448-jerash",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506774827",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477833003"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830547243",
+      "handle": "mavala-shade-449-verona",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506807595",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477865771"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830612779",
+      "handle": "mavala-shade-450-power-of-pink-pastel",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506840363",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477898539"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830645547",
+      "handle": "mavala-shade-451-saigon",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506938667",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145477996843"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830678315",
+      "handle": "mavala-shade-452-bombay",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062506971435",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478029611"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830711083",
+      "handle": "mavala-shade-453-christiania",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507004203",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478062379"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830743851",
+      "handle": "mavala-shade-454-constantinople",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507069739",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478127915"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830776619",
+      "handle": "mavala-shade-455-babylon",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507135275",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478193451"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830809387",
+      "handle": "mavala-shade-457-yummy-berry",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507168043",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478226219"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830874923",
+      "handle": "mavala-shade-458-yummy-mango",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507200811",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478258987"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830940459",
+      "handle": "mavala-shade-459-yummy-pomelo",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507299115",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478357291"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825500971",
+      "handle": "mavala-shade-46-cadiz",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062498943275",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470001451"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326830973227",
+      "handle": "mavala-shade-461-yummy-coco",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507331883",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478390059"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831005995",
+      "handle": "mavala-shade-462-yummy-diabolo",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507364651",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478422827"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831038763",
+      "handle": "mavala-shade-463-sirocco-city",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507430187",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478488363"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831071531",
+      "handle": "mavala-shade-464-breezefield",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507495723",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478553899"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831104299",
+      "handle": "mavala-shade-465-blizzardville",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507528491",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478586667"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831137067",
+      "handle": "mavala-shade-466-ventosa-springs",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507561259",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478619435"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831169835",
+      "handle": "mavala-shade-467-whisperwood",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507659563",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478717739"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831202603",
+      "handle": "mavala-shade-468-zephyropolis",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507692331",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478750507"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831268139",
+      "handle": "mavala-shade-469-luxor",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507725099",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478783275"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825566507",
+      "handle": "mavala-shade-47-izmir",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499041579",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470099755"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831300907",
+      "handle": "mavala-shade-471-tbilisi",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507757867",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478816043"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831333675",
+      "handle": "mavala-shade-472-santorini",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507856171",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478914347"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831366443",
+      "handle": "mavala-shade-473-sedona",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507888939",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478947115"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831399211",
+      "handle": "mavala-shade-474-fez",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062507921707",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145478979883"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831431979",
+      "handle": "mavala-shade-475-ottawa",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508020011",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479078187"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831497515",
+      "handle": "mavala-shade-476-marbella",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508052779",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479110955"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831530283",
+      "handle": "mavala-shade-477-panama",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508085547",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479143723"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831563051",
+      "handle": "mavala-shade-478-safi",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508118315",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479176491"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831595819",
+      "handle": "mavala-shade-479-djibouti",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508216619",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479274795"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825599275",
+      "handle": "mavala-shade-48-black",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499074347",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470132523"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831628587",
+      "handle": "mavala-shade-480-durban",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508249387",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479307563"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831661355",
+      "handle": "mavala-shade-481-rose-pop",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508282155",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479340331"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831694123",
+      "handle": "mavala-shade-482-orange-pop",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508380459",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479438635"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831726891",
+      "handle": "mavala-shade-483-yellow-pop",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508413227",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479471403"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831759659",
+      "handle": "mavala-shade-486-blue-pop",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508445995",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479504171"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825632043",
+      "handle": "mavala-shade-49-white",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499107115",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470165291"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825664811",
+      "handle": "mavala-shade-50-toronto",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499533099",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470591275"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825697579",
+      "handle": "mavala-shade-52-toulouse",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499598635",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470656811"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825730347",
+      "handle": "mavala-shade-53-london",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499631403",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470689579"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825763115",
+      "handle": "mavala-shade-55-dakar",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499664171",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470722347"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825795883",
+      "handle": "mavala-shade-56-riga",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499828011",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470886187"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825861419",
+      "handle": "mavala-shade-59-phuket",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499860779",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470918955"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824550699",
+      "handle": "mavala-shade-6-osaka",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497435947",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468494123"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825894187",
+      "handle": "mavala-shade-62-milano",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062499893547",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145470951723"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825926955",
+      "handle": "mavala-shade-63-acapulco",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500024619",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471082795"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825959723",
+      "handle": "mavala-shade-64-bilbao",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500057387",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471115563"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326825992491",
+      "handle": "mavala-shade-65-adelaide",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500090155",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471148331"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826025259",
+      "handle": "mavala-shade-69-bordeaux",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500155691",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471213867"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824616235",
+      "handle": "mavala-shade-7-macao",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497534251",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468592427"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831825195",
+      "handle": "mavala-shade-701-rio-grande",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508511531",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479569707"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831857963",
+      "handle": "mavala-shade-702-mississippi",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508577067",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479635243"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831890731",
+      "handle": "mavala-shade-703-nile",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508609835",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479668011"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831956267",
+      "handle": "mavala-shade-704-rh-ne",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508642603",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479700779"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326831989035",
+      "handle": "mavala-shade-705-volta",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508708139",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479766315"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832021803",
+      "handle": "mavala-shade-706-thames",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508773675",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479831851"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832054571",
+      "handle": "mavala-shade-707-colorado",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508806443",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479864619"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832087339",
+      "handle": "mavala-shade-708-murray",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508839211",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479897387"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832152875",
+      "handle": "mavala-shade-709-amazonas",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508937515",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145479995691"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826058027",
+      "handle": "mavala-shade-71-la-paz",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500221227",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471279403"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832185643",
+      "handle": "mavala-shade-710-mekong",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062508970283",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145480028459"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832251179",
+      "handle": "mavala-shade-711-shannon",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062509003051",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145480061227"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832283947",
+      "handle": "mavala-shade-712-indus",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062509068587",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145480126763"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826090795",
+      "handle": "mavala-shade-72-nice",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500253995",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471312171"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826156331",
+      "handle": "mavala-shade-74-los-angeles",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500286763",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471344939"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826189099",
+      "handle": "mavala-shade-75-miami",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500385067",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471443243"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826221867",
+      "handle": "mavala-shade-78-tobago",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500417835",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471476011"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826254635",
+      "handle": "mavala-shade-81-buenos-aires",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500450603",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471508779"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826287403",
+      "handle": "mavala-shade-83-dublin",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500483371",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471541547"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826320171",
+      "handle": "mavala-shade-84-tallinn",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500679979",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471738155"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326824681771",
+      "handle": "mavala-shade-9-lisboa",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062497599787",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145468657963"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826352939",
+      "handle": "mavala-shade-90-arosa",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500712747",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471770923"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826385707",
+      "handle": "mavala-shade-91-reno",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062500745515",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145471803691"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826451243",
+      "handle": "mavala-shade-92-new-delhi",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501269803",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472327979"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826484011",
+      "handle": "mavala-shade-97-wichita",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501302571",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472360747"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832316715",
+      "handle": "mavala-shade-975-santa-monica",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062509134123",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145480192299"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326826516779",
+      "handle": "mavala-shade-98-marrakech",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062501335339",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145472393515"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832349483",
+      "handle": "mavala-shade-982-naive-mint",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062509166891",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145480225067"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832382251",
+      "handle": "mavala-shade-985-psychedelic-lime",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062509199659",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145480257835"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832415019",
+      "handle": "mavala-shade-991-quebec",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062509232427",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145480290603"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326832480555",
+      "handle": "mavala-shade-993-windsor",
+      "status": "ACTIVE",
+      "tracksInventory": true,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062509330731",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 1,
+          "availableAtPrimaryLocation": 1,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145480388907"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774120747",
+      "handle": "mavala-stop",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178963755",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139536171"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774153515",
+      "handle": "mavala-stop-pen",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062178996523",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139568939"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774251819",
+      "handle": "mavapen",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179094827",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139667243"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774284587",
+      "handle": "micellar-water",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179127595",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139700011"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774317355",
+      "handle": "micro-mist",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179160363",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139732779"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774350123",
+      "handle": "micro-peel",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179193131",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139765547"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774513963",
+      "handle": "multi-moisturizing-serum",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179356971",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139929387"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774579499",
+      "handle": "nail-buffer-kit",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179422507",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145139994923"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774612267",
+      "handle": "nail-nippers",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179455275",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140027691"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774645035",
+      "handle": "nail-polish-remover-pads",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179488043",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140060459"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774677803",
+      "handle": "nail-shield",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179520811",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140093227"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774710571",
+      "handle": "nail-white-crayon",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179553579",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140125995"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774743339",
+      "handle": "nailactan-1",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179586347",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": -4,
+          "availableAtPrimaryLocation": -4,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140158763"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774874411",
+      "handle": "nude-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179717419",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140289835"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774939947",
+      "handle": "nutrition-absolute-night-balm",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179782955",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140355371"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326774972715",
+      "handle": "nutrition-essential-serum",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179815723",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140388139"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775005483",
+      "handle": "nutrition-ultimate-cream",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179848491",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140420907"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775038251",
+      "handle": "oil-seal-dryer",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179881259",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140453675"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775071019",
+      "handle": "orange-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062179914027",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140486443"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775103787",
+      "handle": "pastel-fiesta",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180012331",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140584747"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775136555",
+      "handle": "pearl-colors",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180045099",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140617515"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775234859",
+      "handle": "perfecting-toning-lotion",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180143403",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140715819"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775267627",
+      "handle": "pink-nail-polish-remover",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180176171",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140748587"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775300395",
+      "handle": "pink-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180208939",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140781355"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775333163",
+      "handle": "poolside",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180241707",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140814123"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775431467",
+      "handle": "prebiotic-hand-cream",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180340011",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140912427"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775497003",
+      "handle": "prismatic",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180405547",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145140977963"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775529771",
+      "handle": "professional-manicure-tray",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180438315",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141010731"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775562539",
+      "handle": "purifying-mask",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180471083",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141043499"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775595307",
+      "handle": "purple-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180503851",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141076267"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775628075",
+      "handle": "red-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180536619",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141109035"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775660843",
+      "handle": "refreshing-foot-gel",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180569387",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141141803"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775857451",
+      "handle": "retro",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180765995",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141338411"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775890219",
+      "handle": "revitalising-leg-emulsion",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180798763",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141371179"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775922987",
+      "handle": "ridge-filler",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180831531",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141403947"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326775988523",
+      "handle": "scissors",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180897067",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141469483"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776021291",
+      "handle": "select",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062180929835",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141502251"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776152363",
+      "handle": "sleeping-mask",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181126443",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141698859"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776185131",
+      "handle": "sleeping-mask-baby-skin",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181159211",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141731627"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776217899",
+      "handle": "smoothing-foot-scrub",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181191979",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141764395"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776316203",
+      "handle": "sofuture",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181421355",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145141993771"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776381739",
+      "handle": "sparkly-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181486891",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142059307"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776512811",
+      "handle": "talcum-powder",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181617963",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142190379"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776545579",
+      "handle": "tandem",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181650731",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142223147"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776676651",
+      "handle": "thinner-for-nail-polish",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181781803",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142354219"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776742187",
+      "handle": "timeless",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181847339",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142419755"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776774955",
+      "handle": "tinted-lip-balm",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181880107",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 5,
+          "availableAtPrimaryLocation": 5,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142452523"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776807723",
+      "handle": "toenail-nippers",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181912875",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142485291"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776840491",
+      "handle": "twist-shine",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181945643",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142518059"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326776873259",
+      "handle": "vl-mascara-waterproof",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062181978411",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142550827"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326777004331",
+      "handle": "white-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062182109483",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142681899"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/10326777037099",
+      "handle": "yellow-shades",
+      "status": "ACTIVE",
+      "tracksInventory": false,
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/53062182142251",
+          "title": "Default Title",
+          "sku": null,
+          "inventoryQuantity": 0,
+          "availableAtPrimaryLocation": 0,
+          "inventoryItemId": "gid://shopify/InventoryItem/55145142714667"
+        }
+      ]
+    }
+  ]
+}

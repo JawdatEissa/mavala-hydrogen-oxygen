@@ -1,7 +1,7 @@
 /**
  * Smart Product Mapping System (chatbot keyword -> product-handle fallback).
  *
- * 1:1 port of mavala-hydrogen/app/lib/product-mappings.ts. File name is
+ * 1:1 port of legacy-reference/mavala-hydrogen/app/lib/product-mappings.ts. File name is
  * `product-mappings.js` (plural) to avoid colliding with the existing
  * `app/lib/product-mapping.js` in this repo, which is an unrelated helper.
  */

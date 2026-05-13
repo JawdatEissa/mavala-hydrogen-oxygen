@@ -1,12 +1,137 @@
 import {useLoaderData, data} from 'react-router';
-import {CartForm} from '@shopify/hydrogen';
+import {Analytics, CartForm} from '@shopify/hydrogen';
 import {CartMain} from '~/components/CartMain';
+
+// ─── Free-gift auto-add/remove ───────────────────────────────────────────────
+const FREE_GIFT_PRODUCT_GID = 'gid://shopify/Product/10358003269931';
+const FREE_GIFT_THRESHOLD_CAD = 100;
+
+/**
+ * PREFERRED: set this to the variant GID and the Storefront query is skipped
+ * entirely — no publication-status dependency.
+ *
+ * How to find it:
+ *   Shopify Admin → Products → Free Gift → click the variant row
+ *   URL ends in /variants/XXXXXXXXXX → GID is gid://shopify/ProductVariant/XXXXXXXXXX
+ *
+ * Leave as '' to fall back to the dynamic Storefront API lookup (requires the
+ * product to be published on the Hydrogen / custom-storefront sales channel).
+ */
+const FREE_GIFT_VARIANT_GID = '';
+
+const FREE_GIFT_PRODUCT_QUERY = `#graphql
+  query FreeGiftVariant($id: ID!) {
+    product(id: $id) {
+      variants(first: 1) {
+        nodes { id }
+      }
+    }
+  }
+`;
+
+/**
+ * After every cart mutation, ensure the free gift is present iff the cart
+ * subtotal of regular items meets the $100 CAD threshold.
+ *
+ * Variant resolution order:
+ *   1. FREE_GIFT_VARIANT_GID constant (hardcoded — most reliable)
+ *   2. Storefront API product query by product GID (requires product to be
+ *      published on the Hydrogen sales channel in Shopify Admin)
+ *
+ * All steps log to console so failures are visible in dev-server output and
+ * Cloudflare / Oxygen worker logs.
+ *
+ * @param {object} cartHandler  context.cart
+ * @param {object} storefront   context.storefront
+ * @param {object|null} currentCart  cart from the latest mutation result
+ */
+async function handleFreeGiftLogic(cartHandler, storefront, currentCart) {
+  if (!currentCart) {
+    console.log('[FreeGift] no cart in mutation result — skipping');
+    return null;
+  }
+
+  const lines = currentCart?.lines?.nodes ?? [];
+
+  // Identify the gift line by product GID (not handle — handle can vary).
+  const freeGiftLine = lines.find(
+    (l) => l.merchandise?.product?.id === FREE_GIFT_PRODUCT_GID,
+  );
+
+  // Exclude the gift's own line cost so it never inflates the comparison.
+  const rawSubtotal = parseFloat(
+    currentCart?.cost?.subtotalAmount?.amount ?? '0',
+  );
+  const giftLineCost = freeGiftLine
+    ? parseFloat(freeGiftLine.cost?.totalAmount?.amount ?? '0')
+    : 0;
+  const regularSubtotal = rawSubtotal - giftLineCost;
+
+  console.log(
+    `[FreeGift] subtotal=$${regularSubtotal.toFixed(2)} | giftInCart=${!!freeGiftLine} | lines=${lines.length}`,
+  );
+
+  // ── Add gift ──────────────────────────────────────────────────────────────
+  if (regularSubtotal >= FREE_GIFT_THRESHOLD_CAD && !freeGiftLine) {
+    // 1. Try the hardcoded variant GID first (fastest, no API call).
+    let variantId = FREE_GIFT_VARIANT_GID || null;
+
+    // 2. Fall back to a Storefront API lookup.
+    if (!variantId) {
+      console.log('[FreeGift] FREE_GIFT_VARIANT_GID not set — querying Storefront API');
+      try {
+        const {product} = await storefront.query(FREE_GIFT_PRODUCT_QUERY, {
+          variables: {id: FREE_GIFT_PRODUCT_GID},
+        });
+        console.log('[FreeGift] Storefront product result:', JSON.stringify(product));
+        variantId = product?.variants?.nodes?.[0]?.id ?? null;
+      } catch (err) {
+        console.error('[FreeGift] Storefront query threw:', err?.message ?? String(err));
+        return null;
+      }
+    }
+
+    if (!variantId) {
+      console.error(
+        '[FreeGift] Could not resolve variant ID.\n' +
+          '  → Either set FREE_GIFT_VARIANT_GID in cart.jsx (recommended)\n' +
+          '  → Or publish the "Free Gift" product to the Hydrogen sales channel in Shopify Admin.',
+      );
+      return null;
+    }
+
+    console.log('[FreeGift] Adding gift — variantId:', variantId);
+    const addResult = await cartHandler.addLines([
+      {merchandiseId: variantId, quantity: 1},
+    ]);
+    console.log(
+      '[FreeGift] addLines result — cartId:',
+      addResult?.cart?.id ?? 'null',
+      '| errors:',
+      JSON.stringify(addResult?.errors ?? []),
+    );
+    return addResult?.cart ?? null;
+  }
+
+  // ── Remove gift ───────────────────────────────────────────────────────────
+  if (regularSubtotal < FREE_GIFT_THRESHOLD_CAD && freeGiftLine) {
+    console.log('[FreeGift] Below threshold — removing gift line:', freeGiftLine.id);
+    const removeResult = await cartHandler.removeLines([freeGiftLine.id]);
+    return removeResult?.cart ?? null;
+  }
+
+  return null; // no change needed
+}
+// ─────────────────────────────────────────────────────────────────────────────
 
 /**
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
-  return [{title: 'Shopping Cart | Mavala Switzerland'}];
+  return [
+    {title: 'Shopping Cart | MAVALA Switzerland'},
+    {name: 'robots', content: 'noindex, nofollow'},
+  ];
 };
 
 /**
@@ -18,7 +143,7 @@ export const headers = ({actionHeaders}) => actionHeaders;
  * @param {Route.ActionArgs}
  */
 export async function action({request, context}) {
-  const {cart} = context;
+  const {cart, storefront} = context;
 
   const formData = await request.formData();
 
@@ -33,6 +158,7 @@ export async function action({request, context}) {
 
   switch (action) {
     case CartForm.ACTIONS.LinesAdd:
+      console.log('[Cart] LinesAdd — lines received:', JSON.stringify(inputs.lines));
       result = await cart.addLines(inputs.lines);
       break;
     case CartForm.ACTIONS.LinesUpdate:
@@ -80,6 +206,11 @@ export async function action({request, context}) {
   const headers = cartId ? cart.setCartId(result.cart.id) : new Headers();
   const {cart: cartResult, errors, warnings} = result;
 
+  // Auto-add / auto-remove the free gift based on current subtotal.
+  // If a change was made, use the latest cart so the UI reflects it immediately.
+  const giftUpdatedCart = await handleFreeGiftLogic(cart, storefront, cartResult);
+  const finalCart = giftUpdatedCart ?? cartResult;
+
   const redirectTo = formData.get('redirectTo') ?? null;
   if (typeof redirectTo === 'string') {
     status = 303;
@@ -88,7 +219,7 @@ export async function action({request, context}) {
 
   return data(
     {
-      cart: cartResult,
+      cart: finalCart,
       errors,
       warnings,
       analytics: {
@@ -119,6 +250,7 @@ export default function Cart() {
         </h1>
         <CartMain layout="page" cart={cart} />
       </div>
+      <Analytics.CartView />
     </div>
   );
 }

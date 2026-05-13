@@ -1,12 +1,44 @@
 import {useLoaderData} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+import {
+  originFor,
+  titleTemplate as seoTitleTemplate,
+  stripHtml as seoStripHtml,
+  buildMeta as seoBuildMeta,
+  articleJsonLd as seoArticleJsonLd,
+  breadcrumbJsonLd as seoBreadcrumbJsonLd,
+} from '~/lib/seo';
 
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.article.title ?? ''} article`}];
+export const meta = ({data, params}) => {
+  const article = data?.article;
+  if (!article) return [{title: 'Article | MAVALA Switzerland'}];
+
+  const origin = data?.seoOrigin || 'https://mavala.ca';
+  const title = seoTitleTemplate(article.seo?.title || article.title);
+  const desc = seoStripHtml(article.seo?.description || article.contentHtml || '', 155);
+  const url = `${origin}/blogs/${params.blogHandle}/${article.handle}`;
+  const ogImage = article.image?.url || null;
+
+  return [
+    ...seoBuildMeta({title, description: desc, url, ogImage, ogType: 'article'}),
+    {'script:ld+json': seoArticleJsonLd({
+      title: article.title,
+      description: desc,
+      image: ogImage,
+      datePublished: article.publishedAt,
+      authorName: article.author?.name,
+      url,
+    })},
+    {'script:ld+json': seoBreadcrumbJsonLd([
+      {name: 'Home', url: '/'},
+      {name: 'Blog', url: '/blog'},
+      {name: article.title, url},
+    ])},
+  ];
 };
 
 /**
@@ -59,7 +91,7 @@ async function loadCriticalData({context, request, params}) {
 
   const article = blog.articleByHandle;
 
-  return {article};
+  return {article, seoOrigin: originFor(request)};
 }
 
 /**

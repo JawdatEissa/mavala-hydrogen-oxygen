@@ -45,7 +45,7 @@ export default async function handleRequest(
       'http://static1.squarespace.com',
       'https://static1.squarespace.com',
     ],
-    mediaSrc: ["'self'", 'https://cdn.sanity.io'],
+    mediaSrc: ["'self'", 'https://cdn.shopify.com', 'https://cdn.sanity.io'],
     connectSrc: [
       "'self'",
       'https://monorail-edge.shopifysvc.com',
@@ -82,6 +82,11 @@ export default async function handleRequest(
 
   responseHeaders.set('Content-Type', 'text/html');
   responseHeaders.set('Content-Security-Policy', header);
+  responseHeaders.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  responseHeaders.set('X-Content-Type-Options', 'nosniff');
+  responseHeaders.set('X-Frame-Options', 'SAMEORIGIN');
+  responseHeaders.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  responseHeaders.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
   return new Response(body, {
     headers: responseHeaders,

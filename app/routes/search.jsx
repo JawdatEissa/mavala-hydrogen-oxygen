@@ -1,34 +1,18 @@
-import {useMemo, useState} from 'react';
-import {Link, useLoaderData} from 'react-router';
+import {useEffect, useMemo, useState} from 'react';
+import {Link, useLoaderData, useSearchParams} from 'react-router';
+import {Analytics} from '@shopify/hydrogen';
 import {getEmptyPredictiveSearchResult} from '~/lib/search';
 import {getAllScrapedProducts} from '~/lib/scraped-products.server';
 import {SHADE_NAMES_BY_SLUG} from '~/lib/search-shade-names';
 import {ProductCard} from '~/components/ProductCard';
+import {
+  isProductListingOutOfStock,
+  sortProductsInStockFirst,
+} from '~/lib/listing-merch';
 
-/**
- * @type {Route.MetaFunction}
- */
-export const meta = () => {
-  return [
-    {title: 'Search - Mavala Switzerland'},
-    {name: 'description', content: 'Search for Mavala products'},
-  ];
-};
+const MAX_QUERY_LEN = 200;
 
-/**
- * Remix parity: scraped catalog + client filter; predictive branch kept for API/fetcher use.
- * @param {Route.LoaderArgs}
- */
-export async function loader({request, context}) {
-  const url = new URL(request.url);
-  if (url.searchParams.has('predictive')) {
-    return predictiveSearch({request, context});
-  }
-
-  const initialQuery = url.searchParams.get('q') || '';
-  const products = getAllScrapedProducts(request);
-  return {type: 'page', products, initialQuery};
-}
+const EMPTY_PRODUCTS = [];
 
 /**
  * @param {string} slug
@@ -42,70 +26,143 @@ function extractTitleFromSlug(slug) {
 }
 
 /**
+ * @param {object[]} products
+ * @param {string} rawQuery
+ */
+function filterProductsByQuery(products, rawQuery) {
+  if (!String(rawQuery || '').trim()) {
+    return [];
+  }
+
+  const query = String(rawQuery).toLowerCase().trim();
+  const searchTerms = query.split(/\s+/);
+
+  return products.filter((product) => {
+    const displayTitle =
+      product.title && product.title.length < 200
+        ? product.title
+        : extractTitleFromSlug(product.slug);
+
+    const slugKey = String(product.slug || '');
+    const searchableFields = [
+      displayTitle || '',
+      product.slug || '',
+      product.main_description || '',
+      product.tagline || '',
+      product.key_ingredients || '',
+      product.how_to_use || '',
+      product.note || '',
+      product.notes || '',
+      product.safety_directions || '',
+      ...(product.categories || []),
+      ...(product.description_bullets || []),
+      ...(SHADE_NAMES_BY_SLUG[slugKey] || []),
+      product.slug?.includes('nail') ? 'nail care nail polish manicure' : '',
+      product.slug?.includes('hand') ? 'hand care hand cream' : '',
+      product.slug?.includes('foot') ? 'foot care pedicure' : '',
+      product.slug?.includes('eye') ? 'eye care eye makeup' : '',
+      product.slug?.includes('lip') ? 'lips lipstick lip color' : '',
+      product.slug?.includes('skin') ? 'skincare skin care' : '',
+      product.slug?.includes('color') || product.slug?.includes('shades')
+        ? 'nail polish color'
+        : '',
+    ]
+      .join(' ')
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+
+    const haystack = ` ${searchableFields} `;
+    return searchTerms.every((term) => {
+      if (/^\d+$/.test(term)) {
+        return haystack.includes(` ${term} `);
+      }
+      return haystack.includes(term);
+    });
+  });
+}
+
+/**
+ * Search page only: drop listing-unavailable products (hidden Mini Color families, merch
+ * list, `out_of_stock` in catalog JSON). When those inputs change, matches show again
+ * without extra wiring — same predicate as `ProductCard` / `/color`.
+ *
+ * @param {object[]} products
+ * @param {string} rawQuery
+ */
+function filterSearchResultsByQuery(products, rawQuery) {
+  return filterProductsByQuery(products, rawQuery).filter(
+    (p) => !isProductListingOutOfStock(p),
+  );
+}
+
+/**
+ * @type {Route.MetaFunction}
+ */
+export const meta = () => {
+  return [
+    {title: 'Search | MAVALA Switzerland'},
+    {name: 'description', content: 'Search for MAVALA Switzerland products: nail care, hand care, eye care and more.'},
+    {name: 'robots', content: 'noindex, nofollow'},
+  ];
+};
+
+/**
+ * Remix parity: scraped catalog + client filter; predictive branch kept for API/fetcher use.
+ * @param {Route.LoaderArgs}
+ */
+export async function loader({request, context}) {
+  const url = new URL(request.url);
+  if (url.searchParams.has('predictive')) {
+    return predictiveSearch({request, context});
+  }
+
+  const initialQuery = (url.searchParams.get('q') ?? '').slice(0, MAX_QUERY_LEN);
+  const products = getAllScrapedProducts(request);
+  return {type: 'page', products, initialQuery};
+}
+
+/**
  * Renders the /search route (Remix `search.tsx` layout + behaviour).
  */
 export default function SearchPage() {
   /** @type {LoaderReturnData} */
   const data = useLoaderData();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const isPredictive = data.type === 'predictive';
+  const products = isPredictive ? EMPTY_PRODUCTS : data.products;
+  const initialQuery = isPredictive ? '' : data.initialQuery;
+  const qParam = searchParams.get('q');
+  const committedQuery =
+    qParam !== null ? qParam : String(initialQuery || '');
 
-  if (data.type === 'predictive') {
+  const [draft, setDraft] = useState(committedQuery);
+
+  useEffect(() => {
+    setDraft(committedQuery);
+  }, [committedQuery]);
+
+  const searchResults = useMemo(
+    () => sortProductsInStockFirst(filterSearchResultsByQuery(products, draft)),
+    [draft, products],
+  );
+
+  const committedSearchResults = useMemo(
+    () =>
+      sortProductsInStockFirst(
+        filterSearchResultsByQuery(products, committedQuery),
+      ),
+    [committedQuery, products],
+  );
+
+  const commitParamsOpts = {
+    // replace: avoid stacking a new history entry on every committed search; Back leaves /search for the previous route
+    replace: true,
+    preventScrollReset: true,
+  };
+
+  if (isPredictive) {
     return null;
   }
-
-  const {products, initialQuery} = data;
-  const [searchQuery, setSearchQuery] = useState(initialQuery || '');
-
-  const searchResults = useMemo(() => {
-    if (!searchQuery.trim()) {
-      return [];
-    }
-
-    const query = searchQuery.toLowerCase().trim();
-    const searchTerms = query.split(/\s+/);
-
-    return products.filter((product) => {
-      const displayTitle =
-        product.title && product.title.length < 200
-          ? product.title
-          : extractTitleFromSlug(product.slug);
-
-      const slugKey = String(product.slug || '');
-      const searchableFields = [
-        displayTitle || '',
-        product.slug || '',
-        product.main_description || '',
-        product.tagline || '',
-        product.key_ingredients || '',
-        product.how_to_use || '',
-        product.note || '',
-        product.notes || '',
-        product.safety_directions || '',
-        ...(product.categories || []),
-        ...(product.description_bullets || []),
-        ...(SHADE_NAMES_BY_SLUG[slugKey] || []),
-        product.slug?.includes('nail') ? 'nail care nail polish manicure' : '',
-        product.slug?.includes('hand') ? 'hand care hand cream' : '',
-        product.slug?.includes('foot') ? 'foot care pedicure' : '',
-        product.slug?.includes('eye') ? 'eye care eye makeup' : '',
-        product.slug?.includes('lip') ? 'lips lipstick lip color' : '',
-        product.slug?.includes('skin') ? 'skincare skin care' : '',
-        product.slug?.includes('color') || product.slug?.includes('shades')
-          ? 'nail polish color'
-          : '',
-      ]
-        .join(' ')
-        .toLowerCase()
-        .replace(/\s+/g, ' ');
-
-      const haystack = ` ${searchableFields} `;
-      return searchTerms.every((term) => {
-        if (/^\d+$/.test(term)) {
-          return haystack.includes(` ${term} `);
-        }
-        return haystack.includes(term);
-      });
-    });
-  }, [searchQuery, products]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -119,40 +176,76 @@ export default function SearchPage() {
             </div>
 
             <div className="flex-grow w-full lg:w-auto">
-              <div className="relative">
+              <form
+                role="search"
+                className="relative"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const next = draft.trim().slice(0, MAX_QUERY_LEN);
+                  setSearchParams(
+                    next ? {q: next} : {},
+                    commitParamsOpts,
+                  );
+                }}
+              >
                 <label htmlFor="mavala-search-input" className="sr-only">
                   Search products
                 </label>
                 <input
                   id="mavala-search-input"
+                  name="q"
                   type="text"
+                  inputMode="search"
+                  enterKeyHint="search"
                   placeholder="Search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
                   autoComplete="off"
-                  className="w-full border border-gray-300 px-4 py-3 pr-12 font-['Archivo'] text-[16px] text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#A71830] focus:ring-1 focus:ring-[#A71830] transition-all"
+                  maxLength={MAX_QUERY_LEN}
+                  className={`w-full border border-gray-300 px-4 py-3 font-['Archivo'] text-[16px] text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#A71830] focus:ring-1 focus:ring-[#A71830] transition-all ${
+                    draft ? 'pr-24' : 'pr-14'
+                  }`}
                 />
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                  <svg
-                    className="w-5 h-5 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden
+                <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
+                  {draft ? (
+                    <button
+                      type="button"
+                      aria-label="Clear search"
+                      className="cursor-pointer rounded p-1.5 font-['Archivo'] text-[20px] leading-none text-gray-400 hover:text-gray-700"
+                      onClick={() => {
+                        setDraft('');
+                        setSearchParams({}, commitParamsOpts);
+                      }}
+                    >
+                      ×
+                    </button>
+                  ) : null}
+                  <button
+                    type="submit"
+                    aria-label="Search"
+                    className="cursor-pointer rounded p-1.5 text-gray-400 transition-colors hover:text-[#A71830] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A71830] focus-visible:ring-offset-1"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                  </svg>
+                    <svg
+                      className="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      />
+                    </svg>
+                  </button>
                 </div>
-              </div>
+              </form>
             </div>
           </div>
 
-          {searchQuery.trim() ? (
+          {draft.trim() ? (
             <>
               <div className="mb-8">
                 <p className="font-['Archivo'] text-[16px] text-gray-600">
@@ -177,8 +270,8 @@ export default function SearchPage() {
               ) : (
                 <div className="text-center py-12 mb-16">
                   <p className="font-['Archivo'] text-[16px] text-gray-600 mb-4">
-                    We couldn&apos;t find any products matching &quot;{searchQuery}
-                    &quot;
+                    We couldn&apos;t find any products matching &quot;
+                    {draft.trim()}&quot;
                   </p>
                   <p className="font-['Archivo'] text-[14px] text-gray-500">
                     Try adjusting your search terms or browse our categories
@@ -201,6 +294,7 @@ export default function SearchPage() {
               <Link
                 to="/the-brand"
                 className="inline-block font-['Archivo'] text-[14px] font-normal text-[#A71830] hover:text-[#8B1426] uppercase tracking-[0.8px] border-b border-[#A71830] hover:border-[#8B1426] transition-colors pb-1"
+                prefetch="intent"
               >
                 Find out more
               </Link>
@@ -216,6 +310,7 @@ export default function SearchPage() {
               <Link
                 to="/where-to-buy"
                 className="inline-block font-['Archivo'] text-[14px] font-normal text-[#A71830] hover:text-[#8B1426] uppercase tracking-[0.8px] border-b border-[#A71830] hover:border-[#8B1426] transition-colors pb-1"
+                prefetch="intent"
               >
                 Where to buy
               </Link>
@@ -223,6 +318,18 @@ export default function SearchPage() {
           </div>
         </div>
       </div>
+      {committedQuery.trim() ? (
+        <Analytics.SearchView
+          data={{
+            searchTerm: committedQuery.trim(),
+            searchResults: committedSearchResults.map((product) => ({
+              id: product.id || product.slug,
+              handle: product.slug,
+              title: product.title || extractTitleFromSlug(product.slug),
+            })),
+          }}
+        />
+      ) : null}
     </div>
   );
 }

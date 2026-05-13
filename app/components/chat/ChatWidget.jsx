@@ -46,7 +46,7 @@ export default function ChatWidget({isLoggedIn = false}) {
             transition={{type: 'spring', stiffness: 320, damping: 26}}
             onClick={toggleChat}
             /* Slightly smaller margin on mobile so it's not cramped */
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 h-14 rounded-full bg-[#E31837] text-white shadow-lg shadow-[#E31837]/40 hover:bg-[#C4152F] hover:shadow-xl hover:shadow-[#E31837]/50 active:scale-95 transition-all duration-200 flex items-center gap-2.5 px-4 group"
+            className="chat-fab fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 h-14 rounded-full cursor-pointer bg-[#E31837] text-white shadow-lg shadow-[#E31837]/40 hover:bg-[#C4152F] hover:shadow-xl hover:shadow-[#E31837]/50 hover:ring-2 hover:ring-white/30 transition-all duration-200 flex items-center gap-2.5 px-4 group"
             aria-label="Open Mavala Beauty Assistant"
           >
             <svg

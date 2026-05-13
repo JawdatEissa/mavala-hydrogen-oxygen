@@ -1,5 +1,5 @@
 /**
- * Remix parity: cloned from `mavala-hydrogen/app/routes/privacy-policy.tsx`.
+ * Remix parity: cloned from `legacy-reference/mavala-hydrogen/app/routes/privacy-policy.tsx`.
  *
  * NOTE: `PageLayout` already applies `pt-[90px]` to `<main>`, so this route does
  * not repeat that padding here (avoids double top gap).
@@ -500,13 +500,12 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7] mb-4">
                 If you have any questions about our privacy practices, please
-                contact us in writing at Vanir Merchants Privacy Manager, 7802
-                Express St, Burnaby BC, V5A 1T4, Canada or{' '}
+                contact Vanir Merchants Privacy Manager at{' '}
                 <a
-                  href="mailto:info@mavala.ca"
+                  href="mailto:info@mavala-canada.ca"
                   className="text-[#ae1932] hover:underline"
                 >
-                  info@mavala.ca
+                  info@mavala-canada.ca
                 </a>
                 .
               </p>

@@ -1,7 +1,7 @@
 /**
  * Signed cookie tracking anonymous chat turns.
  *
- * Ported from mavala-hydrogen/app/lib/chat-anon-cookie.server.ts — in Hydrogen
+ * Ported from legacy-reference/mavala-hydrogen/app/lib/chat-anon-cookie.server.ts — in Hydrogen
  * we cannot read `process.env` at module scope (Oxygen Worker), so this
  * exports a factory that takes `env` from the route's `context`.
  *

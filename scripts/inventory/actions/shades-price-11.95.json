@@ -1,0 +1,1033 @@
+{
+  "generated_at": "2026-04-27T16:37:01.123Z",
+  "kind": "shade_price_allowlist",
+  "snapshot": "C:\\Users\\Incre\\OneDrive\\Desktop\\courses\\Mavala_Project\\mavala-hydrogen-oxygen\\scripts\\inventory\\snapshot-2026-04-26.json",
+  "price_cad": "11.95",
+  "items": [
+    {
+      "shopify_handle": "mavala-shade-1-ankara",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-11-hanoi",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-114-sand-rose",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-115-sky-blue",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-12-berlin",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-123-edinburgh",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-13-riyadh",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-132-duchess-rose",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-14-st-tropez",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-151-marron-glac",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-152-mauve-cendr",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-156-rococo-red",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-157-blush-pink",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-158-smoky-blue",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-16-baghdad",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-162-rose-shell",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-163-black-oyster",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-164-rose-dust",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-165-vanilla",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-166-khaki-vintage",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-167-cyclades-blue",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-168-south-beach-pink",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-169-waikiki-orange",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-17-athens",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-171-blue-curacao",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-172-vegas-pink",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-181-blue-mint",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-182-fresh-melon",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-185-moscow",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-186-sapporo",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-187-roma",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-188-victoria",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-189-montevideo",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-19-hong-kong",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-190-honolulu",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-2-madrid",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-20-cairo",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-206-french-cancan",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-213-pure-diamond",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-215-pink-diamond",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-217-new-york",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-218-minsk",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-219-blue-siesta",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-22-geneve",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-225-rose-nap",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-237-basel",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-238-sao-paulo",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-239-barcelona",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-24-tokyo",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-240-jasper",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-248-burgundy",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-25-copenhagen",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-253-pink-orchid",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-266-singapore",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-268-budapest",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-269-deep-blue",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-27-munich",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-283-coral-bay",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-285-rose-hill",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-286-red-river",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-287-blue-mountains",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-288-ginza",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-29-glasgow",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-292-st-germain",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-3-paris",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-30-mexico",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-301-trinidad",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-302-jaipur",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-303-bali",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-304-bamako",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-305-samarkand",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-306-cuzco",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-316-fiji",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-317-tahiti",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-318-spitzberg",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-319-brighton",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-32-bangkok",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-321-gotland",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-322-hamptons",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-324-iceberg",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-326-my-angel",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-327-my-love",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-328-rose",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-33-las-vegas",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-338-mydarling",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-339-monamour",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-34-nicosia",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-343-blueberry",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-345-orange-sherbet",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-364-cape-town",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-366-glamour",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-367-feminine",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-370-elegance",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-372-mypassion",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-39-bruxelles",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-395-rimini",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-396-velvet",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-399-lotus",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-4-abu-dhabi",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-40-super-base",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-401-inverness",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-402-detroit",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-403-manaus",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-406-salamanca",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-414-grass-green",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-415-pushy-purple",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-416-mellow-yellow",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-417-bold-blue",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-418-party-pink",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-42-top-coat-fixator",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-425-budva",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-426-tamarindo",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-427-figueira",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-428-malapascua",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-429-sydney",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-43-incolore",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-430-vancouver",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-431-power-of-pink-fuchsia",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-435-portland",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-444-erevan",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-445-moab",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-446-bikaner",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-447-moorea",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-448-jerash",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-449-verona",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-450-power-of-pink-pastel",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-451-saigon",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-452-bombay",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-453-christiania",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-454-constantinople",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-455-babylon",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-457-yummy-berry",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-458-yummy-mango",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-459-yummy-pomelo",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-46-cadiz",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-461-yummy-coco",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-462-yummy-diabolo",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-463-sirocco-city",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-464-breezefield",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-465-blizzardville",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-466-ventosa-springs",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-467-whisperwood",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-468-zephyropolis",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-469-luxor",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-47-izmir",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-471-tbilisi",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-472-santorini",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-473-sedona",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-474-fez",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-475-ottawa",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-476-marbella",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-477-panama",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-478-safi",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-479-djibouti",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-48-black",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-480-durban",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-481-rose-pop",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-482-orange-pop",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-483-yellow-pop",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-486-blue-pop",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-49-white",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-50-toronto",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-52-toulouse",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-53-london",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-55-dakar",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-56-riga",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-59-phuket",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-6-osaka",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-62-milano",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-63-acapulco",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-64-bilbao",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-65-adelaide",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-69-bordeaux",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-7-macao",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-701-rio-grande",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-702-mississippi",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-703-nile",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-704-rh-ne",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-705-volta",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-706-thames",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-707-colorado",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-708-murray",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-709-amazonas",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-71-la-paz",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-710-mekong",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-711-shannon",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-712-indus",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-72-nice",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-74-los-angeles",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-75-miami",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-78-tobago",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-81-buenos-aires",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-83-dublin",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-84-tallinn",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-9-lisboa",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-90-arosa",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-91-reno",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-92-new-delhi",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-97-wichita",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-975-santa-monica",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-98-marrakech",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-982-naive-mint",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-985-psychedelic-lime",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-991-quebec",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    },
+    {
+      "shopify_handle": "mavala-shade-993-windsor",
+      "price_cad": "11.95",
+      "reason": "shade price parity (Hydrogen storefront)"
+    }
+  ]
+}

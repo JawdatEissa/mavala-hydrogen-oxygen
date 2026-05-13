@@ -2,7 +2,7 @@
 
 Node scripts push catalog data from this repo into your Shopify store using the **Admin GraphQL API**. Product syncs are **idempotent**: re-running them updates existing products when the **handle** matches.
 
-They load secrets from **`.env.local`** at the project root (`mavala-hydrogen/.env.local`).
+They load secrets from **`.env.local`** at the project root (`legacy-reference/mavala-hydrogen/.env.local`).
 
 ---
 
@@ -120,7 +120,7 @@ At minimum, the custom app needs permissions to create/update products and media
 
 ## Script 1: `sync-catalog-to-shopify.mjs` — main store products
 
-**Source:** `app/data/all-products.json`  
+**Source:** `app/data/all_products_new.json` (same file the Hydrogen storefront uses for bundled catalog / list prices)  
 **Shopify handle:** each product’s **`slug`** (must match your storefront URLs, e.g. `/products/:handle`).
 
 ### What it creates
@@ -133,7 +133,7 @@ At minimum, the custom app needs permissions to create/update products and media
 
 ### Images (two channels)
 
-1. **CDN (HTTPS)** — Up to **5** URLs from `all-products.json` → `images` (`https://` only). Used when the run does **not** attach staged extras for that product (see below).
+1. **CDN (HTTPS)** — Up to **5** URLs from `all_products_new.json` → `images` (`https://` only). Used when the run does **not** attach staged extras for that product (see below).
 2. **Local extras** — From **`image-manifest.json` → `products[slug]`**. Paths are like `/images/{slug}/01_....png` and are resolved under **`public/`**.  
    - The **first** manifest image is **skipped** (treated as the same “hero” as the CDN primary, to avoid duplicate media).  
    - Up to **4** additional existing files are **stage-uploaded** via Admin **`stagedUploadsCreate`**, then referenced in **`productSet`** as `files`.
@@ -175,7 +175,7 @@ At minimum, the custom app needs permissions to create/update products and media
 - **Handle:** `mavala-shade-{normalized-name}` (from shade name, e.g. `1 ANKARA` → `mavala-shade-1-ankara`).
 - **Title:** `Mavala {number} {Rest Of Name}` (title-cased).
 - **Product type:** `Nail Polish`.
-- **Single variant** — **5ml mini** at **$9.95** (default `Title` option; no 10ml).
+- **Single variant** — **5ml mini** at **$13.99 CAD** (default `Title` option; `PRICE_5ML` in script — align with [AMAZON-CAD-CATALOG-PRICES.md](./AMAZON-CAD-CATALOG-PRICES.md); no 10ml).
 
 ### Images (one product, one media gallery)
 

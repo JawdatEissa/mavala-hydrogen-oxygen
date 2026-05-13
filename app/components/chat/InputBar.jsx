@@ -69,9 +69,9 @@ export default function InputBar({onSend, disabled = false}) {
         disabled={!canSend}
         className={[
           'flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center',
-          'transition-all duration-150 active:scale-90',
+          'transition-shadow duration-150',
           canSend
-            ? 'bg-[#E31837] text-white shadow-md shadow-[#E31837]/30 hover:bg-[#C4152F] hover:shadow-lg hover:shadow-[#E31837]/40'
+            ? 'cursor-pointer bg-[#E31837] text-white shadow-md shadow-[#E31837]/30 hover:bg-[#C4152F] hover:shadow-lg hover:shadow-[#E31837]/40'
             : 'bg-gray-100 text-gray-300 cursor-not-allowed',
         ].join(' ')}
         title="Send message"

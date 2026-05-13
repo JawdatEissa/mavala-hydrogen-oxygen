@@ -341,7 +341,7 @@ export function Header() {
               </div>
             </div>
 
-            <Link to="/blog" className={navLinkClasses}>
+            <Link to="/blog" className={navLinkClasses} prefetch="intent">
               BLOG
             </Link>
           </div>
@@ -353,11 +353,11 @@ export function Header() {
           </div>
 
           <div className="flex flex-row items-center justify-start gap-2 xl:gap-4 2xl:gap-6 min-w-0">
-            <Link to="/the-brand" className={navLinkClasses}>
+            <Link to="/the-brand" className={navLinkClasses} prefetch="intent">
               THE BRAND
             </Link>
 
-            <Link to="/search" className={navLinkClasses}>
+            <Link to="/search" className={navLinkClasses} prefetch="intent">
               SEARCH
             </Link>
 
@@ -544,6 +544,7 @@ export function Header() {
                 to="/blog"
                 className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
                 onClick={closeMobileMenu}
+                prefetch="intent"
               >
                 Blog
               </Link>
@@ -552,6 +553,7 @@ export function Header() {
                 to="/the-brand"
                 className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
                 onClick={closeMobileMenu}
+                prefetch="intent"
               >
                 The Brand
               </Link>
@@ -560,6 +562,7 @@ export function Header() {
                 to="/search"
                 className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
                 onClick={closeMobileMenu}
+                prefetch="intent"
               >
                 Search
               </Link>

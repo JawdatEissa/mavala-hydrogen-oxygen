@@ -34,7 +34,7 @@ Each file is now ~6 lines: `import {redirect} from 'react-router'` + a loader re
 ### 1.2 About page — full parity (Playbook Batch B1)
 
 **File:** `app/routes/about.jsx`
-**Remix reference:** `mavala-hydrogen/app/routes/about.tsx` (~231 lines)
+**Remix reference:** `legacy-reference/mavala-hydrogen/app/routes/about.tsx` (~231 lines)
 
 Changes:
 1. **Added `pt-[90px]`** to wrapper `<div>` — matches Remix top padding for fixed header clearance.
@@ -61,7 +61,7 @@ Both pages were already content-identical to their Remix counterparts. Only chan
 ### 1.5 collections.$handle.jsx — visual styling parity
 
 **File:** `app/routes/collections.$handle.jsx`
-**Remix reference:** `mavala-hydrogen/app/routes/collections.$handle.tsx` (~170 lines)
+**Remix reference:** `legacy-reference/mavala-hydrogen/app/routes/collections.$handle.tsx` (~170 lines)
 
 The Hydrogen version uses the Shopify Storefront API (GraphQL + pagination) while Remix uses scraped JSON. The **data source is intentionally different** — this is correct for Hydrogen. Changes were purely visual:
 
@@ -155,14 +155,14 @@ The Remix reference applies `pt-[90px]` (or `min-h-screen bg-white pt-[90px]`) t
 
 ### Environment setup
 - **Working directory:** `c:\Users\Incre\OneDrive\Desktop\courses\Mavala_Project\mavala-hydrogen-oxygen`
-- **Remix reference (read-only):** `c:\Users\Incre\OneDrive\Desktop\courses\Mavala_Project\mavala-hydrogen`
+- **Remix reference (read-only):** `c:\Users\Incre\OneDrive\Desktop\courses\Mavala_Project\legacy-reference\mavala-hydrogen`
 - **Branch:** `hydrogen-scaffold`
 - **Build:** `npm run build` (includes prebuild image manifest + trim script)
 - **Deploy:** `npm run deploy:preview` (commit first or use `--force`)
 
 ### Per-route workflow
 1. Read the Hydrogen route file.
-2. Read the matching Remix route file(s) from `mavala-hydrogen/app/routes/`.
+2. Read the matching Remix route file(s) from `legacy-reference/mavala-hydrogen/app/routes/`.
 3. Compare: structure, styles, data sources, components, meta/SEO.
 4. Apply changes in Hydrogen to match Remix design — keep Hydrogen data patterns (Storefront API, `react-router`) but match visual output.
 5. If Remix uses components that don't exist in Hydrogen, check if they need to be created in `app/components/`.

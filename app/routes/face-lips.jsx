@@ -93,11 +93,11 @@ export async function loader({request}) {
 
 /** @type {Route.MetaFunction} */
 export const meta = () => [
-  {title: 'Face & Lips | Mavala Switzerland'},
+  {title: 'Face & Lips Care | MAVALA Switzerland Canada'},
   {
     name: 'description',
     content:
-      'Swiss skincare and lip beauty products. Moisturizing lip balms, lipsticks, anti-aging serums, foundations, and complete skincare routines.',
+      'Shop MAVALA face and lip care in Canada: Swiss skincare, lip balms, lipsticks, anti-aging serums and foundations from the Geneva laboratory.',
   },
 ];
 

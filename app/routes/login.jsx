@@ -14,8 +14,9 @@ const OAUTH_ERROR_MESSAGES = {
  * @type {Route.MetaFunction}
  */
 export const meta = () => [
-  {title: 'Sign In | Mavala'},
-  {name: 'description', content: 'Sign in to your Mavala account.'},
+  {title: 'Sign In | MAVALA Switzerland'},
+  {name: 'description', content: 'Sign in to your MAVALA Canada account.'},
+  {name: 'robots', content: 'noindex, nofollow'},
 ];
 
 /**

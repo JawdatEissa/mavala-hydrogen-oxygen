@@ -51,7 +51,11 @@ export function BestsellerCard({
     layout === 'grid' ? 'p-3 sm:p-4 md:p-6' : 'p-5 md:p-12';
 
   return (
-    <Link to={to} className={rootClass}>
+    <Link
+      to={to}
+      prefetch="intent"
+      className={rootClass}
+    >
       <div className="w-full min-w-0 shrink-0">
         <div
           className={`relative rounded-[3px] border-0 ${imageWellPad} flex justify-center items-center aspect-[4/5] md:aspect-square overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] ${imageWellClassName}`.trim()}

@@ -15,7 +15,7 @@ You are implementing the **Mavala** storefront on **Shopify Hydrogen + Oxygen** 
 | **`mavala-hydrogen-oxygen`** | Hydrogen / Oxygen target | **Yes** — all code edits go here |
 | **`mavala-hydrogen`** | Production Remix reference on Vercel | **Read-only** — reference for specs, layout, and assets only |
 
-Local paths: `Mavala_Project/mavala-hydrogen-oxygen` and `Mavala_Project/mavala-hydrogen`.
+Local paths: `Mavala_Project/mavala-hydrogen-oxygen` and `Mavala_Project/legacy-reference/mavala-hydrogen`.
 
 ## What has been completed (Sessions 1–5)
 
@@ -232,15 +232,15 @@ Each uses `CategoryPageTemplate` with:
 
 | File | What to learn from it |
 |------|----------------------|
-| `mavala-hydrogen/CLAUDE.md` | Full architecture overview, data sources, auth, image rules |
-| `mavala-hydrogen/SHOP_WEBSITE_DOCUMENTATION.md` | Website structure, nav, routes, product display locations |
-| `mavala-hydrogen/docs/SPLIT-PAGE-STICKY-LAYOUT.md` | PDP split layout spec, typography, mobile behavior |
-| `mavala-hydrogen/docs/PRODUCT-CARD-IMAGE-ADJUSTMENTS.md` | Per-product scale/offset system |
-| `mavala-hydrogen/docs/SHADE-COLLECTION-SECONDARY-IMAGES.md` | Shade image layout rules |
-| `mavala-hydrogen/docs/IMAGE-POSITIONING-SCIENTIFIQUE-K.md` | CSS transform techniques |
-| `mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md` | Cart, checkout, auth, quick add |
-| `mavala-hydrogen/docs/AI_CHATBOT.md` | RAG chatbot architecture |
-| `mavala-hydrogen/docs/SHOPIFY-CATALOG-SYNC-SCRIPTS.md` | Catalog/shade sync to Shopify |
+| `legacy-reference/mavala-hydrogen/CLAUDE.md` | Full architecture overview, data sources, auth, image rules |
+| `legacy-reference/mavala-hydrogen/SHOP_WEBSITE_DOCUMENTATION.md` | Website structure, nav, routes, product display locations |
+| `legacy-reference/mavala-hydrogen/docs/SPLIT-PAGE-STICKY-LAYOUT.md` | PDP split layout spec, typography, mobile behavior |
+| `legacy-reference/mavala-hydrogen/docs/PRODUCT-CARD-IMAGE-ADJUSTMENTS.md` | Per-product scale/offset system |
+| `legacy-reference/mavala-hydrogen/docs/SHADE-COLLECTION-SECONDARY-IMAGES.md` | Shade image layout rules |
+| `legacy-reference/mavala-hydrogen/docs/IMAGE-POSITIONING-SCIENTIFIQUE-K.md` | CSS transform techniques |
+| `legacy-reference/mavala-hydrogen/docs/SHOPIFY-INTEGRATION.md` | Cart, checkout, auth, quick add |
+| `legacy-reference/mavala-hydrogen/docs/AI_CHATBOT.md` | RAG chatbot architecture |
+| `legacy-reference/mavala-hydrogen/docs/SHOPIFY-CATALOG-SYNC-SCRIPTS.md` | Catalog/shade sync to Shopify |
 
 ## Workflow
 

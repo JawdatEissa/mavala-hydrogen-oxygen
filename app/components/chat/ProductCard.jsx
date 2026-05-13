@@ -1,6 +1,6 @@
 /**
  * ProductCard - Product suggestion card in chat.
- * Ported from mavala-hydrogen/app/components/chat/ProductCard.tsx.
+ * Ported from legacy-reference/mavala-hydrogen/app/components/chat/ProductCard.tsx.
  * Import path changed: `@remix-run/react` -> `react-router`.
  */
 

@@ -3,20 +3,6 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Subtle press feedback on interactive elements */
-a,
-button,
-[role='button'] {
-  transition: transform 0.1s ease, opacity 0.1s ease;
-}
-
-a:active,
-button:active,
-[role='button']:active {
-  transform: scale(0.97);
-  opacity: 0.85;
-}
-
 body {
   font-family:
     system-ui,
@@ -42,11 +28,12 @@ p {
 }
 
 /* PDP H1 uses .product-page-title; brand hero uses .the-brand-hero-title;
-   blog index hero uses .blog-hero-title; login/join use .auth-flow-heading.
+   blog index hero uses .blog-hero-title; blog article/landing titles use
+   .blog-typography-h1; login/join use .auth-flow-heading.
    Unlayered h1 beats @layer Tailwind. See app.css. */
 h1:not(.product-page-title):not(.the-brand-hero-title):not(.blog-hero-title):not(
     .auth-flow-heading
-  ) {
+  ):not(.blog-typography-h1):not(.about-page-title):not(.home-hero-tagline) {
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1.4;
@@ -54,7 +41,11 @@ h1:not(.product-page-title):not(.the-brand-hero-title):not(.blog-hero-title):not
   margin-top: 2rem;
 }
 
-h2 {
+h2:not(.blog-typography-h2):not(.the-brand-section-title):not(.about-section-title):not(
+    .nail-care-concern-title
+  ):not(.home-hero-tagline):not(.home-bestsellers-heading):not(
+    .home-shopbycategory-heading
+  ):not(.home-latest-blog-heading) {
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.4;
@@ -71,8 +62,16 @@ h5 {
   margin-top: 0.5rem;
 }
 
-/* Auth flow (/login, /join) body copy uses Tailwind text-*; exclude from global p. */
-p:not(.auth-flow-text) {
+/* Auth flow (/login, /join) and home hero mission / labels use Tailwind text-*; exclude from global p.
+   Blog: hero and article body use Tailwind text-*; see .blog-hero-*, .blog-route-copy.
+   the-brand: section copy uses Tailwind text-*; see .the-brand-copy.
+   about: see .about-copy.
+   nail-care: see .nail-care-concern-copy and .nail-care-concern-label. */
+p:not(.auth-flow-text):not(.home-hero-copy):not(.blog-hero-overline):not(
+    .blog-hero-description
+  ):not(.blog-route-copy):not(.the-brand-copy):not(.about-copy):not(
+    .nail-care-concern-copy
+  ):not(.nail-care-concern-label) {
   font-size: 1rem;
   line-height: 1.4;
 }

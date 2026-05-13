@@ -33,18 +33,9 @@ export function ProductImage({
 
   const closeLightbox = () => setLightboxOpen(false);
 
-  if (allImages.length === 0) {
-    return (
-      <div className="bg-[#f5f5f5] aspect-square flex items-center justify-center rounded-sm">
-        <span className="text-gray-400 text-sm font-['Archivo']">
-          No image available
-        </span>
-      </div>
-    );
-  }
-
-  const mainImg = allImages[0];
-  const extras = allImages.slice(1);
+  const hasImages = allImages.length > 0;
+  const mainImg = hasImages ? allImages[0] : null;
+  const extras = hasImages ? allImages.slice(1) : [];
   const minSwipeDistance = 50;
 
   const isScientifique1 = slug === 'mavala-scientifique-1';
@@ -58,6 +49,7 @@ export function ProductImage({
     slug.endsWith('-shades') || slug.endsWith('-colors');
   const isBioColors = slug.includes('bio-colors');
   const isDoubleLash = slug === 'double-lash';
+  const blendWhiteBgPrimary = slug === 'lightening-nail-scrub';
 
   const useSpecialGridLayout =
     isMavalaStop ||
@@ -84,7 +76,9 @@ export function ProductImage({
           alt={item.alt}
           data={item.data}
           aspectRatio="1/1"
-          className={className}
+          className={
+            className + (blendWhiteBgPrimary ? ' mix-blend-multiply' : '')
+          }
           sizes={sizes}
           style={style}
         />
@@ -94,7 +88,7 @@ export function ProductImage({
       <img
         src={item.url}
         alt={item.alt}
-        className={className}
+        className={className + (blendWhiteBgPrimary ? ' mix-blend-multiply' : '')}
         loading={loading}
         style={style}
       />
@@ -117,10 +111,12 @@ export function ProductImage({
   };
 
   const secondaryContainerBg = (imageIndex) => {
+    // Match listing tiles: default to subtle grey for secondary wells.
+    // Keep existing special cases that already required grey.
     if (shadeGreySecondaries && imageIndex >= 1) return 'bg-[#f5f5f5]';
     if (isMavadrySpray && imageIndex === 2) return 'bg-[#f5f5f5]';
     if (isBioColors && imageIndex === 2) return 'bg-[#f5f5f5]';
-    return 'bg-white';
+    return 'bg-[#f5f5f5]';
   };
 
   const secondaryImageStyle = (idx) => {
@@ -175,6 +171,23 @@ export function ProductImage({
     setCurrentIndex(0);
   }, [mainImg?.url, allImages.length]);
 
+  const onKeyActivate = (e, idx) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLightbox(idx);
+    }
+  };
+
+  if (!hasImages) {
+    return (
+      <div className="bg-[#f5f5f5] aspect-square flex items-center justify-center rounded-sm">
+        <span className="text-gray-400 text-sm font-['Archivo']">
+          No image available
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div className="product-gallery">
       {/* Mobile: swipeable gallery with progress bar */}
@@ -200,15 +213,11 @@ export function ProductImage({
                 ? 'bg-white'
                 : isPrimary
                   ? mainGreyBg
-                  : shadeGreySecondaries
-                    ? 'bg-[#f5f5f5]'
-                    : isMavadrySpray && idx === 2
-                      ? 'bg-[#f5f5f5]'
-                      : 'bg-white';
+                  : 'bg-[#f5f5f5]';
               const imageClass = isNailWhiteCrayonPrimary
                 ? 'w-full h-full object-cover'
                 : isPrimary
-                  ? 'max-w-full max-h-full object-contain'
+                  ? `max-w-full max-h-full object-contain${blendWhiteBgPrimary ? ' mix-blend-multiply' : ''}`
                   : 'w-full h-full object-cover';
               const imageStyle = isPrimary
                 ? isScientifiqueK
@@ -223,6 +232,9 @@ export function ProductImage({
                   key={img.url || idx}
                   className={`flex-shrink-0 w-full aspect-square flex items-center justify-center ${imageBg}`}
                   onClick={() => openLightbox(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => onKeyActivate(e, idx)}
                 >
                   <img
                     src={img.url}
@@ -255,6 +267,9 @@ export function ProductImage({
             <div
               className={`${mainGreyBg} border-none outline-none shadow-none cursor-pointer hover:opacity-95 transition-opacity overflow-hidden`}
               onClick={() => openLightbox(0)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => onKeyActivate(e, 0)}
             >
               {renderPicture(mainImg, {
                 className: 'block w-full object-contain border-none outline-none',
@@ -281,6 +296,9 @@ export function ProductImage({
                     isBioColors ? 'flex-1 min-h-0' : ''
                   }`}
                   onClick={() => openLightbox(idx + 1)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => onKeyActivate(e, idx + 1)}
                   style={
                     isShadeCollection && !isBioColors
                       ? {maxHeight: '589px'}
@@ -306,6 +324,9 @@ export function ProductImage({
             <div
               className={`row-span-2 ${mainGreyBg} ${isNailWhiteCrayon ? '' : 'flex items-center justify-center p-8'} cursor-pointer overflow-hidden hover:opacity-95 transition-opacity h-full`}
               onClick={() => openLightbox(0)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => onKeyActivate(e, 0)}
             >
               {renderPicture(mainImg, {
                 className: isNailWhiteCrayon
@@ -329,6 +350,9 @@ export function ProductImage({
                   idx + 1,
                 )} overflow-hidden cursor-pointer hover:opacity-95 transition-opacity`}
                 onClick={() => openLightbox(idx + 1)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => onKeyActivate(e, idx + 1)}
               >
                 <img
                   src={img.url}
@@ -346,6 +370,9 @@ export function ProductImage({
               className={`${mainGreyBg} flex items-center justify-center p-8 cursor-pointer overflow-hidden hover:opacity-95 transition-opacity`}
               style={{aspectRatio: '4/5'}}
               onClick={() => openLightbox(0)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => onKeyActivate(e, 0)}
             >
               {renderPicture(mainImg, {
                 className: isBioColors ?
@@ -359,6 +386,9 @@ export function ProductImage({
               className={`${secondaryContainerBg(1)} overflow-hidden cursor-pointer hover:opacity-95 transition-opacity`}
               style={{aspectRatio: '4/5'}}
               onClick={() => openLightbox(1)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => onKeyActivate(e, 1)}
             >
               <img
                 src={extras[0].url}
@@ -378,8 +408,11 @@ export function ProductImage({
         ) : (
           <div
             className={`${mainGreyBg} flex items-center justify-center p-8 cursor-pointer hover:opacity-95 transition-opacity`}
-            style={{aspectRatio: '1/1'}}
+            style={{aspectRatio: '4/5'}}
             onClick={() => openLightbox(0)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => onKeyActivate(e, 0)}
           >
             {renderPicture(mainImg, {
               className: isBioColors ?
@@ -396,6 +429,14 @@ export function ProductImage({
         <div
           className="fixed inset-0 z-50 bg-[#f5f5f5] flex items-center justify-center cursor-pointer"
           onClick={closeLightbox}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              closeLightbox();
+            }
+          }}
         >
           <button
             className="absolute top-4 right-4 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-lg text-black"
@@ -436,12 +477,18 @@ export function ProductImage({
             </>
           )}
 
-          <img
-            src={allImages[lightboxIndex]?.url}
-            alt={allImages[lightboxIndex]?.alt}
-            className="max-w-[90vw] max-h-[85vh] object-contain"
+          <button
+            type="button"
+            className="cursor-default"
             onClick={(e) => e.stopPropagation()}
-          />
+            aria-label="Lightbox image"
+          >
+            <img
+              src={allImages[lightboxIndex]?.url}
+              alt={allImages[lightboxIndex]?.alt}
+              className="max-w-[90vw] max-h-[85vh] object-contain"
+            />
+          </button>
         </div>
       )}
     </div>

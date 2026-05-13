@@ -1264,6 +1264,9 @@
       "/images/lash-party/01_Lash+Party+Pouch.png",
       "/images/lash-party/02_Last+Party+Set.png"
     ],
+    "lightening-nail-scrub": [
+      "/images/lightening-nail-scrub/01_Lightening+Scrub+Mask.png"
+    ],
     "lightly-ridged-nail": [
       "/images/lightly-ridged-nail/nail_buffer_kit.png",
       "/images/lightly-ridged-nail/Nailactan.png",
@@ -3703,11 +3706,14 @@
       "/images/shades/982 NAIVE MINT/02.png",
       "/images/shades/982 NAIVE MINT/03.png"
     ],
+    "991 QUEBEC": [
+      "/images/shades/991 QUEBEC/01.png"
+    ],
     "993 WINDSOR": [
       "/images/shades/993 WINDSOR/01.png",
       "/images/shades/993 WINDSOR/02.png",
       "/images/shades/993 WINDSOR/03.png"
     ]
   },
-  "generated": "2026-04-24T15:55:33.127Z"
+  "generated": "2026-05-13T03:18:02.349Z"
 }
