@@ -12,7 +12,9 @@ export const CHAT_CONSTANTS = Object.freeze({
 
   CHAT_MODEL_PRIMARY: 'gpt-4o-mini',
   CHAT_MODEL_FALLBACK: 'gpt-4o-mini',
-  MAX_OUTPUT_TOKENS: 250,
+  // 400 gives room for support answers (apology + alternative + email + link)
+  // while the system prompt still enforces short replies.
+  MAX_OUTPUT_TOKENS: 400,
   TEMPERATURE: 0.3,
 
   MAX_CHUNKS: 10,

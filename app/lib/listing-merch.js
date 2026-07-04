@@ -150,6 +150,20 @@ export function sortProductsInStockFirst(
   });
 }
 
+/**
+ * Chatbot: a product handle may be recommended/linked by the AI assistant only
+ * when it is neither on the merch forced-OOS list nor a zero-stock/hidden
+ * Mini Color family. Prevents the bot from linking PDPs that 404 or show
+ * "Out of Stock" (e.g. mavalip-lipstick).
+ *
+ * @param {string | undefined} slug
+ */
+export function isChatRecommendableHandle(slug) {
+  if (!slug) return false;
+  const h = String(slug).toLowerCase().trim();
+  return !isListingForcedOutOfStock(h) && !isMiniColorCardDisabled(h);
+}
+
 /** Categories that mean “nail polish” (Mini Color shades, colour cards, collection buckets). */
 const NAIL_POLISH_CATALOG_CATEGORIES = new Set([
   'Nail Colour',

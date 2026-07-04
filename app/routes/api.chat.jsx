@@ -24,6 +24,7 @@ import {createChatAnonCookie} from '~/lib/chat-anon-cookie.server.js';
 import {createOpenAiClient} from '~/lib/openai.server.js';
 import {createSupabaseClients} from '~/lib/supabase.server.js';
 import {findRelevantProducts} from '~/lib/product-mappings.js';
+import {isChatRecommendableHandle} from '~/lib/listing-merch.js';
 import {CUSTOMER_DETAILS_QUERY} from '~/graphql/customer-account/CustomerDetailsQuery';
 
 const REQUIRE_AUTH_IN_PRODUCTION = false;
@@ -226,7 +227,7 @@ const PRODUCT_CATALOG = {
   'lightening-nail-scrub': {handle: 'lightening-nail-scrub', title: 'LIGHTENING SCRUB MASK', price: '$34.95', image: '/images/lightening-nail-scrub/01.png', category: 'Cuticle Care'},
   mavapen: {handle: 'mavapen', title: 'MAVAPEN', price: '$29.95', image: '/images/mavapen/Mavapen.png', category: 'Cuticle Care'},
   'lip-balm': {handle: 'lip-balm', title: 'LIP BALM', price: '$19.95', image: '/images/lip-balm/01_Lip-Balm-SPF15.png', category: 'Lip balm'},
-  'tinted-lip-balm': {handle: 'tinted-lip-balm', title: 'TINTED LIP BALM', price: '$17.95', image: '/images/tinted-lip-balm/01_Tinted+Lip+Balm+4+shades.png', category: 'Lip balm'},
+  'tinted-lip-balm': {handle: 'tinted-lip-balm', title: 'TINTED LIP BALM', price: '$19.99', image: '/images/tinted-lip-balm/flavors/vanilla/01_packshot.webp', category: 'Lip balm'},
   'lip-gloss': {handle: 'lip-gloss', title: 'LIP GLOSS', price: '$25.95', image: '/images/lip-gloss/01_90960+Lip+Gloss+Square.png', category: 'Lip Colour'},
   'lip-liner-pencil': {handle: 'lip-liner-pencil', title: 'LIP LINER PENCIL', price: '$17.95', image: '/images/lip-liner-pencil/01_Lip-Liner-Pencil.png', category: 'Lip Colour'},
   'lip-shine': {handle: 'lip-shine', title: 'LIP-SHINE LIPSTICK', price: '$35.95', image: '/images/lip-shine/01_Lip-Shine+with+box.png', category: 'Lip Colour'},
@@ -236,7 +237,13 @@ const PRODUCT_CATALOG = {
   'mava-med': {handle: 'mava-med', title: 'MAVA-MED', price: '$29.95', image: '/images/mava-med/01_mava-med.png', category: 'Nail Care'},
 };
 
-const productHandlesCache = Object.keys(PRODUCT_CATALOG);
+// Only in-stock, sellable handles may surface in chat (as LLM options,
+// extracted mentions, or product cards). Filters out the merch forced-OOS
+// list and zero-stock/hidden Mini Color families — recommending those leads
+// to 404 PDPs and "Out of Stock" cards (a recurring customer complaint).
+const productHandlesCache = Object.keys(PRODUCT_CATALOG).filter((handle) =>
+  isChatRecommendableHandle(handle),
+);
 
 function getProductHandles() {
   return productHandlesCache;
@@ -250,7 +257,7 @@ function getProductDetails(handles) {
   const suggestions = [];
   for (const handle of handles.slice(0, 3)) {
     const product = PRODUCT_CATALOG[handle];
-    if (product) suggestions.push(product);
+    if (product && isChatRecommendableHandle(handle)) suggestions.push(product);
   }
   return suggestions;
 }
@@ -476,59 +483,75 @@ export async function action({request, context}) {
       );
     }
 
-    const {answer, llmRecommendedProducts} = await generateChatResponse(
-      question,
-      contextBlocks,
-    );
+    // Detect French preference from the persistent cookie set by fr-ca.jsx layout.
+    const cookieHeader = request.headers.get('cookie') || '';
+    const langCookieMatch = cookieHeader.match(/(?:^|;\s*)mavala_lang=(\w+)/);
+    const chatLang = langCookieMatch?.[1] === 'fr' ? 'fr' : 'en';
 
-    const contextProducts = extractProductsFromContext(chunks);
+    const {answer, llmRecommendedProducts, explicitNoProducts} =
+      await generateChatResponse(question, contextBlocks, chatLang);
+
     const productHandles = getProductHandles();
-    const responseProducts = extractProductHandles(answer, productHandles);
-    const questionProducts = extractProductHandles(question, productHandles);
 
     let allProductHandles = [];
-    if (llmRecommendedProducts.length > 0) {
-      const validLLMProducts = llmRecommendedProducts.filter((handle) =>
-        productHandles.includes(handle),
-      );
-      allProductHandles = validLLMProducts.slice(0, 3);
-      console.log(
-        '[api/chat] Using LLM-recommended products:',
-        allProductHandles,
-      );
-    }
+    if (explicitNoProducts) {
+      // Model deliberately returned <<<PRODUCTS:[]>>> (support-only answer,
+      // e.g. order tracking) — do not pad with supplemental/fallback products.
+      console.log('[api/chat] LLM chose no products (support-only answer)');
+    } else {
+      const contextProducts = extractProductsFromContext(chunks);
+      const responseProducts = extractProductHandles(answer, productHandles);
+      const questionProducts = extractProductHandles(question, productHandles);
 
-    if (allProductHandles.length < 3) {
-      const remainingSlots = 3 - allProductHandles.length;
-      const supplementalProducts = [
-        ...new Set([
-          ...responseProducts,
-          ...questionProducts,
-          ...contextProducts,
-        ]),
-      ].filter((handle) => !allProductHandles.includes(handle));
-
-      allProductHandles = [
-        ...allProductHandles,
-        ...supplementalProducts.slice(0, remainingSlots),
-      ];
-    }
-
-    if (allProductHandles.length === 0) {
-      const mappedProducts = findRelevantProducts(question);
-      if (mappedProducts.length > 0) {
-        allProductHandles = mappedProducts.slice(0, 3);
+      if (llmRecommendedProducts.length > 0) {
+        const validLLMProducts = llmRecommendedProducts.filter((handle) =>
+          productHandles.includes(handle),
+        );
+        allProductHandles = validLLMProducts.slice(0, 3);
         console.log(
-          '[api/chat] Using keyword-mapped products:',
+          '[api/chat] Using LLM-recommended products:',
           allProductHandles,
         );
-      } else {
+      }
+
+      if (allProductHandles.length < 3) {
+        const remainingSlots = 3 - allProductHandles.length;
+        const supplementalProducts = [
+          ...new Set([
+            ...responseProducts,
+            ...questionProducts,
+            ...contextProducts,
+          ]),
+        ].filter(
+          (handle) =>
+            !allProductHandles.includes(handle) &&
+            productHandles.includes(handle),
+        );
+
         allProductHandles = [
-          'mavala-scientifique-1',
-          'cuticle-oil',
-          'hand-cream',
+          ...allProductHandles,
+          ...supplementalProducts.slice(0, remainingSlots),
         ];
-        console.log('[api/chat] Using fallback products:', allProductHandles);
+      }
+
+      if (allProductHandles.length === 0) {
+        const mappedProducts = findRelevantProducts(question).filter((handle) =>
+          productHandles.includes(handle),
+        );
+        if (mappedProducts.length > 0) {
+          allProductHandles = mappedProducts.slice(0, 3);
+          console.log(
+            '[api/chat] Using keyword-mapped products:',
+            allProductHandles,
+          );
+        } else {
+          allProductHandles = [
+            'mavala-scientifique-1',
+            'cuticle-oil',
+            'hand-cream',
+          ];
+          console.log('[api/chat] Using fallback products:', allProductHandles);
+        }
       }
     }
 
