@@ -6,20 +6,20 @@
  */
 
 import {Link} from 'react-router';
+import {buildMeta, PROD_ORIGIN} from '~/lib/seo';
 
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = () => {
-  return [
-    {title: 'Terms & Conditions | Mavala Canada'},
-    {
-      name: 'description',
-      content:
-        'Terms and Conditions of Use for Mavala Canada website and online store.',
-    },
-  ];
-};
+export const meta = () =>
+  buildMeta({
+    title: 'Terms & Conditions | Mavala Canada',
+    description:
+      'Terms and Conditions of Use for Mavala Canada website and online store.',
+    url: `${PROD_ORIGIN}/terms-and-conditions`,
+    enUrl: `${PROD_ORIGIN}/terms-and-conditions`,
+    frUrl: `${PROD_ORIGIN}/fr-ca/terms-and-conditions`,
+  });
 
 export default function TermsAndConditionsPage() {
   return (
@@ -487,7 +487,7 @@ export default function TermsAndConditionsPage() {
                 <p>
                   <strong className="text-[#1c1c1c]">12.3.</strong> Should you
                   wish to seek a refund due to one of the reasons set out in
-                  clause 12.1 above, you are required to return to us within 14
+                  clause 12.1 above, you are required to return to us within 30
                   days:
                 </p>
                 <ul className="list-none ml-6 space-y-2">

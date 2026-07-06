@@ -6,6 +6,9 @@ import {
 } from '~/components/CategoryPageTemplate';
 import {getAllScrapedProducts} from '~/lib/scraped-products.server';
 import faceLipsData from '~/data/face-lips-page.json';
+import {prepareCategoryTabs} from '~/lib/category-tabs';
+import {buildMeta as seoBuildMeta, PROD_ORIGIN} from '~/lib/seo';
+import {useT} from '~/lib/useLocale';
 
 const SKIN_CONCERNS = [
   {id: 'wrinkles', label: 'WRINKLES?', image: '/skin-concerns/wrinkles.png'},
@@ -92,17 +95,18 @@ export async function loader({request}) {
 }
 
 /** @type {Route.MetaFunction} */
-export const meta = () => [
-  {title: 'Face & Lips Care | MAVALA Switzerland Canada'},
-  {
-    name: 'description',
-    content:
-      'Shop MAVALA face and lip care in Canada: Swiss skincare, lip balms, lipsticks, anti-aging serums and foundations from the Geneva laboratory.',
-  },
-];
+export const meta = () => seoBuildMeta({
+  title: 'Mavala Canada Face & Lip Care | Swiss Skincare & Lip Balms',
+  description:
+    'Shop Mavala Canada face and lip care: Swiss skincare, lip balms, lipsticks, anti-aging serums and foundations from the Geneva laboratory. Free shipping on orders $74.99 and above.',
+  url: `${PROD_ORIGIN}/face-lips`,
+  enUrl: `${PROD_ORIGIN}/face-lips`,
+  frUrl: `${PROD_ORIGIN}/fr-ca/face-lips`,
+});
 
 export default function FaceLipsPage() {
   const {sections} = useLoaderData();
+  const t = useT();
 
   const normalizedSections = useMemo(() => {
     const byTitle = new Map(sections.map((s) => [s.title, s]));
@@ -118,25 +122,27 @@ export default function FaceLipsPage() {
     const ordered = [
       {
         id: 'lips',
-        label: 'LIPS',
-        title: 'LIPS',
+        label: t('LIPS', 'LÈVRES'),
+        title: t('LIPS', 'LÈVRES'),
         subtitle: undefined,
         products: lipsProducts,
       },
       {
         id: 'complexion',
-        label: 'Complexion',
-        mobileLabel: 'Complex',
-        title: 'COMPLEXION',
+        label: t('Complexion', 'Teint'),
+        mobileLabel: t('Complex', 'Teint'),
+        title: t('COMPLEXION', 'TEINT'),
         subtitle: byTitle.get('COMPLEXION')?.subtitle,
         products: byTitle.get('COMPLEXION')?.products ?? [],
       },
       {
         id: 'anti-age',
-        label: 'Anti-Age',
-        title: 'ANTI-AGE',
-        subtitle:
+        label: t('Anti-Age', 'Anti-âge'),
+        title: t('ANTI-AGE', 'ANTI-ÂGE'),
+        subtitle: t(
           'Complete anti-aging skincare to correct signs of ageing, improve skin density, glow and elasticity.',
+          'Soins anti-âge complets pour corriger les signes du vieillissement, améliorer la densité, l\'éclat et l\'élasticité de la peau.',
+        ),
         products: [
           ...(byTitle.get('ANTI-AGE PRO')?.products ?? []),
           ...(byTitle.get('NUTRI-ELIXIR')?.products ?? []),
@@ -144,37 +150,37 @@ export default function FaceLipsPage() {
       },
       {
         id: 'hydration',
-        label: 'Hydration',
-        mobileLabel: 'Hydrate',
-        title: 'HYDRATION',
+        label: t('Hydration', 'Hydratation'),
+        mobileLabel: t('Hydrate', 'Hydrater'),
+        title: t('HYDRATION', 'HYDRATATION'),
         subtitle: byTitle.get('AQUA-PLUS')?.subtitle,
         products: byTitle.get('AQUA-PLUS')?.products ?? [],
       },
       {
         id: 'skin-vitality',
-        label: 'Vitality',
-        title: 'SKIN VITALITY',
+        label: t('Vitality', 'Vitalité'),
+        title: t('SKIN VITALITY', 'VITALITÉ DE LA PEAU'),
         subtitle: byTitle.get('SKIN VITALITY')?.subtitle,
         products: byTitle.get('SKIN VITALITY')?.products ?? [],
       },
       {
         id: 'pores',
-        label: 'Pores',
-        title: 'PORES',
+        label: t('Pores', 'Pores'),
+        title: t('PORES', 'PORES'),
         subtitle: byTitle.get('PORE DETOX')?.subtitle,
         products: byTitle.get('PORE DETOX')?.products ?? [],
       },
       {
         id: 'clean-comfort',
-        label: 'Clean',
-        title: 'CLEAN & COMFORT',
+        label: t('Clean', 'Nettoyant'),
+        title: t('CLEAN & COMFORT', 'NETTOYAGE ET CONFORT'),
         subtitle: byTitle.get('CLEAN & COMFORT')?.subtitle,
         products: byTitle.get('CLEAN & COMFORT')?.products ?? [],
       },
     ];
 
-    return ordered.filter((s) => (s.products?.length ?? 0) > 0);
-  }, [sections]);
+    return prepareCategoryTabs(ordered, 'face-lips');
+  }, [sections, t]);
 
   const [activeTabId, setActiveTabId] = useState(
     normalizedSections[0]?.id ?? 'lips',
@@ -187,6 +193,9 @@ export default function FaceLipsPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <h1 className="sr-only">
+        {t('Mavala Face & Lip Care — Swiss Skincare & Lip Balms', 'Visage et lèvres Mavala — Soins suisses et baumes à lèvres')}
+      </h1>
       <CategoryHero
         imageSrc="/skincare-hero.jpg"
         alt="Swiss skincare and lip beauty for radiant, healthy skin"
@@ -199,10 +208,13 @@ export default function FaceLipsPage() {
           <div className="bg-white border border-solid border-gray-200 rounded-2xl shadow-sm px-4 py-6 md:px-8 md:py-9">
             <div className="text-center max-w-3xl mx-auto">
               <h2 className="font-['Archivo'] text-[20px] md:text-[26px] font-bold text-[#ae1932] uppercase tracking-[1px] mb-3">
-                WHAT IS YOUR SKIN CONCERN?
+                {t('WHAT IS YOUR SKIN CONCERN?', 'QUELLE EST VOTRE PRÉOCCUPATION CUTANÉE ?')}
               </h2>
               <p className="font-['Archivo'] text-[15px] md:text-[15px] text-gray-600 mb-5 md:mb-7 leading-relaxed">
-                Let us help you choose a skincare routine adapted to your skin.
+                {t(
+                  'Let us help you choose a skincare routine adapted to your skin.',
+                  'Laissez-nous vous aider à choisir une routine de soins adaptée à votre peau.',
+                )}
               </p>
 
               <Link
@@ -234,7 +246,7 @@ export default function FaceLipsPage() {
                   to="/face-concerns"
                   className="inline-block px-8 md:px-10 py-3 border border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[12px] md:text-[13px] font-semibold uppercase tracking-wider hover:bg-[#ae1932] hover:text-white transition-colors duration-200"
                 >
-                  CHOOSE YOUR ROUTINE →
+                  {t('CHOOSE YOUR ROUTINE →', 'CHOISISSEZ VOTRE ROUTINE →')}
                 </Link>
               </div>
             </div>

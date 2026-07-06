@@ -1,5 +1,7 @@
 import {Link, useLoaderData, data} from 'react-router';
+import {buildMeta as seoBuildMeta, PROD_ORIGIN} from '~/lib/seo';
 import {useMemo, useState} from 'react';
+import {useT, useLocalePath, useLocale} from '~/lib/useLocale';
 import {getAllScrapedProducts} from '~/lib/scraped-products.server';
 import {formatPriceToCad} from '~/lib/currency';
 import {isBestsellerSlug} from '~/lib/bestsellers';
@@ -11,11 +13,16 @@ import {
 } from '~/lib/hidden-collection-categories.js';
 import {isMiniColorCardDisabled} from '~/lib/mini-color-unavailable.js';
 import {
+  ARCHIVED_COLOR_FAMILY_SLUGS,
+  prepareCategoryTabs,
+} from '~/lib/category-tabs';
+import {
   isListingForcedOutOfStock,
   isProductListingOutOfStock,
   sortProductsInStockFirst,
 } from '~/lib/listing-merch';
 import miniColorCollectionAvailability from '~/data/mini-color-collection-availability.json';
+import {getFrTitle, getFrCategory} from '~/data/product-title-translations';
 
 const CLASSICS_SLUGS = ['the-basics', 'cream-colors', 'pearl-colors'];
 
@@ -139,14 +146,19 @@ export async function loader({request}) {
 }
 
 /** @type {Route.MetaFunction} */
-export const meta = () => [
-  {title: "Mini Color's Nail Polishes | MAVALA Switzerland Canada"},
-  {
-    name: 'description',
-    content:
-      "Shop MAVALA Mini Color nail polishes in Canada: breathable, 13-free, vegan formula. Over 300 shades in the iconic 5ml format. Free shipping over $75.",
-  },
-];
+export const meta = () => seoBuildMeta({
+  title: 'Mavala Canada Nail Polish | Mini Color 100+ Swiss Shades',
+  description:
+    'Shop Mavala Canada Mini Color nail polishes: breathable, 13-free, vegan formula. Over 100 shades in the iconic 5 ml Swiss format. Free shipping on orders $74.99 and above.',
+  url: `${PROD_ORIGIN}/color`,
+  enUrl: `${PROD_ORIGIN}/color`,
+  frUrl: `${PROD_ORIGIN}/fr-ca/color`,
+});
+
+function formatPriceFr(raw) {
+  const cad = formatPriceToCad(raw);
+  return cad.replace(/^from /i, 'à partir de ');
+}
 
 /**
  * @param {string} shadeName
@@ -179,13 +191,17 @@ function ShadeCountIndicator({
   count,
   colors = ['#ae1932', '#f5cdb6', '#5c666f'],
   inStockCount,
+  t = (en) => en,
 }) {
   if (count <= 0) return null;
 
   const label =
     inStockCount != null
-      ? `${count} Shade${count === 1 ? '' : 's'}, ${inStockCount} in-stock`
-      : `${count} ${count === 1 ? 'SHADE' : 'SHADES'}`;
+      ? t(
+          `${count} Shade${count === 1 ? '' : 's'}, ${inStockCount} in-stock`,
+          `${count} teinte${count === 1 ? '' : 's'}, ${inStockCount} en stock`,
+        )
+      : `${count} ${t(count === 1 ? 'SHADE' : 'SHADES', count === 1 ? 'TEINTE' : 'TEINTES')}`;
 
   return (
     <div className="flex items-center gap-2">
@@ -244,15 +260,16 @@ function getShopifyInStockCountForFamily(slug) {
  *   shadeColors: Record<string, { hex: string; rgb: number[] }>;
  * }} props
  */
-function ColorProductCard({product, shadeColors}) {
+function ColorProductCard({product, shadeColors, t = (en) => en, lp = (p) => p, isFr = false}) {
   const displayPrice = product.price_from || product.price || '';
   const image = product.images?.[0] || '';
-  const displaySubtitle =
+  const enSubtitle =
     Array.isArray(product.categories) && product.categories.length > 0
       ? String(product.categories[0])
       : '';
-  const displayTitle = formatTitle(product.title);
+  const displaySubtitle = isFr && enSubtitle ? (getFrCategory(enSubtitle) || enSubtitle) : enSubtitle;
   const slug = product.slug || '';
+  const displayTitle = isFr ? (getFrTitle(slug) || formatTitle(product.title)) : formatTitle(product.title);
 
   const imageOffsetAdjustments = {
     'mavala-stop-pen': '6.5%',
@@ -299,7 +316,7 @@ function ColorProductCard({product, shadeColors}) {
               (isBestseller ? 'top-2 right-2' : 'top-2 left-2')
             }
           >
-            Out of Stock
+            {t('Out of Stock', 'Rupture de stock')}
           </div>
         ) : null}
         {image ? (
@@ -317,6 +334,7 @@ function ColorProductCard({product, shadeColors}) {
               count={shadeCount}
               colors={sampleColors}
               inStockCount={effectiveInStock}
+              t={t}
             />
           </div>
         ) : null}
@@ -332,13 +350,19 @@ function ColorProductCard({product, shadeColors}) {
             style={{marginLeft: 'var(--bs-price-compare-margin-left)'}}
           >
             <span className="product-card-price-current">
-              {formatPriceToCad(displayPrice)}
+              {isFr ? formatPriceFr(displayPrice) : formatPriceToCad(displayPrice)}
             </span>
             {shadeCount > 0 ? (
               <span className="product-card-meta">
                 {effectiveInStock != null
-                  ? `${shadeCount} shade${shadeCount === 1 ? '' : 's'}, ${effectiveInStock} in-stock`
-                  : `${shadeCount} shade${shadeCount === 1 ? '' : 's'}`}
+                  ? t(
+                      `${shadeCount} shade${shadeCount === 1 ? '' : 's'}, ${effectiveInStock} in-stock`,
+                      `${shadeCount} teinte${shadeCount === 1 ? '' : 's'}, ${effectiveInStock} en stock`,
+                    )
+                  : t(
+                      `${shadeCount} shade${shadeCount === 1 ? '' : 's'}`,
+                      `${shadeCount} teinte${shadeCount === 1 ? '' : 's'}`,
+                    )}
               </span>
             ) : null}
           </div>
@@ -354,7 +378,7 @@ function ColorProductCard({product, shadeColors}) {
         role="link"
         aria-disabled
         tabIndex={-1}
-        title="Temporarily unavailable"
+        title={t('Temporarily unavailable', 'Temporairement indisponible')}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -366,7 +390,7 @@ function ColorProductCard({product, shadeColors}) {
   }
 
   return (
-    <Link to={`/products/${product.slug}`} className="product-card group block">
+    <Link to={lp(`/products/${product.slug}`)} className="product-card group block">
       {cardInner}
     </Link>
   );
@@ -378,15 +402,16 @@ function ColorProductCard({product, shadeColors}) {
  *   shadeColors: Record<string, { hex: string; rgb: number[] }>;
  * }} props
  */
-function CollectionCard({product, shadeColors}) {
+function CollectionCard({product, shadeColors, t = (en) => en, lp = (p) => p, isFr = false}) {
   const displayPrice = product.price_from || product.price || '';
   const image = product.images?.[0] || '';
-  const displaySubtitle =
+  const enSubtitle =
     Array.isArray(product.categories) && product.categories.length > 0
       ? String(product.categories[0])
       : '';
-  const displayTitle = formatTitle(product.title);
+  const displaySubtitle = isFr && enSubtitle ? (getFrCategory(enSubtitle) || enSubtitle) : enSubtitle;
   const slug = product.slug || '';
+  const displayTitle = isFr ? (getFrTitle(slug) || formatTitle(product.title)) : formatTitle(product.title);
   const shopifyInStock = getShopifyInStockCountForFamily(slug);
 
   const shadeCount = product.shades?.length || 0;
@@ -414,7 +439,7 @@ function CollectionCard({product, shadeColors}) {
       role={isDisabled ? 'link' : undefined}
       aria-disabled={isDisabled ? true : undefined}
       tabIndex={isDisabled ? -1 : undefined}
-      title={isDisabled ? 'Temporarily unavailable' : undefined}
+      title={isDisabled ? t('Temporarily unavailable', 'Temporairement indisponible') : undefined}
       onClick={(e) => {
         if (isDisabled) {
           e.preventDefault();
@@ -431,7 +456,7 @@ function CollectionCard({product, shadeColors}) {
               (isBestseller ? 'top-2 right-2' : 'top-2 left-2')
             }
           >
-            Out of Stock
+            {t('Out of Stock', 'Rupture de stock')}
           </div>
         ) : null}
         {image ? (
@@ -448,6 +473,7 @@ function CollectionCard({product, shadeColors}) {
               count={shadeCount}
               colors={sampleColors}
               inStockCount={effectiveInStock}
+              t={t}
             />
           </div>
         ) : null}
@@ -463,13 +489,19 @@ function CollectionCard({product, shadeColors}) {
             style={{marginLeft: 'var(--bs-price-compare-margin-left)'}}
           >
             <span className="product-card-price-current">
-              {formatPriceToCad(displayPrice)}
+              {isFr ? formatPriceFr(displayPrice) : formatPriceToCad(displayPrice)}
             </span>
             {shadeCount > 0 ? (
               <span className="product-card-meta">
                 {effectiveInStock != null
-                  ? `${shadeCount} shade${shadeCount === 1 ? '' : 's'}, ${effectiveInStock} in-stock`
-                  : `${shadeCount} shade${shadeCount === 1 ? '' : 's'}`}
+                  ? t(
+                      `${shadeCount} shade${shadeCount === 1 ? '' : 's'}, ${effectiveInStock} in-stock`,
+                      `${shadeCount} teinte${shadeCount === 1 ? '' : 's'}, ${effectiveInStock} en stock`,
+                    )
+                  : t(
+                      `${shadeCount} shade${shadeCount === 1 ? '' : 's'}`,
+                      `${shadeCount} teinte${shadeCount === 1 ? '' : 's'}`,
+                    )}
               </span>
             ) : null}
           </div>
@@ -547,9 +579,39 @@ function categorizeProduct(product) {
   return categories;
 }
 
+/**
+ * @param {string} slug
+ */
+function isColorFamilySlug(slug) {
+  return (
+    CLASSICS_SLUGS.includes(slug) ||
+    SHADES_SLUGS.includes(slug) ||
+    HIDDEN_COLLECTION_CATEGORY_HANDLES.includes(slug)
+  );
+}
+
+/**
+ * Listing availability for `/color` tabs and sort order.
+ * @param {object | null | undefined} product
+ */
+function isColorPageProductInStock(product) {
+  if (!product || typeof product !== 'object') return false;
+  const slug = String(product.slug || '');
+  if (isColorFamilySlug(slug)) {
+    if (isListingForcedOutOfStock(slug)) return false;
+    if (isMiniColorCardDisabled(slug)) return false;
+    return true;
+  }
+  return !isProductListingOutOfStock(product);
+}
+
 export default function ColorPage() {
   const {classics, collections, shades, otherProducts, shadeColors} =
     useLoaderData();
+  const t = useT();
+  const lp = useLocalePath();
+  const lang = useLocale();
+  const isFr = lang === 'fr';
   const [activeTab, setActiveTab] = useState("Mini Color's");
 
   const allProducts = (() => {
@@ -564,29 +626,62 @@ export default function ColorPage() {
     });
   })();
 
+  const archivedFamilies = useMemo(
+    () => new Set(ARCHIVED_COLOR_FAMILY_SLUGS),
+    [],
+  );
+
+  const visibleTabs = useMemo(() => {
+    const tabDefs = [
+      {id: "Mini Color's", label: "Mini Color's"},
+      {id: "Mini Color's Collection", label: 'Collections'},
+      {id: 'Mini Bio', label: 'Mini Bio'},
+      {id: 'Base Coat', label: t('Base Coat', 'Base protectrice')},
+      {id: 'Top Coat', label: 'Top Coat'},
+      {id: 'Polish Dryer', label: t('Polish Dryer', 'Séchant')},
+      {id: 'Remover', label: t('Remover', 'Dissolvant')},
+    ];
+
+    return prepareCategoryTabs(
+      tabDefs.map((tab) => ({
+        ...tab,
+        products: allProducts.filter((p) =>
+          categorizeProduct(p).includes(tab.id),
+        ),
+      })),
+      'color',
+      {
+        countInStock: (products) =>
+          products.filter(isColorPageProductInStock).length,
+        hideZeroStockTabs: true,
+      },
+    );
+  }, [allProducts, t]);
+
+  const effectiveActiveTab =
+    visibleTabs.find((tab) => tab.id === activeTab)?.id ??
+    visibleTabs[0]?.id ??
+    "Mini Color's";
+
   const filteredProducts = useMemo(() => {
     const f = allProducts.filter((p) => {
-      const categories = categorizeProduct(p);
-      return categories.includes(activeTab);
+      if (archivedFamilies.has(p.slug)) return false;
+      return categorizeProduct(p).includes(effectiveActiveTab);
     });
-    return sortProductsInStockFirst(f, isProductListingOutOfStock);
-  }, [allProducts, activeTab]);
+    return sortProductsInStockFirst(
+      f,
+      (product) => !isColorPageProductInStock(product),
+    );
+  }, [allProducts, effectiveActiveTab, archivedFamilies]);
 
-  const tabs = [
-    {id: "Mini Color's", label: "Mini Color's"},
-    {id: "Mini Color's Collection", label: 'Collections'},
-    {id: 'Mini Bio', label: 'Mini Bio'},
-    {id: 'Base Coat', label: 'Base Coat'},
-    {id: 'Top Coat', label: 'Top Coat'},
-    {id: 'Polish Dryer', label: 'Polish Dryer'},
-    {id: 'Remover', label: 'Remover'},
-  ];
-
-  const topRowTabs = tabs.slice(0, 3);
-  const bottomRowTabs = tabs.slice(3);
+  const topRowTabs = visibleTabs.slice(0, 3);
+  const bottomRowTabs = visibleTabs.slice(3);
 
   return (
     <div className="min-h-screen bg-white scroll-smooth">
+      <h1 className="sr-only">
+        {t('Mavala Nail Polish — Mini Color Swiss Shades', 'Vernis à ongles Mavala — Teintes suisses Mini Color')}
+      </h1>
       <section className="relative w-full h-[22vh] md:h-[36vh] overflow-hidden">
         <img
           src="/color-hero.png"
@@ -608,7 +703,7 @@ export default function ColorPage() {
                   className={`
                     flex-1 px-4 py-3 rounded-full border-0 font-['Archivo'] text-[12px] font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap text-center
                     ${
-                      activeTab === tab.id
+                      effectiveActiveTab === tab.id
                         ? 'bg-[#ae1932] text-white'
                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300'
                     }
@@ -627,7 +722,7 @@ export default function ColorPage() {
                   className={`
                     flex-1 px-3 py-3 rounded-full border-0 font-['Archivo'] text-[11px] font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap text-center
                     ${
-                      activeTab === tab.id
+                      effectiveActiveTab === tab.id
                         ? 'bg-[#ae1932] text-white'
                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200 active:bg-gray-300'
                     }
@@ -640,7 +735,7 @@ export default function ColorPage() {
           </div>
 
           <div className="hidden md:flex items-center justify-center gap-2 bg-white border border-gray-200 rounded-2xl p-2.5 shadow-sm max-w-5xl">
-            {tabs.map((tab) => (
+            {visibleTabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
@@ -648,7 +743,7 @@ export default function ColorPage() {
                 className={`
                   px-6 py-3.5 rounded-xl border-0 font-['Archivo'] text-[14px] font-medium uppercase tracking-wide transition-colors duration-150 whitespace-nowrap
                   ${
-                    activeTab === tab.id
+                    effectiveActiveTab === tab.id
                       ? 'bg-[#ae1932] text-white'
                       : 'bg-transparent text-gray-600 hover:bg-gray-100 hover:text-[#ae1932]'
                   }
@@ -676,12 +771,18 @@ export default function ColorPage() {
                       key={product.slug}
                       product={product}
                       shadeColors={shadeColors}
+                      t={t}
+                      lp={lp}
+                      isFr={isFr}
                     />
                   ) : (
                     <ColorProductCard
                       key={product.slug}
                       product={product}
                       shadeColors={shadeColors}
+                      t={t}
+                      lp={lp}
+                      isFr={isFr}
                     />
                   );
                 } catch (error) {
@@ -693,7 +794,7 @@ export default function ColorPage() {
           ) : (
             <div className="text-center py-16">
               <p className="font-['Archivo'] text-gray-500 text-lg">
-                No products found in this category.
+                {t('No products found in this category.', 'Aucun produit trouvé dans cette catégorie.')}
               </p>
             </div>
           )}
@@ -703,7 +804,10 @@ export default function ColorPage() {
       <section className="py-8 px-4 md:px-8 bg-gray-100">
         <div className="max-w-4xl mx-auto text-center">
           <p className="font-['Archivo'] text-[13px] text-gray-600 italic">
-            * Suitable for Muslim women but not independently halal certified.
+            {t(
+              '* Suitable for Muslim women but not independently halal certified.',
+              '* Convient aux femmes musulmanes, mais sans certification halal indépendante.',
+            )}
           </p>
         </div>
       </section>

@@ -1,18 +1,17 @@
 import {Link} from 'react-router';
+import {TrackedOutboundLink} from '~/components/TrackedOutboundLink';
+import {buildMeta, PROD_ORIGIN} from '~/lib/seo';
 
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = () => {
-  return [
-    { title: "Where to Buy MAVALA in Canada | MAVALA Switzerland" },
-    {
-      name: "description",
-      content:
-        "Find where to buy authentic MAVALA products in Canada and internationally. Official online stores for Swiss nail care, hand care and eye care.",
-    },
-  ];
-};
+export const meta = () =>
+  buildMeta({
+    title: 'Where to Buy Mavala in Canada | Official Mavala Canada Store',
+    description:
+      'Buy authentic Mavala products in Canada at mavala.ca — the official Mavala Canada online store. Swiss nail care, hand care and eye care with free shipping on orders $74.99 and above.',
+    url: `${PROD_ORIGIN}/where-to-buy`,
+  });
 
 // International Mavala websites
 const internationalSites = [
@@ -177,7 +176,7 @@ export default function WhereToBuyPage() {
             </div>
             <p className="font-['Archivo'] text-[15px] text-[#5c666f] mb-6 leading-[1.7]">
               Shop our complete range of genuine Mavala products with free
-              shipping over $75, free gift over $100, and buy now pay later
+              shipping on orders $74.99 and above, free gift over $100, and buy now pay later
               options.
             </p>
             <Link
@@ -194,12 +193,10 @@ export default function WhereToBuyPage() {
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {internationalSites.map((site) => (
-              <a
+              <TrackedOutboundLink
                 key={site.name}
                 href={site.url}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-white p-5 md:p-6 rounded-lg shadow-sm hover:shadow-md transition-all hover:border-[#ae1932] border border-transparent group"
+                className="bg-white p-5 md:p-6 rounded-lg shadow-sm hover:shadow-md transition-all hover:border-[#ae1932] border border-transparent group block"
               >
                 <div className="flex items-center gap-3 mb-2">
                   <span className="text-2xl">{site.flag}</span>
@@ -213,7 +210,7 @@ export default function WhereToBuyPage() {
                 <span className="inline-block mt-3 text-[#ae1932] text-[13px] font-['Archivo'] font-medium uppercase tracking-wide group-hover:underline">
                   Visit Store →
                 </span>
-              </a>
+              </TrackedOutboundLink>
             ))}
           </div>
         </div>

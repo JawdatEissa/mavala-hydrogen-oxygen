@@ -1,16 +1,17 @@
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = () => {
-  return [
-    { title: "Shipping & Returns | Mavala Canada" },
-    {
-      name: "description",
-      content:
-        "Free shipping on orders over $75. Learn about our shipping times and returns policy for Mavala Canada.",
-    },
-  ];
-};
+import {buildMeta, PROD_ORIGIN} from '~/lib/seo';
+
+export const meta = () =>
+  buildMeta({
+    title: 'Shipping & Returns | Mavala Canada',
+    description:
+      'Free shipping on orders $74.99 and above. $4.99 flat rate otherwise. Learn about our shipping times and returns policy for Mavala Canada.',
+    url: `${PROD_ORIGIN}/shipping-info`,
+    enUrl: `${PROD_ORIGIN}/shipping-info`,
+    frUrl: `${PROD_ORIGIN}/fr-ca/shipping-info`,
+  });
 
 export default function ShippingInfoPage() {
   return (
@@ -51,15 +52,15 @@ export default function ShippingInfoPage() {
                   <span className="text-[#ae1932] mr-2">•</span>
                   <span>
                     <strong className="text-[#1c1c1c]">Free</strong> for orders
-                    over $75. In addition, orders over $100 receive a free trial
+                    $74.99 and above. In addition, orders over $100 receive a free trial
                     size product.
                   </span>
                 </li>
                 <li className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7] flex items-start">
                   <span className="text-[#ae1932] mr-2">•</span>
                   <span>
-                    <strong className="text-[#1c1c1c]">$9.99 Flat rate</strong>{" "}
-                    Canada wide for orders below $75.
+                    <strong className="text-[#1c1c1c]">$4.99 Flat rate</strong>{" "}
+                    Canada wide for orders below $74.99.
                   </span>
                 </li>
               </ul>
@@ -109,7 +110,7 @@ export default function ShippingInfoPage() {
             <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7] mb-4">
               For sealed products where the product has not been used and the
               seal and packaging are still intact, we accept change of mind
-              returns within 14 days of purchase. Exclusions may apply to
+              returns within 30 days of purchase. Exclusions may apply to
               products which do not meet certain criteria, such as clearance
               stock, customised products, or used items.
             </p>
@@ -163,7 +164,7 @@ export default function ShippingInfoPage() {
 
             <p className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7] mb-4">
               Should you wish to seek a refund due to one of the reasons set out
-              above, you are required to return to us within 14 days:
+              above, you are required to return to us within 30 days:
             </p>
             <ol className="list-decimal list-inside space-y-2 mb-6 ml-4">
               <li className="font-['Archivo'] text-[15px] text-[#5c666f] leading-[1.7]">

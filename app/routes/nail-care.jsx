@@ -1,5 +1,7 @@
 import {Link, useLoaderData} from 'react-router';
+import {buildMeta as seoBuildMeta, PROD_ORIGIN} from '~/lib/seo';
 import {useMemo, useState} from 'react';
+import {useT} from '~/lib/useLocale';
 import {
   CategoryHero,
   CategoryProductSection,
@@ -14,10 +16,10 @@ import {
 } from '~/lib/storefront-availability.server';
 
 const NAIL_CONCERN_PREVIEWS = [
-  {name: 'DRY NAIL?', image: '/diagnosis/dry-nail.png'},
-  {name: 'DAMAGED, BRITTLE NAIL?', image: '/diagnosis/damaged-brittle-nail.png'},
-  {name: 'LIGHTLY RIDGED NAIL?', image: '/diagnosis/lightly-ridged-nail.png'},
-  {name: 'BITTEN NAIL?', image: '/diagnosis/bitten-nail.png'},
+  {name: 'DRY NAIL?', image: 'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/diagnosis-dry-nail.png?v=1779210180'},
+  {name: 'DAMAGED, BRITTLE NAIL?', image: 'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/diagnosis-damaged-brittle-nail.png?v=1779210180'},
+  {name: 'LIGHTLY RIDGED NAIL?', image: 'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/diagnosis-lightly-ridged-nail.png?v=1779210180'},
+  {name: 'BITTEN NAIL?', image: 'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/diagnosis-bitten-nail.png?v=1779210180'},
 ];
 
 const PENETRATING_CARE_SLUGS = [
@@ -159,16 +161,17 @@ export async function loader({request, context}) {
 }
 
 /** @type {Route.MetaFunction} */
-export const meta = () => [
-  {title: 'Swiss Nail Care Products | MAVALA Switzerland Canada'},
-  {
-    name: 'description',
-    content:
-      "Shop MAVALA nail care in Canada: penetrating treatments, cuticle care, nail camouflage and beauty products from the Swiss laboratory founded in 1959.",
-  },
-];
+export const meta = () => seoBuildMeta({
+  title: 'Mavala Canada Nail Care | Swiss Nail Treatments & Products',
+  description:
+    'Shop Mavala Canada nail care: Scientifique K+ nail hardener, cuticle care, nail camouflage and penetrating treatments from the Swiss laboratory founded in 1959. Free shipping on orders $74.99 and above.',
+  url: `${PROD_ORIGIN}/nail-care`,
+  enUrl: `${PROD_ORIGIN}/nail-care`,
+  frUrl: `${PROD_ORIGIN}/fr-ca/nail-care`,
+});
 
 export default function NailCarePage() {
+  const t = useT();
   const {
     penetratingCare,
     cuticleCare,
@@ -183,51 +186,51 @@ export default function NailCarePage() {
     return [
       {
         id: 'penetrating-care',
-        label: 'Penetrating Nail Care',
-        mobileLabel: 'CARE',
-        title: 'PENETRATING NAIL CARE',
+        label: t('Penetrating Nail Care', 'Soins pénétrants des ongles'),
+        mobileLabel: t('CARE', 'SOINS'),
+        title: t('PENETRATING NAIL CARE', 'SOINS PÉNÉTRANTS DES ONGLES'),
         products: penetratingCare,
       },
       {
         id: 'cuticle-care',
-        label: 'Cuticle Care',
-        mobileLabel: 'CUTICLE',
-        title: 'CUTICLE CARE',
+        label: t('Cuticle Care', 'Soins des cuticules'),
+        mobileLabel: t('CUTICLE', 'CUTICULES'),
+        title: t('CUTICLE CARE', 'SOINS DES CUTICULES'),
         products: cuticleCare,
       },
       {
         id: 'nail-camouflage',
-        label: 'Nail Camouflage',
-        mobileLabel: 'CAMOUFLAGE',
-        title: 'NAIL CAMOUFLAGE',
+        label: t('Nail Camouflage', 'Camouflage ongles'),
+        mobileLabel: t('CAMOUFLAGE', 'CAMOUFLAGE'),
+        title: t('NAIL CAMOUFLAGE', 'CAMOUFLAGE DES ONGLES'),
         products: nailCamouflage,
       },
       {
         id: 'nail-alert',
-        label: 'Nail Alert',
-        mobileLabel: 'ALERT',
-        title: 'NAIL ALERT',
+        label: t('Nail Alert', 'Alerte ongles'),
+        mobileLabel: t('ALERT', 'ALERTE'),
+        title: t('NAIL ALERT', 'ALERTE ONGLES'),
         products: nailAlert,
       },
       {
         id: 'nail-beauty',
-        label: 'Nail Beauty',
-        mobileLabel: 'BEAUTY',
-        title: 'NAIL BEAUTY',
+        label: t('Nail Beauty', 'Beauté des ongles'),
+        mobileLabel: t('BEAUTY', 'BEAUTÉ'),
+        title: t('NAIL BEAUTY', 'BEAUTÉ DES ONGLES'),
         products: nailBeauty,
       },
       {
         id: 'manicure-instruments',
-        label: 'Manicure Instruments',
-        mobileLabel: 'MANICURE',
-        title: 'MANICURE INSTRUMENTS',
+        label: t('Manicure Instruments', 'Instruments de manucure'),
+        mobileLabel: t('MANICURE', 'MANUCURE'),
+        title: t('MANICURE INSTRUMENTS', 'INSTRUMENTS DE MANUCURE'),
         products: manicureInstruments,
       },
       {
         id: 'nail-polish-removers',
-        label: 'Nail Polish Removers',
-        mobileLabel: 'REMOVER',
-        title: 'NAIL POLISH REMOVERS',
+        label: t('Nail Polish Removers', 'Dissolvants'),
+        mobileLabel: t('REMOVER', 'DISSOLVANT'),
+        title: t('NAIL POLISH REMOVERS', 'DISSOLVANTS'),
         products: nailPolishRemovers,
       },
     ];
@@ -239,6 +242,7 @@ export default function NailCarePage() {
     nailBeauty,
     manicureInstruments,
     nailPolishRemovers,
+    t,
   ]);
 
   const topRowTabs = categories.slice(0, 4);
@@ -251,6 +255,9 @@ export default function NailCarePage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <h1 className="sr-only">
+        {t('Mavala Nail Care — Swiss Nail Treatments', 'Soins des ongles Mavala — Traitements suisses pour ongles')}
+      </h1>
       <CategoryHero
         imageSrc="/nail-care-hero.jpg"
         alt="Swiss Quality Nail Care for damaged nails"
@@ -263,10 +270,10 @@ export default function NailCarePage() {
           <div className="bg-white border border-gray-200 rounded-2xl shadow-sm px-4 py-6 md:px-8 md:py-9">
             <div className="text-center max-w-3xl mx-auto">
               <h2 className="nail-care-concern-title font-['Archivo'] text-[20px] md:text-[26px] font-bold text-[#ae1932] uppercase tracking-[1px] mb-3">
-                WHAT IS YOUR NAIL CONCERN?
+                {t('WHAT IS YOUR NAIL CONCERN?', 'QUELLE EST VOTRE PRÉOCCUPATION POUR LES ONGLES ?')}
               </h2>
               <p className="nail-care-concern-copy font-['Archivo'] text-[15px] md:text-[15px] text-gray-600 mb-5 md:mb-7 leading-relaxed">
-                Let us help you choose the products adapted to your nails.
+                {t('Let us help you choose the products adapted to your nails.', 'Laissez-nous vous aider à choisir les produits adaptés à vos ongles.')}
               </p>
 
               <Link
@@ -314,7 +321,7 @@ export default function NailCarePage() {
                 to="/nail-diagnosis"
                 className="inline-block px-8 md:px-10 py-3 border-solid border border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[12px] md:text-[13px] font-semibold uppercase tracking-wider hover:bg-[#ae1932] hover:text-white transition-colors duration-200"
               >
-                TAKE THE NAIL QUIZ →
+                {t('TAKE THE NAIL QUIZ →', 'FAIRE LE QUIZ ONGLES →')}
               </Link>
             </div>
           </div>

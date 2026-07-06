@@ -5,6 +5,14 @@ import {
   formatBlogDate,
   getLocalImagePath,
 } from '~/lib/blog-types';
+import {
+  getBlogLangFromPath,
+  localizeBlogPost,
+  blogPostPath,
+  blogIndexPath,
+  translateBlogTag,
+} from '~/lib/blog-i18n';
+import {useT, useLocalePath} from '~/lib/useLocale';
 import {getProductLink, getProductTitle} from '~/lib/product-mapping';
 import {
   originFor,
@@ -33,10 +41,20 @@ export const meta = ({data}) => {
   const title = seoBuildTitle(blog.metadata.title);
   const desc = blog.metadata.excerpt || '';
   const url = `${origin}/blog/${blog.slug}`;
-  const ogImage = blog.metadata.featured_image || null;
+  const ogImage = blog.metadata.featured_image
+    ? blog.metadata.featured_image.replace(/^http:\/\//, 'https://')
+    : null;
 
   return [
-    ...seoBuildMeta({title, description: desc, url, ogImage, ogType: 'article'}),
+    ...seoBuildMeta({
+      title,
+      description: desc,
+      url,
+      enUrl: url,
+      frUrl: `${origin}/fr-ca/blog/${blog.slug}`,
+      ogImage,
+      ogType: 'article',
+    }),
     {'script:ld+json': seoArticleJsonLd({
       title: blog.metadata.title,
       description: desc,
@@ -60,15 +78,20 @@ export async function loader({params, request}) {
   const handle = params.handle;
   const data = blogData;
 
-  const blog = data.blogs.find((b) => b.slug === handle);
+  const rawBlog = data.blogs.find((b) => b.slug === handle);
 
-  if (!blog) {
+  if (!rawBlog) {
     throw new Response('Not Found', {status: 404});
   }
 
-  const relatedPosts = data.blogs.filter((b) => b.slug !== handle).slice(0, 3);
+  const lang = getBlogLangFromPath(new URL(request.url).pathname);
+  const blog = localizeBlogPost(rawBlog, lang);
+  const relatedPosts = data.blogs
+    .filter((b) => b.slug !== handle)
+    .slice(0, 3)
+    .map((b) => localizeBlogPost(b, lang));
 
-  return {blog, relatedPosts, seoOrigin: originFor(request)};
+  return {blog, relatedPosts, seoOrigin: originFor(request), lang};
 }
 
 /**
@@ -97,9 +120,12 @@ function ContentBlockRenderer({block, blogSlug}) {
 function ParagraphBlock({block}) {
   const content = String(block.content || '');
   const html = String(block.html || content || '');
+  const lower = content.toLowerCase();
   const isCaption =
-    content.toLowerCase().startsWith('pic credit') ||
-    content.toLowerCase().startsWith('photo credit');
+    lower.startsWith('pic credit') ||
+    lower.startsWith('photo credit') ||
+    lower.startsWith('crédit photo') ||
+    lower.startsWith('credit photo');
 
   if (isCaption) {
     return (
@@ -163,6 +189,8 @@ function HeadingBlock({block}) {
  * @param {{ block: Record<string, unknown>; blogSlug: string }} props
  */
 function ImageBlock({block, blogSlug}) {
+  const t = useT();
+  const lp = useLocalePath();
   const localFile = block.local_file;
   const src = String(block.src || '');
   const alt = String(block.alt || '');
@@ -178,7 +206,8 @@ function ImageBlock({block, blogSlug}) {
       ? String(/** @type {{ filename?: string }} */ (localFile).filename)
       : '') || src.split('/').pop() || '';
 
-  const productLink = getProductLink(alt || undefined, filename);
+  const rawProductLink = getProductLink(alt || undefined, filename);
+  const productLink = rawProductLink ? lp(rawProductLink) : null;
   const productTitle = getProductTitle(alt || undefined, filename);
 
   const w = dimensions.width ?? 0;
@@ -220,7 +249,7 @@ function ImageBlock({block, blogSlug}) {
           {productLink && (
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
               <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 text-gray-800 text-xs uppercase tracking-wider px-3 py-1.5 rounded-full">
-                View Product
+                {t('View Product', 'Voir le produit')}
               </span>
             </div>
           )}
@@ -264,7 +293,7 @@ function ImageBlock({block, blogSlug}) {
         {productLink && (
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300 flex items-end justify-start p-4">
             <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/95 text-gray-800 text-xs uppercase tracking-wider px-4 py-2 rounded-lg shadow-sm">
-              Shop {productTitle || 'Product'} →
+              {t('Shop', 'Magasiner')} {productTitle || t('Product', 'Produit')} →
             </span>
           </div>
         )}
@@ -318,7 +347,7 @@ function formatLinks(html) {
 /**
  * @param {{ blog: import('~/lib/blog-types.js').BlogPost }} props
  */
-function RelatedPostCard({blog}) {
+function RelatedPostCard({blog, lang}) {
   const featuredImage = getFeaturedImage(blog);
   const title = blog.metadata.title
     .split(' ')
@@ -327,7 +356,7 @@ function RelatedPostCard({blog}) {
 
   return (
     <Link
-      to={`/blog/${blog.slug}`}
+      to={blogPostPath(blog.slug, lang)}
       className="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
       prefetch="intent"
     >
@@ -344,7 +373,7 @@ function RelatedPostCard({blog}) {
           {title}
         </h4>
         <span className="text-xs text-gray-400">
-          {formatBlogDate(blog.metadata.date)}
+          {formatBlogDate(blog.metadata.date, lang)}
         </span>
       </div>
     </Link>
@@ -352,9 +381,12 @@ function RelatedPostCard({blog}) {
 }
 
 export default function BlogPost() {
-  const {blog, relatedPosts, seoOrigin} = useLoaderData();
-  const shareUrl = `${seoOrigin || 'https://mavala.ca'}/blog/${blog.slug}`;
-  const primaryTag = blog.metadata.tags[0] || 'NEWS';
+  const {blog, relatedPosts, seoOrigin, lang} = useLoaderData();
+  const t = useT();
+  const shareUrl = `${seoOrigin || 'https://mavala.ca'}${blogPostPath(blog.slug, lang)}`;
+  const primaryTag = blog.metadata.tags[0]
+    ? translateBlogTag(blog.metadata.tags[0], lang)
+    : t('NEWS', 'NOUVELLES');
 
   const blocks = [...blog.content_blocks].sort((a, b) => {
     const ao = typeof a.order === 'number' ? a.order : 0;
@@ -367,7 +399,7 @@ export default function BlogPost() {
       <header className="py-10 md:py-16 text-center border-b border-gray-100">
         <div className="container mx-auto px-4">
           <p className="blog-route-copy text-xs md:text-sm font-light uppercase tracking-[0.2em] text-gray-500 mb-4">
-            {formatBlogDate(blog.metadata.date).toUpperCase()}
+            {formatBlogDate(blog.metadata.date, lang).toUpperCase()}
           </p>
 
           <h1 className="blog-typography-h1 font-marcellus text-2xl md:text-3xl lg:text-4xl text-[#E31837] uppercase tracking-wide mb-4 max-w-5xl mx-auto leading-tight">
@@ -394,13 +426,15 @@ export default function BlogPost() {
 
           <div className="mt-12 pt-8 border-t border-gray-200 max-w-4xl lg:max-w-5xl mx-auto">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm text-gray-500">Tagged:</span>
+              <span className="text-sm text-gray-500">
+                {t('Tagged:', 'Étiquettes :')}
+              </span>
               {blog.metadata.tags.map((tag) => (
                 <span
                   key={tag}
                   className="text-xs uppercase tracking-wider text-[#E31837] bg-[#E31837]/5 px-3 py-1.5 rounded-full"
                 >
-                  {tag}
+                  {translateBlogTag(tag, lang)}
                 </span>
               ))}
             </div>
@@ -408,7 +442,7 @@ export default function BlogPost() {
 
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 max-w-4xl lg:max-w-5xl mx-auto">
             <Link
-              to="/blog"
+              to={blogIndexPath(lang)}
               className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#E31837] transition-colors"
               prefetch="intent"
             >
@@ -425,11 +459,13 @@ export default function BlogPost() {
                   d="M7 16l-4-4m0 0l4-4m-4 4h18"
                 />
               </svg>
-              Back to Blog
+              {t('Back to Blog', 'Retour au blogue')}
             </Link>
 
             <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-500">Share:</span>
+              <span className="text-sm text-gray-500">
+                {t('Share:', 'Partager :')}
+              </span>
               <a
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
                   shareUrl,
@@ -491,13 +527,13 @@ export default function BlogPost() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="blog-typography-h2 font-marcellus text-2xl md:text-3xl text-gray-900">
-                Related Articles
+                {t('Related Articles', 'Articles connexes')}
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
               {relatedPosts.map((post) => (
-                <RelatedPostCard key={post.slug} blog={post} />
+                <RelatedPostCard key={post.slug} blog={post} lang={lang} />
               ))}
             </div>
           </div>
@@ -507,17 +543,19 @@ export default function BlogPost() {
       <section className="py-16 border-t border-gray-100">
         <div className="container mx-auto px-4 text-center">
           <h3 className="font-marcellus text-2xl md:text-3xl text-gray-900 mb-4">
-            Shop the Look
+            {t('Shop the Look', 'Magasinez le look')}
           </h3>
           <p className="blog-route-copy text-gray-600 font-light mb-8 max-w-xl mx-auto">
-            Explore our range of Swiss beauty products for your nail care,
-            skincare, and beauty routine.
+            {t(
+              'Explore our range of Swiss beauty products for your nail care, skincare, and beauty routine.',
+              'Explorez notre gamme de produits de beauté suisses pour vos soins des ongles, du visage et votre routine beauté.',
+            )}
           </p>
           <Link
             to="/all-products"
             className="inline-flex items-center justify-center gap-2 bg-[#E31837] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-gray-900 transition-colors"
           >
-            Shop Products
+            {t('Shop Products', 'Magasiner')}
             <svg
               className="w-4 h-4"
               fill="none"

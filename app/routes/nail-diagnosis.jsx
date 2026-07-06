@@ -1,17 +1,25 @@
 import {Link} from 'react-router';
 import {useState, useMemo} from 'react';
 import {MavalaCares} from '~/components/MavalaCares';
+import {useT} from '~/lib/useLocale';
+import diagnosisCdnUrls from '~/data/diagnosis-cdn-urls.json';
+import {buildMeta, PROD_ORIGIN} from '~/lib/seo';
 
-export const meta = () => {
-  return [
-    { title: "Nail Concerns & Diagnosis | MAVALA Switzerland Canada" },
-    {
-      name: "description",
-      content:
-        "Over 65 years of Swiss nail expertise. Identify your nail concern and discover the targeted MAVALA treatment, available in Canada with free shipping over $75.",
-    },
-  ];
-};
+export const meta = () =>
+  buildMeta({
+    title: 'Mavala Canada Nail Diagnosis | Identify Your Nail Concern',
+    description:
+      'Over 65 years of Swiss nail expertise. Identify your nail concern and discover the targeted Mavala Canada treatment. Free shipping on orders $74.99 and above.',
+    url: `${PROD_ORIGIN}/nail-diagnosis`,
+    enUrl: `${PROD_ORIGIN}/nail-diagnosis`,
+    frUrl: `${PROD_ORIGIN}/fr-ca/nail-diagnosis`,
+  });
+
+const CDN_BASE = 'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/diagnosis-';
+
+function cdnImg(slug) {
+  return diagnosisCdnUrls[slug] || `${CDN_BASE}${slug}.png`;
+}
 
 // Categorized nail concerns with 6 balanced categories
 // Each category represents a specific aspect of nail health
@@ -19,134 +27,134 @@ export const meta = () => {
 const NAIL_CONDITIONS = [
   {
     name: "HEALTHY NAIL?",
-    image: "/diagnosis/healthy-nail.png",
+    name_fr: "ONGLE SAIN ?",
     slug: "healthy-nail",
     categories: ["ALL"],
     scale: 1,
   },
   {
     name: "DRY NAIL?",
-    image: "/diagnosis/dry-nail.png",
+    name_fr: "ONGLE SEC ?",
     slug: "dry-nail",
     categories: ["ALL", "Flexibility"],
     scale: 1,
   },
   {
     name: "SOFT NAIL?",
-    image: "/diagnosis/soft-nail.png",
+    name_fr: "ONGLE MOU ?",
     slug: "soft-nail",
     categories: ["ALL", "Flexibility"],
     scale: 1,
   },
   {
     name: "THIN NAIL?",
-    image: "/diagnosis/thin-nail.png",
+    name_fr: "ONGLE MINCE ?",
     slug: "thin-nail",
     categories: ["ALL", "Strength", "Growth"],
-    scale: 1.02, // Increased by 15%
+    scale: 1.02,
   },
   {
     name: "DAMAGED, BRITTLE NAIL?",
-    image: "/diagnosis/damaged-brittle-nail.png",
+    name_fr: "ONGLE ABÎMÉ ET CASSANT ?",
     slug: "damaged-brittle-nail",
     categories: ["ALL", "Strength", "Growth"],
     scale: 1,
   },
   {
     name: "LIGHTLY RIDGED NAIL?",
-    image: "/diagnosis/lightly-ridged-nail.png",
+    name_fr: "ONGLE LÉGÈREMENT STRIÉ ?",
     slug: "lightly-ridged-nail",
     categories: ["ALL", "Texture"],
     scale: 1,
   },
   {
     name: "SPLITTING, BREAKING NAIL?",
-    image: "/diagnosis/splitting-breaking-nail.png",
+    name_fr: "ONGLE QUI SE DÉDOUBLE ?",
     slug: "splitting-breaking-nail",
     categories: ["ALL", "Strength", "Cuticles"],
     scale: 1,
   },
   {
     name: "BITTEN NAIL?",
-    image: "/diagnosis/bitten-nail.png",
+    name_fr: "ONGLE RONGÉ ?",
     slug: "bitten-nail",
     categories: ["ALL", "Strength", "Cuticles"],
     scale: 1,
   },
   {
     name: "SLOW GROWING NAIL?",
-    image: "/diagnosis/slow-growing-nail.png",
+    name_fr: "ONGLE À CROISSANCE LENTE ?",
     slug: "slow-growing-nail",
     categories: ["ALL", "Growth"],
     scale: 1,
   },
   {
     name: "LIGHTLY STAINED OR YELLOW NAIL?",
-    image: "/diagnosis/lightly-stained-or-yellow-nail.png",
+    name_fr: "ONGLE LÉGÈREMENT TACHÉ OU JAUNI ?",
     slug: "lightly-stained-or-yellow-nail",
     categories: ["ALL", "Colour"],
     scale: 1,
   },
   {
     name: "YELLOW, STAINED, DULL NAIL?",
-    image: "/diagnosis/yellow-stained-dull-nail.png",
+    name_fr: "ONGLE JAUNE, TACHÉ ET TERNE ?",
     slug: "yellow-stained-dull-nail",
     categories: ["ALL", "Colour"],
-    scale: 0.89, // Increased by 10%
+    scale: 0.89,
   },
   {
     name: "OVERGROWN CUTICLES?",
-    image: "/diagnosis/overgrown-cuticles.png",
+    name_fr: "CUTICULES ENVAHISSANTES ?",
     slug: "overgrown-cuticles",
     categories: ["ALL", "Cuticles"],
     scale: 1,
   },
   {
     name: "THICK, INFLEXIBLE NAIL?",
-    image: "/diagnosis/thick-inflexible-nail.png",
+    name_fr: "ONGLE ÉPAIS ET RIGIDE ?",
     slug: "thick-inflexible-nail",
     categories: ["ALL", "Flexibility"],
-    scale: 0.85, // Increased by 4%
+    scale: 0.85,
   },
   {
     name: "NAIL WITH LONGITUDINAL GROOVES?",
-    image: "/diagnosis/nail-with-longitudinal-grooves.png",
+    name_fr: "ONGLE AVEC STRIES LONGITUDINALES ?",
     slug: "nail-with-longitudinal-grooves",
     categories: ["ALL", "Texture"],
     scale: 1,
   },
   {
     name: "NAIL WITH TRANSVERSAL GROOVES?",
-    image: "/diagnosis/nail-with-transversal-grooves.png",
+    name_fr: "ONGLE AVEC STRIES TRANSVERSALES ?",
     slug: "nail-with-transversal-grooves",
     categories: ["ALL", "Texture"],
-    scale: 1.19, // Increased by 3%
-    reducedGap: true, // Less gap between image and text
+    scale: 1.19,
+    reducedGap: true,
   },
   {
     name: "NAIL WITH SPOTTED EROSION?",
-    image: "/diagnosis/nail-with-spotted-erosion.png",
+    name_fr: "ONGLE AVEC ÉROSION PONCTUÉE ?",
     slug: "nail-with-spotted-erosion",
     categories: ["ALL", "Texture"],
     scale: 1,
   },
   {
     name: "WHITE OR WHITE SPOTTED NAIL?",
-    image: "/diagnosis/white-or-white-spotted-nail.png",
+    name_fr: "ONGLE BLANC OU AVEC TACHES BLANCHES ?",
     slug: "white-or-white-spotted-nail",
     categories: ["ALL", "Colour"],
-    scale: 0.97, // Increased by 8%
+    scale: 0.97,
   },
   {
     name: "BLACK OR BROWN NAIL?",
-    image: "/diagnosis/black-or-brown-nail.png",
+    name_fr: "ONGLE NOIR OU BRUN ?",
     slug: "black-or-brown-nail",
     categories: ["ALL", "Colour"],
-    scale: 0.97, // Increased by 8%
+    scale: 0.97,
   },
   {
     name: "NAIL FUNGUS?",
-    image: "/diagnosis/nail-fungus.png",
+    name_fr: "MYCOSE DE L'ONGLE ?",
     slug: "nail-fungus",
     categories: ["ALL", "Colour", "Texture"],
     scale: 1.17,
@@ -154,6 +162,7 @@ const NAIL_CONDITIONS = [
 ];
 
 export default function NailDiagnosisPage() {
+  const t = useT();
   const [activeCategory, setActiveCategory] = useState("ALL");
 
   // Filter conditions based on active category
@@ -166,13 +175,13 @@ export default function NailDiagnosisPage() {
   // Navigation categories - 6 balanced categories based on nail health aspects
   // Colour (4), Strength (4), Texture (4), Flexibility (3), Growth (3), Cuticles (3)
   const categories = [
-    { id: "ALL", label: "All" },
-    { id: "Colour", label: "Colour" },
-    { id: "Strength", label: "Strength" },
-    { id: "Texture", label: "Texture" },
-    { id: "Flexibility", label: "Flexibility" },
-    { id: "Growth", label: "Growth" },
-    { id: "Cuticles", label: "Cuticles" },
+    { id: "ALL", label: "All", label_fr: "Tous" },
+    { id: "Colour", label: "Colour", label_fr: "Couleur" },
+    { id: "Strength", label: "Strength", label_fr: "Solidité" },
+    { id: "Texture", label: "Texture", label_fr: "Texture" },
+    { id: "Flexibility", label: "Flexibility", label_fr: "Souplesse" },
+    { id: "Growth", label: "Growth", label_fr: "Croissance" },
+    { id: "Cuticles", label: "Cuticles", label_fr: "Cuticules" },
   ];
 
   // Split categories for mobile 2-row layout (4 + 3)
@@ -202,7 +211,7 @@ export default function NailDiagnosisPage() {
                     }
                   `}
                 >
-                  <span className="block truncate">{tab.label}</span>
+                  <span className="block truncate">{t(tab.label, tab.label_fr)}</span>
                 </button>
               ))}
             </div>
@@ -222,7 +231,7 @@ export default function NailDiagnosisPage() {
                     }
                   `}
                 >
-                  <span className="block truncate">{tab.label}</span>
+                  <span className="block truncate">{t(tab.label, tab.label_fr)}</span>
                 </button>
               ))}
             </div>
@@ -244,7 +253,7 @@ export default function NailDiagnosisPage() {
                   }
                 `}
               >
-                {tab.label}
+                {t(tab.label, tab.label_fr)}
               </button>
             ))}
           </div>
@@ -256,7 +265,7 @@ export default function NailDiagnosisPage() {
         <div className="max-w-[1600px] mx-auto">
           {/* Title */}
           <h1 className="font-['Archivo'] text-[46px] md:text-[42px] font-medium text-[#ae1932] uppercase text-center tracking-[1px] mb-5 md:mb-8">
-            NAIL CONCERNS
+            {t('NAIL CONCERNS', 'PROBLÈMES D\'ONGLES')}
           </h1>
 
           {/* Nail Conditions Grid - 2 cols on mobile, scales up on larger screens */}
@@ -270,8 +279,10 @@ export default function NailDiagnosisPage() {
                 {/* Fixed height container - images scale from bottom for consistent text gap */}
                 <div className="w-full h-[125px] sm:h-[150px] md:h-[175px] lg:h-[188px] flex items-end justify-center bg-white">
                   <img
-                    src={condition.image}
+                    src={cdnImg(condition.slug)}
                     alt={condition.name}
+                    width={188}
+                    height={188}
                     className="max-w-full max-h-full object-contain object-bottom transition-transform duration-200"
                     style={{
                       transform: `scale(${condition.scale})`,
@@ -285,12 +296,13 @@ export default function NailDiagnosisPage() {
                     onMouseLeave={(e) => {
                       e.currentTarget.style.transform = `scale(${condition.scale})`;
                     }}
-                    loading="lazy"
-                    decoding="async"
+                    loading={idx < 7 ? "eager" : "lazy"}
+                    decoding={idx < 7 ? "sync" : "async"}
+                    fetchPriority={idx < 7 ? "high" : "auto"}
                   />
                 </div>
                 <p className="font-['Archivo'] text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] uppercase text-gray-800 leading-tight font-medium mt-3">
-                  {condition.name}
+                  {t(condition.name, condition.name_fr)}
                 </p>
               </Link>
             ))}

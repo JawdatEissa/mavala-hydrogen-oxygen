@@ -6,6 +6,9 @@ import {
 } from '~/components/CategoryPageTemplate';
 import {getAllScrapedProducts} from '~/lib/scraped-products.server';
 import eyeBeautyData from '~/data/eye-beauty-page.json';
+import {prepareCategoryTabs} from '~/lib/category-tabs';
+import {buildMeta as seoBuildMeta, PROD_ORIGIN} from '~/lib/seo';
+import {useT} from '~/lib/useLocale';
 
 /**
  * @param {Route.LoaderArgs} args
@@ -49,22 +52,21 @@ export async function loader({request}) {
 }
 
 /** @type {Route.MetaFunction} */
-export const meta = () => [
-  {title: 'Eye Beauty & Lash Care | MAVALA Switzerland Canada'},
-  {
-    name: 'description',
-    content:
-      'Shop MAVALA eye care in Canada: ophthalmologically tested products for sensitive eyes. Double-Lash, eye contour, brow care and serums.',
-  },
-];
-
-const EYE_BEAUTY_IMAGE_SCALE = 1.2;
+export const meta = () => seoBuildMeta({
+  title: 'Mavala Canada Eye Beauty | Double-Lash, Brow Serums & Eye Care',
+  description:
+    'Shop Mavala Canada eye beauty: ophthalmologically tested Double-Lash serum, Double-Brow, eye contour care and prostaglandin-free lash serums. Swiss-made since 1959.',
+  url: `${PROD_ORIGIN}/eye-beauty`,
+  enUrl: `${PROD_ORIGIN}/eye-beauty`,
+  frUrl: `${PROD_ORIGIN}/fr-ca/eye-beauty`,
+});
 
 export default function EyeBeautyPage() {
   const {sections} = useLoaderData();
+  const t = useT();
 
   const normalizedSections = useMemo(() => {
-    return sections.map((s) => {
+    const tabs = sections.map((s) => {
       const rawTitle = (s.title || '').toUpperCase().trim();
       const id = (s.title || 'section')
         .toLowerCase()
@@ -73,12 +75,12 @@ export default function EyeBeautyPage() {
         .replace(/(^-|-$)/g, '');
 
       const labelMap = {
-        'EYE CARE': 'EYE CARE',
-        'EYE MAKE-UP': 'EYE MAKE-UP',
-        'EYE LASHES': 'EYE LASHES',
-        EYEBROWS: 'EYEBROWS',
-        'EYE LIDS': 'EYELIDS',
-        'EYE MAKE-UP COMPANIONS': 'ACCESSORIES',
+        'EYE CARE': t('EYE CARE', 'SOINS DES YEUX'),
+        'EYE MAKE-UP': t('EYE MAKE-UP', 'MAQUILLAGE YEUX'),
+        'EYE LASHES': t('EYE LASHES', 'CILS'),
+        EYEBROWS: t('EYEBROWS', 'SOURCILS'),
+        'EYE LIDS': t('EYELIDS', 'PAUPIÈRES'),
+        'EYE MAKE-UP COMPANIONS': t('ACCESSORIES', 'ACCESSOIRES'),
       };
 
       const label =
@@ -97,7 +99,8 @@ export default function EyeBeautyPage() {
         products: s.products,
       };
     });
-  }, [sections]);
+    return prepareCategoryTabs(tabs, 'eye-beauty');
+  }, [sections, t]);
 
   const [activeTabId, setActiveTabId] = useState(
     normalizedSections[0]?.id ?? 'eye-care',
@@ -110,6 +113,9 @@ export default function EyeBeautyPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <h1 className="sr-only">
+        {t('Mavala Eye Beauty — Lash Serums & Eye Care', 'Soins des yeux Mavala — Sérums pour cils et soins des yeux')}
+      </h1>
       <CategoryHero
         imageSrc="/eye-beauty-hero.jpg"
         alt="Ophthalmologically tested eye care and makeup for sensitive eyes"
@@ -187,7 +193,6 @@ export default function EyeBeautyPage() {
           title={activeSection.title}
           products={activeSection.products}
           hideHeader
-          imageScale={EYE_BEAUTY_IMAGE_SCALE}
         />
       ) : null}
 

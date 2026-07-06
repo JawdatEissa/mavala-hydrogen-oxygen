@@ -3,6 +3,7 @@ import {
   redirect,
   useFetcher,
   useLoaderData,
+  useNavigate,
   useSearchParams,
 } from 'react-router';
 import {Suspense, useEffect, useMemo, useRef, useState} from 'react';
@@ -23,11 +24,15 @@ import {
   buildMeta as seoBuildMeta,
   productJsonLd as seoProductJsonLd,
   breadcrumbJsonLd as seoBreadcrumbJsonLd,
+  frUrlFor,
+  categoryPathForProductType,
 } from '~/lib/seo';
 import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {HERO_PRODUCT_FAQS} from '~/data/hero-product-faqs';
 import {faqJsonLd as seoFaqJsonLd} from '~/lib/seo';
 import {BESTSELLER_SEO} from '~/data/bestseller-seo';
+import {getFrTitle, getFrCategory} from '~/data/product-title-translations';
+import {useLocale} from '~/lib/useLocale';
 import {ProductImage} from '~/components/ProductImage';
 import {ProductForm} from '~/components/ProductForm';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
@@ -44,7 +49,17 @@ import {
   getPdpFeatureLines,
   getPdpMainDescription,
 } from '~/lib/pdp-copy';
+import {
+  applyDescriptionParagraphClasses,
+  getPdpExtendedDetailsHtml,
+  getSafeDescriptionOverview,
+  hasPdpHtmlContent,
+} from '~/lib/pdp-description';
 import {buildPdpShadeDataForHandle} from '~/lib/pdp-shade-loader.server';
+import {buildPdpFlavorDataForHandle} from '~/lib/pdp-flavor-loader.server';
+import {FlavorShadePicker} from '~/components/FlavorShadePicker';
+import {LipstickShadePicker} from '~/components/LipstickShadePicker';
+import {PdpColorSwatchDot} from '~/components/PdpColorSwatchDot';
 import {ShadeDrawer} from '~/components/ShadeDrawer';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
@@ -255,6 +270,35 @@ function getInStockHandleSetForProduct(productHandle) {
 }
 
 /**
+ * Same availability rule as the in-stock swatch row (primary-location snapshot).
+ * @param {{ name: string }} shade
+ * @param {Set<string> | null} inStockHandleSet
+ */
+function isPdpShadeInStock(shade, inStockHandleSet) {
+  if (!inStockHandleSet) return true;
+  const h = pdpShadeNameToHandle(shade.name);
+  return Boolean(h && inStockHandleSet.has(h.toLowerCase()));
+}
+
+/**
+ * Shade mini-products usually have variant.title "Default Title" — use catalog shade name.
+ * @param {string | null | undefined} shadeName
+ * @param {string | null | undefined} variantTitle
+ */
+function formatPdpSelectedShadeLabel(shadeName, variantTitle) {
+  const variant = String(variantTitle || '').trim();
+  const useVariant =
+    variant && variant.toLowerCase() !== 'default title';
+  const source = useVariant ? variant : String(shadeName || '').trim();
+  if (!source) return '';
+  const num = pdpGetShadeNumber(source);
+  const namePart = source.replace(/^\d+\.?\s*/, '').trim();
+  if (num && namePart) return `${num}. ${namePart.toUpperCase()}`;
+  if (num) return num;
+  return source.toUpperCase();
+}
+
+/**
  * @param {string} shadeName
  * @param {Record<string, { hex: string; rgb?: number[] }>} shadeColors
  * @returns {string | null}
@@ -415,8 +459,23 @@ export const meta = ({data}) => {
     const desc = seoStripHtml(p.main_description || p.tagline || '', 155) ||
       `Shop ${p.title} from MAVALA Switzerland. Swiss-made nail, hand and eye care.`;
     const url = `${origin}/products/${p.slug ?? ''}`;
+    const frUrl = `${origin}${frUrlFor(`/products/${p.slug ?? ''}`)}`;
+    const ogImage = p.images?.[0] || null;
     return [
-      ...seoBuildMeta({title, description: desc, url, ogType: 'product'}),
+      ...seoBuildMeta({title, description: desc, url, enUrl: url, frUrl, ogImage, ogType: 'product'}),
+      // Entity-level Product schema (no offers — pricing/stock not tracked
+      // for scraped-only products, and wrong availability is worse than none).
+      {'script:ld+json': {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: p.title,
+        description: seoStripHtml(p.main_description || p.tagline || '', 500),
+        ...(ogImage ? {image: ogImage} : {}),
+        url,
+        brand: {'@type': 'Brand', name: 'MAVALA Switzerland', '@id': `${origin}/#brand`},
+        countryOfOrigin: {'@type': 'Country', name: 'Switzerland'},
+        inLanguage: 'en-CA',
+      }},
     ];
   }
 
@@ -424,27 +483,46 @@ export const meta = ({data}) => {
   if (!product) return [{title: 'Product | MAVALA Switzerland'}];
 
   const bseo = BESTSELLER_SEO[product.handle];
-  const title = bseo?.titleTag || seoTitleTemplate(product.seo?.title || product.title);
-  const rawDesc = product.seo?.description || product.descriptionHtml || product.description || '';
-  const desc = bseo?.metaDescription ||
+  const title =
+    product.seo?.title?.trim() ||
+    bseo?.titleTag ||
+    seoTitleTemplate(product.title);
+  const rawDesc =
+    product.seo?.description?.trim() ||
+    bseo?.metaDescription ||
+    product.descriptionHtml ||
+    product.description ||
+    '';
+  const desc =
     seoStripHtml(rawDesc, 155) ||
     `Shop ${product.title} from MAVALA Switzerland. Swiss-made nail, hand and eye care.`;
   const url = `${origin}/products/${product.handle}`;
+  const frUrl = `${origin}${frUrlFor(`/products/${product.handle}`)}`;
   const ogImage = product.images?.edges?.[0]?.node?.url || product.featuredImage?.url || null;
 
   const tags = [
-    ...seoBuildMeta({title, description: desc, url, ogImage, ogType: 'product'}),
-    {'script:ld+json': seoProductJsonLd({product, url, category: bseo?.category})},
+    ...seoBuildMeta({
+      title,
+      description: desc,
+      url,
+      enUrl: url,
+      frUrl,
+      ogImage,
+      ogType: 'product',
+    }),
+    {'script:ld+json': seoProductJsonLd({product, url, category: bseo?.category, seoOverrides: bseo, lang: 'en-CA'})},
     {'script:ld+json': seoBreadcrumbJsonLd([
       {name: 'Home', url: '/'},
-      {name: product.productType || 'Products', url: '/collections/all'},
+      ...(categoryPathForProductType(product.productType)
+        ? [{name: product.productType, url: categoryPathForProductType(product.productType)}]
+        : []),
       {name: product.title, url: `/products/${product.handle}`},
     ])},
   ];
 
   const heroFaqs = HERO_PRODUCT_FAQS[product.handle];
   if (heroFaqs?.length) {
-    const faqLd = seoFaqJsonLd(heroFaqs);
+    const faqLd = seoFaqJsonLd(heroFaqs, 'en');
     if (faqLd) tags.push({'script:ld+json': faqLd});
   }
 
@@ -488,11 +566,36 @@ export async function loader(args) {
       ? Promise.resolve([])
       : loadRelatedProductsRow(args, critical.product);
   const bseo = BESTSELLER_SEO[routeHandle];
+  const isFrRoute = new URL(request.url).pathname.startsWith('/fr-ca');
+
+  // For FR PDPs, replace scraped copy fields with their *_fr equivalents when available.
+  const rawScraped = critical.scrapedEnrichment;
+  const scrapedEnrichment =
+    isFrRoute && rawScraped
+      ? {
+          ...rawScraped,
+          main_description:
+            rawScraped.main_description_fr || rawScraped.main_description,
+          how_to_use: rawScraped.how_to_use_fr || rawScraped.how_to_use,
+          key_ingredients:
+            rawScraped.key_ingredients_fr || rawScraped.key_ingredients,
+          results: rawScraped.results_fr || rawScraped.results,
+          safety_directions:
+            rawScraped.safety_directions_fr || rawScraped.safety_directions,
+          tagline: rawScraped.tagline_fr || rawScraped.tagline,
+          key_benefits: Array.isArray(rawScraped.key_benefits_fr)
+            ? rawScraped.key_benefits_fr
+            : rawScraped.key_benefits,
+        }
+      : rawScraped;
+
   return {
     ...critical,
+    scrapedEnrichment,
     relatedProducts,
     seoOrigin: originFor(request),
-    h1Override: bseo?.h1Override || null,
+    lang: isFrRoute ? 'fr' : 'en',
+    h1Override: (isFrRoute ? bseo?.frH1 : bseo?.h1Override) || bseo?.h1Override || null,
   };
 }
 
@@ -561,7 +664,8 @@ async function loadCriticalData({context, params, request}) {
         scraped,
       });
       const pdpShadeData = buildPdpShadeDataForHandle(handle);
-      return {product: null, scrapedProduct: scraped, pdpGallery, pdpShadeData};
+      const pdpFlavorData = buildPdpFlavorDataForHandle(handle);
+      return {product: null, scrapedProduct: scraped, pdpGallery, pdpShadeData, pdpFlavorData};
     }
     throw new Response(null, {status: 404});
   }
@@ -570,6 +674,7 @@ async function loadCriticalData({context, params, request}) {
 
   const scrapedPromise = findScrapedProductFlexible(handle, request);
   const pdpShadeData = buildPdpShadeDataForHandle(handle);
+  const pdpFlavorData = buildPdpFlavorDataForHandle(handle);
   const scraped = await scrapedPromise;
   const pdpGallery = buildPdpGallery({
     handle,
@@ -584,6 +689,7 @@ async function loadCriticalData({context, params, request}) {
     scrapedEnrichment: scraped,
     pdpGallery,
     pdpShadeData,
+    pdpFlavorData,
   };
 }
 
@@ -796,8 +902,10 @@ export default function Product() {
       pdpGallery={data.pdpGallery}
       scrapedEnrichment={data.scrapedEnrichment}
       pdpShadeData={data.pdpShadeData}
+      pdpFlavorData={data.pdpFlavorData}
       relatedProducts={data.relatedProducts}
       h1Override={data.h1Override}
+      lang={data.lang ?? 'en'}
     />
   );
 }
@@ -808,6 +916,7 @@ export default function Product() {
  *   pdpGallery: LoaderReturnData['pdpGallery'];
  *   scrapedEnrichment: LoaderReturnData['scrapedEnrichment'];
  *   pdpShadeData: LoaderReturnData['pdpShadeData'];
+ *   pdpFlavorData: LoaderReturnData['pdpFlavorData'];
  *   relatedProducts: Promise<LoaderReturnData['relatedProducts']>;
  *   h1Override?: string | null;
  * }} props
@@ -817,9 +926,14 @@ function ShopifyProductView({
   pdpGallery,
   scrapedEnrichment,
   pdpShadeData,
+  pdpFlavorData,
   relatedProducts,
   h1Override,
+  lang = 'en',
 }) {
+  const isFr = lang === 'fr';
+  const t = (en, fr) => (isFr ? fr : en);
+  const navigate = useNavigate();
   const {open} = useAside();
   const shadeVariantFetcher = useFetcher();
   // Dedicated fetcher for the shade add-to-cart. Submitting programmatically
@@ -852,6 +966,7 @@ function ShopifyProductView({
   const [showStickyAddToCart, setShowStickyAddToCart] = useState(false);
   const [selectedShadeVariant, setSelectedShadeVariant] = useState(null);
   const [selectedShadeHandle, setSelectedShadeHandle] = useState('');
+  const [selectedLipstickShade, setSelectedLipstickShade] = useState(null);
   const mobileAddToCartRef = useRef(null);
   // Tracks which ?shade= URL param was last applied so the preselect effect
   // can distinguish "same param, no-op" from "new param, apply it".
@@ -865,6 +980,7 @@ function ShopifyProductView({
     setSelectedMainColor(null);
     setSelectedShadeVariant(null);
     setSelectedShadeHandle('');
+    setSelectedLipstickShade(null);
     appliedShadeParamRef.current = '';
     // UI state that should restart fresh on a new product
     setActiveTab('details');
@@ -883,9 +999,58 @@ function ShopifyProductView({
   const colorMapping = pdpShadeData?.colorMapping ?? null;
   const shadeColors = pdpShadeData?.shadeColors ?? {};
   const shadeImagesMap = pdpShadeData?.shadeImagesMap ?? {};
+  const pickerType = pdpFlavorData?.pickerType ?? null;
+  const flavors = pdpFlavorData?.flavors?.length ? pdpFlavorData.flavors : [];
+  const flavorColors = pdpFlavorData?.flavorColors ?? {};
+  const flavorImagesMap = pdpFlavorData?.flavorImagesMap ?? {};
+  const isFlavorProduct = pickerType === 'flavor';
+  const isLipstickProduct = pickerType === 'lipstick';
+  const hasVariantPickerOptions = isFlavorProduct || isLipstickProduct;
 
-  /** Remix `getAdditionalImages` / `getCurrentImage`: shade folder images 1–3, not PDP gallery tail */
+  const selectedFlavorFromVariant = useMemo(() => {
+    const opts = selectedVariant?.selectedOptions;
+    if (!Array.isArray(opts)) return null;
+    for (const o of opts) {
+      const name = String(o?.name ?? '').toLowerCase();
+      if (
+        name === 'flavour' ||
+        name === 'flavor' ||
+        name === 'shade' ||
+        name === 'title'
+      ) {
+        const value = String(o?.value ?? '').trim();
+        if (value && value !== 'Default Title') return value;
+      }
+    }
+    return null;
+  }, [selectedVariant?.selectedOptions]);
+
+  const defaultPickerOption =
+    flavors.find((f) => f.inStock !== false)?.name ?? flavors[0]?.name ?? null;
+
+  const selectedFlavor = isLipstickProduct
+    ? selectedLipstickShade ?? defaultPickerOption
+    : selectedFlavorFromVariant ||
+      (isFlavorProduct ? defaultPickerOption : null);
+
+  /** Remix `getAdditionalImages` / `getCurrentImage`: shade or flavor folder images */
   const {pdpImageMain, pdpImageRest, shadeGreySecondaries} = useMemo(() => {
+    if (
+      hasVariantPickerOptions &&
+      selectedFlavor &&
+      flavorImagesMap[selectedFlavor]
+    ) {
+      const flavorArr = flavorImagesMap[selectedFlavor];
+      return {
+        pdpImageMain: {url: flavorArr[0], altText: selectedFlavor},
+        pdpImageRest: flavorArr.slice(1, 3).map((url, i) => ({
+          url,
+          altText: `${selectedFlavor} - ${i + 2}`,
+        })),
+        shadeGreySecondaries: false,
+      };
+    }
+
     const shadeArr =
       selectedShade && shadeImagesMap[selectedShade]
         ? shadeImagesMap[selectedShade]
@@ -906,7 +1071,20 @@ function ShopifyProductView({
       pdpImageRest: galleryRest,
       shadeGreySecondaries: false,
     };
-  }, [galleryMain, galleryRest, selectedShade, shadeImagesMap]);
+  }, [
+    galleryMain,
+    galleryRest,
+    selectedShade,
+    shadeImagesMap,
+    hasVariantPickerOptions,
+    selectedFlavor,
+    flavorImagesMap,
+  ]);
+
+  const inStockHandleSet = useMemo(
+    () => getInStockHandleSetForProduct(handle),
+    [handle],
+  );
 
   const {availableMainColors, filteredShades} = useMemo(() => {
     /** @type {Record<string, typeof shades>} */
@@ -921,7 +1099,9 @@ function ShopifyProductView({
         );
       }
       mainColors = Object.keys(shadesByColor)
-        .filter((c) => shadesByColor[c].length > 0)
+        .filter((c) =>
+          shadesByColor[c].some((s) => isPdpShadeInStock(s, inStockHandleSet)),
+        )
         .map((name) => ({name}));
     }
     const filtered =
@@ -929,21 +1109,13 @@ function ShopifyProductView({
         ? shadesByColor[selectedMainColor]
         : shades;
     return {availableMainColors: mainColors, filteredShades: filtered};
-  }, [colorMapping, shades, selectedMainColor]);
-
-  const inStockHandleSet = useMemo(
-    () => getInStockHandleSetForProduct(handle),
-    [handle],
-  );
+  }, [colorMapping, shades, selectedMainColor, inStockHandleSet]);
 
   /** Favorites: up to 5 from current main-color filter, in-stock only when we have a snapshot. Light/mid/dark mix when possible. */
   const favoriteShades = useMemo(() => {
-    const pool = !inStockHandleSet
-      ? filteredShades
-      : filteredShades.filter((s) => {
-          const h = pdpShadeNameToHandle(s.name);
-          return Boolean(h && inStockHandleSet.has(h.toLowerCase()));
-        });
+    const pool = filteredShades.filter((s) =>
+      isPdpShadeInStock(s, inStockHandleSet),
+    );
     return pickDiversifiedFavoriteShades(pool, shadeColors, 5);
   }, [filteredShades, inStockHandleSet, shadeColors]);
 
@@ -968,11 +1140,97 @@ function ShopifyProductView({
   };
 
   const mainDescription = getPdpMainDescription(scrapedEnrichment, description);
-  const displayTitle = h1Override || formatPdpTitle(title);
+  const pdpExtendedDetailsHtml = getPdpExtendedDetailsHtml({
+    descriptionHtml,
+    pdpDetailsMetafield: product.pdpDetailsMetafield,
+  });
+  const displayTitle = formatPdpTitle(
+    h1Override || (isFr && handle ? getFrTitle(handle) : null) || title,
+  );
 
-  const isShadeProduct = shades.length > 0;
+  const isShadeProduct = shades.length > 0 && !hasVariantPickerOptions;
+  const isVariantPickerProduct =
+    isShadeProduct || isFlavorProduct || isLipstickProduct;
   const scrapedCadMoney = getScrapedCadMoney(scrapedEnrichment);
   const stickyQty = isShadeProduct ? shadeQty : mobileQty;
+
+  useEffect(() => {
+    if (!isShadeProduct || availableMainColors.length === 0) return;
+    if (
+      selectedMainColor &&
+      availableMainColors.some((c) => c.name === selectedMainColor)
+    ) {
+      return;
+    }
+    if (
+      selectedMainColor &&
+      !availableMainColors.some((c) => c.name === selectedMainColor)
+    ) {
+      setSelectedMainColor(availableMainColors[0].name);
+    }
+  }, [isShadeProduct, availableMainColors, selectedMainColor]);
+
+  const normalizeFlavorKey = (v) =>
+    String(v ?? '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+
+  const findVariantUriQueryForFlavor = (flavorName) => {
+    const needle = normalizeFlavorKey(flavorName);
+    if (!needle) return null;
+    const needleNum = needle.match(/^(\d+)/)?.[1] ?? '';
+
+    for (const opt of Array.isArray(productOptions) ? productOptions : []) {
+      const vals = Array.isArray(opt?.optionValues) ? opt.optionValues : [];
+      for (const v of vals) {
+        const rawName = String(v?.name ?? '');
+        const name = normalizeFlavorKey(rawName);
+        const nameNum = name.match(/^(\d+)/)?.[1] ?? '';
+        const isMatch =
+          name === needle ||
+          (needleNum && nameNum && needleNum === nameNum) ||
+          (name && needle && (name.includes(needle) || needle.includes(name)));
+        if (isMatch && v?.variantUriQuery) {
+          return String(v.variantUriQuery);
+        }
+      }
+    }
+    return null;
+  };
+
+  const selectFlavor = (flavorName) => {
+    const name = String(flavorName ?? '').trim();
+    if (!name) return;
+    const query = findVariantUriQueryForFlavor(name);
+    if (query) {
+      void navigate(`?${query}`, {replace: true, preventScrollReset: true});
+    }
+  };
+
+  const selectLipstickShade = (shadeName) => {
+    const name = String(shadeName ?? '').trim();
+    if (!name) return;
+    setSelectedLipstickShade(name);
+    const query = findVariantUriQueryForFlavor(name);
+    if (query) {
+      void navigate(`?${query}`, {replace: true, preventScrollReset: true});
+    }
+  };
+
+  useEffect(() => {
+    if (!isFlavorProduct) return;
+    if (selectedFlavorFromVariant) return;
+    const defaultFlavor =
+      flavors.find((f) => f.inStock !== false)?.name ?? flavors[0]?.name;
+    if (!defaultFlavor) return;
+    const query = findVariantUriQueryForFlavor(defaultFlavor);
+    if (query) {
+      void navigate(`?${query}`, {replace: true, preventScrollReset: true});
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [handle, isFlavorProduct]);
 
   const normalizeShadeKey = (v) =>
     String(v ?? '')
@@ -1077,6 +1335,11 @@ function ShopifyProductView({
     !!selectedShadeVariant?.availableForSale &&
     !isShadeVariantLoading;
 
+  const selectedShadeDisplayLabel = formatPdpSelectedShadeLabel(
+    selectedShade,
+    selectedShadeVariant?.title,
+  );
+
   const volumeLabel = computePdpVolumeLabel(
     scrapedEnrichment,
     selectedVariant,
@@ -1093,7 +1356,11 @@ function ShopifyProductView({
     if (!target || typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setShowStickyAddToCart(!entry.isIntersecting);
+        // Only show once the main ATC has scrolled above the viewport — not when
+        // it is still below the fold on initial load (mobile layout).
+        const scrolledPast =
+          !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        setShowStickyAddToCart(scrolledPast);
       },
       {
         root: null,
@@ -1111,24 +1378,90 @@ function ShopifyProductView({
     return () => document.body.classList.remove('sticky-cart-visible');
   }, [showStickyAddToCart, selectedVariant?.availableForSale]);
 
+  const categoryPath = categoryPathForProductType(product.productType);
   const breadcrumbItems = [
-    {name: 'Home', url: '/'},
-    {name: product.productType || 'Products', url: '/collections/all'},
-    {name: displayTitle, url: `/products/${handle}`},
+    {name: t('Home', 'Accueil'), url: isFr ? '/fr-ca' : '/'},
+    ...(categoryPath
+      ? [{
+          name: isFr
+            ? (getFrCategory(product.productType) || product.productType)
+            : product.productType,
+          url: isFr ? `/fr-ca${categoryPath}` : categoryPath,
+        }]
+      : []),
+    {name: displayTitle, url: isFr ? `/fr-ca/products/${handle}` : `/products/${handle}`},
   ];
+
+  const variantPickerMarketingCopy = (
+    <>
+      <PdpDescriptionBlock
+        descriptionHtml={descriptionHtml}
+        plainDescription={mainDescription}
+        className="pdp-description-before-features max-w-[53ch]"
+      />
+
+      {isShadeProduct || isLipstickProduct ? (
+        handle === 'mavala-stop' ? (
+          <div className="mb-6 flex flex-wrap gap-x-6 gap-y-1 lg:mb-5">
+            <span className="product-page-feature flex items-center gap-1.5">
+              <span
+                className="h-3.5 w-1 shrink-0 rounded-sm bg-black"
+                aria-hidden
+              />
+              Bitter nail polish
+            </span>
+            <span className="product-page-feature flex items-center gap-1.5">
+              <span
+                className="h-3.5 w-1 shrink-0 rounded-sm bg-black"
+                aria-hidden
+              />
+              {t('Dermatologically tested', 'Testé dermatologiquement')}
+            </span>
+          </div>
+        ) : (
+          <div className="mb-6 flex flex-wrap gap-x-6 gap-y-1 lg:mb-5">
+            <span className="product-page-feature flex items-center gap-1.5">
+              <span
+                className="h-3.5 w-1 shrink-0 rounded-sm bg-black"
+                aria-hidden
+              />
+              {t('Vegan formula', 'Formule végane')}
+            </span>
+            <span className="product-page-feature flex items-center gap-1.5">
+              <span
+                className="h-3.5 w-1 shrink-0 rounded-sm bg-black"
+                aria-hidden
+              />
+              {t('Long-lasting shine', 'Brillance longue durée')}
+            </span>
+          </div>
+        )
+      ) : (
+        <div className="mb-6 lg:mb-5">
+          <FeatureBullets
+            handle={handle}
+            scraped={scrapedEnrichment}
+            benefitsMetafield={product.benefitsMetafield}
+          />
+        </div>
+      )}
+    </>
+  );
 
   return (
     <article className="product-page">
-      <Breadcrumbs items={breadcrumbItems} />
+      <div className="hidden lg:block">
+        <Breadcrumbs items={breadcrumbItems} />
+      </div>
       {/*
         Remix `products.$handle.tsx` desktop: `max-w-[2000px] mx-auto px-4 md:px-8 py-2 md:py-4` wraps
         *only* the split grid. We use `px-0` below `md` so the gallery can stay full-bleed; `md:px-8`
         matches Remix’s effective horizontal inset for that block.
       */}
-      <div className="w-full max-w-[2000px] mx-auto px-0 md:px-8 pt-1 pb-2 md:pt-2 md:pb-4">
+      <div className="w-full max-w-[2000px] mx-auto px-0 md:px-8 pt-0 pb-2 md:pt-2 md:pb-4">
       <div className="product-page-split">
-        {/* Mobile: title above gallery (Remix / Vercel PDP). Desktop: duplicate hidden (a11y: one viewport = one visible h1). */}
-        <div className="lg:hidden px-4 pb-3 pt-0 bg-white min-w-0">
+        {/* Mobile: title above gallery. Desktop: duplicate hidden (a11y: one viewport = one visible h1). */}
+        <div className="lg:hidden px-4 pb-3 pt-[17px] bg-white min-w-0">
           <h1 className="product-page-title mb-1">{displayTitle}</h1>
           {volumeLabel ? (
             <p className="product-page-volume !mb-0">{volumeLabel}</p>
@@ -1142,6 +1475,7 @@ function ShopifyProductView({
             images={pdpImageRest}
             productHandle={product.handle}
             shadeGreySecondaries={shadeGreySecondaries}
+            plainSecondaryBackground={hasVariantPickerOptions}
           />
 
           <div className="hidden lg:block mt-8">
@@ -1149,9 +1483,11 @@ function ShopifyProductView({
               activeTab={activeTab}
               setActiveTab={setActiveTab}
               descriptionHtml={descriptionHtml}
+              extendedDetailsHtml={pdpExtendedDetailsHtml}
               description={mainDescription || description}
               scraped={scrapedEnrichment}
               handle={handle}
+              lang={lang}
             />
           </div>
         </div>
@@ -1161,129 +1497,108 @@ function ShopifyProductView({
         <h1 className="product-page-title mb-2">{displayTitle}</h1>
 
         {volumeLabel ? (
-          <p className="product-page-volume !mb-6">{volumeLabel}</p>
+          <p
+            className={`product-page-volume ${isVariantPickerProduct ? '!mb-0' : '!mb-6'}`}
+          >
+            {volumeLabel}
+          </p>
         ) : null}
         </div>
 
-        {mainDescription && isShadeProduct ? (
-          <div className="product-page-description mb-8 max-w-[53ch]">
-            {mainDescription
-              .split('\n')
-              .filter((p) => p.trim())
-              .map((paragraph, idx) => (
-                <p key={idx} className="mb-0">
-                  {paragraph}
-                </p>
-              ))}
-          </div>
-        ) : mainDescription ? (
-          <div className="product-page-description mb-8 max-w-[53ch]">
-            {mainDescription
-              .split('\n')
-              .filter((p) => p.trim())
-              .map((paragraph, idx) => (
-                <p key={idx} className="mb-0">
-                  {paragraph}
-                </p>
-              ))}
+        {isVariantPickerProduct ? (
+          <div className="hidden lg:block">{variantPickerMarketingCopy}</div>
+        ) : null}
+
+        {!isVariantPickerProduct ? (
+          <PdpDescriptionBlock
+            descriptionHtml={descriptionHtml}
+            plainDescription={mainDescription}
+            className="mt-3 lg:mt-0 mb-8 max-w-[53ch]"
+          />
+        ) : null}
+
+        {/* Feature bullets / highlights — variant pickers move copy below add-to-cart */}
+        {!isVariantPickerProduct ? (
+          <div className={shadeFeatureRowTop}>
+            <FeatureBullets
+              handle={handle}
+              scraped={scrapedEnrichment}
+              benefitsMetafield={product.benefitsMetafield}
+            />
           </div>
         ) : null}
 
-        {/* Feature bullets / highlights */}
-        {isShadeProduct ? (
-          handle === 'mavala-stop' ? (
-            <div
-              className={`mb-[32px] flex flex-wrap gap-x-6 gap-y-1 ${shadeFeatureRowTop}`}
-            >
-              <span className="product-page-feature flex items-center gap-1.5">
-                <span
-                  className="h-3.5 w-1 shrink-0 rounded-sm bg-black"
-                  aria-hidden
-                />
-                Bitter nail polish
-              </span>
-              <span className="product-page-feature flex items-center gap-1.5">
-                <span
-                  className="h-3.5 w-1 shrink-0 rounded-sm bg-black"
-                  aria-hidden
-                />
-                Dermatologically tested
-              </span>
-            </div>
-          ) : (
-            <div
-              className={`mb-[32px] flex flex-wrap gap-x-6 gap-y-1 ${shadeFeatureRowTop}`}
-            >
-              <span className="product-page-feature flex items-center gap-1.5">
-                <span
-                  className="h-3.5 w-1 shrink-0 rounded-sm bg-black"
-                  aria-hidden
-                />
-                Vegan formula
-              </span>
-              <span className="product-page-feature flex items-center gap-1.5">
-                <span
-                  className="h-3.5 w-1 shrink-0 rounded-sm bg-black"
-                  aria-hidden
-                />
-                Long-lasting shine
-              </span>
-            </div>
-          )
-        ) : (
-          <div className={shadeFeatureRowTop}>
-            <FeatureBullets handle={handle} scraped={scrapedEnrichment} />
-          </div>
-        )}
+        {!isVariantPickerProduct ? (
+          <hr className="border-t border-gray-200 mb-6" />
+        ) : null}
 
-        <hr
-          className={`border-t border-gray-200 ${
-            isShadeProduct ? '!mt-0 mb-4' : 'mb-6'
-          }`}
-        />
+        {isVariantPickerProduct ? (
+          <hr className="border-t border-gray-200 !mt-0 mb-4" />
+        ) : null}
+
+        {isFlavorProduct ? (
+          <FlavorShadePicker
+            flavors={flavors}
+            flavorColors={flavorColors}
+            selectedFlavor={selectedFlavor}
+            onSelectFlavor={selectFlavor}
+            lang={lang}
+          />
+        ) : null}
+
+        {isLipstickProduct ? (
+          <LipstickShadePicker
+            shades={flavors}
+            shadeColors={flavorColors}
+            selectedShade={selectedFlavor}
+            onSelectShade={selectLipstickShade}
+            lang={lang}
+          />
+        ) : null}
 
         {isShadeProduct ? (
-          <div className="mb-4">
+          <div className="mb-4 flex flex-col">
             {availableMainColors.length >= 1 ? (
-              <div className="mb-5">
-                <h3 className="font-['Archivo'] text-[13px] font-semibold text-[#333] uppercase tracking-wider mb-3">
-                  Main Color
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {availableMainColors.map((color) => (
-                    <button
-                      key={color.name}
-                      type="button"
-                      onClick={() =>
-                        setSelectedMainColor(
-                          selectedMainColor === color.name ? null : color.name,
-                        )
-                      }
-                      className={`cursor-pointer px-3.5 py-2 text-xs font-['Archivo'] transition-all rounded-full bg-white shadow-sm ${
-                        selectedMainColor === color.name
-                          ? 'text-black ring-2 ring-black ring-offset-1 border border-transparent'
-                          : 'border border-gray-200 text-gray-600 hover:border-gray-300 hover:text-gray-900 hover:ring-2 hover:ring-[#E31837]/20'
-                      }`}
-                    >
-                      <span className="flex items-center gap-2">
-                        <span
-                          className={`w-3 h-3 rounded-full flex-shrink-0 ${
-                            MAIN_COLOR_BTN_CLASS[color.name] || 'bg-gray-400'
-                          }`}
-                        />
-                        <span>{color.name}</span>
-                      </span>
-                    </button>
-                  ))}
+              <div className="order-2 mb-0 lg:order-1">
+                <div className="mb-5">
+                  <h3 className="font-['Archivo'] text-[13px] font-semibold text-[#333] uppercase tracking-wider mb-3">
+                    {t('Main Color', 'Couleur principale')}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {availableMainColors.map((color) => (
+                      <button
+                        key={color.name}
+                        type="button"
+                        onClick={() =>
+                          setSelectedMainColor(
+                            selectedMainColor === color.name ? null : color.name,
+                          )
+                        }
+                        className={`cursor-pointer px-3.5 py-2 text-xs font-['Archivo'] transition-all rounded-full bg-white shadow-sm ${
+                          selectedMainColor === color.name
+                            ? 'text-black ring-2 ring-black ring-offset-1 border border-transparent'
+                            : 'border border-gray-200 text-gray-600 hover:border-gray-300 hover:text-gray-900 hover:ring-2 hover:ring-[#E31837]/20'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span
+                            className={`w-3 h-3 rounded-full flex-shrink-0 ${
+                              MAIN_COLOR_BTN_CLASS[color.name] || 'bg-gray-400'
+                            }`}
+                          />
+                          <span>{color.name}</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
+                <hr className="hidden lg:block border-t border-gray-200 mb-5" />
               </div>
             ) : null}
 
-            <hr className="border-t border-gray-200 mb-5" />
-
-            <div className="mb-3">
+            <div className="order-1 mb-3 lg:order-2">
               <h3 className="font-['Archivo'] text-[13px] font-semibold text-[#333] uppercase tracking-wider mb-3">
-                {inStockHandleSet ? 'In-stock shades' : 'Favorite Shades'}
+                {inStockHandleSet ? t('In-stock shades', 'Teintes en stock') : t('Favorite Shades', 'Teintes favorites')}
               </h3>
               <div className="flex flex-wrap gap-2.5 mb-3">
                 {favoriteShades.length > 0 ? (
@@ -1295,16 +1610,12 @@ function ShopifyProductView({
                         key={`${shade.name}-${idx}`}
                         type="button"
                         onClick={() => selectShade(shade.name)}
-                        className="group m-0 flex cursor-pointer flex-col items-center appearance-none rounded-xl border-0 bg-transparent p-1 shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:ring-offset-2 hover:ring-2 hover:ring-gray-200/90 hover:ring-offset-1"
+                        className="group m-0 flex cursor-pointer flex-col items-center appearance-none border-0 bg-transparent p-1 shadow-none focus:outline-none"
                         title={shade.name}
                       >
-                        <div
-                          className={`w-10 h-10 rounded-full transition-all mb-1 ${
-                            selectedShade === shade.name
-                              ? 'ring-2 ring-black ring-offset-1 scale-[1.02]'
-                              : 'ring-1 ring-transparent group-hover:ring-gray-200'
-                          }`}
-                          style={{backgroundColor: swatch || '#f5f5f5'}}
+                        <PdpColorSwatchDot
+                          hex={swatch || '#f5f5f5'}
+                          isSelected={selectedShade === shade.name}
                         />
                         <span className="text-[10px] font-['Archivo'] text-[#5c666f]">
                           {shadeNumber}
@@ -1314,61 +1625,70 @@ function ShopifyProductView({
                   })
                 ) : (
                   <p className="text-sm font-['Archivo'] text-[#5c666f] max-w-md">
-                    No shades in stock
-                    {selectedMainColor ? ` in ${selectedMainColor}` : ''} right
-                    now. Use &quot;See all shades&quot; to browse the full list
-                    (in-stock items are listed first).
+                    {t(
+                      `No shades in stock${selectedMainColor ? ` in ${selectedMainColor}` : ''} right now. Use "See all shades" to browse the full list (in-stock items are listed first).`,
+                      `Aucune teinte en stock${selectedMainColor ? ` en ${selectedMainColor}` : ''} pour le moment. Utilisez « Voir toutes les teintes » pour parcourir la liste complète (les teintes en stock sont affichées en premier).`,
+                    )}
                   </p>
                 )}
               </div>
 
-              {filteredShades.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => setIsShadeDrawerOpen(true)}
-                  className="inline-flex items-center gap-2 text-sm font-['Archivo'] text-[#8b7355] m-0 cursor-pointer border-0 bg-transparent p-0 shadow-none underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8b7355]/30 focus-visible:ring-offset-2 rounded-sm"
-                >
-                  <span
-                    className="w-4 h-4 rounded-full flex-shrink-0"
-                    style={{
-                      background:
-                        'linear-gradient(135deg, #f5cdb6 0%, #e8a87c 25%, #c38d6d 50%, #8b5a3c 75%, #5c3d2e 100%)',
-                    }}
-                  />
-                  <span>See all shades ({filteredShades.length})</span>
-                </button>
+              {selectedShade ? (
+                <>
+                  <hr className="border-t border-gray-200 mt-3 mb-2" />
+
+                  <div className="flex min-w-0 items-center justify-between gap-3 py-0.5">
+                    <h3 className="font-['Archivo'] text-[13px] font-semibold text-[#333] uppercase tracking-wider shrink-0">
+                      {t('Selected shade', 'Teinte sélectionnée')}
+                    </h3>
+                    <div className="flex min-w-0 items-center justify-end gap-2">
+                      <span className="truncate font-['Archivo'] text-[13px] font-semibold uppercase tracking-wider text-[#333]">
+                        {selectedShadeDisplayLabel}
+                      </span>
+                      <span
+                        className="h-4 w-4 shrink-0 rounded-full border border-black/10"
+                        style={{
+                          backgroundColor:
+                            pdpGetShadeColorHex(selectedShade, shadeColors) ||
+                            '#f5f5f5',
+                        }}
+                        aria-hidden
+                      />
+                    </div>
+                  </div>
+
+                  <hr className="border-t border-gray-200 mt-2 mb-3" />
+                </>
               ) : null}
             </div>
 
-            {selectedShade ? (
-              <div className="mt-3 flex items-center gap-2 rounded-lg border border-gray-100 bg-gray-50/80 px-3 py-2">
-                <span className="font-['Archivo'] text-[10px] text-[#5c666f] uppercase">
-                  Selected:
-                </span>
-                <div
-                  className="w-5 h-5 rounded-full border border-black"
+            {filteredShades.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setIsShadeDrawerOpen(true)}
+                className="order-3 inline-flex items-center gap-2 text-sm font-['Archivo'] text-[#8b7355] m-0 cursor-pointer border-0 bg-transparent p-0 shadow-none underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8b7355]/30 focus-visible:ring-offset-2 rounded-sm"
+              >
+                <span
+                  className="w-4 h-4 rounded-full flex-shrink-0"
                   style={{
-                    backgroundColor:
-                      pdpGetShadeColorHex(selectedShade, shadeColors) ||
-                      '#f5f5f5',
+                    background:
+                      'linear-gradient(135deg, #f5cdb6 0%, #e8a87c 25%, #c38d6d 50%, #8b5a3c 75%, #5c3d2e 100%)',
                   }}
                 />
-                <span className="font-['Archivo'] text-sm font-medium text-[#333]">
-                  {selectedShade}
-                </span>
-              </div>
+                <span>{t(`See all shades (${filteredShades.length})`, `Voir toutes les teintes (${filteredShades.length})`)}</span>
+              </button>
             ) : null}
           </div>
         ) : null}
 
-        <div ref={!isShadeProduct ? mobileAddToCartRef : null}>
-          <ProductForm
-            productOptions={productOptions}
-            selectedVariant={selectedVariant}
-            hideQuantityAndAddToCart={isShadeProduct}
-            maxQuantity={selectedVariant?.quantityAvailable ?? 99}
-          />
-        </div>
+        <ProductForm
+          productOptions={productOptions}
+          selectedVariant={selectedVariant}
+          hideQuantityAndAddToCart={isShadeProduct}
+          hideOptions={hasVariantPickerOptions}
+          maxQuantity={selectedVariant?.quantityAvailable ?? 99}
+          addToCartRef={!isShadeProduct ? mobileAddToCartRef : undefined}
+        />
 
         {isShadeProduct && selectedVariant?.availableForSale ? (
           <div
@@ -1381,7 +1701,7 @@ function ShopifyProductView({
                 htmlFor="pdp-shade-qty"
                 className="font-['Archivo'] text-xs text-[#5c666f]"
               >
-                Qty:
+                {t('Qty:', 'Qté :')}
               </label>
               <div className="flex h-10 items-center overflow-hidden rounded-md border border-slate-200 bg-white">
                 <button
@@ -1449,7 +1769,13 @@ function ShopifyProductView({
           </button>
         ) : null}
 
-        <ShareButton compact={isShadeProduct} />
+        {isVariantPickerProduct ? (
+          <div className="lg:hidden mt-6">{variantPickerMarketingCopy}</div>
+        ) : null}
+
+        <PdpChatRevealAnchor>
+          <ShareButton compact={isVariantPickerProduct} />
+        </PdpChatRevealAnchor>
 
         <ShadeDrawer
           isOpen={isShadeDrawerOpen}
@@ -1470,14 +1796,17 @@ function ShopifyProductView({
       </div>
       </div>
 
-      <div className="lg:hidden mt-8 w-full px-4">
+      <div className="lg:hidden mt-8 w-full px-4" data-pdp-chat-hide>
         <ProductTabs
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           descriptionHtml={descriptionHtml}
+          extendedDetailsHtml={pdpExtendedDetailsHtml}
           description={mainDescription || description}
           scraped={scrapedEnrichment}
           handle={handle}
+          lang={lang}
+          breadcrumbItems={breadcrumbItems}
         />
       </div>
 
@@ -1572,7 +1901,7 @@ function ShopifyProductView({
             >
               <span className="text-white/90 font-extralight text-sm">•</span>
               <span className="text-white font-extralight text-[14px] uppercase tracking-[0.15em]">
-                ADD
+                {t('ADD', 'AJOUTER')}
               </span>
               <span className="text-white/90 font-extralight text-sm">•</span>
             </AddToCartButton>
@@ -1603,21 +1932,78 @@ function ShopifyProductView({
 }
 
 /**
- * @param {{handle: string; scraped: LoaderReturnData['scrapedEnrichment']}} props
+ * Renders Shopify descriptionHtml with prose styling, or plain scraped copy.
+ * @param {{
+ *   descriptionHtml?: string | null;
+ *   plainDescription?: string;
+ *   className?: string;
+ * }} props
  */
-function FeatureBullets({handle, scraped}) {
-  const lines = getPdpFeatureLines(handle, scraped);
+function PdpDescriptionBlock({descriptionHtml, plainDescription, className = ''}) {
+  const overview = getSafeDescriptionOverview(descriptionHtml || '');
+
+  if (hasPdpHtmlContent(overview)) {
+    return (
+      <div
+        className={`product-page-description product-page-description-html ${className}`.trim()}
+        dangerouslySetInnerHTML={{
+          __html: applyDescriptionParagraphClasses(overview),
+        }}
+      />
+    );
+  }
+
+  if (!plainDescription) return null;
+
   return (
-    <div className="mb-6 space-y-3">
+    <div className={`product-page-description ${className}`.trim()}>
+      {plainDescription
+        .split('\n')
+        .filter((p) => p.trim())
+        .map((paragraph, idx) => (
+          <p key={idx} className="mb-0 product-page-description-p">
+            {paragraph}
+          </p>
+        ))}
+    </div>
+  );
+}
+
+/**
+ * @param {{
+ *   handle: string;
+ *   scraped: LoaderReturnData['scrapedEnrichment'];
+ *   benefitsMetafield?: { value?: string | null; type?: string | null } | null;
+ * }} props
+ */
+function FeatureBullets({handle, scraped, benefitsMetafield}) {
+  const lines = getPdpFeatureLines(handle, scraped, benefitsMetafield);
+  return (
+    <ul
+      className="mb-6 list-none space-y-3 p-0"
+      aria-label="Product benefits"
+    >
       {lines.map((f) => (
-        <div key={f} className="flex items-center gap-1.5">
+        <li key={f} className="flex items-center gap-1.5">
           <span
             className="h-3.5 w-1 shrink-0 rounded-sm bg-black"
             aria-hidden
           />
           <span className="product-page-feature">{f}</span>
-        </div>
+        </li>
       ))}
+    </ul>
+  );
+}
+
+/**
+ * Scroll anchor for mobile chat FAB — revealed once this row enters the viewport.
+ * @param {{children: import('react').ReactNode; className?: string}} props
+ */
+function PdpChatRevealAnchor({children, className = ''}) {
+  return (
+    <div data-pdp-chat-reveal className={`pb-3 mb-4 ${className}`.trim()}>
+      {children}
     </div>
   );
 }
@@ -1672,6 +2058,7 @@ function ShareButton({compact = false}) {
  *   activeTab: string;
  *   setActiveTab: (t: string) => void;
  *   descriptionHtml: string;
+ *   extendedDetailsHtml?: string;
  *   description?: string;
  *   scraped?: any;
  *   handle?: string;
@@ -1681,10 +2068,19 @@ function ProductTabs({
   activeTab,
   setActiveTab,
   descriptionHtml,
+  extendedDetailsHtml = '',
   description,
   scraped,
   handle,
+  lang = 'en',
+  breadcrumbItems,
 }) {
+  const _isFr = lang === 'fr';
+  const _t = (en, fr) => (_isFr ? fr : en);
+  const resolvedExtendedDetails =
+    extendedDetailsHtml?.trim() ||
+    getPdpExtendedDetailsHtml({descriptionHtml, pdpDetailsMetafield: null});
+  const hasExtendedDetails = hasPdpHtmlContent(resolvedExtendedDetails);
   const howToUse =
     typeof scraped?.how_to_use === 'string' ? scraped.how_to_use : '';
   const keyIngredients =
@@ -1698,8 +2094,18 @@ function ProductTabs({
       ? scraped.safety_directions
       : '';
   const firstAid = typeof scraped?.first_aid === 'string' ? scraped.first_aid : '';
+  const results =
+    typeof scraped?.results === 'string' ? scraped.results : '';
+  const isTintedLipBalm = handle === 'tinted-lip-balm';
 
-  const faqs = handle ? HERO_PRODUCT_FAQS[handle] : null;
+  const rawFaqs = handle ? HERO_PRODUCT_FAQS[handle] : null;
+  const faqs =
+    Array.isArray(rawFaqs) && lang === 'fr'
+      ? rawFaqs.map((faq) => ({
+          question: faq.question_fr || faq.question,
+          answer: faq.answer_fr || faq.answer,
+        }))
+      : rawFaqs;
   const hasFaqs = Array.isArray(faqs) && faqs.length > 0;
 
   const tabBtnClass = (tab) =>
@@ -1714,7 +2120,7 @@ function ProductTabs({
       {/* Tab headers */}
       <div className="w-full border-b border-gray-200">
         <div
-          className="flex gap-8"
+          className="flex gap-6 md:gap-8 overflow-x-auto md:overflow-visible scrollbar-hide"
           role="tablist"
           aria-label="Product information tabs"
         >
@@ -1727,7 +2133,7 @@ function ProductTabs({
             id="pdp-tab-details"
             className={tabBtnClass('details')}
           >
-            Product details
+            {_t('Product details', 'Détails du produit')}
           </button>
           <button
             type="button"
@@ -1738,7 +2144,7 @@ function ProductTabs({
             id="pdp-tab-ingredients"
             className={tabBtnClass('ingredients')}
           >
-            Ingredients
+            {_t('Ingredients', 'Ingrédients')}
           </button>
           {hasFaqs && (
             <button
@@ -1750,34 +2156,58 @@ function ProductTabs({
               id="pdp-tab-faqs"
               className={tabBtnClass('faqs')}
             >
-              FAQs
+              {_t('FAQs', 'FAQ')}
             </button>
           )}
         </div>
       </div>
 
       {/* Tab panels — all rendered in DOM for SSR/SEO, hidden with CSS */}
-      <div className="py-8 min-h-[100px]">
-        <div
-          className={`space-y-8 ${activeTab !== 'details' ? 'hidden' : ''}`}
-          role="tabpanel"
-          aria-labelledby="pdp-tab-details"
-          id="pdp-tabpanel-details"
-        >
+      <div className="pt-3 pb-8 min-h-[100px]">
+          <div
+            className={`space-y-8 ${activeTab !== 'details' ? 'hidden' : ''}`}
+            role="tabpanel"
+            aria-labelledby="pdp-tab-details"
+            id="pdp-tabpanel-details"
+          >
           <div>
-            <h3 className="font-['Archivo'] text-xl font-medium text-gray-900 mb-4">
-              How to Use
-            </h3>
-            <p className="product-page-accordion-text whitespace-pre-line leading-relaxed">
-              {howToUse
-                ? howToUse
-                : 'Apply evenly to clean, dry nails. Allow to dry completely between coats.'}
-            </p>
+            {breadcrumbItems?.length >= 2 ? (
+              <Breadcrumbs items={breadcrumbItems} variant="inline" />
+            ) : null}
+
+            {hasExtendedDetails ? (
+              <div
+                className="product-page-details-html mb-8"
+                dangerouslySetInnerHTML={{__html: resolvedExtendedDetails}}
+              />
+            ) : (
+              <>
+                <h3 className="font-['Archivo'] text-xl font-medium text-gray-900 mb-4">
+                  {_t('How to Use', 'Mode d\'emploi')}
+                </h3>
+                <p className="product-page-accordion-text whitespace-pre-line leading-relaxed">
+                  {howToUse
+                    ? howToUse
+                    : _t('Apply evenly to clean, dry nails. Allow to dry completely between coats.', 'Appliquer uniformément sur des ongles propres et secs. Laisser sécher complètement entre les couches.')}
+                </p>
+              </>
+            )}
+
+            {results ? (
+              <div className="mt-8">
+                <h3 className="font-['Archivo'] text-xl font-medium text-gray-900 mb-4">
+                  {_t('Results', 'Résultats')}
+                </h3>
+                <p className="product-page-accordion-text whitespace-pre-line leading-relaxed">
+                  {results}
+                </p>
+              </div>
+            ) : null}
 
             {youtubeVideo ? (
               <div className="mt-8">
                 <h3 className="font-['Archivo'] text-xl font-medium text-gray-900 mb-4">
-                  Tutorial Video
+                  {_t('Tutorial Video', 'Vidéo tutoriel')}
                 </h3>
                 <div className="aspect-video rounded-lg overflow-hidden bg-gray-100">
                   <iframe
@@ -1795,7 +2225,9 @@ function ProductTabs({
           {safetyDirections ? (
             <div>
               <h3 className="font-['Archivo'] text-xl font-medium text-gray-900 mb-4">
-                Safety Directions
+                {isTintedLipBalm
+                  ? _t('Precautions of use', 'Précautions d\'emploi')
+                  : _t('Safety Directions', 'Consignes de sécurité')}
               </h3>
               <p className="product-page-accordion-text whitespace-pre-line leading-relaxed">
                 {safetyDirections}
@@ -1803,7 +2235,7 @@ function ProductTabs({
               {firstAid ? (
                 <div className="mt-4">
                   <h4 className="font-['Archivo'] font-medium text-gray-800 mb-2">
-                    First Aid
+                    {_t('First Aid', 'Premiers soins')}
                   </h4>
                   <p className="product-page-accordion-text whitespace-pre-line">
                     {firstAid}
@@ -1820,10 +2252,12 @@ function ProductTabs({
           aria-labelledby="pdp-tab-ingredients"
           id="pdp-tabpanel-ingredients"
         >
-          {keyIngredients ? (
+          {keyIngredients && !hasExtendedDetails ? (
             <div>
               <h3 className="text-xl font-bold text-gray-900 mb-4">
-                Key Ingredients
+                {isTintedLipBalm
+                  ? _t('Active Ingredients', 'Ingrédients actifs')
+                  : _t('Key Ingredients', 'Ingrédients clés')}
               </h3>
               <div className="flex items-start gap-2 text-gray-700 leading-relaxed">
                 <span aria-hidden>🌱</span>
@@ -1837,7 +2271,7 @@ function ProductTabs({
           {fullIngredients ? (
             <div>
               <h3 className="font-['Archivo'] text-xl font-medium text-gray-900 mb-4">
-                Full Ingredients
+                {_t('Full Ingredients', 'Liste complète des ingrédients')}
               </h3>
               <p className="product-page-accordion-text whitespace-pre-line leading-relaxed">
                 {fullIngredients}
@@ -1847,7 +2281,7 @@ function ProductTabs({
 
           {!keyIngredients && !fullIngredients ? (
             <p className="product-page-accordion-text text-gray-500 italic">
-              See packaging for full ingredients list.
+              {_t('See packaging for full ingredients list.', 'Voir l\'emballage pour la liste complète des ingrédients.')}
             </p>
           ) : null}
         </div>
@@ -1982,7 +2416,7 @@ function ScrapedProductFallback({product, pdpGallery}) {
     <div className="product-page">
       <div className="w-full max-w-[2000px] mx-auto px-0 md:px-8 py-2 md:py-4">
       <div className="product-page-split">
-        <div className="lg:hidden px-4 pb-3 pt-0 bg-white min-w-0">
+        <div className="lg:hidden px-4 pb-3 pt-[17px] bg-white min-w-0">
           <h1 className="product-page-title mb-1">{displayTitle}</h1>
           {volumeLabel ? (
             <p className="product-page-volume !mb-0">{volumeLabel}</p>
@@ -2020,12 +2454,12 @@ function ScrapedProductFallback({product, pdpGallery}) {
         </div>
 
         {bodyCopy ? (
-          <div className="product-page-description mb-8 max-w-[53ch]">
+          <div className="product-page-description mt-3 lg:mt-0 mb-8 max-w-[53ch]">
             {bodyCopy
               .split('\n')
               .filter((p) => p.trim())
               .map((paragraph, idx) => (
-                <p key={idx} className="mb-0">
+                <p key={idx} className="mb-0 product-page-description-p">
                   {paragraph}
                 </p>
               ))}
@@ -2048,13 +2482,15 @@ function ScrapedProductFallback({product, pdpGallery}) {
           automatically.
         </p>
 
-        <ShareButton />
+        <PdpChatRevealAnchor>
+          <ShareButton />
+        </PdpChatRevealAnchor>
         </div>
       </div>
       </div>
 
       {/* Mobile tabs */}
-      <div className="lg:hidden mt-8 w-full px-4">
+      <div className="lg:hidden mt-8 w-full px-4" data-pdp-chat-hide>
         <ProductTabs
           activeTab={activeTab}
           setActiveTab={setActiveTab}
@@ -2204,6 +2640,20 @@ const PRODUCT_FRAGMENT = `#graphql
     description
     encodedVariantExistence
     encodedVariantAvailability
+    featuredImage {
+      url
+      altText
+      width
+      height
+    }
+    benefitsMetafield: metafield(namespace: "custom", key: "benefits") {
+      value
+      type
+    }
+    pdpDetailsMetafield: metafield(namespace: "custom", key: "pdp_details") {
+      value
+      type
+    }
     images(first: 10) {
       edges {
         node {
@@ -2237,6 +2687,11 @@ const PRODUCT_FRAGMENT = `#graphql
     }
     adjacentVariants (selectedOptions: $selectedOptions) {
       ...ProductVariant
+    }
+    variants(first: 50) {
+      nodes {
+        ...ProductVariant
+      }
     }
     seo {
       description
@@ -2291,6 +2746,8 @@ function ShadeAddButton({
   plain = false,
   className = '',
 }) {
+  const _lang = useLocale();
+  const _t = (en, fr) => (_lang === 'fr' ? fr : en);
   const isAdding = fetcher.state !== 'idle';
   const prevStateRef = useRef('idle');
   const [showAdded, setShowAdded] = useState(false);
@@ -2346,25 +2803,25 @@ function ShadeAddButton({
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
           </svg>
-          <span className="text-white font-extralight text-[15px] uppercase tracking-[0.2em]">Adding...</span>
+          <span className="text-white font-extralight text-[15px] uppercase tracking-[0.2em]">{_t('Adding...', 'Ajout...')}</span>
         </>
       ) : showAdded ? (
         <>
           <svg className="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
-          <span className="text-white font-extralight text-[15px] uppercase tracking-[0.2em]">Added</span>
+          <span className="text-white font-extralight text-[15px] uppercase tracking-[0.2em]">{_t('Added', 'Ajouté')}</span>
         </>
       ) : plain ? (
         <>
           <span className="text-white/90 font-extralight text-sm">•</span>
-          <span className="text-white font-extralight text-[14px] uppercase tracking-[0.15em]">ADD</span>
+          <span className="text-white font-extralight text-[14px] uppercase tracking-[0.15em]">{_t('ADD', 'AJOUTER')}</span>
           <span className="text-white/90 font-extralight text-sm">•</span>
         </>
       ) : (
         <span className="inline-flex items-center gap-[inherit] transition-transform duration-200 ease-out group-hover:-translate-x-2">
           <span className="text-white/90 font-extralight">•</span>
-          <span className="text-white font-extralight text-[15px] uppercase tracking-[0.2em]">ADD</span>
+          <span className="text-white font-extralight text-[15px] uppercase tracking-[0.2em]">{_t('ADD', 'AJOUTER')}</span>
           <span className="text-white/90 font-extralight">•</span>
           {shadePrice ? (
             <span className="text-white font-extralight text-[13px]">

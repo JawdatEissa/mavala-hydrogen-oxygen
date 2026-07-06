@@ -6,6 +6,8 @@ import {
 } from '~/components/CategoryPageTemplate';
 import {getAllScrapedProducts} from '~/lib/scraped-products.server';
 import footCareData from '~/data/foot-care-page.json';
+import {buildMeta as seoBuildMeta, PROD_ORIGIN} from '~/lib/seo';
+import {useT} from '~/lib/useLocale';
 
 /**
  * @param {Route.LoaderArgs} args
@@ -47,32 +49,42 @@ export async function loader({request}) {
 }
 
 /** @type {Route.MetaFunction} */
-export const meta = () => [
-  {title: 'Swiss Foot Care Products | MAVALA Switzerland Canada'},
-  {
-    name: 'description',
-    content:
-      'Shop MAVALA foot care in Canada: Swiss products for smooth, soft and fresh feet. Comfort, vitality and freshness from the Geneva laboratory.',
-  },
-];
+export const meta = () => seoBuildMeta({
+  title: 'Mavala Canada Foot Care | Swiss Foot Care Products',
+  description:
+    'Shop Mavala Canada foot care: Swiss products for smooth, soft and fresh feet. Scrubs, creams and treatments from the Geneva laboratory. Free shipping on orders $74.99 and above.',
+  url: `${PROD_ORIGIN}/foot-care`,
+  enUrl: `${PROD_ORIGIN}/foot-care`,
+  frUrl: `${PROD_ORIGIN}/fr-ca/foot-care`,
+});
 
 export default function FootCarePage() {
   const {sections} = useLoaderData();
+  const t = useT();
 
   const normalizedSections = useMemo(() => {
+    const labelMap = {
+      COMFORT: t('Comfort', 'Confort'),
+      VITALITY: t('Vitality', 'Vitalité'),
+      FRESHNESS: t('Freshness', 'Fraîcheur'),
+    };
+
     return sections.map((s) => {
+      const rawTitle = (s.title || '').toUpperCase().trim();
       const id = (s.title || 'section')
         .toLowerCase()
         .replace(/&/g, 'and')
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '');
 
-      const label = (s.title || 'Section')
-        .toLowerCase()
-        .split(/[\s-]+/)
-        .filter(Boolean)
-        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-        .join(' ');
+      const label =
+        labelMap[rawTitle] ??
+        (s.title || 'Section')
+          .toLowerCase()
+          .split(/[\s-]+/)
+          .filter(Boolean)
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ');
 
       return {
         id,
@@ -82,7 +94,7 @@ export default function FootCarePage() {
         products: s.products,
       };
     });
-  }, [sections]);
+  }, [sections, t]);
 
   const [activeTabId, setActiveTabId] = useState(
     normalizedSections[0]?.id ?? 'comfort',
@@ -95,6 +107,9 @@ export default function FootCarePage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <h1 className="sr-only">
+        {t('Mavala Foot Care — Swiss Foot Care Products', 'Soins des pieds Mavala — Produits suisses pour les pieds')}
+      </h1>
       <CategoryHero
         imageSrc="/foot-care-hero-new.png"
         alt="Foot Care - Comfort for feet"

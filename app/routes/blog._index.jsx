@@ -7,6 +7,13 @@ import {
   getReadingTime,
 } from '~/lib/blog-types';
 import {
+  getBlogLangFromPath,
+  localizeBlogPosts,
+  blogPostPath,
+  translateBlogTag,
+} from '~/lib/blog-i18n';
+import {useT, useLocalePath} from '~/lib/useLocale';
+import {
   originFor,
   buildMeta as seoBuildMeta,
 } from '~/lib/seo';
@@ -19,7 +26,13 @@ export const meta = ({data}) => {
     'Discover beauty tips, nail care advice, manicure tutorials, and skincare insights from Mavala Switzerland experts in Canada.';
   const url = `${origin}/blog`;
 
-  return seoBuildMeta({title, description, url});
+  return seoBuildMeta({
+    title,
+    description,
+    url,
+    enUrl: url,
+    frUrl: `${origin}/fr-ca/blog`,
+  });
 };
 
 /**
@@ -34,11 +47,18 @@ function getAllTags(blogs) {
 }
 
 export async function loader({request}) {
-  return {blogs: blogData.blogs, seoOrigin: originFor(request)};
+  const lang = getBlogLangFromPath(new URL(request.url).pathname);
+  return {
+    blogs: localizeBlogPosts(blogData.blogs, lang),
+    seoOrigin: originFor(request),
+    lang,
+  };
 }
 
 export default function BlogIndex() {
-  const {blogs} = useLoaderData();
+  const {blogs, lang} = useLoaderData();
+  const t = useT();
+  const lp = useLocalePath();
   const [selectedTag, setSelectedTag] = useState(null);
 
   const featuredBlog = blogs[0];
@@ -63,10 +83,10 @@ export default function BlogIndex() {
         <div className="mx-auto px-6 md:px-10 lg:px-16 max-w-[1800px] pt-[38px] md:pt-[54px] pb-12 md:pb-16">
           <div className="text-center mb-10 md:mb-14 flex flex-col items-center">
             <p className="blog-hero-overline text-sm md:text-lg font-light uppercase tracking-[0.3em] text-[#E31837] mb-3 md:mb-4 mt-0 pl-[0.3em] translate-x-[0em] md:-translate-x-[0.5em]">
-              The Mavala Journal
+              {t('The Mavala Journal', 'Le journal MAVALA')}
             </p>
             <h1 className="blog-hero-title font-['Archivo'] text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-semibold text-gray-900 mb-4 md:mb-5 mt-0 translate-x-[0em] md:translate-x-[0em]">
-              Beauty & Wellness
+              {t('Beauty & Wellness', 'Beauté et bien-être')}
             </h1>
             <div className="flex items-center justify-center gap-2 md:gap-3 mb-4 md:mb-5 translate-x-[0.5em] md:-translate-x-[1.7em]">
               <div className="w-8 md:w-12 h-px bg-[#E31837]/30" />
@@ -74,13 +94,16 @@ export default function BlogIndex() {
               <div className="w-8 md:w-12 h-px bg-[#E31837]/30" />
             </div>
             <p className="blog-hero-description text-base md:text-xl text-gray-600 max-w-2xl leading-relaxed font-light px-4 md:px-0 mt-0 mb-0 translate-x-[0em] md:translate-x-[0em]">
-              Expert tips, tutorials, and insights from Mavala Switzerland
+              {t(
+                'Expert tips, tutorials, and insights from Mavala Switzerland',
+                'Conseils d\u2019experts, tutoriels et inspirations de MAVALA Suisse',
+              )}
             </p>
           </div>
 
           {featuredBlog && (
             <Link
-              to={`/blog/${featuredBlog.slug}`}
+              to={blogPostPath(featuredBlog.slug, lang)}
               className="group block max-w-[1400px] mx-auto"
               prefetch="intent"
             >
@@ -93,7 +116,7 @@ export default function BlogIndex() {
                   />
                   <div className="absolute top-4 left-4">
                     <span className="inline-block bg-[#E31837] text-white text-[10px] font-light uppercase tracking-widest px-3 py-1.5 rounded-full">
-                      Latest
+                      {t('Latest', 'Nouveau')}
                     </span>
                   </div>
                 </div>
@@ -105,7 +128,7 @@ export default function BlogIndex() {
                         key={tag}
                         className="text-[10px] font-light uppercase tracking-wider text-[#E31837] bg-[#E31837]/5 px-2 py-1 rounded"
                       >
-                        {tag}
+                        {translateBlogTag(tag, lang)}
                       </span>
                     ))}
                   </div>
@@ -126,14 +149,17 @@ export default function BlogIndex() {
                   </p>
 
                   <div className="flex items-center gap-4 text-xs font-light text-gray-500">
-                    <span>{formatBlogDate(featuredBlog.metadata.date)}</span>
+                    <span>{formatBlogDate(featuredBlog.metadata.date, lang)}</span>
                     <span className="w-1 h-1 rounded-full bg-gray-300" />
-                    <span>{getReadingTime(featuredBlog)} min read</span>
+                    <span>
+                      {getReadingTime(featuredBlog)}{' '}
+                      {t('min read', 'min de lecture')}
+                    </span>
                   </div>
 
                   <div className="mt-6">
                     <span className="inline-flex items-center gap-2 text-sm font-medium text-[#E31837] group-hover:gap-3 transition-all">
-                      Read Article
+                      {t('Read Article', 'Lire l\u2019article')}
                       <svg
                         className="w-4 h-4"
                         fill="none"
@@ -168,7 +194,7 @@ export default function BlogIndex() {
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:ring-2 hover:ring-[#E31837]/25'
               }`}
             >
-              All
+              {t('All', 'Tous')}
             </button>
             {allTags.slice(0, 14).map((tag) => (
               <button
@@ -183,7 +209,7 @@ export default function BlogIndex() {
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:ring-2 hover:ring-[#E31837]/25'
                 }`}
               >
-                {tag}
+                {translateBlogTag(tag, lang)}
               </button>
             ))}
           </div>
@@ -194,31 +220,41 @@ export default function BlogIndex() {
         <div className="mx-auto px-6 md:px-10 lg:px-16 max-w-[1800px]">
           <div className="flex items-center justify-between mb-8">
             <h2 className="blog-typography-h2 font-marcellus text-xl md:text-2xl text-gray-900">
-              {selectedTag ? `Posts tagged "${selectedTag}"` : 'More Articles'}
+              {selectedTag
+                ? t(
+                    `Posts tagged "${selectedTag}"`,
+                    `Articles avec l\u2019étiquette « ${translateBlogTag(selectedTag, lang)} »`,
+                  )
+                : t('More Articles', 'Plus d\u2019articles')}
             </h2>
             <span className="text-xs font-light text-gray-400">
               {filteredBlogs.length}{' '}
-              {filteredBlogs.length === 1 ? 'post' : 'posts'}
+              {filteredBlogs.length === 1
+                ? t('post', 'article')
+                : t('posts', 'articles')}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {filteredBlogs.map((blog) => (
-              <BlogCard key={blog.slug} blog={blog} />
+              <BlogCard key={blog.slug} blog={blog} lang={lang} />
             ))}
           </div>
 
           {filteredBlogs.length === 0 && (
             <div className="text-center py-16">
               <p className="blog-route-copy text-gray-500 font-light mb-4">
-                No posts found with this tag.
+                {t(
+                  'No posts found with this tag.',
+                  'Aucun article trouvé avec cette étiquette.',
+                )}
               </p>
               <button
                 type="button"
                 onClick={() => setSelectedTag(null)}
                 className="text-[#E31837] text-sm font-medium hover:underline"
               >
-                View all posts
+                {t('View all posts', 'Voir tous les articles')}
               </button>
             </div>
           )}
@@ -229,26 +265,28 @@ export default function BlogIndex() {
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center">
             <h3 className="font-marcellus text-2xl md:text-3xl text-gray-900 mb-4">
-              Stay Beautiful
+              {t('Stay Beautiful', 'Restez belle')}
             </h3>
             <p className="blog-route-copy text-gray-600 font-light mb-8">
-              Subscribe to receive the latest beauty tips, tutorials, and
-              product news from Mavala Switzerland.
+              {t(
+                'Subscribe to receive the latest beauty tips, tutorials, and product news from Mavala Switzerland.',
+                'Recevez les derniers conseils beauté, tutoriels et nouveautés de MAVALA Suisse.',
+              )}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
-                to="/the-brand"
+                to={lp('/the-brand')}
                 className="inline-flex items-center justify-center gap-2 bg-[#E31837] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-gray-900 transition-colors"
                 prefetch="intent"
               >
-                Discover Mavala
+                {t('Discover Mavala', 'Découvrir MAVALA')}
               </Link>
               <Link
                 to="/all-products"
                 className="inline-flex items-center justify-center gap-2 border border-gray-900 text-gray-900 px-8 py-3 text-sm uppercase tracking-wider hover:bg-gray-900 hover:text-white transition-colors"
                 prefetch="intent"
               >
-                Shop Products
+                {t('Shop Products', 'Magasiner')}
               </Link>
             </div>
           </div>
@@ -261,12 +299,14 @@ export default function BlogIndex() {
 /**
  * @param {{ blog: import('~/lib/blog-types.js').BlogPost }} props
  */
-function BlogCard({blog}) {
+function BlogCard({blog, lang}) {
   const featuredImage = getFeaturedImage(blog);
+
+  const tagLabel = (tag) => translateBlogTag(tag, lang);
 
   return (
     <Link
-      to={`/blog/${blog.slug}`}
+      to={blogPostPath(blog.slug, lang)}
       className="group block"
       prefetch="intent"
     >
@@ -293,7 +333,7 @@ function BlogCard({blog}) {
               key={tag}
               className="text-[11px] font-light uppercase tracking-wider text-[#E31837]"
             >
-              {tag}
+              {tagLabel(tag)}
             </span>
           ))}
         </div>
@@ -313,7 +353,7 @@ function BlogCard({blog}) {
         </p>
 
         <span className="text-xs font-light text-gray-400">
-          {formatBlogDate(blog.metadata.date)}
+          {formatBlogDate(blog.metadata.date, lang)}
         </span>
       </div>
     </Link>

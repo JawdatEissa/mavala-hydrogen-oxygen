@@ -1,5 +1,7 @@
 import {useLoaderData} from 'react-router';
 import {useState} from 'react';
+import {useT} from '~/lib/useLocale';
+import {buildMeta as seoBuildMeta, PROD_ORIGIN} from '~/lib/seo';
 import {CategoryProductSection} from '~/components/CategoryPageTemplate';
 import {
   getAllScrapedProducts,
@@ -115,25 +117,50 @@ export async function loader({request}) {
 }
 
 /** @type {Route.MetaFunction} */
-export const meta = () => [
-  {title: 'Gift Sets | Mavala Switzerland'},
-  {
-    name: 'description',
-    content:
+export const meta = () =>
+  seoBuildMeta({
+    title: 'Gift Sets | Mavala Switzerland',
+    description:
       "Discover Mavala Swiss beauty gift sets for every occasion. Valentine's, Mother's Day, Christmas, and all year round.",
-  },
-];
+    url: `${PROD_ORIGIN}/collections/gifts`,
+    enUrl: `${PROD_ORIGIN}/collections/gifts`,
+    frUrl: `${PROD_ORIGIN}/fr-ca/collections/gifts`,
+  });
+
+const GIFT_LABEL_FR = {
+  'All Gift Sets': 'Tous les coffrets',
+  'All': 'Tous',
+  "Valentine's": 'Saint-Valentin',
+  'For Him': 'Pour lui',
+  "Mother's Day": 'Fête des mères',
+  "Mother's": 'Mères',
+  'Any Occasion': 'Toute occasion',
+  'Any': 'Toute',
+  'Christmas / End of Year': 'Noël / Fin d\'année',
+  'Christmas': 'Noël',
+  'Pink October': 'Octobre rose',
+};
 
 export default function GiftSetsPage() {
+  const t = useT();
   const {subcategories} = useLoaderData();
   const [activeTabId, setActiveTabId] = useState('all');
 
-  const activeSection = subcategories.find((s) => s.id === activeTabId);
-  const topRowTabs = subcategories.slice(0, 4);
-  const bottomRowTabs = subcategories.slice(4);
+  const localizedSubs = subcategories.map((s) => ({
+    ...s,
+    label: t(s.label, GIFT_LABEL_FR[s.label] || s.label),
+    mobileLabel: s.mobileLabel ? t(s.mobileLabel, GIFT_LABEL_FR[s.mobileLabel] || s.mobileLabel) : undefined,
+  }));
+
+  const activeSection = localizedSubs.find((s) => s.id === activeTabId);
+  const topRowTabs = localizedSubs.slice(0, 4);
+  const bottomRowTabs = localizedSubs.slice(4);
 
   return (
     <div className="min-h-screen bg-white">
+      <h1 className="sr-only">
+        {t('Mavala Gift Sets — Swiss Beauty Coffrets', 'Coffrets cadeaux Mavala — Ensembles beauté suisses')}
+      </h1>
       <div
         className="w-full h-[22vh] md:h-[36vh]"
         style={{
@@ -194,7 +221,7 @@ export default function GiftSetsPage() {
           </div>
 
           <div className="hidden md:flex items-center justify-center gap-2 bg-white border border-gray-200 rounded-2xl p-2.5 shadow-sm max-w-5xl">
-            {subcategories.map((tab) => (
+            {localizedSubs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
@@ -226,7 +253,7 @@ export default function GiftSetsPage() {
       {activeSection && activeSection.products.length === 0 ? (
         <div className="text-center py-16">
           <p className="text-gray-600 font-['Archivo']">
-            No products found in this category yet.
+            {t('No products found in this category yet.', 'Aucun produit trouvé dans cette catégorie.')}
           </p>
         </div>
       ) : null}

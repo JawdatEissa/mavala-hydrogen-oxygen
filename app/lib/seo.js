@@ -9,6 +9,8 @@
  * `{ 'script:ld+json': ... }` inside React Router 7 / Hydrogen `meta` arrays.
  */
 
+import {SHIPPING, SHIPPING_FREE_LABEL_EN} from '~/config/shipping';
+
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
@@ -20,14 +22,18 @@ export const SITE = {
   brand: 'MAVALA Switzerland',
   operatorLegalName: 'Vanir Merchants Incorporated',
   operatorDisplayName: 'MAVALA Canada',
-  titleSuffix: ' | MAVALA Switzerland',
+  titleSuffix: ' | MAVALA',
   homeTitleFull:
-    'MAVALA Switzerland Canada | Swiss Nail, Hand & Eye Care Since 1959',
+    'MAVALA | Official Swiss Nail Care Store in Canada | Since 1959',
   defaultDescription:
-    'Shop MAVALA in Canada: Swiss-made nail care, hand care and eye care from an independent Geneva laboratory, founded in 1959. Free shipping over $75.',
-  defaultOgImage: null,
+    'Mavala Canada — the official Canadian store for MAVALA Switzerland. Swiss-made nail care, nail polish, hand care and eye care from an independent Geneva laboratory, founded in 1959. ' +
+    SHIPPING_FREE_LABEL_EN +
+    '.',
+  defaultOgImage: `${PROD_ORIGIN}/MAVALA_GROUP.jpg`,
   twitterHandle: null,
   socials: [
+    'https://www.instagram.com/mavala.canada/',
+    'https://www.facebook.com/mavalacanada/',
     'https://www.mavala.com',
     'https://www.instagram.com/mavala/',
     'https://www.facebook.com/MavalaInternational/',
@@ -40,6 +46,68 @@ export const SITE = {
 // ---------------------------------------------------------------------------
 // URL helpers
 // ---------------------------------------------------------------------------
+
+/**
+ * Build the fr-CA path from an English path, e.g. /products/mavala-stop → /fr-ca/products/mavala-stop.
+ * @param {string} enPath  Absolute or root-relative English URL/path.
+ * @returns {string}
+ */
+export function frUrlFor(enPath) {
+  if (!enPath) return '/fr-ca';
+  if (enPath.startsWith('http://') || enPath.startsWith('https://')) {
+    try {
+      const u = new URL(enPath);
+      u.pathname = `/fr-ca${u.pathname === '/' ? '' : u.pathname}`;
+      return u.toString();
+    } catch {
+      return enPath;
+    }
+  }
+  const path = enPath.startsWith('/') ? enPath : `/${enPath}`;
+  return `/fr-ca${path === '/' ? '' : path}`;
+}
+
+/**
+ * Strip the /fr-ca prefix from a French path to get the English equivalent.
+ * @param {string} frPath
+ * @returns {string}
+ */
+export function enUrlFor(frPath) {
+  if (!frPath) return '/';
+  const stripped = frPath.replace(/^\/fr-ca/, '');
+  return stripped || '/';
+}
+
+/**
+ * Map a Shopify productType to the live first-party category page.
+ * Used for breadcrumbs so the middle crumb never points at a
+ * redirect-only URL like /collections/all (301 → home fragment).
+ * Returns null when there is no matching category page.
+ * @param {string | undefined | null} productType
+ * @returns {string | null}
+ */
+export function categoryPathForProductType(productType) {
+  if (!productType) return null;
+  /** @type {Record<string, string>} */
+  const map = {
+    'nail colour': '/color',
+    'nail care': '/nail-care',
+    'nail repair': '/nail-care',
+    'manicure essentials': '/nail-care',
+    'eye beauty': '/eye-beauty',
+    'eyebrows & lashes': '/eye-beauty',
+    'eye colour': '/eye-beauty',
+    'face & lips': '/face-lips',
+    'skincare': '/face-lips',
+    'lip colour': '/face-lips',
+    'lip balm': '/face-lips',
+    'complexion': '/face-lips',
+    'hand care': '/hand-care',
+    'foot care': '/foot-care',
+    'gift sets': '/collections/gifts',
+  };
+  return map[productType.trim().toLowerCase()] ?? null;
+}
 
 /**
  * Resolve the canonical origin for the current request.
@@ -170,10 +238,20 @@ export function stripHtml(html, maxLen = 155) {
 /**
  * Build a base set of meta descriptors for a route.
  * Routes call this and spread/override as needed.
+ *
+ * hreflang reciprocity:
+ *   - `enUrl` is the canonical English URL (self on EN pages, alternate on FR pages).
+ *   - `frUrl` is the canonical French URL (alternate on EN pages, self on FR pages).
+ *   - When both are provided, each page references the other — satisfying Google's
+ *     reciprocity requirement. Pass only one and the other falls back to `url`.
+ *
  * @param {{
  *   title: string;
  *   description?: string;
  *   url: string;
+ *   enUrl?: string;
+ *   frUrl?: string;
+ *   lang?: 'en' | 'fr';
  *   ogImage?: string | null;
  *   ogType?: string;
  *   noIndex?: boolean;
@@ -184,21 +262,35 @@ export function buildMeta({
   title,
   description,
   url,
+  enUrl,
+  frUrl,
+  lang = 'en',
   ogImage,
   ogType = 'website',
   noIndex = false,
 }) {
+  const resolvedEnUrl = enUrl ?? url;
+  const resolvedFrUrl = frUrl ?? url;
+  const isFr = lang === 'fr';
+
   /** @type {Array<Record<string, unknown>>} */
   const tags = [
     {title},
     {tagName: 'link', rel: 'canonical', href: url},
+    {tagName: 'link', rel: 'alternate', hrefLang: 'en-CA', href: resolvedEnUrl},
+    {tagName: 'link', rel: 'alternate', hrefLang: 'fr-CA', href: resolvedFrUrl},
+    {tagName: 'link', rel: 'alternate', hrefLang: 'x-default', href: resolvedEnUrl},
     {property: 'og:title', content: title},
     {property: 'og:url', content: url},
     {property: 'og:type', content: ogType},
-    {property: 'og:locale', content: 'en_CA'},
-    {property: 'og:site_name', content: SITE.brand},
+    {property: 'og:locale', content: isFr ? 'fr_CA' : 'en_CA'},
+    {property: 'og:locale:alternate', content: isFr ? 'en_CA' : 'fr_CA'},
+    {property: 'og:site_name', content: 'MAVALA'},
     {name: 'twitter:card', content: ogImage ? 'summary_large_image' : 'summary'},
     {name: 'twitter:title', content: title},
+    {name: 'geo.region', content: 'CA'},
+    {name: 'geo.position', content: '45.5017;-73.5673'},
+    {name: 'ICBM', content: '45.5017, -73.5673'},
   ];
 
   if (description) {
@@ -247,18 +339,42 @@ export function organizationJsonLd(request) {
       'Authorised Canadian distributor of MAVALA Switzerland nail, hand and eye care.',
     url: origin,
     logo: `${origin}/brand/mavala-m-favicon-512.png`,
-    areaServed: {
-      '@type': 'Country',
-      name: 'Canada',
-    },
+    areaServed: [
+      {
+        '@type': 'Country',
+        name: 'Canada',
+        sameAs: 'https://en.wikipedia.org/wiki/Canada',
+      },
+      {'@type': 'AdministrativeArea', name: 'Ontario'},
+      {'@type': 'AdministrativeArea', name: 'Quebec'},
+      {'@type': 'AdministrativeArea', name: 'British Columbia'},
+      {'@type': 'AdministrativeArea', name: 'Alberta'},
+      {'@type': 'AdministrativeArea', name: 'Manitoba'},
+      {'@type': 'AdministrativeArea', name: 'Saskatchewan'},
+      {'@type': 'AdministrativeArea', name: 'Nova Scotia'},
+      {'@type': 'AdministrativeArea', name: 'New Brunswick'},
+      {'@type': 'AdministrativeArea', name: 'Newfoundland and Labrador'},
+      {'@type': 'AdministrativeArea', name: 'Prince Edward Island'},
+      {'@type': 'AdministrativeArea', name: 'Northwest Territories'},
+      {'@type': 'AdministrativeArea', name: 'Yukon'},
+      {'@type': 'AdministrativeArea', name: 'Nunavut'},
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: SITE.operatorPhone,
       email: SITE.operatorEmail,
       contactType: 'customer service',
       areaServed: 'CA',
-      availableLanguage: ['English', 'French'],
+      availableLanguage: [
+        {'@type': 'Language', name: 'English', alternateName: 'en'},
+        {'@type': 'Language', name: 'French', alternateName: 'fr'},
+      ],
     },
+    knowsLanguage: ['en', 'fr'],
+    sameAs: [
+      'https://www.instagram.com/mavala.canada/',
+      'https://www.facebook.com/mavalacanada/',
+    ],
   };
 }
 
@@ -347,8 +463,12 @@ function merchantReturnPolicy(origin) {
       'https://schema.org/MerchantReturnFiniteReturnWindow',
     merchantReturnDays: 30,
     returnMethod: 'https://schema.org/ReturnByMail',
-    returnFees: 'https://schema.org/ReturnShippingFees',
-    returnPolicySeasonalOverride: undefined,
+    returnFees: 'https://schema.org/FreeReturn',
+    returnShippingFeesAmount: {
+      '@type': 'MonetaryAmount',
+      value: '0',
+      currency: 'CAD',
+    },
     url: `${origin}/terms-and-conditions`,
   };
 }
@@ -357,36 +477,34 @@ function merchantReturnPolicy(origin) {
  * @param {string} origin
  */
 function shippingDetails(origin) {
-  return [
-    {
-      '@type': 'OfferShippingDetails',
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: 'CA',
+  return {
+    '@type': 'OfferShippingDetails',
+    shippingDestination: {
+      '@type': 'DefinedRegion',
+      addressCountry: 'CA',
+    },
+    shippingRate: {
+      '@type': 'MonetaryAmount',
+      value: String(SHIPPING.flatRate),
+      currency: 'CAD',
+    },
+    shippingLabel: `${SHIPPING_FREE_LABEL_EN}; $${SHIPPING.flatRate.toFixed(2)} flat rate otherwise`,
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 1,
+        maxValue: 3,
+        unitCode: 'DAY',
       },
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: '0',
-        currency: 'CAD',
-      },
-      shippingLabel: 'Free shipping on orders over $75',
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 1,
-          maxValue: 3,
-          unitCode: 'DAY',
-        },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 3,
-          maxValue: 10,
-          unitCode: 'DAY',
-        },
+      transitTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 3,
+        maxValue: 10,
+        unitCode: 'DAY',
       },
     },
-  ];
+  };
 }
 
 /**
@@ -396,9 +514,11 @@ function shippingDetails(origin) {
  *   url: string;
  *   request?: Request;
  *   category?: string;
+ *   seoOverrides?: Record<string, any>;
+ *   lang?: 'en-CA' | 'fr-CA';
  * }} opts
  */
-export function productJsonLd({product, url, request, category}) {
+export function productJsonLd({product, url, request, category, seoOverrides, lang = 'en-CA'}) {
   const origin = originFor(request);
   const variant = product.selectedOrFirstAvailableVariant;
   const images = (product.images?.edges || []).map(
@@ -416,12 +536,47 @@ export function productJsonLd({product, url, request, category}) {
     description: stripHtml(product.descriptionHtml || product.description || '', 500),
     image: images,
     url,
-    brand: {'@id': `${origin}/#brand`},
+    brand: {
+      '@type': 'Brand',
+      name: seoOverrides?.brandName || 'MAVALA Switzerland',
+      '@id': `${origin}/#brand`,
+    },
+    countryOfOrigin: {
+      '@type': 'Country',
+      name: 'Switzerland',
+    },
+    inLanguage: lang,
+    audience: {
+      '@type': 'PeopleAudience',
+      suggestedMinAge: '3',
+      geographicArea: {
+        '@type': 'Country',
+        name: 'Canada',
+      },
+    },
   };
+
+  if (seoOverrides?.frTitle) {
+    schema.alternateName = seoOverrides.frTitle.replace(/\s*[—|]\s*.*/g, '').trim();
+  }
 
   if (category) schema.category = category;
   if (variant?.sku) schema.sku = variant.sku;
   if (variant?.barcode) schema.gtin13 = variant.barcode;
+
+  if (seoOverrides?.gtin) schema.gtin13 = seoOverrides.gtin;
+  if (seoOverrides?.mpn) schema.mpn = seoOverrides.mpn;
+  if (seoOverrides?.size) schema.size = seoOverrides.size;
+  if (seoOverrides?.material) schema.material = seoOverrides.material;
+  if (seoOverrides?.additionalProperties) {
+    schema.additionalProperty = seoOverrides.additionalProperties.map(
+      (/** @type {{name: string; value: string}} */ p) => ({
+        '@type': 'PropertyValue',
+        name: p.name,
+        value: p.value,
+      }),
+    );
+  }
 
   const now = new Date();
   const priceValidUntil = `${now.getFullYear()}-12-31`;
@@ -530,7 +685,7 @@ export function articleJsonLd({
   const origin = originFor(request);
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: title,
     description: description || undefined,
     image: image || undefined,
@@ -546,19 +701,31 @@ export function articleJsonLd({
 
 /**
  * FAQPage JSON-LD.
- * @param {Array<{question: string; answer: string}>} qas
+ *
+ * When `lang` is `'fr'` the function reads `question_fr` / `answer_fr` fields and
+ * skips any entry that doesn't have both. This feeds Google AI Overviews and
+ * assistant answers in French (biggest AEO lever per §5 of the SEO pack).
+ *
+ * @param {Array<{question: string; answer: string; question_fr?: string; answer_fr?: string}>} qas
+ * @param {'en' | 'fr'} [lang]
  */
-export function faqJsonLd(qas) {
+export function faqJsonLd(qas, lang = 'en') {
   if (!qas || !qas.length) return null;
+  const isFr = lang === 'fr';
+  const filtered = isFr
+    ? qas.filter((qa) => qa.question_fr && qa.answer_fr)
+    : qas.filter((qa) => qa.question && qa.answer);
+  if (!filtered.length) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: qas.map((qa) => ({
+    inLanguage: isFr ? 'fr-CA' : 'en-CA',
+    mainEntity: filtered.map((qa) => ({
       '@type': 'Question',
-      name: qa.question,
+      name: isFr ? qa.question_fr : qa.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: qa.answer,
+        text: isFr ? qa.answer_fr : qa.answer,
       },
     })),
   };

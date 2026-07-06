@@ -8,6 +8,8 @@ import {
   Scripts,
   ScrollRestoration,
   useRouteLoaderData,
+  useLocation,
+  data,
 } from 'react-router';
 import {CUSTOMER_DETAILS_QUERY} from '~/graphql/customer-account/CustomerDetailsQuery';
 import {HEADER_QUERY} from '~/lib/fragments';
@@ -18,6 +20,7 @@ import {
   canonicalFor,
   buildMeta,
   rootGraphJsonLd,
+  frUrlFor,
 } from '~/lib/seo';
 import resetStyles from '~/styles/reset.css?url';
 import mavalaTailwind from '~/styles/mavala-tailwind.css?url';
@@ -25,6 +28,15 @@ import appStyles from '~/styles/app.css?url';
 import {PageLayout} from './components/PageLayout';
 import {ChatWidget} from './components/chat';
 import {ShopifyPageView} from './components/ShopifyPageView';
+import {GtagAnalytics} from './components/GtagAnalytics';
+import {LanguageBanner} from './components/LanguageBanner';
+import {ensureWelcome10Discount} from '~/lib/welcome10.server';
+import {
+  GTM_CONTAINER_ID,
+  GOOGLE_TAG_ID,
+  GOOGLE_ANALYTICS_ID,
+  GOOGLE_ADS_ID,
+} from '~/lib/googleAds';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -54,11 +66,14 @@ export const shouldRevalidate = ({formMethod, currentUrl, nextUrl}) => {
 export const meta = ({data}) => {
   const origin = data?.seoOrigin || PROD_ORIGIN;
 
+  const frUrl = `${origin}${frUrlFor('/')}`;
   return [
     ...buildMeta({
       title: SITE.homeTitleFull,
       description: SITE.defaultDescription,
       url: origin,
+      enUrl: origin,
+      frUrl,
     }),
     {name: 'theme-color', content: '#ae1932'},
     {'script:ld+json': rootGraphJsonLd()},
@@ -111,38 +126,67 @@ export function links() {
  * @param {Route.LoaderArgs} args
  */
 export async function loader(args) {
-  // Start fetching non-critical data without blocking time to first byte
-  const deferredData = loadDeferredData(args);
-
-  // Await the critical data required to render initial state of the page
+  // Await critical data first so WELCOME10 can attach before deferred cart read.
   const criticalData = await loadCriticalData(args);
+  const deferredData = loadDeferredData(args);
 
   const {storefront, env} = args.context;
   const analyticsCookieDomain = getAnalyticsCookieDomain(args.request);
 
   const seoOrigin = originFor(args.request);
 
-  return {
-    ...deferredData,
-    ...criticalData,
-    seoOrigin,
-    publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
-    shop: getShopAnalytics({
-      storefront,
-      publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
-    }),
-    consent: {
-      checkoutDomain:
-        env.PUBLIC_CHECKOUT_DOMAIN ||
-        env.PUBLIC_STORE_DOMAIN ||
-        'checkout.shopify.com',
-      storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
-      withPrivacyBanner: true,
-      country: args.context.storefront.i18n.country,
-      language: args.context.storefront.i18n.language,
+  // Detect browser language preference for the soft French banner.
+  // Only expose the first language tag (e.g. "fr") — not the full header value.
+  const rawAccept = args.request.headers.get('accept-language') || '';
+  const primaryLang = rawAccept.split(',')[0].split('-')[0].trim().toLowerCase();
+  // Read the persisted language cookie so the banner doesn't re-fire once dismissed.
+  const cookieHeader = args.request.headers.get('cookie') || '';
+  const langCookieMatch = cookieHeader.match(/(?:^|;\s*)mavala_lang=(\w+)/);
+  const persistedLang = langCookieMatch ? langCookieMatch[1] : null;
+
+  // Detect bots: don't set the banner for search-engine crawlers.
+  const ua = args.request.headers.get('user-agent') || '';
+  const isBot =
+    /googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|semrushbot|ahrefsbot|mj12bot|petalbot/i.test(
+      ua,
+    );
+
+  const responseHeaders = new Headers();
+  if (criticalData.cartHeaders) {
+    criticalData.cartHeaders.forEach((value, key) => {
+      responseHeaders.append(key, value);
+    });
+  }
+
+  const {cartHeaders, ...criticalPayload} = criticalData;
+
+  return data(
+    {
+      ...deferredData,
+      ...criticalPayload,
+      seoOrigin,
+      primaryLang,
+      persistedLang,
+      isBot,
+      publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
+      shop: getShopAnalytics({
+        storefront,
+        publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
+      }),
+      consent: {
+        checkoutDomain:
+          env.PUBLIC_CHECKOUT_DOMAIN ||
+          env.PUBLIC_STORE_DOMAIN ||
+          'checkout.shopify.com',
+        storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
+        withPrivacyBanner: true,
+        country: args.context.storefront.i18n.country,
+        language: args.context.storefront.i18n.language,
+      },
+      analyticsCookieDomain,
     },
-    analyticsCookieDomain,
-  };
+    {headers: responseHeaders},
+  );
 }
 
 /**
@@ -163,10 +207,10 @@ function getAnalyticsCookieDomain(request) {
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  * @param {Route.LoaderArgs}
  */
-async function loadCriticalData({context}) {
+async function loadCriticalData({context, request}) {
   const {storefront, cart, customerAccount, env} = context;
 
-  const [header, cartData, loggedIn] = await Promise.all([
+  const [header, initialCart, loggedIn] = await Promise.all([
     storefront.query(HEADER_QUERY, {
       cache: storefront.CacheLong(),
       variables: {
@@ -176,6 +220,12 @@ async function loadCriticalData({context}) {
     cart.get(),
     customerAccount.isLoggedIn(),
   ]);
+
+  const {cart: cartData, headers: cartHeaders} = await ensureWelcome10Discount(
+    cart,
+    initialCart,
+    request,
+  );
 
   let customerFirstName = null;
   let customerEmail = null;
@@ -197,6 +247,7 @@ async function loadCriticalData({context}) {
   return {
     header,
     cartItemCount: cartData?.totalQuantity ?? 0,
+    cartHeaders,
     isLoggedIn: loggedIn,
     customerFirstName,
     customerEmail,
@@ -224,12 +275,37 @@ function loadDeferredData({context}) {
  */
 export function Layout({children}) {
   const nonce = useNonce();
+  const {pathname} = useLocation();
+  const isFr = pathname === '/fr-ca' || pathname.startsWith('/fr-ca/');
 
   return (
-    <html lang="en">
+    <html lang={isFr ? 'fr-CA' : 'en-CA'}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
+        {/* Google Tag Manager — as high in <head> as possible */}
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_CONTAINER_ID}');`,
+          }}
+        />
+        {/* Google tags — gtag for Hydrogen analytics + Ads/GA4 */}
+        <script
+          async
+          nonce={nonce}
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`}
+        />
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GOOGLE_TAG_ID}');gtag('config','${GOOGLE_ANALYTICS_ID}');gtag('config','${GOOGLE_ADS_ID}');`,
+          }}
+        />
         <link rel="stylesheet" href={resetStyles} />
         <link rel="stylesheet" href={mavalaTailwind} />
         <link rel="stylesheet" href={appStyles} />
@@ -237,6 +313,15 @@ export function Layout({children}) {
         <Links />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}`}
+            height="0"
+            width="0"
+            style={{display: 'none', visibility: 'hidden'}}
+            title="Google Tag Manager"
+          />
+        </noscript>
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
@@ -261,10 +346,16 @@ export default function App() {
       cookieDomain={data.analyticsCookieDomain}
     >
       <ShopifyPageView />
+      <GtagAnalytics />
       <PageLayout header={data.header}>
         <Outlet />
       </PageLayout>
       <ChatWidget isLoggedIn={data.isLoggedIn} />
+      <LanguageBanner
+        primaryLang={data.primaryLang ?? ''}
+        persistedLang={data.persistedLang ?? null}
+        isBot={data.isBot ?? false}
+      />
     </Analytics.Provider>
   );
 }

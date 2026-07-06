@@ -6,6 +6,8 @@ import {
 } from '~/components/CategoryPageTemplate';
 import {getAllScrapedProducts} from '~/lib/scraped-products.server';
 import handCareData from '~/data/hand-care-page.json';
+import {buildMeta as seoBuildMeta, PROD_ORIGIN} from '~/lib/seo';
+import {useT} from '~/lib/useLocale';
 
 /**
  * @param {Route.LoaderArgs} args
@@ -46,17 +48,18 @@ export async function loader({request}) {
 }
 
 /** @type {Route.MetaFunction} */
-export const meta = () => [
-  {title: 'Swiss Hand Care Products | MAVALA Switzerland Canada'},
-  {
-    name: 'description',
-    content:
-      'Shop MAVALA hand care in Canada: Swiss Hand Care Program to repair and protect hands. Daily care and treatments for smooth, youthful hands.',
-  },
-];
+export const meta = () => seoBuildMeta({
+  title: 'Mavala Canada Hand Care | Swiss Hand Creams & Treatments',
+  description:
+    'Shop Mavala Canada hand care: Swiss Hand Care Program to repair and protect hands. Prebiotic hand cream, night repair and treatments for smooth, youthful hands.',
+  url: `${PROD_ORIGIN}/hand-care`,
+  enUrl: `${PROD_ORIGIN}/hand-care`,
+  frUrl: `${PROD_ORIGIN}/fr-ca/hand-care`,
+});
 
 export default function HandCarePage() {
   const {sections} = useLoaderData();
+  const t = useT();
 
   const normalizedSections = useMemo(() => {
     return sections.map((s) => {
@@ -65,8 +68,8 @@ export default function HandCarePage() {
       if (raw === 'DAILY HAND CARE') {
         return {
           id: 'daily-hydration',
-          label: 'Daily Hydration',
-          title: 'DAILY HYDRATION',
+          label: t('Daily Hydration', 'Hydratation quotidienne'),
+          title: t('DAILY HYDRATION', 'HYDRATATION QUOTIDIENNE'),
           products: s.products,
         };
       }
@@ -74,8 +77,8 @@ export default function HandCarePage() {
       if (raw === 'SPECIFIC HAND CARE') {
         return {
           id: 'targeted-care',
-          label: 'Targeted Care',
-          title: 'TARGETED CARE',
+          label: t('Targeted Care', 'Soins ciblés'),
+          title: t('TARGETED CARE', 'SOINS CIBLÉS'),
           products: s.products,
         };
       }
@@ -95,7 +98,7 @@ export default function HandCarePage() {
 
       return {id, label, title: s.title, products: s.products};
     });
-  }, [sections]);
+  }, [sections, t]);
 
   const [activeTabId, setActiveTabId] = useState(
     normalizedSections[0]?.id ?? 'daily-hydration',
@@ -105,6 +108,9 @@ export default function HandCarePage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <h1 className="sr-only">
+        {t('Mavala Hand Care — Swiss Hand Creams & Treatments', 'Soins des mains Mavala — Crèmes et traitements suisses')}
+      </h1>
       <CategoryHero
         imageSrc="/hand-care-hero.jpg"
         alt="Swiss Hand Care Program to repair and protect hands"

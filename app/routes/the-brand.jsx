@@ -1,25 +1,24 @@
 import {Link, useLoaderData, useLocation} from 'react-router';
 import {useState, useRef, useEffect} from 'react';
 import brandPage from '~/data/brand-page.json';
+import brandPageFr from '~/data/brand-page-fr.json';
 import {ABOUT_AND_BRAND_HERO_VIDEO_URL} from '~/config/hero-video-urls';
-import {PROD_ORIGIN} from '~/lib/seo';
+import {PROD_ORIGIN, buildMeta} from '~/lib/seo';
+import {useT, useLocalePath} from '~/lib/useLocale';
 
 /** @type {Route.MetaFunction} */
 export const meta = () => {
   const thumbnailUrl = `${PROD_ORIGIN}/MAVALA_GROUP.jpg`;
   return [
-    {title: 'The Brand | MAVALA Switzerland Canada'},
-    {
-      name: 'description',
-      content:
-        'Discover MAVALA\u2019s Swiss heritage, mission and commitment to excellence since 1959. Independent Geneva laboratory, cruelty-free, available in Canada.',
-    },
-    {property: 'og:title', content: 'The Brand | MAVALA Switzerland Canada'},
-    {property: 'og:description', content: 'Discover MAVALA\u2019s Swiss heritage since 1959. Independent Geneva laboratory, cruelty-free, available in Canada.'},
-    {property: 'og:type', content: 'website'},
-    {property: 'og:image', content: thumbnailUrl},
-    {name: 'twitter:card', content: 'summary_large_image'},
-    {name: 'twitter:image', content: thumbnailUrl},
+    ...buildMeta({
+      title: 'Mavala Canada — The Brand | Swiss Beauty Heritage Since 1959',
+      description:
+        'Discover the Mavala Canada story: MAVALA Switzerland\u2019s heritage, mission and commitment to excellence since 1959. Independent Geneva laboratory, cruelty-free, available across Canada.',
+      url: `${PROD_ORIGIN}/the-brand`,
+      enUrl: `${PROD_ORIGIN}/the-brand`,
+      frUrl: `${PROD_ORIGIN}/fr-ca/the-brand`,
+      ogImage: thumbnailUrl,
+    }),
     {'script:ld+json': {
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
@@ -38,14 +37,21 @@ export const meta = () => {
   ];
 };
 
-export async function loader() {
+export async function loader({request}) {
+  const isFr = new URL(request.url).pathname.startsWith('/fr-ca');
+  const pageData = isFr ? brandPageFr : brandPage;
+
   return {
     brandData: {
-      ...brandPage,
+      ...pageData,
       video_url: ABOUT_AND_BRAND_HERO_VIDEO_URL,
     },
   };
 }
+
+/** Fixed header clearance + extra nudge when landing on #products (e.g. homepage Discover). */
+const PRODUCTS_HASH_HEADER_OFFSET = 90;
+const PRODUCTS_HASH_EXTRA_SCROLL = 90;
 
 function useScrollOnMount() {
   const location = useLocation();
@@ -66,10 +72,12 @@ function useScrollOnMount() {
         if (productsSection) {
           timeoutId = setTimeout(() => {
             if (!cancelled) {
-              productsSection.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start',
-              });
+              const top =
+                productsSection.getBoundingClientRect().top +
+                window.scrollY -
+                PRODUCTS_HASH_HEADER_OFFSET +
+                PRODUCTS_HASH_EXTRA_SCROLL;
+              window.scrollTo({top, behavior: 'smooth'});
             }
           }, 100);
         } else if (attempts < maxAttempts) {
@@ -92,6 +100,7 @@ function useScrollOnMount() {
 
 /** @param {{timeline: Array<Record<string, unknown>>}} props */
 function TimelineSection({timeline}) {
+  const t = useT();
   const [currentSlide, setCurrentSlide] = useState(0);
   const carouselRef = useRef(null);
 
@@ -113,7 +122,7 @@ function TimelineSection({timeline}) {
             type="button"
             onClick={prevSlide}
             className="absolute left-32 top-[280px] w-12 h-12 rounded-full bg-[#272724] text-white flex items-center justify-center hover:bg-black transition-all z-10 opacity-0 group-hover:opacity-100"
-            aria-label="Previous"
+            aria-label={t('Previous', 'Précédent')}
           >
             <svg width="11" height="20" viewBox="0 0 11 20" fill="none">
               <path
@@ -127,7 +136,7 @@ function TimelineSection({timeline}) {
             type="button"
             onClick={nextSlide}
             className="absolute right-32 top-[280px] w-12 h-12 rounded-full bg-[#272724] text-white flex items-center justify-center hover:bg-black transition-all z-10 opacity-0 group-hover:opacity-100"
-            aria-label="Next"
+            aria-label={t('Next', 'Suivant')}
           >
             <svg width="11" height="20" viewBox="0 0 11 20" fill="none">
               <path
@@ -219,32 +228,42 @@ function TimelineSection({timeline}) {
 }
 
 function ProductRangeCarousel() {
+  const t = useT();
+  const lp = useLocalePath();
   const scrollContainerRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
   const products = [
-    {image: '/discover-nail-care.avif', label: 'Nail Care', to: '/nail-care'},
-    {image: '/discover-nail-polish.avif', label: 'Nail Polish', to: '/color'},
+    {
+      image: '/discover-nail-care.avif',
+      label: t('Nail Care', 'Soins des ongles'),
+      to: lp('/nail-care'),
+    },
+    {
+      image: '/discover-nail-polish.webp',
+      label: t('Nail Polish', 'Vernis à ongles'),
+      to: lp('/color'),
+    },
     {
       image: '/discover-eye-beauty.avif',
-      label: 'Eye Beauty',
-      to: '/eye-beauty',
+      label: t('Eye Beauty', 'Beauté des yeux'),
+      to: lp('/eye-beauty'),
     },
     {
       image: '/discover-face-lips.avif',
-      label: 'Face and Lips',
-      to: '/face-lips',
+      label: t('Face and Lips', 'Visage et lèvres'),
+      to: lp('/face-lips'),
     },
     {
-      image: '/discover-hand-care.avif',
-      label: 'Hand Care',
-      to: '/hand-care',
+      image: '/discover-hand-care.webp',
+      label: t('Hand Care', 'Soins des mains'),
+      to: lp('/hand-care'),
     },
     {
       image: '/discover-foot-care.avif',
-      label: 'Foot Care',
-      to: '/foot-care',
+      label: t('Foot Care', 'Soins des pieds'),
+      to: lp('/foot-care'),
     },
   ];
 
@@ -288,10 +307,13 @@ function ProductRangeCarousel() {
   };
 
   return (
-    <section id="products" className="py-12 md:py-16 border-t border-gray-200">
+    <section
+      id="products"
+      className="scroll-mt-[90px] py-12 md:py-16 border-t border-gray-200"
+    >
       <div className="max-w-5xl mx-auto px-4 mb-10">
         <h2 className="the-brand-section-title text-[32px] md:text-[40px] font-light text-gray-900">
-          Discover our range of products
+          {t('Discover our range of products', 'Découvrez nos gammes')}
         </h2>
       </div>
 
@@ -306,7 +328,7 @@ function ProductRangeCarousel() {
           }`}
           aria-hidden={!canScrollLeft}
           tabIndex={canScrollLeft ? 0 : -1}
-          aria-label="Scroll left"
+          aria-label={t('Scroll left', 'Défiler vers la gauche')}
         >
           <svg
             className="w-5 h-5 md:w-6 md:h-6"
@@ -333,7 +355,7 @@ function ProductRangeCarousel() {
           }`}
           aria-hidden={!canScrollRight}
           tabIndex={canScrollRight ? 0 : -1}
-          aria-label="Scroll right"
+          aria-label={t('Scroll right', 'Défiler vers la droite')}
         >
           <svg
             className="w-5 h-5 md:w-6 md:h-6"
@@ -355,7 +377,7 @@ function ProductRangeCarousel() {
           className="overflow-x-auto scrollbar-hide scroll-smooth"
           style={{WebkitOverflowScrolling: 'touch'}}
         >
-          <div className="flex gap-2 pl-[calc((100vw-64rem)/2*0.55+1rem)] pr-4 md:pl-[calc((100vw-64rem)/2*0.55+1rem)] md:pr-8">
+          <div className="flex gap-2 pl-4 pr-4 lg:pl-[calc((100vw-64rem)/2*0.55+1rem)] md:pr-8">
             {products.map((product) => (
               <Link
                 key={product.to}
@@ -468,6 +490,7 @@ function TimelineAccordionItem({item}) {
 
 export default function TheBrandPage() {
   const {brandData} = useLoaderData();
+  const t = useT();
 
   useScrollOnMount();
 
@@ -496,9 +519,15 @@ export default function TheBrandPage() {
                 muted
                 loop
                 playsInline
-                title="MAVALA Switzerland Canada brand story and Swiss beauty heritage since 1959"
+                title={t(
+                  'MAVALA Switzerland Canada brand story and Swiss beauty heritage since 1959',
+                  'Histoire de la marque MAVALA Suisse Canada et héritage beauté suisse depuis 1959',
+                )}
               >
-                Your browser does not support the video tag.
+                {t(
+                  'Your browser does not support the video tag.',
+                  'Votre navigateur ne prend pas en charge la balise vidéo.',
+                )}
               </video>
             </div>
           </div>
@@ -533,7 +562,7 @@ export default function TheBrandPage() {
               <div className="w-full">
                 <img
                   src="/brand-mission-1.jpg"
-                  alt="Hand with red nail polish"
+                  alt={t('Hand with red nail polish', 'Main avec vernis rouge')}
                   className="w-full h-auto"
                   style={{maxWidth: '100%', display: 'block'}}
                   loading="lazy"
@@ -545,7 +574,10 @@ export default function TheBrandPage() {
               <div className="w-full">
                 <img
                   src="/brand-mission-2.jpg"
-                  alt="Woman applying lip product"
+                  alt={t(
+                    'Woman applying lip product',
+                    'Femme appliquant un produit pour les lèvres',
+                  )}
                   className="w-full h-auto"
                   style={{maxWidth: '100%', display: 'block'}}
                   loading="lazy"
@@ -671,7 +703,10 @@ export default function TheBrandPage() {
                                   <div className="my-8">
                                     <img
                                       src="https://cdn.sanity.io/images/m6hh3qbl/production/45cf1f08b14ac1a024755f87665c0df4a2e4d56e-1500x1060.jpg?w=1200&h=848&fit=crop&crop=center&auto=format"
-                                      alt="MAVALA education and training - London school 1969"
+                                      alt={t(
+                                        'MAVALA education and training - London school 1969',
+                                        'Formation et éducation MAVALA — école de Londres, 1969',
+                                      )}
                                       className="w-full h-auto"
                                       loading="lazy"
                                       style={{aspectRatio: '1500 / 1060'}}
@@ -717,7 +752,7 @@ export default function TheBrandPage() {
             {s3.facts ? (
               <div>
                 <h3 className="the-brand-subheading text-2xl font-light text-gray-900 mb-6">
-                  Did you know?
+                  {t('Did you know?', 'Le saviez-vous ?')}
                 </h3>
                 <div className="space-y-6">
                   {s3.facts.map((fact, idx) => (
@@ -743,18 +778,20 @@ export default function TheBrandPage() {
       <section className="py-12 md:py-16 bg-[#f6f3ef]">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="the-brand-section-title text-2xl md:text-3xl font-light text-gray-900 mb-4">
-            Learn More About Mavala
+            {t('Learn More About Mavala', 'En savoir plus sur MAVALA')}
           </h2>
           <p className="the-brand-copy text-base md:text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-            Discover more about our philosophy, product categories, and Mavala
-            Canada.
+            {t(
+              'Discover more about our philosophy, product categories, and Mavala Canada.',
+              'Découvrez notre philosophie, nos catégories de produits et MAVALA Canada.',
+            )}
           </p>
           <Link
             to="/about"
             className="inline-block px-8 py-4 border-2 border-[#ae1932] bg-[#ae1932] text-white font-['Archivo'] text-[14px] font-normal uppercase tracking-[1px] hover:bg-transparent hover:text-[#ae1932] transition-colors duration-150"
             prefetch="intent"
           >
-            Visit About Us →
+            {t('Visit About Us →', 'Découvrir À propos →')}
           </Link>
         </div>
       </section>

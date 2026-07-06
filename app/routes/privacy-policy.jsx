@@ -8,16 +8,17 @@
 /**
  * @type {Route.MetaFunction}
  */
-export const meta = () => {
-  return [
-    {title: 'Privacy Policy | Mavala Canada'},
-    {
-      name: 'description',
-      content:
-        'This policy sets out how MAVALA Canada handles all personal information.',
-    },
-  ];
-};
+import {buildMeta, PROD_ORIGIN} from '~/lib/seo';
+
+export const meta = () =>
+  buildMeta({
+    title: 'Privacy Policy | Mavala Canada',
+    description:
+      'This policy sets out how MAVALA Canada handles all personal information.',
+    url: `${PROD_ORIGIN}/privacy-policy`,
+    enUrl: `${PROD_ORIGIN}/privacy-policy`,
+    frUrl: `${PROD_ORIGIN}/fr-ca/privacy-policy`,
+  });
 
 export default function PrivacyPolicyPage() {
   return (
