@@ -92,10 +92,18 @@ export const meta = ({data}) => {
  */
 export function links() {
   return [
+    // Google SERP favicons: square, multiple of 48px, opaque background.
     {
       rel: 'icon',
-      href: '/brand/mavala-m-favicon-512.png',
+      href: '/brand/mavala-m-favicon-96.png',
       type: 'image/png',
+      sizes: '96x96',
+    },
+    {
+      rel: 'icon',
+      href: '/favicon.ico',
+      type: 'image/x-icon',
+      sizes: '16x16 32x32 48x48',
     },
     {
       rel: 'apple-touch-icon',
