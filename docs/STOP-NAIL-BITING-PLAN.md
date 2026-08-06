@@ -116,6 +116,10 @@ Success for this page is `stop nail biting` or `how to stop nail biting` appeari
 ## Still open
 
 - **Phase 2** — the three nail-biting posts. They link into this page, so it had to exist first.
-- **Gotcha #1 is still live.** `products.$handle.jsx` gives Shopify's SEO fields precedence over `bestseller-seo.js`. They are blank today, which is the only reason any of the 27 product overrides render. Anyone filling them in Shopify admin silently wipes the July work.
-- **The existing 8 blog posts link to no hero product** — not Mavala Stop, Nail White Crayon, Nailactan, Mava-Med, Mavaderma or Mava-Flex. Cheapest remaining win.
 - **`/nail-concern/$slug` is still EN-only** (Phase 4b). The FR plan page deliberately does not link to it.
+- **23 of 28 curated `metaDescription`s exceed 155 chars** and are truncated by `stripHtml()`. Not a bug — they front-load the keyword by design — but the tail is decorative, so do not put anything load-bearing there.
+
+### Resolved since this doc was written (2026-08-06)
+
+- ~~**Gotcha #1: Shopify SEO fields outrank `bestseller-seo.js`.**~~ Fixed — see [`SEO-PRECEDENCE-AND-BLOG-LINKS.md`](SEO-PRECEDENCE-AND-BLOG-LINKS.md).
+- ~~**The existing 8 blog posts link to no hero product.**~~ Retrofitted, EN + FR — same doc.

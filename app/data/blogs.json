@@ -1261,7 +1261,7 @@
         {
           "type": "paragraph",
           "content": "Products are safe to use during cancer treatments.",
-          "html": "Products are safe to use during cancer treatments.",
+          "html": "<a href=\"/nail-care\">Products</a> are safe to use during cancer treatments.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -1384,8 +1384,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Resist the urge to peel or pick! Improper removal can cause significant damage. The safest option is to let a professional nail technician remove properly.",
-          "html": "Resist the urge to peel or pick! Improper removal can cause significant damage. The safest option is to let a professional nail technician remove properly. ",
+          "content": "Resist the urge to peel or pick! Improper removal can cause significant damage. The safest option is to let a professional nail technician remove properly. If the picking is a habit rather than a one-off, our 33-day plan to stop nail biting and picking tackles the habit itself while the nails grow out.",
+          "html": "Resist the urge to peel or pick! Improper removal can cause significant damage. The safest option is to let a professional nail technician remove properly. If the picking is a habit rather than a one-off, our <a href=\"/stop-nail-biting-plan\">33-day plan to stop nail biting and picking</a> tackles the habit itself while the nails grow out.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -1438,7 +1438,7 @@
         {
           "type": "paragraph",
           "content": "Your nails will have deteriorated and are likely to be soft, weak, thinning and peeling or splitting.",
-          "html": "Your nails will have deteriorated and are likely to be soft, weak, thinning and peeling or splitting. &nbsp;",
+          "html": "Your nails will have deteriorated and are likely to be soft, weak, thinning and <a href=\"/products/mava-strong\">peeling or splitting</a>. &nbsp;",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -1477,8 +1477,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Strengthening treatments: apply an intensive, penetrative nail treatment to improve nail strength and resistance. Look for a nail shield topical treatment to support nail fragility.",
-          "html": "<strong>Strengthening treatments</strong>: apply an intensive, <a href=\"/products/mavala-scientifique-k\">penetrative nail treatment</a> to improve nail strength and resistance. Look for a <a href=\"/products/nail-shield\">nail shield topical treatment</a> to support nail fragility.",
+          "content": "Strengthening treatments: apply an intensive, penetrative nail treatment to improve nail strength and resistance. Look for a nail shield topical treatment to support nail fragility. Follow with a nutritive nail cream, massaged into the nail and cuticle at night.",
+          "html": "<strong>Strengthening treatments</strong>: apply an intensive, <a href=\"/products/mavala-scientifique-k\">penetrative nail treatment</a> to improve nail strength and resistance. Look for a <a href=\"/products/nail-shield\">nail shield topical treatment</a> to support nail fragility. Follow with a <a href=\"/products/nailactan-1\">nutritive nail cream</a>, massaged into the nail and cuticle at night.",
           "has_bold": true,
           "links": [
             {
@@ -1698,8 +1698,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Nails take 3\u20136 months to fully grow out, so consistency matters. Celebrate small milestones along the way.",
-          "html": "Nails take 3\u20136 months to fully grow out, so consistency matters. Celebrate small milestones along the way.",
+          "content": "Nails take 3\u20136 months to fully grow out, so consistency matters. Celebrate small milestones along the way. If growth feels slow, a nail growth stimulator oil massaged below the half-moon supports circulation at the nail root.",
+          "html": "Nails take 3\u20136 months to fully grow out, so consistency matters. Celebrate small milestones along the way. If growth feels slow, a <a href=\"/products/mavaderma\">nail growth stimulator oil</a> massaged below the half-moon supports circulation at the nail root.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -2818,8 +2818,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Short nails reign supreme for the new season, channelling a more understated and quietly luxurious approach. They are also comfortable, low maintenance and lean into the minimalist trend. Summer is a busy season of endless swimming, outdoor sports and travel, so short nails are easier to handle. Almond shape is flattering to the fingers or coffin de rigueur if your nails are slightly on the medium length.",
-          "html": "Short nails reign supreme for the new season, channelling a more understated and quietly luxurious approach. They are also comfortable, low maintenance and lean into the minimalist trend. Summer is a busy season of endless swimming, outdoor sports and travel, so short nails are easier to handle. Almond shape is flattering to the fingers or coffin de rigueur if your nails are slightly on the medium length. ",
+          "content": "Short nails reign supreme for the new season, channelling a more understated and quietly luxurious approach. They are also comfortable, low maintenance and lean into the minimalist trend. Summer is a busy season of endless swimming, outdoor sports and travel, so short nails are easier to handle. Almond shape is flattering to the fingers or coffin de rigueur if your nails are slightly on the medium length. For a clean tip without polish or drying time, a white nail pencil gives a natural French finish in about two minutes.",
+          "html": "Short nails reign supreme for the new season, channelling a more understated and quietly luxurious approach. They are also comfortable, low maintenance and lean into the minimalist trend. Summer is a busy season of endless swimming, outdoor sports and travel, so short nails are easier to handle. Almond shape is flattering to the fingers or coffin de rigueur if your nails are slightly on the medium length. For a clean tip without polish or drying time, a <a href=\"/products/nail-white-crayon\">white nail pencil</a> gives a natural French finish in about two minutes.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -3757,7 +3757,7 @@
         {
           "type": "heading",
           "level": 3,
-          "content": "Step 8 \u2013 Once your manicure is completely dry, apply hand cream for a nourished, hydrated and radiant finish.",
+          "content": "Step 8 \u2013 Once your manicure is completely dry, apply hand cream for a nourished, hydrated and radiant finish. For nails that stay dry or brittle underneath, massage in a nutritive nail cream at night.",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3766,7 +3766,7 @@
             "marginBottom": "0px"
           },
           "order": 15,
-          "html": "Step 8 \u2013 Once your manicure is completely dry, apply <a href=\"/products/prebiotic-hand-cream\">hand cream</a> for a nourished, hydrated and radiant finish.",
+          "html": "Step 8 \u2013 Once your manicure is completely dry, apply <a href=\"/products/prebiotic-hand-cream\">hand cream</a> for a nourished, hydrated and radiant finish. For nails that stay dry or brittle underneath, massage in a <a href=\"/products/nailactan-1\">nutritive nail cream</a> at night.",
           "links": [
             {
               "text": "hand cream",

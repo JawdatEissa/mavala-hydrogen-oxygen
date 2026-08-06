@@ -301,7 +301,7 @@
     {
       "type": "heading",
       "level": 3,
-      "content": "\u00c9tape 8 \u2014 Une fois votre manucure compl\u00e8tement s\u00e8che, appliquez une cr\u00e8me pour les mains pour une finition nourrie, hydrat\u00e9e et radieuse.",
+      "content": "\u00c9tape 8 \u2014 Une fois votre manucure compl\u00e8tement s\u00e8che, appliquez une cr\u00e8me pour les mains pour une finition nourrie, hydrat\u00e9e et radieuse. Pour des ongles qui restent secs ou cassants en dessous, massez une cr\u00e8me nutritive pour les ongles le soir.",
       "styles": {
         "fontSize": "15px",
         "fontWeight": "400",
@@ -310,7 +310,7 @@
         "marginBottom": "0px"
       },
       "order": 15,
-      "html": "\u00c9tape 8 \u2014 Une fois votre manucure compl\u00e8tement s\u00e8che, appliquez une <a href=\"/fr-ca/products/prebiotic-hand-cream\">cr\u00e8me pour les mains</a> pour une finition nourrie, hydrat\u00e9e et radieuse.",
+      "html": "\u00c9tape 8 \u2014 Une fois votre manucure compl\u00e8tement s\u00e8che, appliquez une <a href=\"/fr-ca/products/prebiotic-hand-cream\">cr\u00e8me pour les mains</a> pour une finition nourrie, hydrat\u00e9e et radieuse. Pour des ongles qui restent secs ou cassants en dessous, massez une <a href=\"/fr-ca/products/nailactan-1\">cr\u00e8me nutritive pour les ongles</a> le soir.",
       "links": [
         {
           "text": "cr\u00e8me pour les mains",

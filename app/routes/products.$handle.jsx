@@ -32,6 +32,10 @@ import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {HERO_PRODUCT_FAQS} from '~/data/hero-product-faqs';
 import {faqJsonLd as seoFaqJsonLd} from '~/lib/seo';
 import {BESTSELLER_SEO} from '~/data/bestseller-seo';
+import {
+  resolveProductTitle,
+  resolveProductDescription,
+} from '~/lib/product-seo';
 import {getFrTitle, getFrCategory} from '~/data/product-title-translations';
 import {useLocale} from '~/lib/useLocale';
 import {ProductImage} from '~/components/ProductImage';
@@ -484,13 +488,15 @@ export const meta = ({data}) => {
   if (!product) return [{title: 'Product | MAVALA Switzerland'}];
 
   const bseo = BESTSELLER_SEO[product.handle];
-  const title =
-    product.seo?.title?.trim() ||
-    bseo?.titleTag ||
-    seoTitleTemplate(product.title);
+
+  // Curated config in bestseller-seo.js outranks Shopify admin SEO fields.
+  // See app/lib/product-seo.js for why, and for the per-product opt-out.
+  const resolvedTitle = resolveProductTitle({product, bseo, lang: 'en'});
+  const title = resolvedTitle.value || seoTitleTemplate(product.title);
+
+  const resolvedDesc = resolveProductDescription({product, bseo, lang: 'en'});
   const rawDesc =
-    product.seo?.description?.trim() ||
-    bseo?.metaDescription ||
+    resolvedDesc.value ||
     product.descriptionHtml ||
     product.description ||
     '';

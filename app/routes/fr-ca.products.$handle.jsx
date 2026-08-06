@@ -27,6 +27,10 @@ import {
   categoryPathForProductType,
 } from '~/lib/seo';
 import {BESTSELLER_SEO} from '~/data/bestseller-seo';
+import {
+  resolveProductTitle,
+  resolveProductDescription,
+} from '~/lib/product-seo';
 import {HERO_PRODUCT_FAQS} from '~/data/hero-product-faqs';
 import {getFrTitle, getFrCategory} from '~/data/product-title-translations';
 
@@ -62,21 +66,22 @@ export const meta = ({data}) => {
   const bseo = BESTSELLER_SEO[product.handle];
   const scraped = data?.scrapedEnrichment;
 
-  // French title: prefer hand-tuned frTitle, then translation map, then English title template.
+  // French title: hand-tuned frTitle, then the translation map, then the
+  // product title. Shopify's `product.seo.title` is deliberately NOT in this
+  // chain — context.js pins the Storefront API to language: 'EN', so that
+  // field holds English copy. It used to be the first choice here, which meant
+  // one admin edit would have put an English title on a French page.
+  // See app/lib/product-seo.js.
   const frDisplayTitle =
-    bseo?.frTitle ||
-    getFrTitle(product.handle) ||
-    product.seo?.title ||
-    product.title;
+    bseo?.frTitle || getFrTitle(product.handle) || product.title;
   const title =
-    product.seo?.title?.trim() ||
-    bseo?.frTitle ||
+    resolveProductTitle({product, bseo, lang: 'fr'}).value ||
     seoTitleTemplate(frDisplayTitle);
 
-  // French description: Shopify SEO first, then hand-tuned frDescription, then scraped FR copy.
+  // French description: hand-tuned frDescription, then scraped FR copy. Same
+  // reasoning — the Shopify field is English and never belongs here.
   const desc =
-    product.seo?.description?.trim() ||
-    bseo?.frDescription ||
+    resolveProductDescription({product, bseo, lang: 'fr'}).value ||
     seoStripHtml(
       scraped?.main_description_fr ||
         scraped?.main_description ||
