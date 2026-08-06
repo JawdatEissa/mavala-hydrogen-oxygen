@@ -1,7 +1,7 @@
 # Content plan — H2 2026
 
 **Date written:** 2026-07-26
-**Status:** Specified, not started. Nothing here has been executed.
+**Status:** **Phase 1 built 2026-08-06** — see [`STOP-NAIL-BITING-PLAN.md`](STOP-NAIL-BITING-PLAN.md). Built and verified locally, not yet deployed. Phases 2–8 not started.
 **Scope:** The long-term half of the Gemini research doc — pages and posts that have to be *written*, not configured.
 **Companion doc:** [`SEO-RESEARCH-PASS-2.md`](SEO-RESEARCH-PASS-2.md) — the same-day config work, already done.
 

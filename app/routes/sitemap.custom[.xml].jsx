@@ -100,6 +100,16 @@ export function loader({request}) {
   const blogIndexWithFrUrl = urlBlock('/blog', '/fr-ca/blog');
   const blogIndexFrUrl = frUrlBlock('/fr-ca/blog', '/blog');
 
+  // Guides — first-class problem-space pages, shipped EN + FR together.
+  const planWithFrUrl = urlBlock(
+    '/stop-nail-biting-plan',
+    '/fr-ca/stop-nail-biting-plan',
+  );
+  const planFrUrl = frUrlBlock(
+    '/fr-ca/stop-nail-biting-plan',
+    '/stop-nail-biting-plan',
+  );
+
   // Static pages without French routes yet.
   const staticPaths = [
     '/about',
@@ -148,6 +158,8 @@ ${[
   brandFrUrl,
   blogIndexWithFrUrl,
   blogIndexFrUrl,
+  planWithFrUrl,
+  planFrUrl,
   ...staticUrls,
   ...blogUrls,
   ...blogFrUrls,

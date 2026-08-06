@@ -762,3 +762,66 @@ export function faqJsonLd(qas, lang = 'en') {
     })),
   };
 }
+
+/**
+ * HowTo JSON-LD.
+ *
+ * Built for /stop-nail-biting-plan, where a dated multi-step protocol is
+ * literally what the page is. Almost nobody in this category emits HowTo, so
+ * it is one of the few structured-data slots that is not already contested.
+ *
+ * Pass `steps` straight from the same array the page renders — if the schema
+ * and the visible list are built from different sources they will drift, and a
+ * HowTo that does not match the page is worse than no HowTo at all.
+ *
+ * `totalTime` takes an ISO 8601 duration (e.g. 'P33D').
+ *
+ * @param {{
+ *   name: string;
+ *   description?: string;
+ *   url: string;
+ *   image?: string | null;
+ *   totalTime?: string;
+ *   supply?: string[];
+ *   tool?: string[];
+ *   steps: Array<{name: string; text: string; url?: string}>;
+ *   lang?: 'en' | 'fr';
+ * }} args
+ */
+export function howToJsonLd({
+  name,
+  description,
+  url,
+  image,
+  totalTime,
+  supply = [],
+  tool = [],
+  steps,
+  lang = 'en',
+}) {
+  if (!steps || !steps.length) return null;
+  const node = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    url,
+    inLanguage: lang === 'fr' ? 'fr-CA' : 'en-CA',
+    step: steps.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+      ...(s.url ? {url: s.url} : {}),
+    })),
+  };
+  if (description) node.description = description;
+  if (totalTime) node.totalTime = totalTime;
+  if (image) node.image = image;
+  if (supply.length) {
+    node.supply = supply.map((s) => ({'@type': 'HowToSupply', name: s}));
+  }
+  if (tool.length) {
+    node.tool = tool.map((s) => ({'@type': 'HowToTool', name: s}));
+  }
+  return node;
+}

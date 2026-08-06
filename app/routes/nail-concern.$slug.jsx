@@ -224,6 +224,29 @@ export default function NailConcernPage() {
             ) : null}
           </div>
 
+          {/* The concern page diagnoses; the plan page is the protocol.
+              Keeping that split is what stops the two cannibalising each
+              other — see docs/CONTENT-PLAN-2026-H2.md Phase 2. */}
+          {concern.slug === 'bitten-nail' ? (
+            <div className="mt-12 bg-[#f6f3ef] p-6 md:p-8 rounded-lg">
+              <h2 className="font-['Archivo'] text-[18px] md:text-[20px] font-bold text-gray-900 mb-3">
+                The 33-day plan
+              </h2>
+              <p className="font-['Archivo'] text-[15px] leading-relaxed text-gray-700 mb-5">
+                Knowing what bitten nails are is one thing; stopping is another.
+                The step-by-step protocol — sixteen applications over 33 days,
+                what each week feels like, and what to do when you slip — is set
+                out on its own page.
+              </p>
+              <Link
+                to="/stop-nail-biting-plan"
+                className="inline-block px-6 py-3 bg-[#ae1932] text-white font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#8e1428] transition-colors duration-150"
+              >
+                How to stop nail biting: the 33-day plan
+              </Link>
+            </div>
+          ) : null}
+
           <div className="flex justify-center mt-12">
             <Link
               to="/nail-diagnosis"

@@ -1,5 +1,6 @@
 import {
   Await,
+  Link,
   redirect,
   useFetcher,
   useLoaderData,
@@ -2054,6 +2055,67 @@ function ShareButton({compact = false}) {
 }
 
 /**
+ * MAVALA's own Mavala Stop copy ends with "Follow our detailed stop nail biting
+ * treatment plan to stop biting your nails in 33 days!" — a sentence that
+ * pointed at nothing for a long time, because the page did not exist. It does
+ * now, at /stop-nail-biting-plan, so the sentence becomes an actual link.
+ *
+ * The French `how_to_use_fr` does not carry the equivalent sentence, so the FR
+ * page gets the link appended instead of linkified.
+ *
+ * Kept deliberately narrow: matched by phrase, applied only to the nail-biting
+ * handles. If the source copy is ever reworded the paragraph still renders
+ * exactly as before — it just stops linking, rather than breaking.
+ */
+const PLAN_LINK_HANDLES = new Set(['mavala-stop', 'mavala-stop-pen']);
+const PLAN_PROMISE_EN = 'Follow our detailed stop nail biting treatment plan';
+
+function HowToUseText({text, lang, handle}) {
+  const planPath =
+    lang === 'fr' ? '/fr-ca/stop-nail-biting-plan' : '/stop-nail-biting-plan';
+  const showPlanLink = handle && PLAN_LINK_HANDLES.has(handle);
+
+  if (!showPlanLink) {
+    return (
+      <p className="product-page-accordion-text whitespace-pre-line leading-relaxed">
+        {text}
+      </p>
+    );
+  }
+
+  const idx = lang === 'fr' ? -1 : text.indexOf(PLAN_PROMISE_EN);
+
+  if (idx === -1) {
+    // FR, or EN copy that no longer carries the sentence. Append the link.
+    return (
+      <p className="product-page-accordion-text whitespace-pre-line leading-relaxed">
+        {text}
+        {'\n\n'}
+        <Link to={planPath} className="text-[#ae1932] underline">
+          {lang === 'fr'
+            ? 'Suivez le plan 33 jours pour arrêter de se ronger les ongles'
+            : 'Follow the 33-day plan to stop nail biting'}
+        </Link>
+      </p>
+    );
+  }
+
+  // EN: linkify the promise in place, keeping the rest of the sentence intact.
+  const before = text.slice(0, idx);
+  const after = text.slice(idx + PLAN_PROMISE_EN.length);
+
+  return (
+    <p className="product-page-accordion-text whitespace-pre-line leading-relaxed">
+      {before}
+      <Link to={planPath} className="text-[#ae1932] underline">
+        {PLAN_PROMISE_EN}
+      </Link>
+      {after}
+    </p>
+  );
+}
+
+/**
  * @param {{
  *   activeTab: string;
  *   setActiveTab: (t: string) => void;
@@ -2185,11 +2247,15 @@ function ProductTabs({
                 <h3 className="font-['Archivo'] text-xl font-medium text-gray-900 mb-4">
                   {_t('How to Use', 'Mode d\'emploi')}
                 </h3>
-                <p className="product-page-accordion-text whitespace-pre-line leading-relaxed">
-                  {howToUse
-                    ? howToUse
-                    : _t('Apply evenly to clean, dry nails. Allow to dry completely between coats.', 'Appliquer uniformément sur des ongles propres et secs. Laisser sécher complètement entre les couches.')}
-                </p>
+                <HowToUseText
+                  text={
+                    howToUse
+                      ? howToUse
+                      : _t('Apply evenly to clean, dry nails. Allow to dry completely between coats.', 'Appliquer uniformément sur des ongles propres et secs. Laisser sécher complètement entre les couches.')
+                  }
+                  lang={lang}
+                  handle={handle}
+                />
               </>
             )}
 

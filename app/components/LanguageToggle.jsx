@@ -44,6 +44,7 @@ const FR_ROUTE_PATTERNS = [
   /^\/fr-ca\/blog$/,
   /^\/fr-ca\/blog\/.+/,
   /^\/fr-ca\/collections\/.+/,
+  /^\/fr-ca\/stop-nail-biting-plan$/,
 ];
 
 function hasKnownFrRoute(frPath) {
