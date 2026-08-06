@@ -168,6 +168,30 @@ function collectBlogImageRelPaths() {
     const slug = blog?.slug;
     if (!slug || typeof slug !== 'string') continue;
 
+    // Keep EVERY file in the post's image folder, not just the ones reachable
+    // through `featured_image_local` / `content_blocks[].local_file`.
+    //
+    // Guide pages (the 33-day plan, and any future one) render from a data
+    // module through their own route, so their images are referenced from JSX
+    // and never appear in the scraped block structure. The old filename-derived
+    // list dropped them from the build, and the failure was invisible until a
+    // human loaded /blog and saw an alt-text placeholder where the cover should
+    // be — nothing errors, the files are simply not there.
+    //
+    // Blog folders hold a handful of images each, so keeping the folder whole
+    // costs almost nothing and removes a whole class of silent breakage.
+    // Scan the built output, which is what this script prunes.
+    const folder = path.join(clientDir, 'images', 'blog', slug);
+    if (fs.existsSync(folder)) {
+      for (const entry of fs.readdirSync(folder, {withFileTypes: true})) {
+        if (entry.isFile()) {
+          out.add(safeRelPath(`images/blog/${slug}/${entry.name}`));
+        }
+      }
+    }
+
+    // Still honour the explicit references, so a post whose folder was pruned
+    // from `public/` on disk keeps whatever the data says it needs.
     const featured = blog?.featured_image_local;
     if (featured?.filename) {
       out.add(safeRelPath(`images/blog/${slug}/${featured.filename}`));

@@ -103,6 +103,36 @@ The FAQs on the plan page are deliberately *protocol* questions ("do I restart t
 
 ---
 
+## Images
+
+| Slot | File | Used by |
+|---|---|---|
+| **Cover** | `mavala-stop-33-day-plan.jpg` | `/blog` index card, the article hero, `og:image`, `BlogPosting.image` |
+| In-article, protocol | `applying-mavala-stop-in-mirror.jpg` | Sits with the 33-day protocol — it shows the application |
+| In-article, repair | `mavala-stop-and-cuticle-care.jpg` | Sits with the repair section — the second product in frame is a cuticle care pen |
+
+All live in `public/images/blog/stop-nail-biting-plan/`.
+
+### Swapping the cover
+
+One line — `PLAN_META.image` in `app/data/stop-nail-biting-plan.js`. Drop the new file into `public/images/blog/stop-nail-biting-plan/`, point that constant at it, and update `coverAlt` in both languages in `StopNailBitingPlan.jsx`. The index card, hero, OG card and schema all read the same constant.
+
+> ⚠️ **The white pen in the repair shot is MAVAPEN cuticle oil, not the Mavala Stop Pen.** They are different products and the Stop Pen is referenced elsewhere on the page. Do not relabel it — there is an assertion guarding this.
+
+### Why the card was broken on the first deploy
+
+`scripts/trim-oxygen-client-assets.mjs` prunes `dist/client` after the build. Its blog keep-list was built from `featured_image_local.filename` and `content_blocks[].local_file.filename` — and a guide entry has neither, because the page renders from a data module. **The cover was deleted from the build.** Nothing errored; `/blog` just rendered alt text where the image should be.
+
+It now keeps every file in `public/images/blog/<slug>/` for each slug in `blogs.json`. Blog folders hold a handful of images, so keeping them whole costs nothing and removes the whole class of failure for future guides.
+
+### A related bug worth knowing
+
+This project is on **React 18**, which does not recognise the camelCase `fetchPriority` prop — it warns and drops the attribute, so the priority hint never reaches the browser. The guide uses lowercase `fetchpriority`, which actually renders.
+
+**Three older call sites still use the camelCase form and are silently no-ops:** `app/routes/nail-concern.$slug.jsx:153`, and two in `app/routes/nail-diagnosis.jsx`. Left alone because they are outside this change, but they are LCP hints that currently do nothing.
+
+---
+
 ## Verification
 
 ```

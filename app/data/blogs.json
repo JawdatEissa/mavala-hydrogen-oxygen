@@ -24,7 +24,11 @@
         "seo_title": "How to Stop Nail Biting \u2014 The 33-Day Plan",
         "reading_time_minutes": 10
       },
-      "featured_image_local": null,
+      "featured_image_local": {
+        "original_url": "",
+        "local_path": "public\\images\\blog\\stop-nail-biting-plan\\mavala-stop-33-day-plan.jpg",
+        "filename": "mavala-stop-33-day-plan.jpg"
+      },
       "content_blocks": [],
       "stats": {
         "total_blocks": 0,

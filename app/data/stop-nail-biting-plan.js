@@ -52,9 +52,61 @@ export const PLAN_META = {
   displayDate: 'AUGUST 6, 2026',
   displayDateFr: '6 AOÛT 2026',
   author: 'MAVALA Canada',
+  // Cover image — used by the /blog index card, the OG/Twitter card and the
+  // BlogPosting schema. Change this one line to swap the cover everywhere.
   image: '/images/blog/stop-nail-biting-plan/mavala-stop-33-day-plan.jpg',
   tags: ['NAIL CARE', 'NAIL BITING', 'GUIDE', 'TIPS'],
   tagsFr: ['SOINS DES ONGLES', 'ONGLES RONGÉS', 'GUIDE', 'CONSEILS'],
+};
+
+/**
+ * In-article images.
+ *
+ * Placed against the section each one actually illustrates rather than as
+ * decoration — the mirror shot sits with the protocol because it shows the
+ * application, and the still life sits with the repair section because the
+ * second product in frame is a cuticle care pen, which is that section's point.
+ *
+ * `alt` describes what is in the photograph. It is not a keyword slot: alt text
+ * that describes something the image does not show is worse than none, both for
+ * screen readers and for image search.
+ *
+ * NOTE for the second image: the white pen in that shot is **MAVAPEN cuticle
+ * oil**, not the Mavala Stop Pen. Do not relabel it — they are different
+ * products and the Stop Pen is referenced elsewhere on this page.
+ *
+ * Every file must live in public/images/blog/stop-nail-biting-plan/. The build
+ * prunes unreferenced images, and `scripts/trim-oxygen-client-assets.mjs` keeps
+ * that folder whole precisely because these are referenced from JSX rather than
+ * from the scraped block structure it normally reads.
+ */
+export const PLAN_IMAGES = {
+  protocol: {
+    src: '/images/blog/stop-nail-biting-plan/applying-mavala-stop-in-mirror.jpg',
+    width: 1400,
+    height: 1402,
+    alt: {
+      en: 'A bottle of Mavala Stop on a pink salt block, with a compact mirror reflecting a hand brushing the clear polish onto a nail.',
+      fr: "Un flacon de Mavala Stop posé sur un bloc de sel rose, avec un miroir de poche qui reflète une main appliquant le vernis incolore sur un ongle.",
+    },
+    caption: {
+      en: 'One coat over the whole nail, every two days — the previous coat removed first.',
+      fr: "Une couche sur tout l'ongle, tous les deux jours — en retirant d'abord la couche précédente.",
+    },
+  },
+  repair: {
+    src: '/images/blog/stop-nail-biting-plan/mavala-stop-and-cuticle-care.jpg',
+    width: 1400,
+    height: 1400,
+    alt: {
+      en: 'A bottle of Mavala Stop on a peach-coloured block beside a MAVAPEN cuticle oil pen, with a gold mirror behind.',
+      fr: "Un flacon de Mavala Stop sur un bloc pêche, à côté d'un stylo d'huile à cuticules MAVAPEN, devant un miroir doré.",
+    },
+    caption: {
+      en: 'The deterrent handles the habit. A conditioning routine alongside it handles the nails.',
+      fr: "Le vernis amer s'occupe de l'habitude. Une routine nourrissante en parallèle s'occupe des ongles.",
+    },
+  },
 };
 
 /** Product handles referenced. All verified against all-products.json. */

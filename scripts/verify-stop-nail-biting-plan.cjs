@@ -229,6 +229,62 @@ check(
   check('every blogs.json entry has a tags array',
     blogsJson.blogs.every((b) => Array.isArray(b.metadata.tags)));
 
+  // --- Images -------------------------------------------------------------
+  // The blog card shipped broken once already: the build's asset trimmer only
+  // kept blog images reachable through featured_image_local / content_blocks,
+  // and a guide page has neither, so the cover was deleted from dist/client.
+  // Nothing errored; the card just rendered alt text. These checks cover both
+  // halves — the file is on disk, and the trimmer will keep it.
+  const imageRefs = [
+    ['cover (index card, OG, schema)', plan.PLAN_META.image],
+    ['in-article: protocol', plan.PLAN_IMAGES.protocol.src],
+    ['in-article: repair', plan.PLAN_IMAGES.repair.src],
+  ];
+  for (const [label, ref] of imageRefs) {
+    check(`image on disk — ${label}`, fs.existsSync(path.join(ROOT, 'public', ref.replace(/^\//, ''))), ref);
+  }
+
+  // Mirror the trimmer's blog keep-list against public/ (dist/client only
+  // exists after a build).
+  const keep = new Set();
+  for (const b of blogsJson.blogs) {
+    const dir = path.join(ROOT, 'public', 'images', 'blog', b.slug);
+    if (fs.existsSync(dir)) {
+      for (const f of fs.readdirSync(dir, {withFileTypes: true})) {
+        if (f.isFile()) keep.add(`images/blog/${b.slug}/${f.name}`);
+      }
+    }
+    if (b.featured_image_local?.filename) {
+      keep.add(`images/blog/${b.slug}/${b.featured_image_local.filename}`);
+    }
+  }
+  for (const [label, ref] of imageRefs) {
+    check(`survives the build trimmer — ${label}`, keep.has(ref.replace(/^\//, '')));
+  }
+  const trimSrc = fs.readFileSync(path.join(ROOT, 'scripts/trim-oxygen-client-assets.mjs'), 'utf8');
+  check(
+    'trimmer keeps whole blog image folders, not just referenced filenames',
+    /readdirSync\(folder/.test(trimSrc),
+  );
+
+  // Alt text must exist in both languages and describe the photo.
+  for (const key of ['protocol', 'repair']) {
+    const img = plan.PLAN_IMAGES[key];
+    check(`${key} image has EN + FR alt text`, Boolean(img.alt.en && img.alt.fr));
+    check(`${key} image has width + height (guards against layout shift)`,
+      Number(img.width) > 0 && Number(img.height) > 0);
+  }
+  // The white pen in the repair shot is MAVAPEN cuticle oil, not the Stop Pen.
+  check(
+    'repair image alt does not mislabel MAVAPEN as the Mavala Stop Pen',
+    !/stop\s*pen/i.test(plan.PLAN_IMAGES.repair.alt.en + plan.PLAN_IMAGES.repair.alt.fr),
+  );
+
+  // React 18 drops the camelCase prop, so the hint silently never renders.
+  const compSrc = fs.readFileSync(path.join(ROOT, 'app/components/StopNailBitingPlan.jsx'), 'utf8');
+  check('guide uses lowercase fetchpriority (React 18 drops camelCase)',
+    compSrc.includes('fetchpriority=') && !compSrc.includes('fetchPriority='));
+
   console.log(`\n${fail ? `${fail} CHECK(S) FAILED` : 'ALL CHECKS PASSED'}`);
   process.exit(fail ? 1 : 0);
 })();

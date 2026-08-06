@@ -25,7 +25,46 @@ import {
   PLAN_REPAIR,
   PLAN_PARENTS,
   PLAN_FAQS,
+  PLAN_META,
+  PLAN_IMAGES,
 } from '~/data/stop-nail-biting-plan';
+
+/**
+ * In-article figure.
+ *
+ * `width`/`height` are always set so the browser reserves the space before the
+ * file arrives — without them the text below jumps as each image loads, which
+ * is a Core Web Vitals (CLS) problem as much as an irritating one.
+ *
+ * The hero is eager; everything below the fold is lazy.
+ */
+function PlanFigure({image, lang, priority = false}) {
+  return (
+    <figure className="my-10">
+      <img
+        src={image.src}
+        alt={image.alt[lang] || image.alt.en}
+        width={image.width}
+        height={image.height}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding={priority ? 'sync' : 'async'}
+        // Lowercase on purpose. This project is on React 18, which does not
+        // recognise the camelCase `fetchPriority` prop — it warns and drops the
+        // attribute, so the hint never reaches the browser. React 19 added
+        // camelCase support; until then, lowercase is what actually renders.
+        // (Three older call sites still use the camelCase form and are
+        // therefore no-ops: nail-concern.$slug.jsx, nail-diagnosis.jsx.)
+        fetchpriority={priority ? 'high' : 'auto'}
+        className="w-full h-auto rounded-lg"
+      />
+      {image.caption ? (
+        <figcaption className="font-['Archivo'] text-[13px] leading-relaxed text-gray-500 mt-3">
+          {image.caption[lang] || image.caption.en}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
 
 const T = {
   en: {
@@ -43,6 +82,10 @@ const T = {
     dayLabel: 'Step',
     altLang: 'Version française',
     altLangPath: '/fr-ca/blog/stop-nail-biting-plan',
+    // Describes the cover photograph. Update this whenever PLAN_META.image
+    // changes — alt text that describes a different picture is worse than none.
+    coverAlt:
+      'Mavala Stop bitter nail polish, the clear deterrent used across the 33-day plan to stop nail biting.',
   },
   fr: {
     kicker: 'Le plan anti-rongement',
@@ -59,6 +102,8 @@ const T = {
     dayLabel: 'Étape',
     altLang: 'English version',
     altLangPath: '/blog/stop-nail-biting-plan',
+    coverAlt:
+      "Mavala Stop, le vernis amer incolore utilisé tout au long du plan 33 jours pour arrêter de se ronger les ongles.",
   },
 };
 
@@ -126,11 +171,27 @@ export function StopNailBitingPlan({lang = 'en', products = []}) {
             {answer}
           </p>
 
-          <p className="font-['Archivo'] text-[13px] text-gray-400 mb-12">
+          <p className="font-['Archivo'] text-[13px] text-gray-400 mb-8">
             <Link to={t.altLangPath} className="text-[#ae1932] hover:underline">
               {t.altLang}
             </Link>
           </p>
+
+          {/* Cover. Sits below the direct answer on purpose: that paragraph is
+              the block AI Overviews quote, and it should be the first thing in
+              the document flow. */}
+          <figure className="mb-12">
+            <img
+              src={PLAN_META.image}
+              alt={t.coverAlt}
+              width={1600}
+              height={1600}
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+              className="w-full h-auto rounded-lg"
+            />
+          </figure>
 
           {/* 1 — why willpower fails */}
           <section className="mb-14">
@@ -152,9 +213,11 @@ export function StopNailBitingPlan({lang = 'en', products = []}) {
             <h2 className="font-['Archivo'] text-[22px] md:text-[26px] font-bold text-gray-900 mb-3">
               {t.protocolHeading}
             </h2>
-            <p className="font-['Archivo'] text-[15px] leading-[1.7] text-gray-600 mb-8">
+            <p className="font-['Archivo'] text-[15px] leading-[1.7] text-gray-600 mb-2">
               {t.protocolIntro}
             </p>
+
+            <PlanFigure image={PLAN_IMAGES.protocol} lang={lang} />
 
             <ol className="space-y-6">
               {steps.map((step, i) => (
@@ -223,9 +286,12 @@ export function StopNailBitingPlan({lang = 'en', products = []}) {
             <h2 className="font-['Archivo'] text-[22px] md:text-[26px] font-bold text-gray-900 mb-5">
               {repair.heading}
             </h2>
-            <p className="font-['Archivo'] text-[15px] md:text-[16px] leading-[1.75] text-gray-700 mb-7">
+            <p className="font-['Archivo'] text-[15px] md:text-[16px] leading-[1.75] text-gray-700 mb-2">
               {repair.intro}
             </p>
+
+            <PlanFigure image={PLAN_IMAGES.repair} lang={lang} />
+
             <ul className="space-y-5">
               {repair.items.map((item) => (
                 <li
