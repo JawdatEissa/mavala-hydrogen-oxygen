@@ -3,6 +3,16 @@
  * Full article bodies live in app/data/blog-content-fr/*.json
  */
 export const BLOG_TRANSLATIONS = {
+  // Guide page: the body lives in app/data/stop-nail-biting-plan.js and renders
+  // from its own route, so there is no blog-content-fr file for this slug —
+  // only the index-card metadata below.
+  'stop-nail-biting-plan': {
+    title: 'Comment arrêter de se ronger les ongles : le plan 33 jours',
+    excerpt:
+      "Comment arrêter de se ronger les ongles en 33 jours : le plan étape par étape avec un vernis amer, à quoi s'attendre semaine par semaine, quoi faire en cas de rechute, et la version pour les enfants et la succion du pouce.",
+    date: '6 AOÛT 2026',
+    seoTitle: 'Arrêter de se ronger les ongles : plan 33 jours',
+  },
   'pantone-color-of-the-year': {
     title:
       'Sophistiqué. Apaisant. Élégamment discret. Couleur Pantone de l\u2019année',
@@ -76,6 +86,8 @@ export const HOMEPAGE_BLOG_SLUGS = [
 export const BLOG_TAG_TRANSLATIONS = {
   BEAUTY: 'Beauté',
   CANCER: 'Cancer',
+  GUIDE: 'Guide',
+  'NAIL BITING': 'Ongles rongés',
   CHEMOTHERAPY: 'Chimiothérapie',
   FASHION: 'Mode',
   GROOMING: 'Soins personnels',

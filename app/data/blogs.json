@@ -1,6 +1,39 @@
 {
-  "total_blogs": 8,
+  "total_blogs": 9,
   "blogs": [
+    {
+      "url": "https://mavala.ca/blog/stop-nail-biting-plan",
+      "slug": "stop-nail-biting-plan",
+      "scraped_at": null,
+      "metadata": {
+        "title": "HOW TO STOP NAIL BITING: THE 33-DAY PLAN",
+        "date": "AUGUST 6, 2026",
+        "date_iso": "2026-08-06",
+        "date_modified_iso": "2026-08-06",
+        "author": "MAVALA Canada",
+        "categories": [],
+        "tags": [
+          "NAIL CARE",
+          "NAIL BITING",
+          "GUIDE",
+          "TIPS"
+        ],
+        "featured_image": "/images/blog/stop-nail-biting-plan/mavala-stop-33-day-plan.jpg",
+        "og_image_path": "/images/blog/stop-nail-biting-plan/mavala-stop-33-day-plan.jpg",
+        "excerpt": "How to stop nail biting in 33 days: the step-by-step plan with a bitter nail polish, what to expect week by week, how to handle a relapse, and the version for children and thumb sucking.",
+        "seo_title": "How to Stop Nail Biting \u2014 The 33-Day Plan",
+        "reading_time_minutes": 10
+      },
+      "featured_image_local": null,
+      "content_blocks": [],
+      "stats": {
+        "total_blocks": 0,
+        "paragraphs": 0,
+        "headings": 0,
+        "images": 0,
+        "lists": 0
+      }
+    },
     {
       "url": "https://mavala.ca/blog/pantone-color-of-the-year",
       "slug": "pantone-color-of-the-year",
@@ -1385,7 +1418,7 @@
         {
           "type": "paragraph",
           "content": "Resist the urge to peel or pick! Improper removal can cause significant damage. The safest option is to let a professional nail technician remove properly. If the picking is a habit rather than a one-off, our 33-day plan to stop nail biting and picking tackles the habit itself while the nails grow out.",
-          "html": "Resist the urge to peel or pick! Improper removal can cause significant damage. The safest option is to let a professional nail technician remove properly. If the picking is a habit rather than a one-off, our <a href=\"/stop-nail-biting-plan\">33-day plan to stop nail biting and picking</a> tackles the habit itself while the nails grow out.",
+          "html": "Resist the urge to peel or pick! Improper removal can cause significant damage. The safest option is to let a professional nail technician remove properly. If the picking is a habit rather than a one-off, our <a href=\"/blog/stop-nail-biting-plan\">33-day plan to stop nail biting and picking</a> tackles the habit itself while the nails grow out.",
           "has_bold": false,
           "links": [],
           "styles": {

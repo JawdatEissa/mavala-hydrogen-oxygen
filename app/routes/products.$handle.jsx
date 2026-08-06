@@ -2078,7 +2078,9 @@ const PLAN_PROMISE_EN = 'Follow our detailed stop nail biting treatment plan';
 
 function HowToUseText({text, lang, handle}) {
   const planPath =
-    lang === 'fr' ? '/fr-ca/stop-nail-biting-plan' : '/stop-nail-biting-plan';
+    lang === 'fr'
+      ? '/fr-ca/blog/stop-nail-biting-plan'
+      : '/blog/stop-nail-biting-plan';
   const showPlanLink = handle && PLAN_LINK_HANDLES.has(handle);
 
   if (!showPlanLink) {

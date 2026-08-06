@@ -1,5 +1,5 @@
 /**
- * Content for /stop-nail-biting-plan and /fr-ca/stop-nail-biting-plan
+ * Content for /blog/stop-nail-biting-plan and /fr-ca/blog/stop-nail-biting-plan
  *
  * WHY THIS FILE EXISTS
  * --------------------
@@ -14,7 +14,7 @@
  *                                             "bitter nail polish")
  *   Concern page  /nail-concern/bitten-nail  diagnosis and definition
  *                                            ("onychophagia", "why nails are bitten")
- *   THIS PAGE     /stop-nail-biting-plan     protocol and process
+ *   THIS PAGE     /blog/stop-nail-biting-plan  protocol and process
  *                                            ("how to stop nail biting",
  *                                             "stop biting nails in 30 days")
  *
@@ -31,6 +31,31 @@
  *   - A nail takes about six months to grow out completely.
  *   - No efficacy guarantee is stated or implied anywhere in this file.
  */
+
+/**
+ * Publication metadata. Single source of truth for the route, the BlogPosting
+ * schema, the `blogs.json` listing entry and the sitemap, so the page cannot
+ * end up claiming one date in its schema and another on the index.
+ *
+ * URL note: this page was originally shipped at /stop-nail-biting-plan and
+ * moved to /blog/stop-nail-biting-plan. The old paths 301 to the new ones —
+ * do not delete those redirect routes, the old URL was live and crawlable.
+ */
+export const PLAN_META = {
+  slug: 'stop-nail-biting-plan',
+  path: '/blog/stop-nail-biting-plan',
+  frPath: '/fr-ca/blog/stop-nail-biting-plan',
+  legacyPath: '/stop-nail-biting-plan',
+  legacyFrPath: '/fr-ca/stop-nail-biting-plan',
+  datePublished: '2026-08-06',
+  dateModified: '2026-08-06',
+  displayDate: 'AUGUST 6, 2026',
+  displayDateFr: '6 AOÛT 2026',
+  author: 'MAVALA Canada',
+  image: '/images/blog/stop-nail-biting-plan/mavala-stop-33-day-plan.jpg',
+  tags: ['NAIL CARE', 'NAIL BITING', 'GUIDE', 'TIPS'],
+  tagsFr: ['SOINS DES ONGLES', 'ONGLES RONGÉS', 'GUIDE', 'CONSEILS'],
+};
 
 /** Product handles referenced. All verified against all-products.json. */
 export const PLAN_PRODUCT_HANDLES = [

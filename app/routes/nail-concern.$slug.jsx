@@ -239,7 +239,7 @@ export default function NailConcernPage() {
                 out on its own page.
               </p>
               <Link
-                to="/stop-nail-biting-plan"
+                to="/blog/stop-nail-biting-plan"
                 className="inline-block px-6 py-3 bg-[#ae1932] text-white font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#8e1428] transition-colors duration-150"
               >
                 How to stop nail biting: the 33-day plan

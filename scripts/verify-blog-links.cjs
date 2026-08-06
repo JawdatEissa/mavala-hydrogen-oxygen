@@ -77,9 +77,32 @@ function scanBlocks(slug, lang, blocks) {
 }
 
 const blogs = JSON.parse(fs.readFileSync('app/data/blogs.json', 'utf8')).blogs;
-for (const post of blogs) scanBlocks(post.slug, 'en', post.content_blocks);
+
+// Guide pages (empty content_blocks) render from their own route and their own
+// data module — the French version is a sibling route, not a blog-content-fr
+// file, and their index-card copy lives in blog-translations.js. Skip them here
+// rather than reporting a missing translation that is not supposed to exist.
+const isGuide = (post) => !post.content_blocks || post.content_blocks.length === 0;
+const {BLOG_TRANSLATIONS} = (() => {
+  const src = fs.readFileSync('app/data/blog-translations.js', 'utf8');
+  const m = {};
+  for (const key of src.matchAll(/^  '([^']+)':\s*\{/gm)) m[key[1]] = true;
+  return {BLOG_TRANSLATIONS: m};
+})();
 
 for (const post of blogs) {
+  if (isGuide(post)) {
+    check(
+      `guide ${post.slug} has FR index metadata in blog-translations.js`,
+      Boolean(BLOG_TRANSLATIONS[post.slug]),
+    );
+    continue;
+  }
+  scanBlocks(post.slug, 'en', post.content_blocks);
+}
+
+for (const post of blogs) {
+  if (isGuide(post)) continue;
   const fp = `app/data/blog-content-fr/${post.slug}.json`;
   if (!fs.existsSync(fp)) {
     check(`FR translation exists for ${post.slug}`, false);
@@ -115,8 +138,8 @@ check(`all ${links.length} internal blog links resolve`, broken.length === 0, br
 // --- The new links specifically --------------------------------------------
 const allHrefs = new Set(links.map((l) => normalise(l.href)));
 for (const expected of [
-  '/stop-nail-biting-plan',
-  '/fr-ca/stop-nail-biting-plan',
+  '/blog/stop-nail-biting-plan',
+  '/fr-ca/blog/stop-nail-biting-plan',
   '/products/mava-strong',
   '/products/nailactan-1',
   '/products/mavaderma',

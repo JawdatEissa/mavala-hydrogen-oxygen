@@ -87,6 +87,12 @@ export function formatBlogDate(dateString, lang = 'en') {
  * @param {BlogPost} blog
  */
 export function getReadingTime(blog) {
+  // Guide pages have their own route and render from a data module rather than
+  // from scraped `content_blocks`, so counting blocks would report "1 min" for
+  // a 1,900-word article. Those entries declare the figure explicitly.
+  const declared = Number(blog.metadata?.reading_time_minutes);
+  if (Number.isFinite(declared) && declared > 0) return declared;
+
   const wordsPerMinute = 200;
   const textBlocks = blog.content_blocks.filter(
     (block) =>

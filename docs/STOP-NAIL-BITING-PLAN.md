@@ -2,7 +2,33 @@
 
 **Date:** 2026-08-06
 **Plan:** [`CONTENT-PLAN-2026-H2.md`](CONTENT-PLAN-2026-H2.md) Phase 1
-**Status:** Built and verified locally. **Not yet deployed** — see [What to do next](#what-to-do-next).
+**Status:** Deployed, then **moved under `/blog/`** — see [The move](#the-move-2026-08-06).
+
+| | URL |
+|---|---|
+| **English** | `/blog/stop-nail-biting-plan` |
+| **French** | `/fr-ca/blog/stop-nail-biting-plan` |
+| Old URLs | `/stop-nail-biting-plan` and `/fr-ca/stop-nail-biting-plan` — **301 to the above** |
+
+---
+
+## The move (2026-08-06)
+
+The page originally shipped at `/stop-nail-biting-plan`, on the reasoning in the content plan that a protocol is a tool rather than an article. In practice people looked for it under `/blog/` — including the person who commissioned it — and a guide nobody can find is worth nothing. It now lives under `/blog/` and appears on the blog index.
+
+**What the move required, beyond changing the path:**
+
+| Concern | Handling |
+|---|---|
+| The old URL was **live and crawlable** | Both old paths stay as routes returning **301** (not 302 — permanent, so signals transfer and the old URL leaves the index). Query strings are preserved so `utm_*` and `?cb=1` survive. **Do not delete those two route files.** |
+| Route collision with `/blog/:handle` | `/blog/stop-nail-biting-plan` is a static path, so React Router ranks it above the dynamic route. Verified against the generated route config, not assumed. |
+| Keeping `HowTo` + `FAQPage` | The guide keeps its own route. The generic blog renderer only emits `BlogPosting` + `BreadcrumbList`, and the numbered protocol and FAQ accordion are not expressible as the scraped paragraph/heading/image blocks it understands. |
+| Appearing on `/blog` | A metadata-only entry in `blogs.json` (empty `content_blocks`), inserted first so it becomes the featured "Latest" card. Nothing renders those empty blocks, because the static route shadows the dynamic one — so there is no duplicated prose to drift. |
+| Reading time | `getReadingTime()` counted blocks, which would have reported **"1 min"** for a 1,900-word article. It now honours an explicit `metadata.reading_time_minutes`, which guide entries declare. |
+| Breadcrumbs | Now `Home → Blog → …` in both languages. A breadcrumb trail that disagrees with the URL gets ignored. |
+| Schema | Added `BlogPosting` alongside `HowTo` and `FAQPage`, so it carries the same date and author signals as every other post. |
+| Sitemap | The manual entries were **removed** — `blogs.json` now generates the URL through the blog loop. Keeping both would have produced a duplicate `<loc>`. The legacy URLs are deliberately absent: redirects never belong in a sitemap. |
+| French index card | `blog-translations.js` gained the FR title, excerpt and date, plus `GUIDE` and `NAIL BITING` tag translations. There is no `blog-content-fr` file, because the French body renders from its own route. |
 
 ---
 
@@ -100,10 +126,17 @@ Full `npm run build` was **not** run — `node_modules` is a Windows install. Pa
 ## What to do next
 
 1. **Build and deploy.** `npm run build` locally, then deploy to Oxygen.
-2. **Verify live with a cache-buster** — `https://mavala.ca/stop-nail-biting-plan?cb=1`. The CDN serves stale HTML at bare URLs.
-3. **Rich Results Test** on both URLs. Expect `HowTo`, `FAQPage`, `BreadcrumbList`. Warnings fine, errors not.
-4. **Request indexing in GSC** for both URLs, plus a recrawl of `/products/mavala-stop` and `/nail-concern/bitten-nail` so the new internal links are picked up.
-5. **Do not resubmit the custom sitemap** unless GSC shows an error — it is healthy.
+2. **Confirm the redirects return 301, not 404 or 302.** This is the one thing that must be right:
+   ```
+   curl -sI https://mavala.ca/stop-nail-biting-plan        | head -3
+   curl -sI https://mavala.ca/fr-ca/stop-nail-biting-plan  | head -3
+   ```
+   Expect `301` and a `location:` header pointing at the `/blog/` URL.
+3. **Verify the new URLs with a cache-buster** — `https://mavala.ca/blog/stop-nail-biting-plan?cb=1`. The CDN serves stale HTML at bare URLs.
+4. **Check `/blog`** — the guide should be the featured "Latest" card, with a 10 min read time. Same on `/fr-ca/blog`, in French.
+5. **Rich Results Test** on both new URLs. Expect `HowTo`, `FAQPage`, `BreadcrumbList`, `BlogPosting`. Warnings fine, errors not.
+6. **In GSC**, request indexing for the two new URLs, and a recrawl of `/products/mavala-stop`, `/nail-concern/bitten-nail` and `/blog/breaking-up-with-synthetic-nails` so the updated internal links are discovered. Google will drop the old URLs on its own once it sees the 301s — no action needed there.
+7. **Do not resubmit the custom sitemap** unless GSC shows an error — it is healthy.
 
 ### The measure
 

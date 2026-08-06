@@ -63,10 +63,7 @@ const plan = require(path.join(ROOT, 'app/data/stop-nail-biting-plan.js'));
 
 // --- Schema, meta and copy ------------------------------------------------
 for (const lang of ['en', 'fr']) {
-  const url =
-    lang === 'fr'
-      ? 'https://mavala.ca/fr-ca/stop-nail-biting-plan'
-      : 'https://mavala.ca/stop-nail-biting-plan';
+  const url = `https://mavala.ca${lang === 'fr' ? plan.PLAN_META.frPath : plan.PLAN_META.path}`;
 
   const howTo = seo.howToJsonLd({
     name: 'x',
@@ -95,8 +92,8 @@ for (const lang of ['en', 'fr']) {
     title: plan.PLAN_SEO[lang].title,
     description: plan.PLAN_SEO[lang].description,
     url,
-    enUrl: 'https://mavala.ca/stop-nail-biting-plan',
-    frUrl: 'https://mavala.ca/fr-ca/stop-nail-biting-plan',
+    enUrl: `https://mavala.ca${plan.PLAN_META.path}`,
+    frUrl: `https://mavala.ca${plan.PLAN_META.frPath}`,
     lang,
   });
   const canonical = meta.find((t) => t.rel === 'canonical');
@@ -151,8 +148,15 @@ check(
   // The exact bug that made GSC discover zero product URLs for weeks.
   check('sitemap declares xmlns:xhtml exactly once', (xml.match(/xmlns:xhtml/g) || []).length === 1);
   check('sitemap has no duplicate <loc>', new Set(urls).size === urls.length, `${urls.length} urls`);
-  check('sitemap contains the EN plan URL', urls.includes('https://mavala.ca/stop-nail-biting-plan'));
-  check('sitemap contains the FR plan URL', urls.includes('https://mavala.ca/fr-ca/stop-nail-biting-plan'));
+  check('sitemap contains the EN plan URL', urls.includes(`https://mavala.ca${plan.PLAN_META.path}`));
+  check('sitemap contains the FR plan URL', urls.includes(`https://mavala.ca${plan.PLAN_META.frPath}`));
+  // Redirects must never appear in a sitemap — it tells Google to crawl a URL
+  // that immediately 301s, which wastes budget and muddies the canonical.
+  check(
+    'sitemap does NOT contain the legacy URLs',
+    !urls.includes(`https://mavala.ca${plan.PLAN_META.legacyPath}`) &&
+      !urls.includes(`https://mavala.ca${plan.PLAN_META.legacyFrPath}`),
+  );
 
   const llms = require(path.join(ROOT, 'app/routes/[llms.txt].jsx'));
   const txt = await (
@@ -162,10 +166,68 @@ check(
     })
   ).text();
   check('llms.txt has a Guides section', txt.includes('## Guides'));
-  check('llms.txt links the EN plan', txt.includes('https://mavala.ca/stop-nail-biting-plan'));
-  check('llms.txt links the FR plan', txt.includes('https://mavala.ca/fr-ca/stop-nail-biting-plan'));
+  check('llms.txt links the EN plan', txt.includes(`https://mavala.ca${plan.PLAN_META.path}`));
+  check('llms.txt links the FR plan', txt.includes(`https://mavala.ca${plan.PLAN_META.frPath}`));
+  check(
+    'llms.txt no longer points at the legacy URL',
+    !txt.includes('https://mavala.ca/stop-nail-biting-plan'),
+  );
   check('llms.txt states the age-3 caveat', /suitable from age 3/i.test(txt));
   check('llms.txt has no unresolved template literals', !txt.includes('${'));
+
+  // --- The move: redirects, listing, route shadowing ----------------------
+  for (const [file, target] of [
+    ['app/routes/stop-nail-biting-plan.jsx', plan.PLAN_META.path],
+    ['app/routes/fr-ca.stop-nail-biting-plan.jsx', plan.PLAN_META.frPath],
+  ]) {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    check(`${file} still exists as a 301 redirect`, /redirect\(/.test(src) && src.includes('301'));
+    check(`${file} redirects to ${target}`, src.includes(target.split('/').pop()));
+  }
+
+  check(
+    'the guide route lives under /blog/',
+    fs.existsSync(path.join(ROOT, 'app/routes/blog.stop-nail-biting-plan.jsx')) &&
+      fs.existsSync(path.join(ROOT, 'app/routes/fr-ca.blog.stop-nail-biting-plan.jsx')),
+  );
+
+  const blogsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/data/blogs.json'), 'utf8'));
+  const entry = blogsJson.blogs.find((b) => b.slug === plan.PLAN_META.slug);
+  check('blogs.json lists the guide so it shows on /blog', Boolean(entry));
+  check('guide is the first (featured) entry on the index', blogsJson.blogs[0]?.slug === plan.PLAN_META.slug);
+  check('blogs.json total_blogs matches the array', blogsJson.total_blogs === blogsJson.blogs.length,
+    `${blogsJson.total_blogs} vs ${blogsJson.blogs.length}`);
+  if (entry) {
+    check('guide entry declares a reading time (blocks are empty by design)',
+      Number(entry.metadata.reading_time_minutes) > 1, String(entry.metadata.reading_time_minutes));
+    const img = path.join(ROOT, 'public', entry.metadata.featured_image.replace(/^\//, ''));
+    check('guide featured image exists on disk', fs.existsSync(img), entry.metadata.featured_image);
+  }
+
+  const {BLOG_TRANSLATIONS, BLOG_TAG_TRANSLATIONS} = require(
+    path.join(ROOT, 'app/data/blog-translations.js'),
+  );
+  check('guide has FR index metadata', Boolean(BLOG_TRANSLATIONS[plan.PLAN_META.slug]?.title));
+
+  // The index card is rendered from these helpers, and an empty content_blocks
+  // array is exactly the case they were not written for.
+  const blogTypes = require(path.join(ROOT, 'app/lib/blog-types.js'));
+  if (entry) {
+    check(
+      'getFeaturedImage falls back to metadata for a guide entry',
+      blogTypes.getFeaturedImage(entry) === entry.metadata.featured_image,
+    );
+    check('getReadingTime reports the declared minutes, not 1',
+      blogTypes.getReadingTime(entry) === entry.metadata.reading_time_minutes,
+      String(blogTypes.getReadingTime(entry)));
+    check('every guide tag has a French translation',
+      entry.metadata.tags.every((t) => BLOG_TAG_TRANSLATIONS[t]),
+      entry.metadata.tags.filter((t) => !BLOG_TAG_TRANSLATIONS[t]).join(', ') || 'all translated');
+  }
+  // blog._index calls metadata.tags.forEach on every post while building the
+  // tag filter — one entry without the array takes the whole index down.
+  check('every blogs.json entry has a tags array',
+    blogsJson.blogs.every((b) => Array.isArray(b.metadata.tags)));
 
   console.log(`\n${fail ? `${fail} CHECK(S) FAILED` : 'ALL CHECKS PASSED'}`);
   process.exit(fail ? 1 : 0);

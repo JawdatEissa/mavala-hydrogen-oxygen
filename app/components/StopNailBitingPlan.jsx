@@ -1,5 +1,5 @@
 /**
- * Shared view for /stop-nail-biting-plan and /fr-ca/stop-nail-biting-plan.
+ * Shared view for /blog/stop-nail-biting-plan and its French twin.
  *
  * Both routes render this with a different `lang`, so the EN and FR pages can
  * never drift structurally. All copy lives in ~/data/stop-nail-biting-plan.
@@ -42,7 +42,7 @@ const T = {
     concernLink: 'Read about bitten nails and onychophagia',
     dayLabel: 'Step',
     altLang: 'Version française',
-    altLangPath: '/fr-ca/stop-nail-biting-plan',
+    altLangPath: '/fr-ca/blog/stop-nail-biting-plan',
   },
   fr: {
     kicker: 'Le plan anti-rongement',
@@ -58,7 +58,7 @@ const T = {
     concernLink: 'En savoir plus sur les ongles rongés et l’onychophagie',
     dayLabel: 'Étape',
     altLang: 'English version',
-    altLangPath: '/stop-nail-biting-plan',
+    altLangPath: '/blog/stop-nail-biting-plan',
   },
 };
 

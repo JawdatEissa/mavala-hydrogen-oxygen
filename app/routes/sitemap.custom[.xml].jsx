@@ -100,15 +100,13 @@ export function loader({request}) {
   const blogIndexWithFrUrl = urlBlock('/blog', '/fr-ca/blog');
   const blogIndexFrUrl = frUrlBlock('/fr-ca/blog', '/blog');
 
-  // Guides — first-class problem-space pages, shipped EN + FR together.
-  const planWithFrUrl = urlBlock(
-    '/stop-nail-biting-plan',
-    '/fr-ca/stop-nail-biting-plan',
-  );
-  const planFrUrl = frUrlBlock(
-    '/fr-ca/stop-nail-biting-plan',
-    '/stop-nail-biting-plan',
-  );
+  // NOTE: the 33-day plan guide is NOT listed separately here. It lives at
+  // /blog/stop-nail-biting-plan and has an entry in blogs.json, so the blog
+  // loop below already emits it with the right lastmod and hreflang. Adding it
+  // again would put a duplicate <loc> in the sitemap.
+  // Its old URLs (/stop-nail-biting-plan, /fr-ca/stop-nail-biting-plan) 301 to
+  // the new ones and are deliberately absent — redirects never belong in a
+  // sitemap.
 
   // Static pages without French routes yet.
   const staticPaths = [
@@ -158,8 +156,6 @@ ${[
   brandFrUrl,
   blogIndexWithFrUrl,
   blogIndexFrUrl,
-  planWithFrUrl,
-  planFrUrl,
   ...staticUrls,
   ...blogUrls,
   ...blogFrUrls,
