@@ -4,6 +4,8 @@ import {getListingMeta} from '~/lib/product-meta';
 import {isBestsellerSlug} from '~/lib/bestsellers';
 import {BestsellerBadge} from '~/components/BestsellerBadge';
 import {isProductListingOutOfStock} from '~/lib/listing-merch';
+import {useLocale} from '~/lib/useLocale';
+import {getFrTitle, getFrCategory} from '~/data/product-title-translations';
 
 /**
  * @param {object} product
@@ -21,9 +23,20 @@ function formatTitle(rawTitle) {
 }
 
 /**
- * @param {{product: object; showQuickAdd?: boolean; imageScale?: number}} props
+ * @param {{
+ *   product: object;
+ *   showQuickAdd?: boolean;
+ *   imageScale?: number;
+ *   mobileImageScale?: number;
+ * }} props
  */
-export function ProductCard({product, imageScale: baseImageScale}) {
+export function ProductCard({
+  product,
+  imageScale: baseImageScale,
+  mobileImageScale: baseMobileImageScale,
+}) {
+  const lang = useLocale();
+  const isFr = lang === 'fr';
   const slug =
     product.slug ||
     (typeof product.url === 'string' ? product.url.split('/').pop() : '') ||
@@ -31,6 +44,10 @@ export function ProductCard({product, imageScale: baseImageScale}) {
   const showBestsellerBadge = isBestsellerSlug(slug);
 
   const getDisplayTitle = () => {
+    if (isFr) {
+      const frTitle = getFrTitle(slug);
+      if (frTitle) return frTitle;
+    }
     if (
       product.title &&
       product.title.trim().length > 0 &&
@@ -86,10 +103,11 @@ export function ProductCard({product, imageScale: baseImageScale}) {
 
   const displayPrice = getDisplayPrice();
   const displayTitle = getDisplayTitle();
-  const displaySubtitle =
+  const enSubtitle =
     Array.isArray(product.categories) && product.categories.length > 0
       ? String(product.categories[0])
       : '';
+  const displaySubtitle = isFr && enSubtitle ? (getFrCategory(enSubtitle) || enSubtitle) : enSubtitle;
 
   const compareAtPrice = String(
     product.compare_at_price ??
@@ -103,7 +121,8 @@ export function ProductCard({product, imageScale: baseImageScale}) {
       compareAtPrice !== product.price,
   );
 
-  const displayPriceCad = displayPrice ? formatPriceToCad(displayPrice) : '';
+  const rawPriceCad = displayPrice ? formatPriceToCad(displayPrice) : '';
+  const displayPriceCad = isFr ? rawPriceCad.replace(/^from /i, 'à partir de ') : rawPriceCad;
   const compareAtCad = showCompareAt ? formatPriceToCad(compareAtPrice) : '';
   const listingMeta =
     typeof product.sizes !== 'undefined' ? getListingMeta(product) : '';
@@ -131,7 +150,11 @@ export function ProductCard({product, imageScale: baseImageScale}) {
     'lightening-nail-scrub': 1.28,
   };
   const perProductScale = imageScaleAdjustments[slug] || null;
-  const imageScale = perProductScale ?? baseImageScale ?? null;
+  const desktopScale = perProductScale ?? baseImageScale ?? 1;
+  const mobileScale =
+    perProductScale ?? baseMobileImageScale ?? baseImageScale ?? 1;
+  const hasOffset = Boolean(imageOffset);
+  const hasScale = mobileScale !== 1 || desktopScale !== 1;
 
   const reflectionSlugs = new Set(['mavala-stop-pen']);
   const blendWhiteBgSlugs = new Set(['lightening-nail-scrub']);
@@ -144,19 +167,20 @@ export function ProductCard({product, imageScale: baseImageScale}) {
     <div
       className={`w-full h-full flex items-center justify-center${
         reflectionSlugs.has(slug) ? ' product-image-reflection' : ''
-      }`}
-      style={{
-        ...(imageOffset || imageScale
+      }${hasOffset || hasScale ? ' product-card-media-transform' : ''}`}
+      style={
+        hasOffset || hasScale
           ? {
-              transform: [
-                imageOffset ? `translateY(${imageOffset})` : '',
-                imageScale ? `scale(${imageScale})` : '',
-              ]
-                .filter(Boolean)
-                .join(' '),
+              ...(hasOffset ? {'--pc-offset-y': imageOffset} : {}),
+              ...(hasScale
+                ? {
+                    '--pc-scale-mobile': mobileScale,
+                    '--pc-scale-desktop': desktopScale,
+                  }
+                : {}),
             }
-          : {}),
-      }}
+          : undefined
+      }
     >
       <img
         src={productImage}
@@ -272,7 +296,7 @@ export function ProductCard({product, imageScale: baseImageScale}) {
             (showBestsellerBadge ? 'top-2 right-2' : 'top-2 left-2')
           }
         >
-          Out of Stock
+          {isFr ? 'Rupture de stock' : 'Out of Stock'}
         </div>
       ) : null}
       {media}
@@ -297,7 +321,7 @@ export function ProductCard({product, imageScale: baseImageScale}) {
         </div>
       ) : (
         <Link
-          to={`/products/${slug}`}
+          to={isFr ? `/fr-ca/products/${slug}` : `/products/${slug}`}
           prefetch="intent"
           className="flex flex-col h-full"
         >

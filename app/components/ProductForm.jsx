@@ -3,23 +3,30 @@ import {useState} from 'react';
 import {Money} from '@shopify/hydrogen';
 import {AddToCartButton} from './AddToCartButton';
 import {useAside} from './Aside';
+import {useLocale} from '~/lib/useLocale';
 
 /**
  * @param {{
  *   productOptions: MappedProductOptions[];
  *   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
  *   hideQuantityAndAddToCart?: boolean;
+ *   hideOptions?: boolean;
  *   maxQuantity?: number;
+ *   addToCartRef?: React.Ref<HTMLDivElement>;
  * }}
  */
 export function ProductForm({
   productOptions,
   selectedVariant,
   hideQuantityAndAddToCart = false,
+  hideOptions = false,
   maxQuantity = 99,
+  addToCartRef,
 }) {
   const navigate = useNavigate();
   const {open} = useAside();
+  const _lang = useLocale();
+  const _t = (en, fr) => (_lang === 'fr' ? fr : en);
   const [quantity, setQuantity] = useState(1);
   const resetQty = () => setQuantity(1);
 
@@ -28,7 +35,8 @@ export function ProductForm({
 
   return (
     <div className="product-form">
-      {productOptions.map((option) => {
+      {!hideOptions &&
+        productOptions.map((option) => {
         if (option.optionValues.length === 1) return null;
 
         return (
@@ -102,11 +110,11 @@ export function ProductForm({
 
       {/* Quantity + Add to Cart — single row */}
       {!hideQuantityAndAddToCart && isAvailable ? (
-        <div className="mb-6 flex items-center gap-4 w-full">
+        <div ref={addToCartRef} className="mb-6 flex items-center gap-4 w-full">
           {/* Qty stepper */}
           <div className="flex shrink-0 items-center gap-2">
             <label className="font-['Archivo'] text-xs font-normal text-[#5c666f]">
-              Qty:
+              {_t('Qty:', 'Qté :')}
             </label>
             <div className="flex items-center h-10 border border-slate-200 rounded-md bg-white overflow-hidden">
               <button
@@ -164,7 +172,7 @@ export function ProductForm({
             >
               <span className="text-white/90 font-extralight">•</span>
               <span className="text-white font-extralight text-[15px] uppercase tracking-[0.2em]">
-                ADD
+                {_t('ADD', 'AJOUTER')}
               </span>
               <span className="text-white/90 font-extralight">•</span>
               {price ? (
@@ -182,7 +190,7 @@ export function ProductForm({
           className="w-full py-4 bg-gray-200 rounded-md font-['Archivo'] flex items-center justify-center gap-3 cursor-not-allowed mb-6"
         >
           <span className="text-gray-500 font-semibold text-[14px] uppercase tracking-[0.2em]">
-            Sold out
+            {_t('Sold out', 'Épuisé')}
           </span>
         </button>
       ) : null}

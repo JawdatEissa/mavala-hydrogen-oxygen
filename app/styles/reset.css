@@ -71,7 +71,9 @@ p:not(.auth-flow-text):not(.home-hero-copy):not(.blog-hero-overline):not(
     .blog-hero-description
   ):not(.blog-route-copy):not(.the-brand-copy):not(.about-copy):not(
     .nail-care-concern-copy
-  ):not(.nail-care-concern-label) {
+  ):not(.nail-care-concern-label):not(.product-page-volume):not(
+    .product-page-description-p
+  ) {
   font-size: 1rem;
   line-height: 1.4;
 }

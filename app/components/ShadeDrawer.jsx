@@ -1,4 +1,5 @@
 import {useState, useEffect, useRef} from 'react';
+import {PdpColorSwatchDot} from '~/components/PdpColorSwatchDot';
 
 /**
  * @param {{
@@ -381,7 +382,7 @@ export function ShadeDrawer({
                   onClick={() => {
                     onSelectShade(shade.name);
                   }}
-                  className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                  className={`group flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                     selectedShade === shade.name
                       ? 'border-gray-900 bg-gray-100 hover:bg-gray-200'
                       : 'border-transparent bg-white hover:bg-gray-100'
@@ -396,18 +397,10 @@ export function ShadeDrawer({
                         : 'opacity 0.1s ease-in, transform 0.1s ease-in',
                   }}
                 >
-                  <div
-                    className={`h-10 w-10 flex-shrink-0 rounded-full ${
-                      selectedShade === shade.name
-                        ? 'ring-2 ring-black/80 ring-offset-1'
-                        : 'ring-1 ring-gray-200/80'
-                    }`}
-                    style={{
-                      backgroundColor: getShadeColor(shade.name),
-                      transform:
-                        selectedShade === shade.name ? 'scale(1.02)' : 'scale(1)',
-                      transition: 'transform 0.2s ease-out',
-                    }}
+                  <PdpColorSwatchDot
+                    hex={getShadeColor(shade.name)}
+                    isSelected={selectedShade === shade.name}
+                    className="mb-0"
                   />
                   <span
                     className={`min-w-0 flex-1 truncate font-['Archivo'] text-sm ${

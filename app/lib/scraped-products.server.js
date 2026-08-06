@@ -149,8 +149,13 @@ function loadProcessedProducts() {
     }
     const localImages = getLocalImages(product.slug);
     if (localImages.length > 0) {
-      product.images = localImages;
       product.local_images = localImages;
+      if (!product.gallery_images?.length) {
+        product.gallery_images = localImages;
+      }
+      product.images = product.gallery_images?.length
+        ? product.gallery_images
+        : localImages;
     } else if (!product.images || !Array.isArray(product.images)) {
       product.images = [];
     }

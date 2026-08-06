@@ -10,7 +10,9 @@ export function PageLayout({children = null, header}) {
   return (
     <Aside.Provider>
       {header ? <Header /> : null}
-      <main className="pt-[90px]">{children}</main>
+      <main className="pt-[calc(var(--announcement-bar-h)_+_var(--header-h-mobile))] lg:pt-[calc(var(--announcement-bar-h)_+_var(--header-h-desktop))]">
+        {children}
+      </main>
       <Footer />
       <CartDrawer />
     </Aside.Provider>

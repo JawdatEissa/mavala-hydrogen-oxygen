@@ -3,11 +3,21 @@ import {Link} from 'react-router';
 import {ProductCard} from '~/components/ProductCard';
 import {sortProductsInStockFirst} from '~/lib/listing-merch';
 
+/** Listing tile packshot scale (excludes /color). Mobile 40%, desktop 10%. */
+export const CATEGORY_LISTING_MOBILE_IMAGE_SCALE = 1.4;
+export const CATEGORY_LISTING_DESKTOP_IMAGE_SCALE = 1.1;
+
 /**
- * @param {{product: object; imageScale?: number}} props
+ * @param {{product: object; imageScale?: number; mobileImageScale?: number}} props
  */
-export function CategoryProductCard({product, imageScale}) {
-  return <ProductCard product={product} imageScale={imageScale} />;
+export function CategoryProductCard({product, imageScale, mobileImageScale}) {
+  return (
+    <ProductCard
+      product={product}
+      imageScale={imageScale}
+      mobileImageScale={mobileImageScale}
+    />
+  );
 }
 
 /**
@@ -67,6 +77,7 @@ export function CategoryHero({
  *   id?: string;
  *   hideHeader?: boolean;
  *   imageScale?: number;
+ *   mobileImageScale?: number;
  * }} props
  */
 export function CategoryProductSection({
@@ -75,7 +86,8 @@ export function CategoryProductSection({
   products,
   id,
   hideHeader = false,
-  imageScale,
+  imageScale = CATEGORY_LISTING_DESKTOP_IMAGE_SCALE,
+  mobileImageScale = CATEGORY_LISTING_MOBILE_IMAGE_SCALE,
 }) {
   const orderedProducts = useMemo(
     () => sortProductsInStockFirst(products),
@@ -97,6 +109,7 @@ export function CategoryProductSection({
               key={product.slug}
               product={product}
               imageScale={imageScale}
+              mobileImageScale={mobileImageScale}
             />
           ))}
         </div>

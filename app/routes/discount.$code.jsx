@@ -1,15 +1,18 @@
 import {redirect} from 'react-router';
 
+const DISCOUNT_CODE_INVALID_WARNINGS = new Set([
+  'DISCOUNT_NOT_FOUND',
+  'DISCOUNT_CURRENTLY_INACTIVE',
+]);
+
 /**
- * Automatically applies a discount found on the url
- * If a cart exists it's updated with the discount, otherwise a cart is created with the discount already applied
+ * Applies a discount code from the URL, then redirects to the target page.
+ * WELCOME10 is also auto-applied site-wide in the root loader; this route
+ * remains for /discount/:code landing URLs (e.g. Google Ads).
  *
  * @example
- * Example path applying a discount and optional redirecting (defaults to the home page)
- * ```js
- * /discount/FREESHIPPING?redirect=/products
+ * /discount/WELCOME10?redirect=/products
  *
- * ```
  * @param {Route.LoaderArgs}
  */
 export async function loader({request, context, params}) {
@@ -21,9 +24,6 @@ export async function loader({request, context, params}) {
   let redirectParam =
     searchParams.get('redirect') || searchParams.get('return_to') || '/';
 
-  // Reject any redirect that does not stay on the same origin.
-  // Parsing with new URL() catches bypasses like /\evil.com, ///evil.com,
-  // and protocol-relative URLs that the old includes('//') check missed.
   try {
     const requestOrigin = new URL(request.url).origin;
     const parsed = new URL(redirectParam, requestOrigin);
@@ -36,20 +36,60 @@ export async function loader({request, context, params}) {
 
   searchParams.delete('redirect');
   searchParams.delete('return_to');
+  searchParams.delete('welcome');
 
-  const redirectUrl = `${redirectParam}?${searchParams}`;
+  const [path, existingQs] = redirectParam.split('?');
+  const remainingQs = searchParams.toString();
+  const merged = [existingQs, remainingQs].filter(Boolean).join('&');
+  const redirectTo = merged ? `${path}?${merged}` : path;
 
   if (!code) {
-    return redirect(redirectUrl);
+    return redirect(redirectTo);
   }
 
-  const result = await cart.updateDiscountCodes([code]);
-  const headers = cart.setCartId(result.cart.id);
+  const headers = new Headers();
+  let cartResult = null;
 
-  // Using set-cookie on a 303 redirect will not work if the domain origin have port number (:3000)
-  // If there is no cart id and a new cart id is created in the progress, it will not be set in the cookie
-  // on localhost:3000
-  return redirect(redirectUrl, {
+  try {
+    const existingCart = await cart.get();
+    let result;
+
+    if (existingCart?.id) {
+      result = await cart.updateDiscountCodes([code]);
+      if (result?.errors?.length) {
+        console.warn(
+          '[discount] updateDiscountCodes errors, retrying with cart.create:',
+          JSON.stringify(result.errors),
+        );
+        result = await cart.create({discountCodes: [code]});
+      }
+    } else {
+      result = await cart.create({discountCodes: [code]});
+    }
+
+    cartResult = result?.cart ?? null;
+
+    const codeInvalid = (result?.warnings ?? []).some((warning) =>
+      DISCOUNT_CODE_INVALID_WARNINGS.has(warning.code),
+    );
+    if (codeInvalid) {
+      console.warn(
+        '[discount] Code invalid:',
+        code,
+        JSON.stringify(result?.warnings),
+      );
+    }
+  } catch (err) {
+    console.error('[discount] Cart mutation threw for code:', code, err);
+  }
+
+  if (cartResult?.id) {
+    cart.setCartId(cartResult.id).forEach((value, key) => {
+      headers.append(key, value);
+    });
+  }
+
+  return redirect(redirectTo, {
     status: 303,
     headers,
   });

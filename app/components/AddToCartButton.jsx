@@ -1,5 +1,6 @@
 import {CartForm} from '@shopify/hydrogen';
 import {useEffect, useRef, useState} from 'react';
+import {useLocale} from '~/lib/useLocale';
 
 /**
  * @param {{
@@ -22,6 +23,8 @@ export function AddToCartButton({
   className,
   plain = false,
 }) {
+  const _lang = useLocale();
+  const _t = (en, fr) => (_lang === 'fr' ? fr : en);
   const [showAdded, setShowAdded] = useState(false);
   const prevStateRef = useRef('idle');
   // Stable ref so the effect doesn't need onAdded in its dependency array
@@ -79,7 +82,7 @@ export function AddToCartButton({
                     />
                   </svg>
                   <span className="text-white font-extralight text-[15px] uppercase tracking-[0.2em]">
-                    Adding...
+                    {_t('Adding...', 'Ajout...')}
                   </span>
                 </>
               ) : showAdded ? (
@@ -98,7 +101,7 @@ export function AddToCartButton({
                     />
                   </svg>
                   <span className="text-white font-extralight text-[15px] uppercase tracking-[0.2em]">
-                    Added
+                    {_t('Added', 'Ajouté')}
                   </span>
                 </>
               ) : plain ? (

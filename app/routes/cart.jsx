@@ -1,10 +1,11 @@
 import {useLoaderData, data} from 'react-router';
 import {Analytics, CartForm} from '@shopify/hydrogen';
 import {CartMain} from '~/components/CartMain';
+import {GIFT_THRESHOLD_AMOUNT} from '~/config/shipping';
 
 // ─── Free-gift auto-add/remove ───────────────────────────────────────────────
 const FREE_GIFT_PRODUCT_GID = 'gid://shopify/Product/10358003269931';
-const FREE_GIFT_THRESHOLD_CAD = 100;
+const FREE_GIFT_THRESHOLD_CAD = GIFT_THRESHOLD_AMOUNT;
 
 /**
  * PREFERRED: set this to the variant GID and the Storefront query is skipped
@@ -31,7 +32,7 @@ const FREE_GIFT_PRODUCT_QUERY = `#graphql
 
 /**
  * After every cart mutation, ensure the free gift is present iff the cart
- * subtotal of regular items meets the $100 CAD threshold.
+ * subtotal of regular items meets the free-gift threshold (GIFT_THRESHOLD_AMOUNT).
  *
  * Variant resolution order:
  *   1. FREE_GIFT_VARIANT_GID constant (hardcoded — most reliable)

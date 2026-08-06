@@ -176,7 +176,7 @@ export default function WhereToBuyPage() {
             </div>
             <p className="font-['Archivo'] text-[15px] text-[#5c666f] mb-6 leading-[1.7]">
               Shop our complete range of genuine Mavala products with free
-              shipping on orders $74.99 and above, free gift over $100, and buy now pay later
+              shipping on orders $74.99 and above, free gift over $49.99, and buy now pay later
               options.
             </p>
             <Link

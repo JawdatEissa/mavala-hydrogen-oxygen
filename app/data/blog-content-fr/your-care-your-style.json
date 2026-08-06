@@ -1,0 +1,414 @@
+{
+  "content_blocks": [
+    {
+      "type": "image",
+      "src": "/images/blog/your-care-your-style/mavala_group.jpg",
+      "alt": "Gamme de produits de beaut\u00e9 suisses MAVALA Switzerland depuis 1959",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/ade3b67f-4936-4be6-9872-3f323f327d2d/MAVALA_GROUP.jpg",
+        "local_path": "blogs_v2\\images\\your-care-your-style\\mavala_group.jpg",
+        "filename": "mavala_group.jpg",
+        "size_bytes": 866874
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 1577
+      },
+      "styles": {
+        "width": "5079",
+        "height": "6260",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Cette ann\u00e9e marque un moment important : la marque suisse de beaut\u00e9 bien-aim\u00e9e et prim\u00e9e MAVALA d\u00e9voile un nouveau chapitre audacieux pour l'avenir. Forte de plus de six d\u00e9cennies d'excellence en beaut\u00e9, MAVALA demeure fid\u00e8le \u00e0 des valeurs intemporelles, avec une vision modernis\u00e9e et renouvel\u00e9e pour l'avenir.",
+      "html": "Cette ann\u00e9e marque un moment important : la marque suisse de beaut\u00e9 bien-aim\u00e9e et prim\u00e9e MAVALA d\u00e9voile un nouveau chapitre audacieux pour l'avenir. Forte de plus de six d\u00e9cennies d'excellence en beaut\u00e9, MAVALA demeure fid\u00e8le \u00e0 des valeurs intemporelles, avec une vision modernis\u00e9e et renouvel\u00e9e pour l'avenir.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 1
+    },
+    {
+      "type": "paragraph",
+      "content": "MAVALA a vu le jour \u00e0 Gen\u00e8ve en 1959, fond\u00e9e par l'esth\u00e9ticienne visionnaire Madeleine Van Landeghem (MA-VA-LA) et le talent formateur d'un chimiste. Au fil des ans, la marque est devenue un nom ch\u00e9ri et de confiance \u00e0 l'\u00e9chelle mondiale \u2014 toujours une entreprise familiale et fi\u00e8rement ind\u00e9pendante, avec la qualit\u00e9, l'efficacit\u00e9 et la fiabilit\u00e9 suisses au c\u0153ur de sa mission, pr\u00e9sente dans plus de 100 pays.",
+      "html": "MAVALA a vu le jour \u00e0 Gen\u00e8ve en 1959, fond\u00e9e par l'esth\u00e9ticienne visionnaire Madeleine Van Landeghem (MA-VA-LA) et le talent formateur d'un chimiste. Au fil des ans, la marque est devenue un nom ch\u00e9ri et de confiance \u00e0 l'\u00e9chelle mondiale \u2014 toujours une entreprise familiale et fi\u00e8rement ind\u00e9pendante, avec la qualit\u00e9, l'efficacit\u00e9 et la fiabilit\u00e9 suisses au c\u0153ur de sa mission, pr\u00e9sente dans plus de 100 pays.",
+      "has_bold": true,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 2
+    },
+    {
+      "type": "paragraph",
+      "content": "La beaut\u00e9, c'est le temps. Le temps de la conna\u00eetre, de la cultiver, de la nourrir.",
+      "html": "La beaut\u00e9, c'est le temps. Le temps de la conna\u00eetre, de la cultiver, de la nourrir.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "0px"
+      },
+      "order": 3
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/your-care-your-style/double-brow-product.webp",
+      "alt": "MAVALA Double-Brow s\u00e9rum de croissance pour sourcils",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/fa43b7c9-02dc-4841-81b9-300fa3930659/Double-Brow-product.webp",
+        "local_path": "blogs_v2\\images\\your-care-your-style\\double-brow-product.webp",
+        "filename": "double-brow-product.webp",
+        "size_bytes": 62880
+      },
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 4
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Moments cl\u00e9s au fil du temps!",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "0px",
+        "marginBottom": "4.5px"
+      },
+      "order": 5,
+      "html": "Moments cl\u00e9s au fil du temps!"
+    },
+    {
+      "type": "paragraph",
+      "content": "1959 \u2014 MAVALA a transform\u00e9 les soins des ongles \u00e0 jamais avec le lancement du durcisseur d'ongles MAVALA Scientifique K+ \u2014 un traitement r\u00e9volutionnaire con\u00e7u pour p\u00e9n\u00e9trer et renforcer les plaques ungu\u00e9ales, plut\u00f4t que de simplement les recouvrir. Ce produit demeure un best-seller aujourd'hui!",
+      "html": "1959 \u2014 MAVALA a transform\u00e9 les soins des ongles \u00e0 jamais avec le lancement du durcisseur d'ongles <a href=\"/fr-ca/products/mavala-scientifique-k\">MAVALA Scientifique K+</a> \u2014 un traitement r\u00e9volutionnaire con\u00e7u pour p\u00e9n\u00e9trer et renforcer les plaques ungu\u00e9ales, plut\u00f4t que de simplement les recouvrir. Ce produit demeure un best-seller aujourd'hui!",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "MAVALA Scientifique K+",
+          "href": "/fr-ca/products/mavala-scientifique-k"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "0px"
+      },
+      "order": 6
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/your-care-your-style/applyingmavalascientifiquenailhardener.png",
+      "alt": "Application du durcisseur d'ongles suisse MAVALA Scientifique K+",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/55d3caf0-d1b2-4fdb-839b-57308cf34cfc/Applying+Mavala+Scientifique+Nail+Hardener.png",
+        "local_path": "blogs_v2\\images\\your-care-your-style\\applyingmavalascientifiquenailhardener.png",
+        "filename": "applyingmavalascientifiquenailhardener.png",
+        "size_bytes": 1083520
+      },
+      "dimensions": {
+        "width": 1024,
+        "height": 1280
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1500",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 7
+    },
+    {
+      "type": "paragraph",
+      "content": "1962 \u2014 Les Mini Color MAVALA sans souci voient le jour. Bien avant que la beaut\u00e9 portable et durable ne devienne une tendance, MAVALA introduit des vernis \u00e0 ongles mini en flacons de 5 ml \u2014 efficaces, \u00e9coresponsables et ador\u00e9s partout dans le monde. Disponibles aujourd'hui en 360 teintes, une pour chaque jour de l'ann\u00e9e \u2014 explorez les familles Cream Colors et Pearl Colors pour trouver la v\u00f4tre.",
+      "html": "1962 \u2014 Les <a href=\"/fr-ca/color\">Mini Color</a> MAVALA sans souci voient le jour. Bien avant que la beaut\u00e9 portable et durable ne devienne une tendance, MAVALA introduit des vernis \u00e0 ongles mini en flacons de 5 ml \u2014 efficaces, \u00e9coresponsables et ador\u00e9s partout dans le monde. Disponibles aujourd'hui en 360 teintes, une pour chaque jour de l'ann\u00e9e \u2014 explorez les familles <a href=\"/fr-ca/products/cream-colors\">Cream Colors</a> et <a href=\"/fr-ca/products/pearl-colors\">Pearl Colors</a> pour trouver la v\u00f4tre.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "Mini Color",
+          "href": "/fr-ca/color"
+        },
+        {
+          "text": "Cream Colors",
+          "href": "/fr-ca/products/cream-colors"
+        },
+        {
+          "text": "Pearl Colors",
+          "href": "/fr-ca/products/pearl-colors"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 8
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/your-care-your-style/newcollectionpopwave.png",
+      "alt": "Collection de vernis \u00e0 ongles Mini Color MAVALA 5 ml",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/5683d84f-33d5-4ebc-a2d8-29b0c5104ba5/New+Collection+pop+Wave.png",
+        "local_path": "blogs_v2\\images\\your-care-your-style\\newcollectionpopwave.png",
+        "filename": "newcollectionpopwave.png",
+        "size_bytes": 788352
+      },
+      "dimensions": {
+        "width": 1269,
+        "height": 1269
+      },
+      "styles": {
+        "width": "1498",
+        "height": "1498",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 9
+    },
+    {
+      "type": "paragraph",
+      "content": "1964 + 1986 \u2014 MAVALA introduit les soins quotidiens des mains avec des soins r\u00e9parateurs cibl\u00e9s pour des mains lisses et en bonne sant\u00e9.",
+      "html": "1964 + 1986 \u2014 MAVALA introduit les <a href=\"/fr-ca/hand-care\">soins quotidiens des mains</a> avec des soins r\u00e9parateurs cibl\u00e9s pour des mains lisses et en bonne sant\u00e9.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "soins quotidiens des mains",
+          "href": "/fr-ca/hand-care"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 10
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/your-care-your-style/prebiotichandcream.jpg",
+      "alt": "Cr\u00e8me pour les mains pr\u00e9biotique MAVALA, soin des mains suisse",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/27b94670-4e64-4583-a53d-84382622ed3f/Prebiotic+Hand+Cream.jpg",
+        "local_path": "blogs_v2\\images\\your-care-your-style\\prebiotichandcream.jpg",
+        "filename": "prebiotichandcream.jpg",
+        "size_bytes": 359740
+      },
+      "dimensions": {
+        "width": 1269,
+        "height": 1270
+      },
+      "styles": {
+        "width": "2000",
+        "height": "2002",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 11
+    },
+    {
+      "type": "paragraph",
+      "content": "1995 \u2014 MAVALA s'engage naturellement dans les soins des pieds, la sant\u00e9 et le bien-\u00eatre.",
+      "html": "1995 \u2014 MAVALA s'engage naturellement dans les <a href=\"/fr-ca/foot-care\">soins des pieds</a>, la sant\u00e9 et le bien-\u00eatre.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "soins des pieds",
+          "href": "/fr-ca/foot-care"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 12
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/your-care-your-style/smoothingscrubcreamforfeet.jpg",
+      "alt": "Cr\u00e8me gommante adoucissante MAVALA pour les pieds",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/88ebddee-7159-4229-a314-32acab83cd16/Smoothing+Scrub+Cream+for+feet.jpg",
+        "local_path": "blogs_v2\\images\\your-care-your-style\\smoothingscrubcreamforfeet.jpg",
+        "filename": "smoothingscrubcreamforfeet.jpg",
+        "size_bytes": 486620
+      },
+      "dimensions": {
+        "width": 1269,
+        "height": 1271
+      },
+      "styles": {
+        "width": "3477",
+        "height": "3483",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 13
+    },
+    {
+      "type": "paragraph",
+      "content": "1996 et au-del\u00e0 \u2014 MAVALA s'\u00e9tend \u00e0 la beaut\u00e9 du visage, repr\u00e9sentant bien plus que la couleur : des soins qui incorporent des ingr\u00e9dients de haute qualit\u00e9 pour traiter tout en embellissant.",
+      "html": "1996 et au-del\u00e0 \u2014 MAVALA s'\u00e9tend \u00e0 la <a href=\"/fr-ca/complexion\">beaut\u00e9 du visage</a>, repr\u00e9sentant bien plus que la couleur : des soins qui incorporent des ingr\u00e9dients de haute qualit\u00e9 pour traiter tout en embellissant.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "beaut\u00e9 du visage",
+          "href": "/fr-ca/complexion"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 14
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/your-care-your-style/serumfoundationaward.jpg",
+      "alt": "Soin du teint suisse prim\u00e9 MAVALA",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/b14a4c3a-caf8-4c81-b9db-fd8d4f5fb642/Serum+Foundation+Award.jpg",
+        "local_path": "blogs_v2\\images\\your-care-your-style\\serumfoundationaward.jpg",
+        "filename": "serumfoundationaward.jpg",
+        "size_bytes": 92506
+      },
+      "dimensions": {
+        "width": 1125,
+        "height": 1400
+      },
+      "styles": {
+        "width": "1125",
+        "height": "1400",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 15
+    },
+    {
+      "type": "paragraph",
+      "content": "2017 \u2014 MAVALA lance une gamme de soins cibl\u00e9s combinant des botaniques alpines et des ingr\u00e9dients actifs dermatologiques avanc\u00e9s.",
+      "html": "2017 \u2014 MAVALA lance une <a href=\"/fr-ca/skincare\">gamme de soins cibl\u00e9s</a> combinant des botaniques alpines et des ingr\u00e9dients actifs dermatologiques avanc\u00e9s.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "gamme de soins cibl\u00e9s",
+          "href": "/fr-ca/skincare"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 16
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/your-care-your-style/usingporedetoxhydra-matfluid.png",
+      "alt": "Application du fluide Hydra-Matt Pore Detox MAVALA, soin suisse",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/b2f62145-0f7a-44a4-8c2d-a2d9a6d3d5bb/Using+Pore+Detox+Hydra-Mat+Fluid.png",
+        "local_path": "blogs_v2\\images\\your-care-your-style\\usingporedetoxhydra-matfluid.png",
+        "filename": "usingporedetoxhydra-matfluid.png",
+        "size_bytes": 1549704
+      },
+      "dimensions": {
+        "width": 1269,
+        "height": 1269
+      },
+      "styles": {
+        "width": "1496",
+        "height": "1496",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 17
+    },
+    {
+      "type": "paragraph",
+      "content": "Suivez-nous pour d\u00e9couvrir la suite!",
+      "html": "<a href=\"https://www.instagram.com/mavala.canada/\" target=\"_blank\">Suivez-nous</a> pour d\u00e9couvrir la suite!",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Suivez-nous",
+          "href": "https://www.instagram.com/mavala.canada/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 18
+    }
+  ]
+}

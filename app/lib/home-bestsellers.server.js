@@ -130,6 +130,8 @@ export const HOME_BESTSELLER_STATIC = [
  * @returns {Promise<Array<Record<string, unknown>>>}
  */
 export async function loadHomeBestsellersData({storefront, request}) {
+  const isFr =
+    request && new URL(request.url).pathname.startsWith('/fr-ca');
   const country = storefront?.i18n?.country;
   const language = storefront?.i18n?.language;
 
@@ -168,7 +170,7 @@ export async function loadHomeBestsellersData({storefront, request}) {
     }
     return {
       key: cfg.handle,
-      to: cfg.to,
+      to: isFr ? `/fr-ca${cfg.to}` : cfg.to,
       imageSrc: cfg.imageSrc,
       imageAlt: cfg.imageAlt,
       name: cfg.name,

@@ -1440,9 +1440,9 @@
       "/images/mavaderma/03.jpg"
     ],
     "mavadry": [
-      "/images/mavadry/01_Mava-Dry.png",
-      "/images/mavadry/Mavadry+5ml.png",
-      "/images/mavadry/02_Mavadry+5ml.png"
+      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_5ml.jpg?v=1780209010",
+      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_and_Oil_Seal_Dryer.jpg?v=1780209656",
+      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/Mavadry_5ml.png?v=1777321481"
     ],
     "mavadry-spray": [
       "/images/mavadry-spray/01_Mavadry+Spray.png",
@@ -3715,5 +3715,5 @@
       "/images/shades/993 WINDSOR/03.png"
     ]
   },
-  "generated": "2026-05-13T03:18:02.349Z"
+  "generated": "2026-08-03T17:56:53.173Z"
 }

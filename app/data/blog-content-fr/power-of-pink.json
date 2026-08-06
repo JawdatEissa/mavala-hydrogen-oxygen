@@ -1,0 +1,208 @@
+{
+  "content_blocks": [
+    {
+      "type": "image",
+      "src": "/images/blog/power-of-pink/img_0050.jpg",
+      "alt": "Campagne Octobre Rose MAVALA de sensibilisation au cancer du sein",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/6ce90423-93b8-4981-8a7e-25ee563729cb/IMG_0050.jpg",
+        "local_path": "blogs_v2\\images\\power-of-pink\\img_0050.jpg",
+        "filename": "img_0050.jpg",
+        "size_bytes": 33444
+      },
+      "dimensions": {
+        "width": 960,
+        "height": 1193
+      },
+      "styles": {
+        "width": "1125",
+        "height": "1399",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Entre le moment o\u00f9 vous vous r\u00e9veillez ce matin et celui o\u00f9 vous vous couchez ce soir, 89 femmes au Canada apprendront qu'elles ont un cancer du sein. Il en sera de m\u00eame demain et chaque jour par la suite, faisant du cancer du sein le cancer le plus fr\u00e9quent chez les femmes canadiennes.",
+      "html": "Entre le moment o\u00f9 vous vous r\u00e9veillez ce matin et celui o\u00f9 vous vous couchez ce soir, 89 femmes au Canada apprendront qu'elles ont un cancer du sein. Il en sera de m\u00eame demain et chaque jour par la suite, faisant du cancer du sein le cancer le plus fr\u00e9quent chez les femmes canadiennes.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 1
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Des faits qui comptent",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "4.5px"
+      },
+      "order": 2,
+      "html": "Des faits qui comptent"
+    },
+    {
+      "type": "unordered_list",
+      "items": [
+        {
+          "text": "On estime que 32 400 femmes au Canada recevront un diagnostic de cancer du sein en 2026"
+        },
+        {
+          "text": "83 % des cas sont diagnostiqu\u00e9s chez des femmes de plus de 50 ans"
+        },
+        {
+          "text": "1 femme sur 8 au Canada recevra un diagnostic de cancer du sein au cours de sa vie"
+        },
+        {
+          "text": "Plus de femmes que jamais passent le d\u00e9pistage"
+        }
+      ],
+      "styles": {
+        "listStyleType": "disc",
+        "paddingLeft": "40px",
+        "marginTop": "14px",
+        "marginBottom": "0px"
+      },
+      "order": 3
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/power-of-pink/img_0051.jpg",
+      "alt": "Vernis \u00e0 ongles rose MAVALA pour la sensibilisation au cancer du sein",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/73dad215-e2e2-4e85-8770-32a96d10cae1/IMG_0051.jpg",
+        "local_path": "blogs_v2\\images\\power-of-pink\\img_0051.jpg",
+        "filename": "img_0051.jpg",
+        "size_bytes": 39076
+      },
+      "dimensions": {
+        "width": 960,
+        "height": 960
+      },
+      "styles": {
+        "width": "1125",
+        "height": "1125",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 4
+    },
+    {
+      "type": "paragraph",
+      "content": "MAVALA Canada est fi\u00e8re de t\u00e9moigner sa solidarit\u00e9 envers toutes les personnes touch\u00e9es par le cancer du sein pendant le mois Octobre rose. Depuis plus de 60 ans, MAVALA accompagne les femmes dans leur qu\u00eate de beaut\u00e9, de soins personnels et de bien-\u00eatre en offrant des produits test\u00e9s dermatologiquement, adapt\u00e9s aux types de peau et aux conditions les plus sensibles. Pour en savoir plus sur le d\u00e9pistage, les traitements et le soutien offerts au Canada, consultez la Soci\u00e9t\u00e9 canadienne du cancer.",
+      "html": "MAVALA Canada est fi\u00e8re de t\u00e9moigner sa solidarit\u00e9 envers toutes les personnes touch\u00e9es par le cancer du sein pendant le mois Octobre rose. Depuis plus de 60 ans, MAVALA accompagne les femmes dans leur qu\u00eate de beaut\u00e9, de soins personnels et de bien-\u00eatre en offrant des produits test\u00e9s dermatologiquement, adapt\u00e9s aux types de peau et aux conditions les plus sensibles. Pour en savoir plus sur le d\u00e9pistage, les traitements et le soutien offerts au Canada, consultez la <a href=\"https://cancer.ca/fr/\" target=\"_blank\">Soci\u00e9t\u00e9 canadienne du cancer</a>.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Soci\u00e9t\u00e9 canadienne du cancer",
+          "href": "https://cancer.ca/fr/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 5
+    },
+    {
+      "type": "paragraph",
+      "content": "Nous vous invitons \u00e0 vous joindre \u00e0 nous : partagez le message, encouragez les femmes de votre entourage \u00e0 passer leur d\u00e9pistage et contribuez \u00e0 sensibiliser toutes les personnes touch\u00e9es.",
+      "html": "Nous vous invitons \u00e0 vous joindre \u00e0 nous : partagez le message, encouragez les femmes de votre entourage \u00e0 passer leur d\u00e9pistage et contribuez \u00e0 sensibiliser toutes les personnes touch\u00e9es.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "0px"
+      },
+      "order": 6
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/power-of-pink/mava-strong-1.png",
+      "alt": "Base fortifiante MAVALA Mava-Strong pour ongles mous et d\u00e9doubl\u00e9s",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1501128679195-ODN6ICEFG6A9EHH6UZTB/Mava-Strong-1.png?format=300w",
+        "local_path": "blogs_v2\\images\\power-of-pink\\mava-strong-1.png",
+        "filename": "mava-strong-1.png",
+        "size_bytes": 69762
+      },
+      "dimensions": {
+        "width": 300,
+        "height": 400
+      },
+      "styles": {
+        "width": "237px",
+        "height": "316px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 7
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/power-of-pink/nailpolishremoverpink100ml.jpg",
+      "alt": "Dissolvant rose MAVALA, doux pour les ongles fragiles",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1470212772903-AN2V8FBUAMP1D9OKIPWK/Nail+Polish+Remover+Pink+100ml.jpg?format=300w",
+        "local_path": "blogs_v2\\images\\power-of-pink\\nailpolishremoverpink100ml.jpg",
+        "filename": "nailpolishremoverpink100ml.jpg",
+        "size_bytes": 12104
+      },
+      "dimensions": {
+        "width": 300,
+        "height": 526
+      },
+      "styles": {
+        "width": "237px",
+        "height": "415.531px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 8
+    },
+    {
+      "type": "paragraph",
+      "content": "Les produits sont s\u00e9curitaires \u00e0 utiliser pendant les traitements contre le cancer.",
+      "html": "Les produits sont s\u00e9curitaires \u00e0 utiliser pendant les traitements contre le cancer.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 9
+    }
+  ]
+}

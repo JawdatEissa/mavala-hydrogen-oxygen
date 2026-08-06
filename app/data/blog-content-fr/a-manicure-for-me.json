@@ -1,0 +1,372 @@
+{
+  "content_blocks": [
+    {
+      "type": "image",
+      "src": "/images/blog/a-manicure-for-me/mavalapinkmanicure.png",
+      "alt": "Manucure rose MAVALA avec vernis \u00e0 ongles suisse",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/388f7dd3-3eaa-4236-b888-2bdfb3ee110b/Mavala+Pink+Manicure.png",
+        "local_path": "blogs_v2\\images\\a-manicure-for-me\\mavalapinkmanicure.png",
+        "filename": "mavalapinkmanicure.png",
+        "size_bytes": 1053644
+      },
+      "dimensions": {
+        "width": 1024,
+        "height": 1280
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1500",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Dans un monde qui glorifie la course, la vitesse et le \u00ab toujours plus \u00bb, il y a quelque chose de luxueux dans le simple rituel d'une manucure. Que ce soit au salon ou \u00e0 la maison, elle offre une rare invitation \u00e0 faire une pause \u2014 \u00e0 \u00eatre pr\u00e9sente et \u00e0 se reconnecter avec soi-m\u00eame.",
+      "html": "Dans un monde qui glorifie la course, la vitesse et le \u00ab toujours plus \u00bb, il y a quelque chose de luxueux dans le simple rituel d'une manucure. Que ce soit au salon ou \u00e0 la maison, elle offre une rare invitation \u00e0 faire une pause \u2014 \u00e0 \u00eatre pr\u00e9sente et \u00e0 se reconnecter avec soi-m\u00eame.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 1
+    },
+    {
+      "type": "paragraph",
+      "content": "Guid\u00e9e par l'expertise de Lynn Mason, formatrice mondiale MAVALA, cette routine \u00e9tape par \u00e9tape rehaussera non seulement l'apparence de vos ongles, mais aussi votre \u00e9tat d'esprit. La pr\u00e9paration est intentionnelle, l'application patiente, et les r\u00e9sultats radieux.",
+      "html": "Guid\u00e9e par l'expertise de Lynn Mason, formatrice mondiale MAVALA, cette routine \u00e9tape par \u00e9tape rehaussera non seulement l'apparence de vos ongles, mais aussi votre \u00e9tat d'esprit. La pr\u00e9paration est intentionnelle, l'application patiente, et les r\u00e9sultats radieux.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 2
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "PR\u00c9PARER : LA PR\u00c9PARATION EST LA BASE D'UNE MANUCURE \u00c9L\u00c9GANTE QUI TIENT LA DISTANCE.",
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "color": "rgb(92, 102, 111)",
+        "marginTop": "21px",
+        "marginBottom": "4.2px"
+      },
+      "order": 3,
+      "html": "PR\u00c9PARER : LA PR\u00c9PARATION EST LA BASE D'UNE MANUCURE \u00c9L\u00c9GANTE QUI TIENT LA DISTANCE."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "\u00c9tape 1 \u2014 Retirez l'ancien vernis et limez chaque ongle en courbes longues et fluides de la pointe vers le centre. Ne limez pas d'avant en arri\u00e8re en scie, car cela chauffe l'ongle, effiloche les bords et favorise l'\u00e9caillage.",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "24px",
+        "marginBottom": "4.5px"
+      },
+      "order": 4,
+      "html": "\u00c9tape 1 \u2014 Retirez l'ancien vernis et <a href=\"/fr-ca/products/emery-boards\">limez</a> chaque ongle en courbes longues et fluides de la pointe vers le centre. Ne limez pas d'avant en arri\u00e8re en scie, car cela chauffe l'ongle, effiloche les bords et favorise l'\u00e9caillage.",
+      "links": [
+        {
+          "text": "limez",
+          "href": "/fr-ca/products/emery-boards"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "\u00c9tape 2 \u2014 Appliquez une petite goutte de cr\u00e8me pour cuticules sur chaque ongle et massez. Dissolvez une pastille de manucure dans un bol d'eau ti\u00e8de et faites tremper les mains (pendant quelques minutes). L'eau ordinaire se transforme en une solution effervescente nourrissante en ajoutant la pastille de manucure.",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "24px",
+        "marginBottom": "4.5px"
+      },
+      "order": 5,
+      "html": "\u00c9tape 2 \u2014 Appliquez une petite goutte de <a href=\"/fr-ca/products/cuticle-cream\">cr\u00e8me pour cuticules</a> sur chaque ongle et massez. Dissolvez une <a href=\"/fr-ca/nail-care\">pastille de manucure</a> dans un bol d'eau ti\u00e8de et faites tremper les mains (pendant quelques minutes). L'eau ordinaire se transforme en une solution effervescente nourrissante en ajoutant la pastille de manucure.",
+      "links": [
+        {
+          "text": "cr\u00e8me pour cuticules",
+          "href": "/fr-ca/products/cuticle-cream"
+        },
+        {
+          "text": "pastille de manucure",
+          "href": "/fr-ca/nail-care"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "\u00c9tape 3 \u2014 S\u00e9chez les mains et appliquez une fine couche de dissolvant pour cuticules sur le contour de chaque ongle, repoussez d\u00e9licatement les cuticules envahissantes avec un b\u00e2tonnet en corne pour cr\u00e9er une plaque ungu\u00e9ale nette et raffin\u00e9e. Enfin, utilisez du dissolvant de vernis pour \u00e9liminer toute trace d'humidit\u00e9 sur l'ongle.",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "24px",
+        "marginBottom": "0px"
+      },
+      "order": 6,
+      "html": "\u00c9tape 3 \u2014 S\u00e9chez les mains et appliquez une fine couche de <a href=\"/fr-ca/products/cuticle-remover\">dissolvant pour cuticules</a> sur le contour de chaque ongle, repoussez d\u00e9licatement les cuticules envahissantes avec un <a href=\"/fr-ca/products/hoofstick\">b\u00e2tonnet en corne</a> pour cr\u00e9er une plaque ungu\u00e9ale nette et raffin\u00e9e. Enfin, utilisez du <a href=\"/fr-ca/nail-care\">dissolvant de vernis</a> pour \u00e9liminer toute trace d'humidit\u00e9 sur l'ongle.",
+      "links": [
+        {
+          "text": "dissolvant pour cuticules",
+          "href": "/fr-ca/products/cuticle-remover"
+        },
+        {
+          "text": "b\u00e2tonnet en corne",
+          "href": "/fr-ca/products/hoofstick"
+        },
+        {
+          "text": "dissolvant de vernis",
+          "href": "/fr-ca/nail-care"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/a-manicure-for-me/mavalacuticleremover.png",
+      "alt": "Dissolvant pour cuticules MAVALA pour un contour net",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/e321ec6c-de87-42c6-a64b-020b73dfdaba/Mavala+Cuticle+Remover.png",
+        "local_path": "blogs_v2\\images\\a-manicure-for-me\\mavalacuticleremover.png",
+        "filename": "mavalacuticleremover.png",
+        "size_bytes": 928926
+      },
+      "dimensions": {
+        "width": 1012,
+        "height": 1280
+      },
+      "styles": {
+        "width": "1186",
+        "height": "1500",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 7
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "PEINDRE : LA PATIENCE EST ESSENTIELLE POUR UN R\u00c9SULTAT IMPECCABLE!",
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "color": "rgb(92, 102, 111)",
+        "marginTop": "0px",
+        "marginBottom": "4.2px"
+      },
+      "order": 8,
+      "html": "PEINDRE : LA PATIENCE EST ESSENTIELLE POUR UN R\u00c9SULTAT IMPECCABLE!"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "\u00c9tape 4 \u2014 Les pointes des ongles sont les plus fragiles ; en utilisant un durcisseur p\u00e9n\u00e9trant, votre manucure sera moins sujette \u00e0 l'\u00e9caillage. Appliquez sur le bord libre des ongles et laissez poser une minute pour prendre.",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "24px",
+        "marginBottom": "4.5px"
+      },
+      "order": 9,
+      "html": "\u00c9tape 4 \u2014 Les pointes des ongles sont les plus fragiles ; en utilisant un <a href=\"/fr-ca/products/mavala-scientifique-k\">durcisseur p\u00e9n\u00e9trant</a>, votre manucure sera moins sujette \u00e0 l'\u00e9caillage. Appliquez sur le bord libre des ongles et laissez poser une minute pour prendre.",
+      "links": [
+        {
+          "text": "durcisseur p\u00e9n\u00e9trant",
+          "href": "/fr-ca/products/mavala-scientifique-k"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "\u00c9tape 5 \u2014 Appliquez une base comme \u00e9cran entre la plaque ungu\u00e9ale et le vernis. N'agitez pas la bouteille trop vigoureusement avant l'application, car cela cr\u00e9e de minuscules bulles d'air qui compromettent le r\u00e9sultat. Laissez s\u00e9cher compl\u00e8tement.",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "24px",
+        "marginBottom": "4.5px"
+      },
+      "order": 10,
+      "html": "\u00c9tape 5 \u2014 Appliquez <a href=\"/fr-ca/products/mavala-002-protective-base-coat\">une base</a> comme \u00e9cran entre la plaque ungu\u00e9ale et le vernis. N'agitez pas la bouteille trop vigoureusement avant l'application, car cela cr\u00e9e de minuscules bulles d'air qui compromettent le r\u00e9sultat. Laissez s\u00e9cher compl\u00e8tement.",
+      "links": [
+        {
+          "text": "une base",
+          "href": "/fr-ca/products/mavala-002-protective-base-coat"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "\u00c9tape 6 \u2014 Appliquez deux fines couches du vernis souhait\u00e9, en peignant un doigt \u00e0 la fois et les dix doigts avant de commencer la deuxi\u00e8me couche. Si vous surchargez l'ongle de vernis, il para\u00eetra non seulement tachet\u00e9, mais sera aussi plus sujet \u00e0 l'\u00e9caillage.",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "24px",
+        "marginBottom": "4.5px"
+      },
+      "order": 11,
+      "html": "\u00c9tape 6 \u2014 Appliquez deux fines couches <a href=\"/fr-ca/color\">du vernis souhait\u00e9</a>, en peignant un doigt \u00e0 la fois et les dix doigts avant de commencer la deuxi\u00e8me couche. Si vous surchargez l'ongle de vernis, il para\u00eetra non seulement tachet\u00e9, mais sera aussi plus sujet \u00e0 l'\u00e9caillage.",
+      "links": [
+        {
+          "text": "du vernis souhait\u00e9",
+          "href": "/fr-ca/color"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "\u00c9tape 7 \u2014 Scellez votre manucure avec un top coat \u00e0 s\u00e9chage rapide pour un r\u00e9sultat express. Appliquez une petite quantit\u00e9 sous le bord libre de l'ongle pour une protection suppl\u00e9mentaire. R\u00e9appliquez tous les deux jours pour une tenue durable.",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "24px",
+        "marginBottom": "0px"
+      },
+      "order": 12,
+      "html": "\u00c9tape 7 \u2014 Scellez votre manucure avec un <a href=\"/fr-ca/products/colorfix\">top coat \u00e0 s\u00e9chage rapide</a> pour un r\u00e9sultat express. Appliquez une petite quantit\u00e9 sous le bord libre de l'ongle pour une protection suppl\u00e9mentaire. R\u00e9appliquez tous les deux jours pour une tenue durable.",
+      "links": [
+        {
+          "text": "top coat \u00e0 s\u00e9chage rapide",
+          "href": "/fr-ca/products/colorfix"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/a-manicure-for-me/applyingmavalascientifiquenailhardener.png",
+      "alt": "Application du durcisseur d'ongles suisse MAVALA Scientifique K+",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/55d3caf0-d1b2-4fdb-839b-57308cf34cfc/Applying+Mavala+Scientifique+Nail+Hardener.png",
+        "local_path": "blogs_v2\\images\\a-manicure-for-me\\applyingmavalascientifiquenailhardener.png",
+        "filename": "applyingmavalascientifiquenailhardener.png",
+        "size_bytes": 1083520
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1500
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1500",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 13
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "LA TOUCHE FINALE\u2026",
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "color": "rgb(92, 102, 111)",
+        "marginTop": "0px",
+        "marginBottom": "4.2px"
+      },
+      "order": 14,
+      "html": "LA TOUCHE FINALE\u2026"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "\u00c9tape 8 \u2014 Une fois votre manucure compl\u00e8tement s\u00e8che, appliquez une cr\u00e8me pour les mains pour une finition nourrie, hydrat\u00e9e et radieuse.",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "24px",
+        "marginBottom": "0px"
+      },
+      "order": 15,
+      "html": "\u00c9tape 8 \u2014 Une fois votre manucure compl\u00e8tement s\u00e8che, appliquez une <a href=\"/fr-ca/products/prebiotic-hand-cream\">cr\u00e8me pour les mains</a> pour une finition nourrie, hydrat\u00e9e et radieuse.",
+      "links": [
+        {
+          "text": "cr\u00e8me pour les mains",
+          "href": "/fr-ca/products/prebiotic-hand-cream"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/a-manicure-for-me/mavalaprebiotichandcream.png",
+      "alt": "Cr\u00e8me pour les mains pr\u00e9biotique MAVALA, soin suisse",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/b5d9edeb-7316-41d8-a1d7-4bc3d7406c08/Mavala+Prebiotic+Hand+Cream.png",
+        "local_path": "blogs_v2\\images\\a-manicure-for-me\\mavalaprebiotichandcream.png",
+        "filename": "mavalaprebiotichandcream.png",
+        "size_bytes": 1509542
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1500
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1500",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 16
+    },
+    {
+      "type": "paragraph",
+      "content": "\ud83d\uded2 Magasinez tout ce dont vous avez besoin en une seule option pratique et portable ici!",
+      "html": "\ud83d\uded2 Magasinez tout ce dont vous avez besoin en <a href=\"/fr-ca/nail-care\">une seule option pratique et portable</a> ici!",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "portable option here",
+          "href": "/fr-ca/nail-care",
+          "target": ""
+        },
+        {
+          "text": "une seule option pratique et portable",
+          "href": "/fr-ca/nail-care"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 17
+    }
+  ]
+}

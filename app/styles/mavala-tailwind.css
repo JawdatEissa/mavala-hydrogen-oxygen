@@ -28,6 +28,32 @@
   .snap-stop-always {
     scroll-snap-stop: always;
   }
+
+  /* PDP color swatch dot — concentric circular ring (mavala.com), zero layout shift */
+  .pdp-swatch-dot {
+    margin-bottom: 0.25rem;
+    height: 2.5rem;
+    width: 2.5rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    box-shadow: none;
+    transition: box-shadow 150ms ease-out;
+  }
+
+  .pdp-swatch-dot--selected,
+  .group:focus-visible .pdp-swatch-dot {
+    box-shadow:
+      0 0 0 2px #fff,
+      0 0 0 5px #1a1a1a;
+  }
+
+  @media (hover: hover) {
+    .group:hover .pdp-swatch-dot:not(.pdp-swatch-dot--selected) {
+      box-shadow:
+        0 0 0 2px #fff,
+        0 0 0 3.5px #9ca3af;
+    }
+  }
 }
 
 /* Mavala Brand Styles - Matching mavala.com */
@@ -47,6 +73,7 @@
   }
 
   body {
+    overflow-x: clip; /* contain paint without creating a scroll container (keeps position:sticky working) */
     /* Let Tailwind's `font-sans` (Archivo) win globally */
     @apply antialiased font-sans font-light;
     color: var(--color-dark, #272724);
@@ -159,6 +186,16 @@
   .product-image-reflection {
     -webkit-box-reflect: below 2px
       linear-gradient(transparent 60%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0.35));
+  }
+
+  .product-card-media-transform {
+    transform: translateY(var(--pc-offset-y, 0)) scale(var(--pc-scale-mobile, 1));
+  }
+
+  @media (min-width: 768px) {
+    .product-card-media-transform {
+      transform: translateY(var(--pc-offset-y, 0)) scale(var(--pc-scale-desktop, 1));
+    }
   }
 
   .product-card-image {

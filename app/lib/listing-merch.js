@@ -35,6 +35,7 @@ const LISTING_FORCED_OUT_OF_STOCK_HANDLES = new Set([
   'healthy-glow-cream',
   'healthy-glow-kit',
   'healthy-glow-serum',
+  'intensive-serum',
   'kabuki-brush',
   'khol-kajal-eye-contour-pencil',
   'lash-party',
@@ -83,6 +84,7 @@ const LISTING_FORCED_OUT_OF_STOCK_HANDLES = new Set([
   'tanoa-oil-tiare',
   'time-release-system',
   'toenail-nippers',
+  'toning-lotion-pore-detox',
   'wet-and-dry-powder',
 ]);
 

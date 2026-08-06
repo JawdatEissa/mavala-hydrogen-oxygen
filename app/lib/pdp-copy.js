@@ -4,6 +4,28 @@
  * mainDescription cleanup, feature blocks).
  */
 
+import {getPdpBenefitBadges} from '~/lib/pdp-benefits';
+
+/** Legacy Squarespace IE popup script was stored as "description" for some SKUs. */
+export function isCorruptLegacyPdpCopy(text) {
+  if (!text || typeof text !== 'string') return false;
+  return /\bfunction\s+MakePopup\b|window\.createPopup|var\s+popupWindow\s*=/i.test(
+    text,
+  );
+}
+
+/** @type {Record<string, string>} */
+export const POPUP_SCRIPT_DESCRIPTION_FALLBACKS = {
+  'mavadry-spray':
+    'MAVADRY SPRAY dries nail polish quickly to help prevent smudging and ' +
+    'flaking, while enhancing colour and adding shine. A manicure time-saver ' +
+    'for a fast, glossy finish.',
+  'ridge-filler':
+    'MAVALA Ridge Filler smooths ridges and uneven texture on the nail surface, ' +
+    'creating an even base for colour. Matifying pigments help hide irregularities ' +
+    'for a flawless manicure finish.',
+};
+
 /**
  * @param {string | undefined} rawTitle
  */
@@ -12,11 +34,14 @@ export function formatPdpTitle(rawTitle) {
   const trimmed = String(rawTitle).trim();
   if (trimmed === 'THE BASICS') return 'The Basics';
   const isAllCaps = trimmed === trimmed.toUpperCase() && /[A-Z]/.test(trimmed);
+  let result;
   if (isAllCaps) {
     const lower = trimmed.toLowerCase();
-    return lower.replace(/\b([a-z])/g, (m) => m.toUpperCase());
+    result = lower.replace(/\b([a-z])/g, (m) => m.toUpperCase());
+  } else {
+    result = trimmed;
   }
-  return trimmed;
+  return result.replace(/^MAVALA\b/i, 'Mavala');
 }
 
 /**
@@ -70,54 +95,43 @@ export function computePdpVolumeLabel(scraped, selectedVariant, options) {
  * @param {string | undefined} shopifyDescription
  */
 export function getPdpMainDescription(scraped, shopifyDescription) {
+  const slug =
+    scraped && typeof scraped.slug === 'string' ? scraped.slug.trim() : '';
+
+  const shopify =
+    typeof shopifyDescription === 'string' ? shopifyDescription.trim() : '';
+  if (shopify && !isCorruptLegacyPdpCopy(shopify)) {
+    return shopify;
+  }
+
   const raw =
     scraped && typeof scraped.main_description === 'string'
       ? scraped.main_description
       : '';
-  const isPopupScript =
-    /\bfunction\s+MakePopup\b|window\.createPopup|var\s+popupWindow\s*=/i.test(
-      raw,
-    );
 
-  if (raw && !isPopupScript) return raw;
+  if (raw && !isCorruptLegacyPdpCopy(raw)) return raw;
 
-  if (isPopupScript) {
-    const slug =
-      scraped && typeof scraped.slug === 'string' ? scraped.slug : '';
-    if (slug === 'mavadry-spray') {
-      return (
-        'MAVADRY SPRAY dries nail polish quickly to help prevent smudging and ' +
-        'flaking, while enhancing colour and adding shine. A manicure time-saver ' +
-        'for a fast, glossy finish.'
-      );
-    }
-    if (
-      scraped &&
-      typeof scraped.tagline === 'string' &&
-      scraped.tagline.trim()
-    ) {
-      return scraped.tagline.trim();
-    }
+  if (slug && POPUP_SCRIPT_DESCRIPTION_FALLBACKS[slug]) {
+    return POPUP_SCRIPT_DESCRIPTION_FALLBACKS[slug];
   }
 
-  return typeof shopifyDescription === 'string' ? shopifyDescription.trim() : '';
+  if (
+    scraped &&
+    typeof scraped.tagline === 'string' &&
+    scraped.tagline.trim()
+  ) {
+    return scraped.tagline.trim();
+  }
+
+  return '';
 }
 
 /**
  * @param {string} handle
  * @param {object | null | undefined} scraped
+ * @param {{ value?: string | null; type?: string | null } | null | undefined} [benefitsMetafield]
  * @returns {string[]}
  */
-export function getPdpFeatureLines(handle, scraped) {
-  if (handle === 'mavala-stop') {
-    return [
-      'Bitter nail polish for beautiful nails',
-      'Dermatologically tested',
-    ];
-  }
-  const kb = scraped?.key_benefits;
-  if (Array.isArray(kb) && kb.length > 0) {
-    return kb.map((b) => String(b).trim()).filter(Boolean);
-  }
-  return ['Vegan formula', 'Long-lasting hold and shine'];
+export function getPdpFeatureLines(handle, scraped, benefitsMetafield) {
+  return getPdpBenefitBadges({handle, scraped, benefitsMetafield});
 }

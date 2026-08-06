@@ -44,6 +44,13 @@ export default async function handleRequest(
       'https://images.squarespace-cdn.com',
       'http://static1.squarespace.com',
       'https://static1.squarespace.com',
+      // Google Ads conversion beacon pixels
+      'https://www.google.com',
+      'https://googleads.g.doubleclick.net',
+      'https://www.googleadservices.com',
+      // Google Tag Manager / remarketing pixels (region-specific domains)
+      'https://www.googletagmanager.com',
+      'https://*.google.com',
     ],
     mediaSrc: ["'self'", 'https://cdn.shopify.com', 'https://cdn.sanity.io'],
     connectSrc: [
@@ -51,8 +58,29 @@ export default async function handleRequest(
       'https://monorail-edge.shopifysvc.com',
       'https://cdn.shopify.com',
       'https://cdn.sanity.io',
+      // Google Analytics 4 data collection
+      'https://www.google-analytics.com',
+      'https://analytics.google.com',
+      'https://region1.google-analytics.com',
+      // Google Tag Manager
+      'https://www.googletagmanager.com',
+      // Google Ads conversion tracking
+      'https://www.googleadservices.com',
+      'https://googleads.g.doubleclick.net',
+      'https://stats.g.doubleclick.net',
+      // Google conversion / remarketing / Merchant Center analytics
+      'https://www.google.com',
+      'https://www.merchant-center-analytics.goog',
+      'https://*.google.com',
+    ],
+    scriptSrc: [
+      "'self'",
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      'https://www.googletagmanager.com',
     ],
     frameSrc: [
+      'https://www.googletagmanager.com',
       'https://www.youtube-nocookie.com',
       'https://www.youtube.com',
     ],

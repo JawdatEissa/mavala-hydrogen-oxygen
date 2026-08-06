@@ -52,7 +52,7 @@ export default function ShippingInfoPage() {
                   <span className="text-[#ae1932] mr-2">•</span>
                   <span>
                     <strong className="text-[#1c1c1c]">Free</strong> for orders
-                    $74.99 and above. In addition, orders over $100 receive a free trial
+                    $74.99 and above. In addition, orders over $49.99 receive a free trial
                     size product.
                   </span>
                 </li>

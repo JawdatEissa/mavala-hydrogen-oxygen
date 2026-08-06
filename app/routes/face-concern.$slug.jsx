@@ -5,6 +5,7 @@ import {MavalaCares} from '~/components/MavalaCares';
 import {findScrapedProductFlexible} from '~/lib/scraped-products.server';
 import {formatPdpTitle} from '~/lib/pdp-copy';
 import {getListingMeta} from '~/lib/product-meta';
+import {isProductListingOutOfStock} from '~/lib/listing-merch';
 
 /**
  * @param {Route.LoaderArgs} args
@@ -138,6 +139,9 @@ export default function FaceConcernPage() {
                       product.price) ||
                     '';
                   const meta = getListingMeta(product);
+                  // Same rule as /color and /search: merch-forced OOS list or
+                  // `out_of_stock` in the catalog JSON.
+                  const outOfStock = isProductListingOutOfStock(product);
                   return (
                     <BestsellerCard
                       key={product.slug}
@@ -151,6 +155,7 @@ export default function FaceConcernPage() {
                       meta={meta}
                       badgeText=""
                       showQuickAdd={false}
+                      outOfStock={outOfStock}
                     />
                   );
                 })}

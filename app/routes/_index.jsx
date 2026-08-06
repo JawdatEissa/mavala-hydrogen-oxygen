@@ -2,44 +2,56 @@ import {Link, useLoaderData, useLocation} from 'react-router';
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {BestsellerCard} from '~/components/BestsellerCard';
 import {HeroVideo} from '~/components/HeroVideo';
-import {LANDING_HERO_VIDEO_URL} from '~/config/hero-video-urls';
+import {
+  LANDING_HERO_MOBILE_VIDEO_URL,
+  LANDING_HERO_VIDEO_URL,
+} from '~/config/hero-video-urls';
 import {loadHomeBestsellersData} from '~/lib/home-bestsellers.server';
-import {originFor} from '~/lib/seo';
+import {originFor, buildMeta, frUrlFor} from '~/lib/seo';
+import blogData from '~/data/blogs.json';
+import {
+  BLOG_TRANSLATIONS,
+  HOMEPAGE_BLOG_IMAGES,
+  HOMEPAGE_BLOG_SLUGS,
+} from '~/data/blog-translations';
+import {blogPostPath} from '~/lib/blog-i18n';
+import {useT, useLocalePath, useLocale} from '~/lib/useLocale';
 
 /**
  * @type {Route.MetaFunction}
  */
 export const meta = ({data}) => {
   const origin = data?.seoOrigin || 'https://mavala.ca';
-  const title = 'Mavala Canada | Swiss Nail Care, Nail Polish & Eye Beauty Since 1959';
-  const description = 'Shop Mavala in Canada: Swiss-made nail hardeners, nutritive nail creams, prostaglandin-free lash and brow serums, and 100+ nail polish shades. Family-run since 1959. Free shipping over $75.';
+  const title = 'MAVALA | Official Swiss Nail Care Store in Canada | Since 1959';
+  const description = 'MAVALA Canada — the official Canadian store for MAVALA Switzerland. Shop Swiss-made nail hardeners, nutritive nail creams, 100+ Mini Color nail polish shades, and prostaglandin-free lash serums. Family-run Geneva laboratory since 1959. Free shipping on orders $74.99 and above.';
   const thumbnailUrl = `${origin}/brand-mission-1.jpg`;
+  const frUrl = `${origin}${frUrlFor('/')}`;
 
   return [
-    {title},
-    {name: 'description', content: description},
-    {property: 'og:title', content: title},
-    {property: 'og:description', content: description},
-    {property: 'og:type', content: 'website'},
+    ...buildMeta({
+      title,
+      description,
+      url: origin,
+      enUrl: origin,
+      frUrl,
+      ogImage: thumbnailUrl,
+    }),
     {property: 'og:video', content: LANDING_HERO_VIDEO_URL},
     {property: 'og:video:type', content: 'video/mp4'},
-    {property: 'og:image', content: thumbnailUrl},
-    {name: 'twitter:card', content: 'summary_large_image'},
-    {name: 'twitter:title', content: title},
-    {name: 'twitter:image', content: thumbnailUrl},
     {'script:ld+json': {
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
-      name: 'MAVALA Switzerland Canada | Swiss Nail Care, Hand Care & Eye Beauty Since 1959',
-      description: 'MAVALA Switzerland reinvents itself in Canada. Discover Swiss-made nail care, nail polish, hand care and eye beauty products crafted with care, patience, and naturalness in Geneva since 1959. Shop Mavala Canada for nail hardeners, nutritive creams, prostaglandin-free lash serums and over 100 Mini Color shades.',
+      name: 'MAVALA | Official Swiss Nail Care Store in Canada | Since 1959',
+      description: 'MAVALA Canada — the official Canadian store for MAVALA Switzerland. Swiss-made nail care, nail polish, hand care and eye beauty products crafted with care, patience, and naturalness in Geneva since 1959. Shop Mavala Canada for nail hardeners, nutritive creams, prostaglandin-free lash serums and over 100 Mini Color shades.',
       thumbnailUrl,
       uploadDate: '2025-01-01',
       contentUrl: LANDING_HERO_VIDEO_URL,
       embedUrl: LANDING_HERO_VIDEO_URL,
       publisher: {
         '@type': 'Organization',
-        name: 'MAVALA Switzerland',
+        name: 'MAVALA',
         url: origin,
+        '@id': `${origin}/#organization`,
       },
     }},
   ];
@@ -60,6 +72,9 @@ export async function loader(args) {
 export default function Homepage() {
   const {bestSellers} = useLoaderData();
   const location = useLocation();
+  const t = useT();
+  const lp = useLocalePath();
+  const lang = useLocale();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -104,70 +119,61 @@ export default function Homepage() {
     return () => cancelAnimationFrame(id);
   }, [location.pathname, location.hash, location.key]);
 
-  const blogPosts = [
-    {
-      title: 'The Power Of Pink Campaign… let’s join forces',
-      date: 'OCT 21, 2025',
-      image: '/blog-power-of-pink.jpg',
-      to: '/blog/power-of-pink',
-    },
-    {
-      title: 'Breaking Up with Synthetic Nails!',
-      date: 'OCT 3, 2025',
-      image: '/blog-breaking-up-with-synthetics.jpg',
-      to: '/blog/breaking-up-with-synthetic-nails',
-    },
-    {
-      title: 'The Art of Polka Dot Nails',
-      date: 'SEP 25, 2025',
-      image: '/blog-polka-dots.jpg',
-      to: '/blog/polka-dot-nails',
-    },
-    {
-      title: 'New season nail trends',
-      date: 'AUG 19, 2025',
-      image: '/blog-nail-trends.jpg',
-      to: '/blog/nail-trends',
-    },
-    {
-      title: 'Old-school beauty rules',
-      date: 'AUG 7, 2025',
-      image: '/blog-beauty-myths.jpg',
-      to: '/blog/beauty-myths',
-    },
-    {
-      title: 'More than a manicure, it’s a moment for me',
-      date: 'JUL 3, 2025',
-      image: '/blog-manicure-for-me.jpg',
-      to: '/blog/a-manicure-for-me',
-    },
-  ];
+  const blogPosts = HOMEPAGE_BLOG_SLUGS.map((slug) => {
+    const enBlog = blogData.blogs.find((b) => b.slug === slug);
+    const frMeta = BLOG_TRANSLATIONS[slug];
+    const enTitle = enBlog?.metadata?.title ?? slug;
+    return {
+      title: lang === 'fr' ? frMeta?.title ?? enTitle : enTitle,
+      date:
+        lang === 'fr'
+          ? frMeta?.date ?? enBlog?.metadata?.date ?? ''
+          : enBlog?.metadata?.date ?? '',
+      image: HOMEPAGE_BLOG_IMAGES[slug],
+      to: blogPostPath(slug, lang),
+    };
+  });
 
   return (
     <div>
-      <HeroVideo src={LANDING_HERO_VIDEO_URL} />
+      <HeroVideo
+        src={LANDING_HERO_VIDEO_URL}
+        mobileSrc={LANDING_HERO_MOBILE_VIDEO_URL}
+        overlay={{
+          ctaLabel: t('DISCOVER', 'DÉCOUVRIR'),
+          ctaTo: lp('/the-brand#products'),
+        }}
+      />
 
-      <section className="mt-8 md:mt-0 py-10 md:py-20 text-center bg-white px-6">
+      <section
+        id="home-intro"
+        className="pt-10 pb-4 md:py-20 text-center bg-white px-6"
+      >
         <div className="mx-auto max-w-4xl">
           <h1
             className="home-hero-tagline font-['Archivo'] text-[30px] md:text-[34px] font-semibold text-[rgb(174,25,50)] uppercase text-center tracking-[2px] leading-[36px] md:leading-[40px]"
           >
-            YOUR CARE. YOUR STYLE. SINCE 1959.
+            MAVALA CANADA
           </h1>
           <h2 className="font-['Archivo'] text-[16px] md:text-[18px] font-normal text-[#5c666f] text-center tracking-[0.5px] leading-[22px] md:leading-[26px] mt-[16px] mb-0">
-            Swiss Nail Care, Lash Care and Hand Care, Made in Geneva
+            {t(
+              'Official Canadian Store for Swiss Nail Care, Hand Care & Eye Beauty',
+              'Boutique officielle canadienne de soins des ongles, des mains et des yeux',
+            )}
           </h2>
           <p className="home-hero-copy home-hero-mission font-['Archivo'] text-[#1C1C1C] text-[17px] md:text-[19px] font-normal tracking-[0.2px] leading-[24px] md:leading-[27px] text-center mt-[24px] mb-0 mx-[20px]">
-            Our Mission: We continually contribute to the fulfilment of both
-            beauty and wellbeing by crafting exceptional Swiss products.
+            {t(
+              'Our Mission: We continually contribute to the fulfilment of both beauty and wellbeing by crafting exceptional Swiss products.',
+              'Notre mission\u00a0: Nous contribuons continuellement à la beauté et au bien-être en créant des produits suisses exceptionnels.',
+            )}
           </p>
-          <p className="home-hero-copy home-hero-label block font-['Archivo'] text-[17px] md:text-[19px] font-semibold uppercase tracking-[1px] leading-[21px] md:leading-[23px] text-[rgb(92,102,111)] text-center mt-[24px] mb-0">
-            NEW PRODUCTS
+          <p className="home-hero-copy home-hero-label block font-['Archivo'] text-[17px] md:text-[19px] font-semibold uppercase tracking-[1px] leading-[21px] md:leading-[23px] text-[rgb(92,102,111)] text-center">
+            {t('NEW PRODUCTS', 'NOUVEAUX PRODUITS')}
           </p>
         </div>
       </section>
 
-      <section className="mt-4 md:-mt-12 pb-8 md:pb-12 bg-white">
+      <section className="mt-0 md:-mt-12 pb-8 md:pb-12 bg-white">
         <div className="mx-auto px-4 md:px-8 lg:px-12 max-w-[1800px]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
             <div className="flex flex-col items-center">
@@ -177,15 +183,15 @@ export default function Homepage() {
               >
                 <img
                   src="/Mavadry-Banner.png"
-                  alt="Mavadry Spray - Dry your polish in seconds"
+                  alt="Mavala Mavadry Spray — fast-drying nail polish spray available in Canada"
                   className="absolute top-0 left-0 w-full h-full object-cover"
                 />
               </div>
               <Link
-                to="/products/mavadry-spray"
+                to={lp('/products/mavadry-spray')}
                 className="inline-block mt-6 px-[32px] py-[16px] border-solid border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[14px] font-light uppercase tracking-[1.01px] hover:bg-[#ae1932] hover:text-white transition-colors duration-100 ease-linear"
               >
-                VIEW MAVADRY SPRAY
+                {t('VIEW MAVADRY SPRAY', 'VOIR MAVADRY SPRAY')}
               </Link>
             </div>
 
@@ -196,15 +202,15 @@ export default function Homepage() {
               >
                 <img
                   src="/Double-Brow_Card_Banner.png"
-                  alt="Double-Brow Eyebrow Serum"
+                  alt="Mavala Double-Brow eyebrow serum — Swiss eye beauty care in Canada"
                   className="absolute top-0 left-0 w-full h-full object-cover"
                 />
               </div>
               <Link
-                to="/products/double-brow"
+                to={lp('/products/double-brow')}
                 className="inline-block mt-6 px-[32px] py-[16px] border-solid border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-[14px] font-light uppercase tracking-[1.01px] hover:bg-[#ae1932] hover:text-white transition-colors duration-100 ease-linear"
               >
-                VIEW DOUBLE-BROW
+                {t('VIEW DOUBLE-BROW', 'VOIR DOUBLE-BROW')}
               </Link>
             </div>
           </div>
@@ -216,7 +222,7 @@ export default function Homepage() {
           <h2
             className="home-bestsellers-heading font-['Archivo'] text-[15px] font-semibold uppercase tracking-[1px] leading-[18.2px] text-[rgb(92,102,111)] text-center mb-10 md:mb-14"
           >
-            BEST SELLERS
+            {t('BEST SELLERS', 'MEILLEURES VENTES')}
           </h2>
 
           <div className="relative group/nav rounded-2xl overflow-hidden">
@@ -348,72 +354,72 @@ export default function Homepage() {
           <h2
             className="home-shopbycategory-heading font-['Archivo'] text-[25px] font-semibold text-[rgb(174,25,50)] uppercase text-center tracking-[2px] leading-[30px] mb-10 md:mb-14 px-4"
           >
-            SHOP BY CATEGORY
+            {t('SHOP BY CATEGORY', 'MAGASINER PAR CATÉGORIE')}
           </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-[7px]">
             <Link
-              to="/nail-care"
+              to={lp('/nail-care')}
               className="relative aspect-square overflow-hidden group"
             >
               <img
                 src="/shop-nail-care.png"
-                alt="Nail Care"
+                alt="Mavala nail care products — Swiss nail treatments in Canada"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
 
             <Link
-              to="/color"
+              to={lp('/color')}
               className="relative aspect-square overflow-hidden group"
             >
               <img
                 src="/shop-nail-polish.png"
-                alt="Nail Polish"
+                alt="Mavala Mini Color nail polish — 100+ Swiss nail polish shades in Canada"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
 
             <Link
-              to="/eye-beauty"
+              to={lp('/eye-beauty')}
               className="relative aspect-square overflow-hidden group"
             >
               <img
                 src="/shop-eye-beauty.png"
-                alt="Eye Beauty"
+                alt="Mavala eye beauty — Double-Lash serum and eye care in Canada"
                 className="w-full h-full object-cover origin-center scale-[1.05] -translate-y-2 md:scale-[1.12] md:-translate-y-8 transition-transform duration-500 group-hover:scale-110 md:group-hover:scale-[1.18]"
               />
             </Link>
 
             <Link
-              to="/face-lips"
+              to={lp('/face-lips')}
               className="relative aspect-square overflow-hidden group"
             >
               <img
                 src="/shop-face-lips.png"
-                alt="Face & Lips"
+                alt="Mavala face and lip care — Swiss skincare in Canada"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
 
             <Link
-              to="/hand-care"
+              to={lp('/hand-care')}
               className="relative aspect-square overflow-hidden group"
             >
               <img
                 src="/shop-hand-care.png"
-                alt="Hand Care"
+                alt="Mavala hand care — Swiss hand creams and treatments in Canada"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
 
             <Link
-              to="/foot-care"
+              to={lp('/foot-care')}
               className="relative aspect-square overflow-hidden group"
             >
               <img
                 src="/shop-foot-care.png"
-                alt="Foot Care"
+                alt="Mavala foot care — Swiss foot care products in Canada"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
@@ -426,7 +432,7 @@ export default function Homepage() {
           <h2
             className="home-latest-blog-heading font-['Archivo'] text-[21px] md:text-[24px] font-semibold uppercase tracking-[1px] leading-tight text-[#ae1932] text-center mb-10 md:mb-14"
           >
-            OUR LATEST BLOG POSTS
+            {t('OUR LATEST BLOG POSTS', 'NOS DERNIERS ARTICLES')}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
@@ -460,11 +466,11 @@ export default function Homepage() {
 
           <div className="flex justify-center mt-12 md:mt-16">
             <Link
-              to="/blog"
+              to={lp('/blog')}
               className="inline-block px-8 py-3 border-solid border-2 border-[#ae1932] bg-transparent text-[#ae1932] font-['Archivo'] text-xs font-normal uppercase tracking-widest hover:bg-[#ae1932] hover:text-white transition-colors duration-150"
               prefetch="intent"
             >
-              VISIT THE BLOG
+              {t('VISIT THE BLOG', 'VISITER LE BLOGUE')}
             </Link>
           </div>
         </div>

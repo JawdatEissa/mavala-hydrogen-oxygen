@@ -1,0 +1,599 @@
+{
+  "content_blocks": [
+    {
+      "type": "paragraph",
+      "content": "Les ongles sont l'accessoire ultime : adaptables, \u00e9ph\u00e9m\u00e8res, amusants et faciles \u00e0 r\u00e9aliser! Lynn Mason, formatrice mondiale MAVALA, partage les derni\u00e8res tendances pour vous inspirer en vue de la saison ensoleill\u00e9e \u00e0 venir.",
+      "html": "Les ongles sont l'accessoire ultime : adaptables, \u00e9ph\u00e9m\u00e8res, amusants et faciles \u00e0 r\u00e9aliser! Lynn Mason, formatrice mondiale MAVALA, partage les derni\u00e8res tendances pour vous inspirer en vue de la saison ensoleill\u00e9e \u00e0 venir.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 0
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Esth\u00e9tique \u00ab moins c'est plus \u00bb",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 1,
+      "html": "Esth\u00e9tique \u00ab moins c'est plus \u00bb"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/nail-trends/post1cuticlescare.jpg",
+      "alt": "Routine de soin des cuticules MAVALA pour ongles naturels sains",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/acbd0543-5cc5-46d1-8f3a-61ca16aba968/Post+1.+Cuticles+Care.jpg",
+        "local_path": "blogs_v2\\images\\nail-trends\\post1cuticlescare.jpg",
+        "filename": "post1cuticlescare.jpg",
+        "size_bytes": 249292
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 1600
+      },
+      "styles": {
+        "width": "3240",
+        "height": "4050",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 2
+    },
+    {
+      "type": "paragraph",
+      "content": "Les femmes recherchent des ongles faciles \u00e0 entretenir qui demeurent \u00e9l\u00e9gants, sans les contraintes des ongles synth\u00e9tiques (gain de temps et, surtout, d'argent). Une approche ax\u00e9e sur la sant\u00e9 plut\u00f4t que le glamour Instagram est en vogue, en reconstruisant la force des ongles et leur \u00e9clat naturel avec des nus correcteurs de couleur. Utilisez un comble-rides pour ongles afin de pr\u00e9parer la surface et cr\u00e9er une toile lisse, suivi d'une base nude et d'un top coat ultra brillant pour un fini naturel juteux et rebondi. Une base nude agit comme un s\u00e9rum CC en estompant les imperfections des ongles, cr\u00e9ant un fini voil\u00e9 qui illumine l'ongle naturel et allonge visuellement les doigts.",
+      "html": "Les femmes recherchent des ongles faciles \u00e0 entretenir qui demeurent \u00e9l\u00e9gants, sans les contraintes des ongles synth\u00e9tiques (gain de temps et, surtout, d'argent). Une approche ax\u00e9e sur la sant\u00e9 plut\u00f4t que le glamour Instagram est en vogue, en reconstruisant <a href=\"/fr-ca/products/mavala-scientifique-k\">la force des ongles</a> et leur \u00e9clat naturel avec des nus correcteurs de couleur. Utilisez <a href=\"/fr-ca/products/mava-strong\">un comble-rides pour ongles</a> afin de pr\u00e9parer la surface et cr\u00e9er une toile lisse, suivi d'<a href=\"/fr-ca/products/mava-white\">une base nude</a> et d'un top coat ultra brillant pour un fini naturel juteux et rebondi. Une base nude agit comme un s\u00e9rum CC en estompant les imperfections des ongles, cr\u00e9ant un fini voil\u00e9 qui illumine l'ongle naturel et allonge visuellement les doigts.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "nail strength",
+          "href": "/fr-ca/products/mavala-scientifique-k",
+          "target": ""
+        },
+        {
+          "text": "ridge-filler treatment",
+          "href": "/fr-ca/products/mava-strong",
+          "target": ""
+        },
+        {
+          "text": "nude base",
+          "href": "/fr-ca/products/mava-white",
+          "target": ""
+        },
+        {
+          "text": "la force des ongles",
+          "href": "/fr-ca/products/mavala-scientifique-k"
+        },
+        {
+          "text": "un comble-rides pour ongles",
+          "href": "/fr-ca/products/mava-strong"
+        },
+        {
+          "text": "une base nude",
+          "href": "/fr-ca/products/mava-white"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 3
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Diversit\u00e9 des nus",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 4,
+      "html": "Diversit\u00e9 des nus"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/nail-trends/2postneonudecollection-post2.jpg",
+      "alt": "Collection de vernis \u00e0 ongles nude MAVALA",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/2135d7aa-fae2-43e6-a37c-62a80946bb3b/2.+Post+Neo+Nude+Collection+-+Post+2.jpg",
+        "local_path": "blogs_v2\\images\\nail-trends\\2postneonudecollection-post2.jpg",
+        "filename": "2postneonudecollection-post2.jpg",
+        "size_bytes": 96318
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 1600
+      },
+      "styles": {
+        "width": "2160",
+        "height": "2700",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 5
+    },
+    {
+      "type": "paragraph",
+      "content": "Le nu est loin d'\u00eatre universel. Les nus sont diversifi\u00e9s \u2014 du beige froid au caramel chaud, du rose p\u00e2le au cacao profond \u2014 les teintes nude d'aujourd'hui c\u00e9l\u00e8brent chaque carnation et chaque style. Que vous recherchiez un voile de couleur \u00e0 peine perceptible ou un neutre affirm\u00e9 avec de la profondeur, il existe un nu qui vous ressemble. Un choix de vernis simple, mais polyvalent.",
+      "html": "Le nu est loin d'\u00eatre universel. Les nus sont diversifi\u00e9s \u2014 du beige froid au caramel chaud, du rose p\u00e2le au cacao profond \u2014 <a href=\"/fr-ca/products/nude-shades\">les teintes nude d'aujourd'hui</a> c\u00e9l\u00e8brent chaque carnation et chaque style. Que vous recherchiez un voile de couleur \u00e0 peine perceptible ou un neutre affirm\u00e9 avec de la profondeur, il existe un nu qui vous ressemble. Un choix de vernis simple, mais polyvalent.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "nude nail shades",
+          "href": "/fr-ca/products/nude-shades",
+          "target": ""
+        },
+        {
+          "text": "les teintes nude d'aujourd'hui",
+          "href": "/fr-ca/products/nude-shades"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 6
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Ongles laiteux et rosewater",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 7,
+      "html": "Ongles laiteux et rosewater"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/nail-trends/frenchmanicurepink.jpg",
+      "alt": "Manucure fran\u00e7aise rose avec vernis laiteux MAVALA",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/0a9380a8-c044-4797-8c42-7c2a2a9dadb0/French+Manicure+Pink.jpg",
+        "local_path": "blogs_v2\\images\\nail-trends\\frenchmanicurepink.jpg",
+        "filename": "frenchmanicurepink.jpg",
+        "size_bytes": 256462
+      },
+      "dimensions": {
+        "width": 853,
+        "height": 855
+      },
+      "styles": {
+        "width": "1000",
+        "height": "1002",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 8
+    },
+    {
+      "type": "paragraph",
+      "content": "Les ongles laiteux sont en vedette depuis des mois. Les finis semi-translucides et laiteux \u2014 du lait d'amande au rosewater \u2014 conf\u00e8rent une sensation douce et luxueuse, et un \u00e9clat onirique et \u00e9th\u00e9r\u00e9 \u00e0 la couleur naturelle de vos ongles. Les p\u00e9dicures laiteuses ressortent magnifiquement sur une peau plus bronz\u00e9e. Les roses doux deviennent les nouveaux neutres, s'adaptant \u00e0 chaque moment mode ; les ongles inspir\u00e9s du ros\u00e9 et de la princesse sont tr\u00e8s tendance cet \u00e9t\u00e9\u2026 voil\u00e9s, brillants et chic sans effort. La royaut\u00e9 adore depuis longtemps cette manucure discr\u00e8te.",
+      "html": "Les ongles laiteux sont en vedette depuis des mois. <a href=\"/fr-ca/products/nude-shades\">Les finis semi-translucides et laiteux</a> \u2014 du lait d'amande au rosewater \u2014 conf\u00e8rent une sensation douce et luxueuse, et un \u00e9clat onirique et \u00e9th\u00e9r\u00e9 \u00e0 la couleur naturelle de vos ongles. Les p\u00e9dicures laiteuses ressortent magnifiquement sur une peau plus bronz\u00e9e. Les roses doux deviennent les nouveaux neutres, s'adaptant \u00e0 chaque moment mode ; les ongles inspir\u00e9s du ros\u00e9 et de la princesse sont tr\u00e8s tendance cet \u00e9t\u00e9\u2026 voil\u00e9s, brillants et chic sans effort. La royaut\u00e9 adore depuis longtemps cette manucure discr\u00e8te.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "milky finishes",
+          "href": "/fr-ca/products/nude-shades",
+          "target": ""
+        },
+        {
+          "text": "Les finis semi-translucides et laiteux",
+          "href": "/fr-ca/products/nude-shades"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 9
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Pois",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 10,
+      "html": "Pois"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/nail-trends/img_9962.jpg",
+      "alt": "Tendance manucure ongles courts naturels avec vernis MAVALA",
+      "caption": "Pic credit: Andr\u00e9a Barbet",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/af5b35f5-a013-48f3-a024-bcc043fcf623/IMG_9962.jpg",
+        "local_path": "blogs_v2\\images\\nail-trends\\img_9962.jpg",
+        "filename": "img_9962.jpg",
+        "size_bytes": 86538
+      },
+      "dimensions": {
+        "width": 1125,
+        "height": 1362
+      },
+      "styles": {
+        "width": "1125",
+        "height": "1362",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 11
+    },
+    {
+      "type": "paragraph",
+      "content": "Cr\u00e9dit photo : Andr\u00e9a Barbet",
+      "html": "Cr\u00e9dit photo : Andr\u00e9a Barbet",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Andr\u00e9a Barbet",
+          "href": "https://www.instagram.com/m.o.n.a.j/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "11.55px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "19.404px",
+        "marginTop": "0px",
+        "marginBottom": "11.55px"
+      },
+      "order": 12
+    },
+    {
+      "type": "paragraph",
+      "content": "Gr\u00e2ce \u00e0 Hailey Bieber, l'effet ongle \u00e0 pois a explos\u00e9 cet \u00e9t\u00e9 \u2014 plut\u00f4t un micro-pois chic qu'un look Mickey Mouse criard. On observe beaucoup d'accents \u00e0 pois fins, de combinaisons r\u00e9tro et de motifs mixtes cette saison. Avec seulement deux couleurs, vous pouvez cr\u00e9er des dizaines de looks uniques, et c'est une tendance qui convient \u00e0 toutes les longueurs et formes d'ongles. La bonne nouvelle : vous n'avez pas besoin d'une trousse compl\u00e8te de nail art pour cr\u00e9er des pois. Des objets du quotidien comme un cure-dent ou l'extr\u00e9mit\u00e9 arrondie d'une \u00e9pingle \u00e0 cheveux peuvent cr\u00e9er le micro-pois parfait!",
+      "html": "Gr\u00e2ce \u00e0 Hailey Bieber, l'effet ongle \u00e0 pois a explos\u00e9 cet \u00e9t\u00e9 \u2014 plut\u00f4t un micro-pois chic qu'un look Mickey Mouse criard. On observe beaucoup d'accents \u00e0 pois fins, de combinaisons r\u00e9tro et de motifs mixtes cette saison. Avec seulement deux couleurs, vous pouvez cr\u00e9er des dizaines de looks uniques, et c'est une tendance qui convient \u00e0 toutes les longueurs et formes d'ongles. La bonne nouvelle : vous n'avez pas besoin d'une trousse compl\u00e8te de nail art pour cr\u00e9er des pois. Des objets du quotidien comme un cure-dent ou l'extr\u00e9mit\u00e9 arrondie d'une \u00e9pingle \u00e0 cheveux peuvent cr\u00e9er le micro-pois parfait!",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 13
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "N\u00e9ons inattendus et couleurs vives",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 14,
+      "html": "N\u00e9ons inattendus et couleurs vives"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/nail-trends/poolsidebythebeach.jpg",
+      "alt": "P\u00e9dicure n\u00e9on d'\u00e9t\u00e9 \u00e9clatante avec vernis MAVALA",
+      "caption": "Pic credit: So Nailicious",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/9ae3290a-6404-4d55-ade1-bfe116b1a87b/Poolside+by+the+beach.jpg",
+        "local_path": "blogs_v2\\images\\nail-trends\\poolsidebythebeach.jpg",
+        "filename": "poolsidebythebeach.jpg",
+        "size_bytes": 120986
+      },
+      "dimensions": {
+        "width": 1125,
+        "height": 1402
+      },
+      "styles": {
+        "width": "1125",
+        "height": "1402",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 15
+    },
+    {
+      "type": "paragraph",
+      "content": "Cr\u00e9dit photo : So Nailicious",
+      "html": "Cr\u00e9dit photo : So Nailicious",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "So Nailicious",
+          "href": "https://sonailicious.com/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "11.55px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "19.404px",
+        "marginTop": "0px",
+        "marginBottom": "11.55px"
+      },
+      "order": 16
+    },
+    {
+      "type": "paragraph",
+      "content": "En contraste marqu\u00e9 avec les looks simples et \u00e9pur\u00e9s, les ongles n\u00e9on \u2014 pensez bleu aqua, fuchsia vibrant et jaune acidul\u00e9 \u2014 insufflent \u00e9nergie et audace estivale, s'harmonisant aussi bien avec une peau naturelle que bronz\u00e9e. Appliqu\u00e9es aux mains ou aux pieds, ces teintes expriment confiance, cr\u00e9ativit\u00e9 et joie. Les n\u00e9ons et couleurs pop affirm\u00e9es sont parfaits pour mettre vos pieds en valeur lorsque vous portez des sandales.",
+      "html": "En contraste marqu\u00e9 avec les looks simples et \u00e9pur\u00e9s, <a href=\"/fr-ca/products/pink-shades\">les ongles n\u00e9on</a> \u2014 pensez <a href=\"/fr-ca/color\">bleu aqua</a>, <a href=\"/fr-ca/products/pink-shades\">fuchsia vibrant</a> et <a href=\"/fr-ca/color\">jaune acidul\u00e9</a> \u2014 insufflent \u00e9nergie et audace estivale, s'harmonisant aussi bien avec une peau naturelle que bronz\u00e9e. Appliqu\u00e9es aux mains ou aux pieds, ces teintes expriment confiance, cr\u00e9ativit\u00e9 et joie. Les n\u00e9ons et couleurs pop affirm\u00e9es sont parfaits pour mettre vos pieds en valeur lorsque vous portez des sandales.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "neon nails",
+          "href": "/fr-ca/products/pink-shades",
+          "target": ""
+        },
+        {
+          "text": "aqua blue",
+          "href": "/fr-ca/color",
+          "target": ""
+        },
+        {
+          "text": "vibrant fuchsia",
+          "href": "/fr-ca/products/pink-shades",
+          "target": ""
+        },
+        {
+          "text": "tangy yellow",
+          "href": "/fr-ca/color",
+          "target": ""
+        },
+        {
+          "text": "les ongles n\u00e9on",
+          "href": "/fr-ca/products/pink-shades"
+        },
+        {
+          "text": "bleu aqua",
+          "href": "/fr-ca/color"
+        },
+        {
+          "text": "fuchsia vibrant",
+          "href": "/fr-ca/products/pink-shades"
+        },
+        {
+          "text": "jaune acidul\u00e9",
+          "href": "/fr-ca/color"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 17
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Amande courte ou coffin moyen",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 18,
+      "html": "Amande courte ou coffin moyen"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/nail-trends/shortnailsarein.jpg",
+      "alt": "Tendance ongles courts, manucure avec vernis MAVALA",
+      "caption": "Pic credit: Diana-May",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/15ec3dd6-22d4-466c-9334-b610772d610a/Short+nails+are+in.jpg",
+        "local_path": "blogs_v2\\images\\nail-trends\\shortnailsarein.jpg",
+        "filename": "shortnailsarein.jpg",
+        "size_bytes": 73924
+      },
+      "dimensions": {
+        "width": 1150,
+        "height": 1300
+      },
+      "styles": {
+        "width": "1150",
+        "height": "1300",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 19
+    },
+    {
+      "type": "paragraph",
+      "content": "Cr\u00e9dit photo : Diana-May",
+      "html": "Cr\u00e9dit photo : Diana-May",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Diana-May",
+          "href": "https://www.instagram.com/ladydianamay/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "11.55px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "19.404px",
+        "marginTop": "0px",
+        "marginBottom": "11.55px"
+      },
+      "order": 20
+    },
+    {
+      "type": "paragraph",
+      "content": "Les ongles courts r\u00e8gnent en ma\u00eetre pour la nouvelle saison, incarnant une approche plus discr\u00e8te et luxueuse sans ostentation. Ils sont aussi confortables, faciles \u00e0 entretenir et s'inscrivent dans la tendance minimaliste. L'\u00e9t\u00e9 est une saison active \u2014 baignade, sports ext\u00e9rieurs et voyages \u2014 alors les ongles courts sont plus pratiques. La forme amande est flatteuse pour les doigts, ou le coffin si vos ongles sont l\u00e9g\u00e8rement de longueur moyenne.",
+      "html": "Les ongles courts r\u00e8gnent en ma\u00eetre pour la nouvelle saison, incarnant une approche plus discr\u00e8te et luxueuse sans ostentation. Ils sont aussi confortables, faciles \u00e0 entretenir et s'inscrivent dans la tendance minimaliste. L'\u00e9t\u00e9 est une saison active \u2014 baignade, sports ext\u00e9rieurs et voyages \u2014 alors les ongles courts sont plus pratiques. La forme amande est flatteuse pour les doigts, ou le coffin si vos ongles sont l\u00e9g\u00e8rement de longueur moyenne.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 21
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Explosion d'agrumes",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 22,
+      "html": "Explosion d'agrumes"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/nail-trends/img_9963.jpg",
+      "alt": "Tendance vernis \u00e0 ongles orange et corail d'\u00e9t\u00e9 MAVALA",
+      "caption": "Pic credit: Trishna",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/b9207014-4572-4b6d-bf1a-1a294eae0ba4/IMG_9963.jpg",
+        "local_path": "blogs_v2\\images\\nail-trends\\img_9963.jpg",
+        "filename": "img_9963.jpg",
+        "size_bytes": 90088
+      },
+      "dimensions": {
+        "width": 1125,
+        "height": 1392
+      },
+      "styles": {
+        "width": "1125",
+        "height": "1392",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 23
+    },
+    {
+      "type": "paragraph",
+      "content": "Cr\u00e9dit photo : Trishna",
+      "html": "Cr\u00e9dit photo : Trishna",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Trishna",
+          "href": "https://www.instagram.com/trishpolish/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "11.55px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "19.404px",
+        "marginTop": "0px",
+        "marginBottom": "11.55px"
+      },
+      "order": 24
+    },
+    {
+      "type": "paragraph",
+      "content": "Dans l'esprit des vacances et de l'Aperol Spritz, l'orange est une teinte amusante et originale pour l'\u00e9t\u00e9 qui fonctionne particuli\u00e8rement bien en p\u00e9dicure. Passez \u00e0 une teinte rose-orange pour une ambiance corail estivale classique, en version plus citronn\u00e9e et plus vive. L'effet soleil du jaune est une autre couleur estivale incontournable. Le jaune, qu'il soit citron vif ou beurre doux, est un symbole de bonheur et de l\u00e9g\u00e8ret\u00e9 tout au long de la journ\u00e9e.",
+      "html": "Dans l'esprit des vacances et de l'Aperol Spritz, <a href=\"/fr-ca/products/orange-shades\">l'orange</a> est une teinte amusante et originale pour l'\u00e9t\u00e9 qui fonctionne particuli\u00e8rement bien en p\u00e9dicure. Passez \u00e0 une teinte rose-orange pour <a href=\"/fr-ca/products/coral-shades\">une ambiance corail estivale classique</a>, en version plus citronn\u00e9e et plus vive. L'effet soleil du jaune est une autre couleur estivale incontournable. <a href=\"/fr-ca/color\">Le jaune</a>, qu'il soit citron vif ou beurre doux, est un symbole de bonheur et de l\u00e9g\u00e8ret\u00e9 tout au long de la journ\u00e9e.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "orange",
+          "href": "/fr-ca/products/orange-shades",
+          "target": ""
+        },
+        {
+          "text": "classic coral summer vibe",
+          "href": "/fr-ca/products/coral-shades",
+          "target": ""
+        },
+        {
+          "text": "Yellow",
+          "href": "/fr-ca/color",
+          "target": ""
+        },
+        {
+          "text": "l'orange",
+          "href": "/fr-ca/products/orange-shades"
+        },
+        {
+          "text": "une ambiance corail estivale classique",
+          "href": "/fr-ca/products/coral-shades"
+        },
+        {
+          "text": "Le jaune",
+          "href": "/fr-ca/color"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 25
+    }
+  ]
+}

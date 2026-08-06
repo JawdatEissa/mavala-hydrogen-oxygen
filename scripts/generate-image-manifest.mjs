@@ -11,6 +11,19 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 
+/**
+ * Curated gallery order for products where filesystem sort is wrong.
+ * prebuild rescans public/images on every build — without this, mavadry puts
+ * Mavadry+5ml.png (main) before 02_* secondaries and the composite ends up 4th.
+ */
+const PRODUCT_IMAGE_ORDER_OVERRIDES = {
+  mavadry: [
+    'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_5ml.jpg?v=1780209010',
+    'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_and_Oil_Seal_Dryer.jpg?v=1780209656',
+    'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/Mavadry_5ml.png?v=1777321481',
+  ],
+};
+
 console.log('📸 Generating image manifest...');
 
 const publicImagesDir = path.join(projectRoot, 'public', 'images');
@@ -58,6 +71,11 @@ if (fs.existsSync(shadesDir)) {
   }
   
   console.log(`  ✅ Found ${Object.keys(manifest.shades).length} shade folders`);
+}
+
+for (const [slug, paths] of Object.entries(PRODUCT_IMAGE_ORDER_OVERRIDES)) {
+  manifest.products[slug] = paths;
+  console.log(`  📌 Override gallery order: ${slug} (${paths.length} images)`);
 }
 
 // Write manifest

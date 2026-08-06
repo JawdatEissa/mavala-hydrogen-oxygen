@@ -1,4 +1,4 @@
-import {PROD_ORIGIN, originFor} from '~/lib/seo';
+import {originFor} from '~/lib/seo';
 import nailConcerns from '~/data/nail-concerns.json';
 import faceConcerns from '~/data/face-concerns.json';
 import blogData from '~/data/blogs.json';
@@ -7,80 +7,151 @@ import blogData from '~/data/blogs.json';
  * Custom sitemap for first-party Hydrogen routes that are NOT managed by
  * Shopify (and therefore missing from getSitemapIndex / getSitemap).
  *
+ * Only canonical, indexable URLs belong here.
+ * Redirect-only routes (/skincare, /eye-care, /complexion, /lips,
+ * /accessories, /collections/all) are intentionally excluded per
+ * Google's sitemap guidelines.
+ *
+ * Google ignores <priority> and <changefreq>, so we omit them.
+ * <lastmod> is only included when we have a real date (blog posts).
+ *
+ * hreflang alternates are declared via <xhtml:link> per the sitemap protocol
+ * extension (https://developers.google.com/search/docs/specialty/international/localized-versions#sitemap).
+ *
+ * Pages with deployed French routes: /, /fr-ca  (and all products via the
+ * Shopify sitemap). Static category/policy pages will gain /fr-ca alternates
+ * when Phase 6 French routes are shipped.
+ *
  * @param {Route.LoaderArgs}
  */
 export function loader({request}) {
   const origin = originFor(request);
-  const now = new Date().toISOString().split('T')[0];
 
-  const staticRoutes = [
-    {path: '/', priority: '1.0', changefreq: 'weekly'},
-    {path: '/about', priority: '0.8', changefreq: 'monthly'},
-    {path: '/the-brand', priority: '0.8', changefreq: 'monthly'},
-    {path: '/nail-care', priority: '0.8', changefreq: 'weekly'},
-    {path: '/color', priority: '0.8', changefreq: 'weekly'},
-    {path: '/hand-care', priority: '0.7', changefreq: 'monthly'},
-    {path: '/foot-care', priority: '0.7', changefreq: 'monthly'},
-    {path: '/eye-beauty', priority: '0.7', changefreq: 'monthly'},
-    {path: '/eye-care', priority: '0.7', changefreq: 'monthly'},
-    {path: '/face-lips', priority: '0.7', changefreq: 'monthly'},
-    {path: '/skincare', priority: '0.7', changefreq: 'monthly'},
-    {path: '/complexion', priority: '0.6', changefreq: 'monthly'},
-    {path: '/lips', priority: '0.6', changefreq: 'monthly'},
-    {path: '/accessories', priority: '0.6', changefreq: 'monthly'},
-    {path: '/collections/gifts', priority: '0.7', changefreq: 'monthly'},
-    {path: '/nail-diagnosis', priority: '0.7', changefreq: 'monthly'},
-    {path: '/face-concerns', priority: '0.7', changefreq: 'monthly'},
-    {path: '/diagnosis', priority: '0.6', changefreq: 'monthly'},
-    {path: '/blog', priority: '0.7', changefreq: 'weekly'},
-    {path: '/video/brand-story', priority: '0.6', changefreq: 'monthly'},
-    {path: '/video/heritage', priority: '0.6', changefreq: 'monthly'},
-    {path: '/where-to-buy', priority: '0.6', changefreq: 'monthly'},
-    {path: '/shipping-info', priority: '0.5', changefreq: 'monthly'},
-    {path: '/privacy-policy', priority: '0.3', changefreq: 'yearly'},
-    {path: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly'},
+  /**
+   * Build a <url> block with optional xhtml:link hreflang alternates.
+   * @param {string} enPath  English root-relative path (e.g. "/about")
+   * @param {string | null} [frPath] French root-relative path when a FR route exists
+   * @param {string | null} [lastmod]
+   */
+  function urlBlock(enPath, frPath, lastmod) {
+    const enLoc = `${origin}${enPath}`;
+    const frLoc = frPath ? `${origin}${frPath}` : null;
+    const locTag = `    <loc>${enLoc}</loc>`;
+    const modTag = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
+
+    if (frLoc) {
+      const alternates = [
+        `    <xhtml:link rel="alternate" hreflang="en-CA" href="${enLoc}"/>`,
+        `    <xhtml:link rel="alternate" hreflang="fr-CA" href="${frLoc}"/>`,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${enLoc}"/>`,
+      ].join('\n');
+      return `  <url>\n${locTag}${modTag}\n${alternates}\n  </url>`;
+    }
+
+    return `  <url>\n${locTag}${modTag}\n  </url>`;
+  }
+
+  /**
+   * Build a <url> block for a French-language route (self-canonical FR page).
+   * @param {string} frPath
+   * @param {string} enPath
+   */
+  function frUrlBlock(frPath, enPath) {
+    const frLoc = `${origin}${frPath}`;
+    const enLoc = `${origin}${enPath}`;
+    return [
+      `  <url>`,
+      `    <loc>${frLoc}</loc>`,
+      `    <xhtml:link rel="alternate" hreflang="fr-CA" href="${frLoc}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="en-CA" href="${enLoc}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${enLoc}"/>`,
+      `  </url>`,
+    ].join('\n');
+  }
+
+  // Pages that already have /fr-ca routes deployed.
+  const homepageUrl = urlBlock('/', '/fr-ca');
+  const homepageFrUrl = frUrlBlock('/fr-ca', '/');
+
+  // Legal pages that have deployed French routes (Phase 6).
+  const legalWithFrUrl = urlBlock('/shipping-info', '/fr-ca/shipping-info');
+  const legalFrShipping = frUrlBlock('/fr-ca/shipping-info', '/shipping-info');
+  const legalWithFrPrivacy = urlBlock('/privacy-policy', '/fr-ca/privacy-policy');
+  const legalFrPrivacy = frUrlBlock('/fr-ca/privacy-policy', '/privacy-policy');
+  const legalWithFrTerms = urlBlock('/terms-and-conditions', '/fr-ca/terms-and-conditions');
+  const legalFrTerms = frUrlBlock('/fr-ca/terms-and-conditions', '/terms-and-conditions');
+
+  // Category pages that now have /fr-ca routes.
+  const categoryWithFr = [
+    '/nail-care',
+    '/color',
+    '/hand-care',
+    '/foot-care',
+    '/eye-beauty',
+    '/face-lips',
+    '/collections/gifts',
+  ];
+  const categoryEnUrls = categoryWithFr.map((p) => urlBlock(p, `/fr-ca${p}`));
+  const categoryFrUrls = categoryWithFr.map((p) => frUrlBlock(`/fr-ca${p}`, p));
+
+  const brandWithFrUrl = urlBlock('/the-brand', '/fr-ca/the-brand');
+  const brandFrUrl = frUrlBlock('/fr-ca/the-brand', '/the-brand');
+
+  const blogIndexWithFrUrl = urlBlock('/blog', '/fr-ca/blog');
+  const blogIndexFrUrl = frUrlBlock('/fr-ca/blog', '/blog');
+
+  // Static pages without French routes yet.
+  const staticPaths = [
+    '/about',
+    '/nail-diagnosis',
+    '/face-concerns',
+    '/diagnosis',
+    '/video/brand-story',
+    '/video/heritage',
+    '/where-to-buy',
   ];
 
-  const nailConcernRoutes = nailConcerns.map((c) => ({
-    path: `/nail-concern/${c.slug}`,
-    priority: '0.6',
-    changefreq: 'monthly',
-  }));
+  const nailConcernPaths = nailConcerns.map((c) => `/nail-concern/${c.slug}`);
+  const faceConcernPaths = faceConcerns.map((c) => `/face-concern/${c.slug}`);
 
-  const faceConcernRoutes = faceConcerns.map((c) => ({
-    path: `/face-concern/${c.slug}`,
-    priority: '0.6',
-    changefreq: 'monthly',
-  }));
+  const staticUrls = [
+    ...staticPaths,
+    ...nailConcernPaths,
+    ...faceConcernPaths,
+  ].map((p) => urlBlock(p, null));
 
-  const blogRoutes = (blogData.blogs || []).map((b) => ({
-    path: `/blog/${b.slug}`,
-    priority: '0.6',
-    changefreq: 'monthly',
-  }));
+  const blogUrls = (blogData.blogs || []).map((b) => {
+    // <lastmod> is the last *modification* date; fall back to the publish date.
+    const lastmod = b.metadata?.date_modified_iso || b.metadata?.date_iso;
+    return urlBlock(`/blog/${b.slug}`, `/fr-ca/blog/${b.slug}`, lastmod);
+  });
 
-  const allRoutes = [
-    ...staticRoutes,
-    ...nailConcernRoutes,
-    ...faceConcernRoutes,
-    ...blogRoutes,
-  ];
-
-  const urls = allRoutes
-    .map(
-      (r) =>
-        `  <url>
-    <loc>${origin}${r.path}</loc>
-    <lastmod>${now}</lastmod>
-    <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>
-  </url>`,
-    )
-    .join('\n');
+  const blogFrUrls = (blogData.blogs || []).map((b) =>
+    frUrlBlock(`/fr-ca/blog/${b.slug}`, `/blog/${b.slug}`),
+  );
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[
+  homepageUrl,
+  homepageFrUrl,
+  legalWithFrUrl,
+  legalFrShipping,
+  legalWithFrPrivacy,
+  legalFrPrivacy,
+  legalWithFrTerms,
+  legalFrTerms,
+  ...categoryEnUrls,
+  ...categoryFrUrls,
+  brandWithFrUrl,
+  brandFrUrl,
+  blogIndexWithFrUrl,
+  blogIndexFrUrl,
+  ...staticUrls,
+  ...blogUrls,
+  ...blogFrUrls,
+].join('\n')}
 </urlset>`;
 
   return new Response(xml, {

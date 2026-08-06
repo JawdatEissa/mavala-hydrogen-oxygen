@@ -282,7 +282,7 @@ export default function BlogIndex() {
                 {t('Discover Mavala', 'Découvrir MAVALA')}
               </Link>
               <Link
-                to="/all-products"
+                to={lp('/nail-care')}
                 className="inline-flex items-center justify-center gap-2 border border-gray-900 text-gray-900 px-8 py-3 text-sm uppercase tracking-wider hover:bg-gray-900 hover:text-white transition-colors"
                 prefetch="intent"
               >

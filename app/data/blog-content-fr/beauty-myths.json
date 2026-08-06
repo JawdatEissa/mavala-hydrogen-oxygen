@@ -1,0 +1,489 @@
+{
+  "content_blocks": [
+    {
+      "type": "image",
+      "src": "/images/blog/beauty-myths/aq2bsleepingmask.png",
+      "alt": "Masque de nuit multi-hydratant MAVALA Aqua+, soin suisse",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1c13f201-ce47-4fd8-bc8c-cd21f378e398/AQ%2B+Sleeping+Mask.png",
+        "local_path": "blogs_v2\\images\\beauty-myths\\aq2bsleepingmask.png",
+        "filename": "aq2bsleepingmask.png",
+        "size_bytes": 1217798
+      },
+      "dimensions": {
+        "width": 950,
+        "height": 1280
+      },
+      "styles": {
+        "width": "1114",
+        "height": "1500",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "La beaut\u00e9 est en constante \u00e9volution\u2026 fa\u00e7onn\u00e9e par la nouveaut\u00e9, les tendances et les standards changeants. Dans un esprit de renouveau, il est temps de bousculer les mythes beaut\u00e9 d'antan qui vous freinent et d'adopter une nouvelle approche!",
+      "html": "La beaut\u00e9 est en constante \u00e9volution\u2026 fa\u00e7onn\u00e9e par la nouveaut\u00e9, les tendances et les standards changeants. Dans un esprit de renouveau, il est temps de bousculer les mythes beaut\u00e9 d'antan qui vous freinent et d'adopter une nouvelle approche!",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 1
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mythe 1 : sans maquillage, inutile de se d\u00e9maquiller",
+      "html": "Mythe 1 : sans maquillage, inutile de se d\u00e9maquiller",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)"
+      },
+      "order": 2
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/beauty-myths/foamingcleanser.png",
+      "alt": "Mousse d\u00e9maquillante perfectrice MAVALA Pore Detox, soin suisse",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/foaming-cleanser/01_9054201F-A.png",
+        "local_path": "public\\images\\blog\\beauty-myths\\foamingcleanser.png",
+        "filename": "foamingcleanser.png",
+        "size_bytes": 436346
+      },
+      "dimensions": {
+        "width": 1240,
+        "height": 1750
+      },
+      "styles": {
+        "width": "1240",
+        "height": "1750",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 3
+    },
+    {
+      "type": "paragraph",
+      "content": "V\u00e9rit\u00e9 : m\u00eame sans maquillage, la peau accumule \u00e9cran solaire, sueur, s\u00e9bum et pollution urbaine au fil de la journ\u00e9e, et l\u2019eau seule ne suffit pas \u00e0 les \u00e9liminer. Une mousse nettoyante douce retire ce que la journ\u00e9e a laiss\u00e9 sans agresser la barri\u00e8re cutan\u00e9e, et une lotion tonique sans alcool r\u00e9\u00e9quilibre ensuite la peau. Se nettoyer le visage ne sert pas qu\u2019\u00e0 d\u00e9maquiller : c\u2019est offrir \u00e0 sa peau une page blanche chaque soir.",
+      "html": "V\u00e9rit\u00e9 : m\u00eame sans maquillage, la peau accumule \u00e9cran solaire, sueur, s\u00e9bum et pollution urbaine au fil de la journ\u00e9e, et l\u2019eau seule ne suffit pas \u00e0 les \u00e9liminer. Une <a href=\"/fr-ca/products/foaming-cleanser\">mousse nettoyante douce</a> retire ce que la journ\u00e9e a laiss\u00e9 sans agresser la barri\u00e8re cutan\u00e9e, et une <a href=\"/fr-ca/products/perfecting-toning-lotion\">lotion tonique sans alcool</a> r\u00e9\u00e9quilibre ensuite la peau. Se nettoyer le visage ne sert pas qu\u2019\u00e0 d\u00e9maquiller : c\u2019est offrir \u00e0 sa peau une page blanche chaque soir.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "mousse nettoyante douce",
+          "href": "/fr-ca/products/foaming-cleanser"
+        },
+        {
+          "text": "lotion tonique sans alcool",
+          "href": "/fr-ca/products/perfecting-toning-lotion"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 4
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mythe 2 : On n'a pas besoin de FPS par temps nuageux",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "4.5px"
+      },
+      "order": 5,
+      "html": "Mythe 2 : On n'a pas besoin de FPS par temps nuageux"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/beauty-myths/tintedlipbalm.png",
+      "alt": "Baume \u00e0 l\u00e8vres teint\u00e9 MAVALA FPS 15 : Berry, Vanilla, Candy et Peach",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/tinted-lip-balm/01_Tinted+Lip+Balm+4+shades.png",
+        "local_path": "public\\images\\blog\\beauty-myths\\tintedlipbalm.png",
+        "filename": "tintedlipbalm.png",
+        "size_bytes": 811174
+      },
+      "dimensions": {
+        "width": 1500,
+        "height": 1200
+      },
+      "styles": {
+        "width": "1500",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 6
+    },
+    {
+      "type": "paragraph",
+      "content": "V\u00e9rit\u00e9 : les rayons UV sont responsables de 90 % du vieillissement cutan\u00e9 visible et traversent les nuages comme les vitres. Un FPS quotidien est incontournable, \u00e0 l\u2019int\u00e9rieur comme \u00e0 l\u2019ext\u00e9rieur. Optez pour un \u00e9cran large spectre FPS 50 chaque jour et ne comptez pas uniquement sur un maquillage avec FPS : appliquez un \u00e9cran solaire d\u00e9di\u00e9 en dessous, toute l\u2019ann\u00e9e. Et n\u2019oubliez pas vos l\u00e8vres : d\u00e9pourvues de glandes s\u00e9bac\u00e9es, elles n\u2019ont presque aucune d\u00e9fense naturelle, et c\u2019est pourtant la zone que l\u2019on oublie le plus. Un baume \u00e0 l\u00e8vres teint\u00e9 avec FPS 15 les garde prot\u00e9g\u00e9es, nourries et subtilement color\u00e9es.",
+      "html": "V\u00e9rit\u00e9 : les rayons UV sont responsables de 90 % du vieillissement cutan\u00e9 visible et traversent les nuages comme les vitres. Un FPS quotidien est incontournable, \u00e0 l\u2019int\u00e9rieur comme \u00e0 l\u2019ext\u00e9rieur. Optez pour un \u00e9cran large spectre FPS 50 chaque jour et ne comptez pas uniquement sur un maquillage avec FPS : appliquez un \u00e9cran solaire d\u00e9di\u00e9 en dessous, toute l\u2019ann\u00e9e. Et n\u2019oubliez pas vos l\u00e8vres : d\u00e9pourvues de glandes s\u00e9bac\u00e9es, elles n\u2019ont presque aucune d\u00e9fense naturelle, et c\u2019est pourtant la zone que l\u2019on oublie le plus. Un <a href=\"/fr-ca/products/tinted-lip-balm\">baume \u00e0 l\u00e8vres teint\u00e9 avec FPS 15</a> les garde prot\u00e9g\u00e9es, nourries et subtilement color\u00e9es.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "baume \u00e0 l\u00e8vres teint\u00e9 avec FPS 15",
+          "href": "/fr-ca/products/tinted-lip-balm"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 7
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mythe 3 : On peut r\u00e9tr\u00e9cir ses pores",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 8,
+      "html": "Mythe 3 : On peut r\u00e9tr\u00e9cir ses pores"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/beauty-myths/poredetoxpurifyingmask.jpg",
+      "alt": "Masque purifiant MAVALA Pore Detox pour pores dilat\u00e9s",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/f35034fc-2669-493b-81a6-6b7ec3b35601/Pore+Detox+Purifying+Mask.jpg",
+        "local_path": "blogs_v2\\images\\beauty-myths\\poredetoxpurifyingmask.jpg",
+        "filename": "poredetoxpurifyingmask.jpg",
+        "size_bytes": 817186
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 1281
+      },
+      "styles": {
+        "width": "2000",
+        "height": "2002",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 9
+    },
+    {
+      "type": "paragraph",
+      "content": "V\u00e9rit\u00e9 : La taille des pores est g\u00e9n\u00e9tique et ne peut pas \u00eatre r\u00e9duite physiquement, mais leur apparence peut \u00eatre visiblement att\u00e9nu\u00e9e. Utilisez des produits non com\u00e9dog\u00e8nes (qui n'obstruent pas les pores) et exfoliez r\u00e9guli\u00e8rement pour garder les pores d\u00e9gag\u00e9s. Int\u00e9grez des exfoliants chimiques ou planifiez des peelings en clinique avec une professionnelle pour am\u00e9liorer la texture et la clart\u00e9 au fil du temps. Recherchez des produits incluant des technologies de floutage de pointe pour un effet lissant instantan\u00e9.",
+      "html": "V\u00e9rit\u00e9 : La taille des pores est g\u00e9n\u00e9tique et ne peut pas \u00eatre r\u00e9duite physiquement, mais leur apparence peut \u00eatre visiblement att\u00e9nu\u00e9e. Utilisez des produits non com\u00e9dog\u00e8nes (qui n'obstruent pas les pores) et <a href=\"/fr-ca/products/micro-peel\">exfoliez r\u00e9guli\u00e8rement</a> pour garder les pores d\u00e9gag\u00e9s. Int\u00e9grez des exfoliants chimiques ou planifiez des peelings en clinique avec une professionnelle pour am\u00e9liorer la texture et la clart\u00e9 au fil du temps. Recherchez des produits incluant <a href=\"/fr-ca/products/hydra-matt-fluid\">des technologies de floutage de pointe</a> pour un effet lissant instantan\u00e9.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "regular exfoliation",
+          "href": "/fr-ca/products/micro-peel",
+          "target": ""
+        },
+        {
+          "text": "\u2018blurring technologies\u2019",
+          "href": "/fr-ca/products/hydra-matt-fluid",
+          "target": ""
+        },
+        {
+          "text": "exfoliez r\u00e9guli\u00e8rement",
+          "href": "/fr-ca/products/micro-peel"
+        },
+        {
+          "text": "des technologies de floutage de pointe",
+          "href": "/fr-ca/products/hydra-matt-fluid"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 10
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mythe 4 : tous les s\u00e9rums pour cils et sourcils se valent",
+      "html": "Mythe 4 : tous les s\u00e9rums pour cils et sourcils se valent",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)"
+      },
+      "order": 11
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/beauty-myths/doublelash.png",
+      "alt": "MAVALA Double-Lash, s\u00e9rum de croissance des cils sans prostaglandines",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/double-lash/01_Double-lash.png",
+        "local_path": "public\\images\\blog\\beauty-myths\\doublelash.png",
+        "filename": "doublelash.png",
+        "size_bytes": 240387
+      },
+      "dimensions": {
+        "width": 1000,
+        "height": 1000
+      },
+      "styles": {
+        "width": "1000",
+        "height": "1000",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 12
+    },
+    {
+      "type": "paragraph",
+      "content": "V\u00e9rit\u00e9 : les cils et les sourcils suivent des cycles de pousse diff\u00e9rents et demandent des formules diff\u00e9rentes. Un s\u00e9rum pour cils est con\u00e7u pour fortifier des cils fins qui tombent vite, tandis qu\u2019un s\u00e9rum pour sourcils cible un poil plus \u00e9pais \u00e0 la pousse plus lente. Les deux reposent sur la r\u00e9gularit\u00e9 plut\u00f4t que sur l\u2019intensit\u00e9 : appliqu\u00e9s chaque soir sur des cils et des sourcils d\u00e9maquill\u00e9s, les r\u00e9sultats se construisent en semaines, pas en jours. Privil\u00e9giez les formules sans prostaglandines si vos yeux sont sensibles.",
+      "html": "V\u00e9rit\u00e9 : les cils et les sourcils suivent des cycles de pousse diff\u00e9rents et demandent des formules diff\u00e9rentes. Un <a href=\"/fr-ca/products/double-lash\">s\u00e9rum pour cils</a> est con\u00e7u pour fortifier des cils fins qui tombent vite, tandis qu\u2019un <a href=\"/fr-ca/products/double-brow\">s\u00e9rum pour sourcils</a> cible un poil plus \u00e9pais \u00e0 la pousse plus lente. Les deux reposent sur la r\u00e9gularit\u00e9 plut\u00f4t que sur l\u2019intensit\u00e9 : appliqu\u00e9s chaque soir sur des cils et des sourcils d\u00e9maquill\u00e9s, les r\u00e9sultats se construisent en semaines, pas en jours. Privil\u00e9giez les formules sans prostaglandines si vos yeux sont sensibles.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "s\u00e9rum pour cils",
+          "href": "/fr-ca/products/double-lash"
+        },
+        {
+          "text": "s\u00e9rum pour sourcils",
+          "href": "/fr-ca/products/double-brow"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 13
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mythe 5 : Il faut arr\u00eater de porter un rouge \u00e0 l\u00e8vres audacieux apr\u00e8s 40 ans",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 14,
+      "html": "Mythe 5 : Il faut arr\u00eater de porter un rouge \u00e0 l\u00e8vres audacieux apr\u00e8s 40 ans"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/beauty-myths/mavala_stylish_woman_zoom.jpg",
+      "alt": "Rouge \u00e0 l\u00e8vres MAVALA teinte audacieuse pour un look affirm\u00e9",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/35b5e099-18eb-465a-9ed8-c21f1b2d29b9/MAVALA_STYLISH_WOMAN_ZOOM.jpg",
+        "local_path": "blogs_v2\\images\\beauty-myths\\mavala_stylish_woman_zoom.jpg",
+        "filename": "mavala_stylish_woman_zoom.jpg",
+        "size_bytes": 562260
+      },
+      "dimensions": {
+        "width": 1269,
+        "height": 1334
+      },
+      "styles": {
+        "width": "2672",
+        "height": "2810",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 15
+    },
+    {
+      "type": "paragraph",
+      "content": "V\u00e9rit\u00e9 : bien au contraire\u2026 une teinte de rouge \u00e0 l\u00e8vres vibrante et audacieuse insuffle vie \u00e0 vos l\u00e8vres et fait briller votre teint. C\u2019est une d\u00e9claration de confiance qui cr\u00e9e une pr\u00e9sence. Commencez par une base lisse et nourrie pour que la couleur glisse uniform\u00e9ment au lieu de marquer les ridules, puis explorez les teintes et soins des l\u00e8vres qui vous ressemblent.",
+      "html": "V\u00e9rit\u00e9 : bien au contraire\u2026 une teinte de rouge \u00e0 l\u00e8vres vibrante et audacieuse insuffle vie \u00e0 vos l\u00e8vres et fait briller votre teint. C\u2019est une d\u00e9claration de confiance qui cr\u00e9e une pr\u00e9sence. Commencez par une <a href=\"/fr-ca/products/tinted-lip-balm\">base lisse et nourrie</a> pour que la couleur glisse uniform\u00e9ment au lieu de marquer les ridules, puis explorez les <a href=\"/fr-ca/face-lips\">teintes et soins des l\u00e8vres</a> qui vous ressemblent.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "base lisse et nourrie",
+          "href": "/fr-ca/products/tinted-lip-balm"
+        },
+        {
+          "text": "teintes et soins des l\u00e8vres",
+          "href": "/fr-ca/face-lips"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 16
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mythe 6 : Les masques, c'est trop compliqu\u00e9",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 17,
+      "html": "Mythe 6 : Les masques, c'est trop compliqu\u00e9"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/beauty-myths/aquaplusmulti-moisturizingsleepingmask.jpg",
+      "alt": "Masque de nuit multi-hydratant MAVALA Aqua+ pour peau d\u00e9shydrat\u00e9e",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/01c8fd3b-0bec-4e19-88e9-68e28c0c5aa2/Aqua+Plus+Multi-Moisturizing+Sleeping+Mask.jpg",
+        "local_path": "blogs_v2\\images\\beauty-myths\\aquaplusmulti-moisturizingsleepingmask.jpg",
+        "filename": "aquaplusmulti-moisturizingsleepingmask.jpg",
+        "size_bytes": 162230
+      },
+      "dimensions": {
+        "width": 999,
+        "height": 999
+      },
+      "styles": {
+        "width": "999",
+        "height": "999",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 18
+    },
+    {
+      "type": "paragraph",
+      "content": "V\u00e9rit\u00e9 : Les masques sont un moyen facile et efficace de booster l'\u00e9clat de votre peau. Int\u00e9grez-les chaque semaine pour maintenir la sant\u00e9 de la peau, ou utilisez-les avant une occasion sp\u00e9ciale pour un \u00e9clat instantan\u00e9. Les masques en tissu peuvent faire plusieurs choses \u00e0 la fois, et les masques de nuit agissent pendant que vous dormez \u2014 aucune excuse!",
+      "html": "V\u00e9rit\u00e9 : Les masques sont un moyen facile et efficace de booster l'\u00e9clat de votre peau. Int\u00e9grez-les chaque semaine pour maintenir la sant\u00e9 de la peau, ou utilisez-les avant une occasion sp\u00e9ciale pour un \u00e9clat instantan\u00e9. Les masques en tissu peuvent faire plusieurs choses \u00e0 la fois, et <a href=\"/fr-ca/products/sleeping-mask\">les masques de nuit</a> agissent pendant que vous dormez \u2014 aucune excuse!",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "overnight masks",
+          "href": "/fr-ca/products/sleeping-mask",
+          "target": ""
+        },
+        {
+          "text": "les masques de nuit",
+          "href": "/fr-ca/products/sleeping-mask"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 19
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mythe 7 : On n'a pas besoin d'une cr\u00e8me pour les yeux distincte",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 20,
+      "html": "Mythe 7 : On n'a pas besoin d'une cr\u00e8me pour les yeux distincte"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/beauty-myths/eyecontourgel.jpg",
+      "alt": "Cr\u00e8me contour des yeux MAVALA pour cernes et ridules",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/592f8bba-bbf3-40e2-9e04-559044e17338/Eye+Contour+Gel.jpg",
+        "local_path": "blogs_v2\\images\\beauty-myths\\eyecontourgel.jpg",
+        "filename": "eyecontourgel.jpg",
+        "size_bytes": 206662
+      },
+      "dimensions": {
+        "width": 1269,
+        "height": 1269
+      },
+      "styles": {
+        "width": "2000",
+        "height": "2000",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 21
+    },
+    {
+      "type": "paragraph",
+      "content": "V\u00e9rit\u00e9 : La peau autour des yeux est plus fine et plus d\u00e9licate que le reste du visage. Les cr\u00e8mes pour les yeux sont formul\u00e9es pour cibler cette zone sp\u00e9cifiquement \u2014 hydrater, d\u00e9gonfler, apaiser et aider \u00e0 r\u00e9duire les cernes. C'est une petite \u00e9tape intentionnelle et cibl\u00e9e aux grands b\u00e9n\u00e9fices.",
+      "html": "V\u00e9rit\u00e9 : La peau autour des yeux est plus fine et plus d\u00e9licate que le reste du visage. <a href=\"/fr-ca/products/eye-contour-double-cream\">Les cr\u00e8mes pour les yeux</a> sont formul\u00e9es pour cibler cette zone sp\u00e9cifiquement \u2014 hydrater, d\u00e9gonfler, apaiser et aider \u00e0 r\u00e9duire les cernes. C'est une petite \u00e9tape intentionnelle et cibl\u00e9e aux grands b\u00e9n\u00e9fices.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "Eye creams",
+          "href": "/fr-ca/products/eye-contour-double-cream",
+          "target": ""
+        },
+        {
+          "text": "Les cr\u00e8mes pour les yeux",
+          "href": "/fr-ca/products/eye-contour-double-cream"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 22
+    }
+  ]
+}

@@ -21,6 +21,8 @@ import {BestsellerBadge} from '~/components/BestsellerBadge';
  *   imageWellBackground?: string;
  *   imageWellClassName?: string;
  *   showQuickAdd?: boolean;
+ *   outOfStock?: boolean;
+ *   outOfStockLabel?: string;
  * }} props
  */
 export function BestsellerCard({
@@ -38,6 +40,8 @@ export function BestsellerCard({
   imageWellBackground = '#f5f5f5',
   imageWellClassName = '',
   showQuickAdd = true,
+  outOfStock = false,
+  outOfStockLabel = 'Out of Stock',
 }) {
   const priceCurrentCad = priceCurrent ? formatPriceToCad(priceCurrent) : '';
   const priceCompareCad = priceCompare ? formatPriceToCad(priceCompare) : '';
@@ -50,12 +54,14 @@ export function BestsellerCard({
   const imageWellPad =
     layout === 'grid' ? 'p-3 sm:p-4 md:p-6' : 'p-5 md:p-12';
 
-  return (
-    <Link
-      to={to}
-      prefetch="intent"
-      className={rootClass}
-    >
+  // Out of stock: no `group` (kills hover zoom/shadow) and the card is not a link,
+  // so shoppers are not sent to a PDP that 404s. Mirrors ProductCard's merchBlocked.
+  const cardClass = outOfStock
+    ? rootClass.replace(' group ', ' ') + ' cursor-not-allowed opacity-80'
+    : rootClass;
+
+  const body = (
+    <>
       <div className="w-full min-w-0 shrink-0">
         <div
           className={`relative rounded-[3px] border-0 ${imageWellPad} flex justify-center items-center aspect-[4/5] md:aspect-square overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] ${imageWellClassName}`.trim()}
@@ -65,6 +71,16 @@ export function BestsellerCard({
           }}
         >
           {badgeText ? <BestsellerBadge text={badgeText} /> : null}
+          {outOfStock ? (
+            <div
+              className={
+                "absolute z-10 bg-[#272724] text-white text-[10px] font-['Archivo'] font-semibold uppercase tracking-widest px-2 py-1 rounded-sm " +
+                (badgeText ? 'top-2 right-2' : 'top-2 left-2')
+              }
+            >
+              {outOfStockLabel}
+            </div>
+          ) : null}
           <img
             src={imageSrc}
             alt={imageAlt}
@@ -163,7 +179,7 @@ export function BestsellerCard({
           </div>
         ) : null}
 
-        {showQuickAdd ? (
+        {showQuickAdd && !outOfStock ? (
           <>
             {layout === 'grid' ? <div className="flex-1" /> : null}
             <div
@@ -175,6 +191,24 @@ export function BestsellerCard({
           </>
         ) : null}
       </div>
+    </>
+  );
+
+  if (outOfStock) {
+    return (
+      <div
+        className={cardClass}
+        role="group"
+        aria-label={`${name} — ${outOfStockLabel} — unavailable`}
+      >
+        {body}
+      </div>
+    );
+  }
+
+  return (
+    <Link to={to} prefetch="intent" className={cardClass}>
+      {body}
     </Link>
   );
 }

@@ -1,0 +1,573 @@
+{
+  "content_blocks": [
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/pantonecoloroftheyear.webp",
+      "alt": "Couleur Pantone de l'ann\u00e9e 2026 Cloud Dancer, blanc doux",
+      "caption": "Pic credit: Pantone",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/a702e9ad-e50f-4666-afb3-0b54f881c51b/Pantone+Color+of+the+year.webp",
+        "local_path": "blogs_v2\\images\\pantone-color-of-the-year\\pantonecoloroftheyear.webp",
+        "filename": "pantonecoloroftheyear.webp",
+        "size_bytes": 31522
+      },
+      "dimensions": {
+        "width": 1022,
+        "height": 1278
+      },
+      "styles": {
+        "width": "1198",
+        "height": "1498",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Cr\u00e9dit photo : Pantone",
+      "html": "Cr\u00e9dit photo : Pantone",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Pantone",
+          "href": "https://www.instagram.com/pantone/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "11.55px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "19.404px",
+        "marginTop": "0px",
+        "marginBottom": "11.55px"
+      },
+      "order": 1
+    },
+    {
+      "type": "paragraph",
+      "content": "C'est ce moment excitant de l'ann\u00e9e o\u00f9 la teinte qui orientera les tendances et l'ambiance g\u00e9n\u00e9rale de la nouvelle ann\u00e9e est d\u00e9voil\u00e9e. La couleur Pantone de l'ann\u00e9e 2026 est\u2026 PANTONE 11-4201 Cloud Dancer, un blanc neutre a\u00e9rien dont la pr\u00e9sence l\u00e9g\u00e8re agit comme un murmure de calme et de paix dans un monde bruyant. Elle symbolise une influence apaisante dans une soci\u00e9t\u00e9 qui red\u00e9couvre la valeur de la r\u00e9flexion tranquille et de l'\u00e9l\u00e9gance r\u00e9fl\u00e9chie. Un blanc vaporeux empreint de s\u00e9r\u00e9nit\u00e9, il invite \u00e0 une v\u00e9ritable d\u00e9tente et \u00e0 la concentration, permettant \u00e0 l'esprit de vagabonder et \u00e0 la cr\u00e9ativit\u00e9 de respirer.",
+      "html": "C'est ce moment excitant de l'ann\u00e9e o\u00f9 la teinte qui orientera les tendances et l'ambiance g\u00e9n\u00e9rale de la nouvelle ann\u00e9e est d\u00e9voil\u00e9e. La couleur Pantone de l'ann\u00e9e 2026 est\u2026 PANTONE 11-4201 Cloud Dancer, un blanc neutre a\u00e9rien dont la pr\u00e9sence l\u00e9g\u00e8re agit comme un murmure de calme et de paix dans un monde bruyant. Elle symbolise une influence apaisante dans une soci\u00e9t\u00e9 qui red\u00e9couvre la valeur de la r\u00e9flexion tranquille et de l'\u00e9l\u00e9gance r\u00e9fl\u00e9chie. Un blanc vaporeux empreint de s\u00e9r\u00e9nit\u00e9, il invite \u00e0 une v\u00e9ritable d\u00e9tente et \u00e0 la concentration, permettant \u00e0 l'esprit de vagabonder et \u00e0 la cr\u00e9ativit\u00e9 de respirer.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 2
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/geneve_1.webp",
+      "alt": "Manucure vernis blanc MAVALA 22 Geneve, tons Cloud Dancer",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/23965322-2945-4c28-a9a3-e4175fcf2239/Geneve_1.webp",
+        "local_path": "blogs_v2\\images\\pantone-color-of-the-year\\geneve_1.webp",
+        "filename": "geneve_1.webp",
+        "size_bytes": 154792
+      },
+      "dimensions": {
+        "width": 1194,
+        "height": 1791
+      },
+      "styles": {
+        "width": "1400",
+        "height": "2099",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 3
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cloud Dancer en beaut\u00e9 : ongles blancs tout en douceur",
+      "html": "Cloud Dancer en beaut\u00e9 : ongles blancs tout en douceur",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)"
+      },
+      "order": 4
+    },
+    {
+      "type": "paragraph",
+      "content": "Dans le monde de la beaut\u00e9, Cloud Dancer annonce un minimalisme raffin\u00e9. Le maquillage privil\u00e9gie une peau lumineuse, des textures transparentes et une couleur \u00e0 peine perceptible, laissant l\u2019individualit\u00e9 s\u2019exprimer sans exc\u00e8s. Les ongles se font doux, discrets et f\u00e9minins, dans des blancs d\u00e9licats et des neutres cr\u00e9meux. Les teintes blanches Mavala incarnent cette \u00e9l\u00e9gance tranquille : l\u2019\u00e9clat net de 49 White, le voile nacr\u00e9 de 22 Geneve, le scintillement subtil de 213 Pure Diamond et la chaleur douce de 4 Abu Dhabi \u2014 touchez une teinte ci-dessous pour la magasiner.",
+      "html": "Dans le monde de la beaut\u00e9, Cloud Dancer annonce un minimalisme raffin\u00e9. Le maquillage privil\u00e9gie une peau lumineuse, des textures transparentes et une couleur \u00e0 peine perceptible, laissant l\u2019individualit\u00e9 s\u2019exprimer sans exc\u00e8s. Les ongles se font doux, discrets et f\u00e9minins, dans des blancs d\u00e9licats et des neutres cr\u00e9meux. Les <a href=\"/fr-ca/products/white-shades\">teintes blanches</a> Mavala incarnent cette \u00e9l\u00e9gance tranquille : l\u2019\u00e9clat net de <a href=\"/fr-ca/products/white-shades?shade=mavala-shade-49-white\">49 White</a>, le voile nacr\u00e9 de <a href=\"/fr-ca/products/white-shades?shade=mavala-shade-22-geneve\">22 Geneve</a>, le scintillement subtil de <a href=\"/fr-ca/products/grey-shades?shade=mavala-shade-213-pure-diamond\">213 Pure Diamond</a> et la chaleur douce de <a href=\"/fr-ca/products/white-shades?shade=mavala-shade-4-abu-dhabi\">4 Abu Dhabi</a> \u2014 touchez une teinte ci-dessous pour la magasiner.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "teintes blanches",
+          "href": "/fr-ca/products/white-shades"
+        },
+        {
+          "text": "49 White",
+          "href": "/fr-ca/products/white-shades?shade=mavala-shade-49-white"
+        },
+        {
+          "text": "22 Geneve",
+          "href": "/fr-ca/products/white-shades?shade=mavala-shade-22-geneve"
+        },
+        {
+          "text": "213 Pure Diamond",
+          "href": "/fr-ca/products/grey-shades?shade=mavala-shade-213-pure-diamond"
+        },
+        {
+          "text": "4 Abu Dhabi",
+          "href": "/fr-ca/products/white-shades?shade=mavala-shade-4-abu-dhabi"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 5
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/49white.png",
+      "alt": "49 WHITE",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/shades/49 WHITE/01.png",
+        "local_path": "public\\images\\blog\\pantone-color-of-the-year\\49white.png",
+        "filename": "49white.png",
+        "size_bytes": 381343
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 6
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/22geneve.png",
+      "alt": "22 GENEVE",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/shades/22 GEN\u00c8VE/01.png",
+        "local_path": "public\\images\\blog\\pantone-color-of-the-year\\22geneve.png",
+        "filename": "22geneve.png",
+        "size_bytes": 393880
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 7
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/213purediamond.png",
+      "alt": "213 PURE DIAMOND",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/shades/213 PURE DIAMOND/01.png",
+        "local_path": "public\\images\\blog\\pantone-color-of-the-year\\213purediamond.png",
+        "filename": "213purediamond.png",
+        "size_bytes": 596250
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 8
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/4abudhabi.png",
+      "alt": "4 ABU DHABI",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/shades/4 ABU DHABI/01.png",
+        "local_path": "public\\images\\blog\\pantone-color-of-the-year\\4abudhabi.png",
+        "filename": "4abudhabi.png",
+        "size_bytes": 400834
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 9
+    },
+    {
+      "type": "paragraph",
+      "content": "Discret ne veut pas dire sans couleur. Pour un contraste tout en douceur aux c\u00f4t\u00e9s de ce blanc, optez pour des teintes qui restent feutr\u00e9es : le gris-bleu fum\u00e9 de 218 Minsk, le calme ros\u00e9 de 132 Duchess Rose, l'\u00e9clat nacr\u00e9 de 9 Lisboa et \u2014 pour un classique assum\u00e9 \u2014 le rouge intemporel de 69 Bordeaux.",
+      "html": "Discret ne veut pas dire sans couleur. Pour un contraste tout en douceur aux c\u00f4t\u00e9s de ce blanc, optez pour des teintes qui restent feutr\u00e9es : le gris-bleu fum\u00e9 de <a href=\"/fr-ca/products/cream-colors?shade=mavala-shade-218-minsk\">218 Minsk</a>, le calme ros\u00e9 de <a href=\"/fr-ca/products/cream-colors?shade=mavala-shade-132-duchess-rose\">132 Duchess Rose</a>, l'\u00e9clat nacr\u00e9 de <a href=\"/fr-ca/products/pearl-colors?shade=mavala-shade-9-lisboa\">9 Lisboa</a> et \u2014 pour un classique assum\u00e9 \u2014 le rouge intemporel de <a href=\"/fr-ca/products/red-shades?shade=mavala-shade-69-bordeaux\">69 Bordeaux</a>.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "218 Minsk",
+          "href": "/fr-ca/products/cream-colors?shade=mavala-shade-218-minsk"
+        },
+        {
+          "text": "132 Duchess Rose",
+          "href": "/fr-ca/products/cream-colors?shade=mavala-shade-132-duchess-rose"
+        },
+        {
+          "text": "9 Lisboa",
+          "href": "/fr-ca/products/pearl-colors?shade=mavala-shade-9-lisboa"
+        },
+        {
+          "text": "69 Bordeaux",
+          "href": "/fr-ca/products/red-shades?shade=mavala-shade-69-bordeaux"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 10
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/218minsk.png",
+      "alt": "218 MINSK",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/shades/218 MINSK/02.png",
+        "local_path": "public\\images\\blog\\pantone-color-of-the-year\\218minsk.png",
+        "filename": "218minsk.png",
+        "size_bytes": 343290
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 11
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/132duchessrose.png",
+      "alt": "132 DUCHESS ROSE",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/shades/132 DUCHESS ROSE/03.png",
+        "local_path": "public\\images\\blog\\pantone-color-of-the-year\\132duchessrose.png",
+        "filename": "132duchessrose.png",
+        "size_bytes": 449641
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 12
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/9lisboa.png",
+      "alt": "9 LISBOA",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/shades/9 LISBOA/02.png",
+        "local_path": "public\\images\\blog\\pantone-color-of-the-year\\9lisboa.png",
+        "filename": "9lisboa.png",
+        "size_bytes": 576619
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 13
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/69bordeaux.png",
+      "alt": "69 BORDEAUX",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/shades/69 BORDEAUX/03.png",
+        "local_path": "public\\images\\blog\\pantone-color-of-the-year\\69bordeaux.png",
+        "filename": "69bordeaux.png",
+        "size_bytes": 302307
+      },
+      "dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 14
+    },
+    {
+      "type": "paragraph",
+      "content": "Les manucures blanches et neutres ne laissent aucune place aux ongles fatigu\u00e9s \u2014 l\u2019ongle lui-m\u00eame devient la finition. La pr\u00e9paration est essentielle : renforcez les pointes molles, qui s\u2019effritent ou se d\u00e9doublent avec MAVALA SCIENTIFIQUE K+, le s\u00e9rum durcisseur suisse qui aide les ongles \u00e0 repousser sains et forts, pour que chaque couche de couleur transparente soit lisse et impeccable.",
+      "html": "Les manucures blanches et neutres ne laissent aucune place aux ongles fatigu\u00e9s \u2014 l\u2019ongle lui-m\u00eame devient la finition. La pr\u00e9paration est essentielle : renforcez les pointes molles, qui s\u2019effritent ou se d\u00e9doublent avec <a href=\"/fr-ca/products/mavala-scientifique-k\">MAVALA SCIENTIFIQUE K+</a>, le s\u00e9rum durcisseur suisse qui aide les ongles \u00e0 repousser sains et forts, pour que chaque couche de couleur transparente soit lisse et impeccable.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "MAVALA SCIENTIFIQUE K+",
+          "href": "/fr-ca/products/mavala-scientifique-k"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 15
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/mavalascientifiquekplus.png",
+      "alt": "MAVALA SCIENTIFIQUE K+",
+      "caption": "",
+      "local_file": {
+        "original_url": "/images/mavala-scientifique-k/02.png",
+        "local_path": "public\\images\\blog\\pantone-color-of-the-year\\mavalascientifiquekplus.png",
+        "filename": "mavalascientifiquekplus.png",
+        "size_bytes": 553538
+      },
+      "dimensions": {
+        "width": 1306,
+        "height": 1306
+      },
+      "styles": {
+        "width": "1306",
+        "height": "1306",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 16
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cloud Dancer en d\u00e9coration",
+      "html": "Cloud Dancer en d\u00e9coration",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)"
+      },
+      "order": 17
+    },
+    {
+      "type": "paragraph",
+      "content": "En d\u00e9coration int\u00e9rieure, Cloud Dancer devient une base plut\u00f4t qu'un \u00e9l\u00e9ment voyant. Utilis\u00e9 sur les murs, les armoires et les textiles, il amplifie la lumi\u00e8re naturelle et cr\u00e9e des environnements calmes et adaptables. Ce blanc est chaleureux et dimensionnel, s'harmonisant parfaitement avec le bois brut, la pierre, le lin et les surfaces en c\u00e9ramique. La maison se transforme en sanctuaire \u2014 un espace qui favorise le repos, la cr\u00e9ativit\u00e9 et la connexion, tout en mettant en valeur les objets personnels et les textures.",
+      "html": "En d\u00e9coration int\u00e9rieure, Cloud Dancer devient une base plut\u00f4t qu'un \u00e9l\u00e9ment voyant. Utilis\u00e9 sur les murs, les armoires et les textiles, il amplifie la lumi\u00e8re naturelle et cr\u00e9e des environnements calmes et adaptables. Ce blanc est chaleureux et dimensionnel, s'harmonisant parfaitement avec le bois brut, la pierre, le lin et les surfaces en c\u00e9ramique. La maison se transforme en sanctuaire \u2014 un espace qui favorise le repos, la cr\u00e9ativit\u00e9 et la connexion, tout en mettant en valeur les objets personnels et les textures.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 18
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/pantoneairbuds.jpeg",
+      "alt": "Design int\u00e9rieur et produit minimaliste blanc Cloud Dancer",
+      "caption": "Pic credit: Pantone",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/9f9283f3-bdd0-46c5-b2ef-896a083ffb0e/Pantone+Air+buds.jpeg",
+        "local_path": "blogs_v2\\images\\pantone-color-of-the-year\\pantoneairbuds.jpeg",
+        "filename": "pantoneairbuds.jpeg",
+        "size_bytes": 47524
+      },
+      "dimensions": {
+        "width": 1125,
+        "height": 1279
+      },
+      "styles": {
+        "width": "1125",
+        "height": "1279",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 19
+    },
+    {
+      "type": "paragraph",
+      "content": "Cr\u00e9dit photo : Pantone",
+      "html": "Cr\u00e9dit photo : Pantone",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Pantone",
+          "href": "https://www.instagram.com/pantone/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "11.55px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "19.404px",
+        "marginTop": "0px",
+        "marginBottom": "11.55px"
+      },
+      "order": 20
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cloud Dancer en mode",
+      "html": "Cloud Dancer en mode",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)"
+      },
+      "order": 21
+    },
+    {
+      "type": "paragraph",
+      "content": "En mode, les blancs \u00e9clatants et les neutres adoucis remplacent les palettes tr\u00e8s tendance, favorisant les garde-robes capsules et les tenues intemporelles. Cette couleur s'aligne sur une pr\u00e9f\u00e9rence croissante pour la qualit\u00e9 plut\u00f4t que la quantit\u00e9, et pour des pi\u00e8ces intemporelles, polyvalentes et \u00e9motionnellement significatives. Elle refl\u00e8te le d\u00e9sir de poss\u00e9der moins et d'investir dans des pi\u00e8ces qui \u00e9voquent le luxe discret plut\u00f4t que la mode \u00e9ph\u00e9m\u00e8re.",
+      "html": "En mode, les blancs \u00e9clatants et les neutres adoucis remplacent les palettes tr\u00e8s tendance, favorisant les garde-robes capsules et les tenues intemporelles. Cette couleur s'aligne sur une pr\u00e9f\u00e9rence croissante pour la qualit\u00e9 plut\u00f4t que la quantit\u00e9, et pour des pi\u00e8ces intemporelles, polyvalentes et \u00e9motionnellement significatives. Elle refl\u00e8te le d\u00e9sir de poss\u00e9der moins et d'investir dans des pi\u00e8ces qui \u00e9voquent le luxe discret plut\u00f4t que la mode \u00e9ph\u00e9m\u00e8re.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 22
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/pantone-color-of-the-year/pantonefashion.webp",
+      "alt": "Mode blanche Cloud Dancer, style intemporel",
+      "caption": "Pic credit: Perri Cutten",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/20c16be7-6a65-4a68-8979-d47176c367cd/Pantone+Fashion.webp",
+        "local_path": "blogs_v2\\images\\pantone-color-of-the-year\\pantonefashion.webp",
+        "filename": "pantonefashion.webp",
+        "size_bytes": 25510
+      },
+      "dimensions": {
+        "width": 1216,
+        "height": 1506
+      },
+      "styles": {
+        "width": "1216",
+        "height": "1506",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 23
+    },
+    {
+      "type": "paragraph",
+      "content": "Cr\u00e9dit photo : Perri Cutten",
+      "html": "Cr\u00e9dit photo : Perri Cutten",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Perri Cutten",
+          "href": "https://www.instagram.com/perricutten/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "11.55px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "19.404px",
+        "marginTop": "0px",
+        "marginBottom": "11.55px"
+      },
+      "order": 24
+    },
+    {
+      "type": "paragraph",
+      "content": "En fin de compte, Cloud Dancer repr\u00e9sente bien plus qu'une direction chromatique \u2014 il incarne un \u00e9tat d'esprit. Il \u00e9voque la clart\u00e9 d'intention, une vie plus douce et la confiance de ralentir le rythme. Sophistiqu\u00e9. Apaisant. \u00c9l\u00e9gamment discret. Ce blanc doux \u00e9voque les nouveaux d\u00e9parts et le chic minimaliste.",
+      "html": "En fin de compte, Cloud Dancer repr\u00e9sente bien plus qu'une direction chromatique \u2014 il incarne un \u00e9tat d'esprit. Il \u00e9voque la clart\u00e9 d'intention, une vie plus douce et la confiance de ralentir le rythme. Sophistiqu\u00e9. Apaisant. \u00c9l\u00e9gamment discret. Ce blanc doux \u00e9voque les nouveaux d\u00e9parts et le chic minimaliste.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "0px"
+      },
+      "order": 25
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "content_blocks": [
+    {
+      "type": "image",
+      "src": "/images/blog/polka-dot-nails/polkadotsmanicure.jpg",
+      "alt": "Manucure nail art \u00e0 pois avec vernis MAVALA",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/4e028c43-d5c5-46ee-9f46-4c5ffb6e4887/Polka+Dots+Manicure.jpg",
+        "local_path": "blogs_v2\\images\\polka-dot-nails\\polkadotsmanicure.jpg",
+        "filename": "polkadotsmanicure.jpg",
+        "size_bytes": 33870
+      },
+      "dimensions": {
+        "width": 960,
+        "height": 540
+      },
+      "styles": {
+        "width": "1125",
+        "height": "633",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Si vous d\u00e9butez en nail art et souhaitez exp\u00e9rimenter avec la tendance du moment, l'ongle \u00e0 pois est un excellent point de d\u00e9part. Un style intemporel et ludique, aussi subtil ou audacieux que vous le souhaitez. Avec une main ferme et une trousse d'outils simple, c'est un style de nail art que vous pouvez ma\u00eetriser \u00e0 la maison. Jouez avec les couleurs, les motifs et les finis pour personnaliser ce look.",
+      "html": "Si vous d\u00e9butez en nail art et souhaitez exp\u00e9rimenter avec la tendance du moment, l'ongle \u00e0 pois est un excellent point de d\u00e9part. Un style intemporel et ludique, aussi subtil ou audacieux que vous le souhaitez. Avec une main ferme et une trousse d'outils simple, c'est un style de nail art que vous pouvez ma\u00eetriser \u00e0 la maison. Jouez avec les couleurs, les motifs et les finis pour personnaliser ce look.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 1
+    },
+    {
+      "type": "paragraph",
+      "content": "Suivez ces \u00e9tapes simples pour un r\u00e9sultat professionnel :",
+      "html": "Suivez ces \u00e9tapes simples pour un r\u00e9sultat professionnel :",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 2
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "\u00c9tape 1 : Pr\u00e9parer et prot\u00e9ger",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "4.5px"
+      },
+      "order": 3,
+      "html": "\u00c9tape 1 : Pr\u00e9parer et prot\u00e9ger"
+    },
+    {
+      "type": "paragraph",
+      "content": "Commencez avec des ongles propres et secs. Limez-les et donnez-leur la forme souhait\u00e9e, puis repoussez d\u00e9licatement les cuticules. Appliquez une fine couche de base pour prot\u00e9ger vos ongles et prolonger la tenue du vernis.",
+      "html": "Commencez avec des ongles propres et secs. <a href=\"/fr-ca/products/emery-boards\">Limez-les</a> et donnez-leur la forme souhait\u00e9e, puis <a href=\"/fr-ca/products/hoofstick\">repoussez d\u00e9licatement les cuticules</a>. Appliquez <a href=\"/fr-ca/products/mavala-002-protective-base-coat\">une fine couche de base</a> pour prot\u00e9ger vos ongles et prolonger la tenue du vernis.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "File",
+          "href": "/fr-ca/products/emery-boards",
+          "target": ""
+        },
+        {
+          "text": "push back",
+          "href": "/fr-ca/products/hoofstick",
+          "target": ""
+        },
+        {
+          "text": "base coat",
+          "href": "/fr-ca/products/mavala-002-protective-base-coat",
+          "target": ""
+        },
+        {
+          "text": "Limez-les",
+          "href": "/fr-ca/products/emery-boards"
+        },
+        {
+          "text": "repoussez d\u00e9licatement les cuticules",
+          "href": "/fr-ca/products/hoofstick"
+        },
+        {
+          "text": "une fine couche de base",
+          "href": "/fr-ca/products/mavala-002-protective-base-coat"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 4
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "\u00c9tape 2 : Appliquer la couleur de base",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "4.5px"
+      },
+      "order": 5,
+      "html": "\u00c9tape 2 : Appliquer la couleur de base"
+    },
+    {
+      "type": "paragraph",
+      "content": "Peignez vos ongles avec la teinte de base choisie. Il peut s'agir d'un neutre comme le nu, le blanc ou le noir, ou d'une couleur vive et audacieuse. Laissez s\u00e9cher compl\u00e8tement avant de continuer.",
+      "html": "Peignez vos ongles avec la teinte de base choisie. Il peut s'agir d'un neutre comme <a href=\"/fr-ca/products/nude-shades\">le nu</a>, <a href=\"/fr-ca/products/white-shades\">le blanc</a> ou <a href=\"/fr-ca/products/black-shades\">le noir</a>, ou d'<a href=\"/fr-ca/products/pink-shades\">une couleur vive et audacieuse</a>. Laissez s\u00e9cher compl\u00e8tement avant de continuer.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "nude",
+          "href": "/fr-ca/products/nude-shades",
+          "target": ""
+        },
+        {
+          "text": "white",
+          "href": "/fr-ca/products/white-shades",
+          "target": ""
+        },
+        {
+          "text": "black",
+          "href": "/fr-ca/products/black-shades",
+          "target": ""
+        },
+        {
+          "text": "bright and bold",
+          "href": "/fr-ca/products/pink-shades",
+          "target": ""
+        },
+        {
+          "text": "le nu",
+          "href": "/fr-ca/products/nude-shades"
+        },
+        {
+          "text": "le blanc",
+          "href": "/fr-ca/products/white-shades"
+        },
+        {
+          "text": "le noir",
+          "href": "/fr-ca/products/black-shades"
+        },
+        {
+          "text": "une couleur vive et audacieuse",
+          "href": "/fr-ca/products/pink-shades"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 6
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "\u00c9tape 3 : Cr\u00e9er le motif \u00e0 pois",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 7,
+      "html": "\u00c9tape 3 : Cr\u00e9er le motif \u00e0 pois"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/polka-dot-nails/polkadotsnails.jpg",
+      "alt": "Ongles \u00e0 pois, tutoriel nail art \u00e9tape par \u00e9tape",
+      "caption": "Pic credit: Samantha Cox",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/36ff0e2f-3700-4457-9a0a-9f640457628f/Polka+Dots+Nails.jpg",
+        "local_path": "blogs_v2\\images\\polka-dot-nails\\polkadotsnails.jpg",
+        "filename": "polkadotsnails.jpg",
+        "size_bytes": 154464
+      },
+      "dimensions": {
+        "width": 962,
+        "height": 1276
+      },
+      "styles": {
+        "width": "1128",
+        "height": "1496",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 8
+    },
+    {
+      "type": "paragraph",
+      "content": "Cr\u00e9dit photo : Samantha Cox",
+      "html": "Cr\u00e9dit photo : Samantha Cox",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Samantha Cox",
+          "href": "https://www.instagram.com/thedailynailofficial/",
+          "target": "_blank"
+        }
+      ],
+      "styles": {
+        "fontSize": "11.55px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "19.404px",
+        "marginTop": "0px",
+        "marginBottom": "11.55px"
+      },
+      "order": 9
+    },
+    {
+      "type": "paragraph",
+      "content": "Versez une petite quantit\u00e9 de votre couleur \u00e0 pois sur un morceau de papier aluminium ou une palette. Trempez la pointe de votre outil \u00e0 pois dans le vernis et appuyez d\u00e9licatement sur l'ongle pour cr\u00e9er un point. R\u00e9p\u00e9tez selon vos envies sur l'ongle. Soyez aussi cr\u00e9ative que vous le souhaitez en exp\u00e9rimentant avec la taille et le placement des pois. Laissez votre motif s\u00e9cher compl\u00e8tement avant d'appliquer un top coat pour \u00e9viter les bavures.",
+      "html": "Versez une petite quantit\u00e9 de votre couleur \u00e0 pois sur un morceau de papier aluminium ou une palette. Trempez la pointe de votre outil \u00e0 pois dans le vernis et appuyez d\u00e9licatement sur l'ongle pour cr\u00e9er un point. R\u00e9p\u00e9tez selon vos envies sur l'ongle. Soyez aussi cr\u00e9ative que vous le souhaitez en exp\u00e9rimentant avec la taille et le placement des pois. Laissez votre motif s\u00e9cher compl\u00e8tement avant d'appliquer <a href=\"/fr-ca/products/colorfix\">un top coat</a> pour \u00e9viter les bavures.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "top coat",
+          "href": "/fr-ca/products/colorfix",
+          "target": ""
+        },
+        {
+          "text": "un top coat",
+          "href": "/fr-ca/products/colorfix"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 10
+    },
+    {
+      "type": "paragraph",
+      "content": "Conseils : pratiquez d'abord sur du papier pour sentir la quantit\u00e9 de vernis n\u00e9cessaire sur votre outil. Gardez votre trousse de correction \u00e0 port\u00e9e de main pour corriger les erreurs",
+      "html": "Conseils : pratiquez d'abord sur du papier pour sentir la quantit\u00e9 de vernis n\u00e9cessaire sur votre outil. Gardez votre trousse de correction \u00e0 port\u00e9e de main pour corriger les erreurs",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 11
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "\u00c9tape 4 : Sceller avec un top coat",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "4.5px"
+      },
+      "order": 12,
+      "html": "\u00c9tape 4 : Sceller avec un top coat"
+    },
+    {
+      "type": "paragraph",
+      "content": "Scellez et prot\u00e9gez votre \u0153uvre d'art avec un top coat lissant et brillant. R\u00e9appliquez tous les 2 jours pour prolonger la dur\u00e9e de vie de votre nail art.",
+      "html": "Scellez et prot\u00e9gez votre \u0153uvre d'art avec <a href=\"/fr-ca/products/colorfix\">un top coat lissant et brillant</a>. R\u00e9appliquez tous les 2 jours pour prolonger la dur\u00e9e de vie de votre nail art.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "top coat",
+          "href": "/fr-ca/products/colorfix",
+          "target": ""
+        },
+        {
+          "text": "un top coat lissant et brillant",
+          "href": "/fr-ca/products/colorfix"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 13
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Liste de v\u00e9rification pour les ongles \u00e0 pois",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "4.5px"
+      },
+      "order": 14,
+      "html": "Liste de v\u00e9rification pour les ongles \u00e0 pois"
+    },
+    {
+      "type": "unordered_list",
+      "items": [
+        {
+          "text": "Base (pour pr\u00e9parer et prot\u00e9ger vos ongles)",
+          "html": "<p>Base (pour pr\u00e9parer et prot\u00e9ger vos ongles)</p>"
+        },
+        {
+          "text": "Vernis \u00e0 ongles d'au moins deux couleurs (une pour la base, une pour les pois)",
+          "html": "<p>Vernis \u00e0 ongles d'au moins deux couleurs (une pour la base, une pour les pois)</p>"
+        },
+        {
+          "text": "Outil \u00e0 pois (une \u00e9pingle \u00e0 cheveux, un cure-dent ou un pinceau sp\u00e9cialis\u00e9)",
+          "html": "<p>Outil \u00e0 pois (une \u00e9pingle \u00e0 cheveux, un cure-dent ou un pinceau sp\u00e9cialis\u00e9)</p>"
+        },
+        {
+          "text": "Top coat (pour sceller votre motif)",
+          "html": "<p>Top coat (pour sceller votre motif)</p>"
+        },
+        {
+          "text": "Stylo correcteur de vernis (pour les retouches)",
+          "html": "<p>Stylo correcteur de vernis (pour les retouches)</p>"
+        }
+      ],
+      "styles": {
+        "listStyleType": "disc",
+        "paddingLeft": "40px",
+        "marginTop": "14px",
+        "marginBottom": "0px"
+      },
+      "order": 15
+    },
+    {
+      "type": "paragraph",
+      "content": "Base (pour pr\u00e9parer et prot\u00e9ger vos ongles)",
+      "html": "<a href=\"/fr-ca/products/mavala-002-protective-base-coat\">Base</a> (pour pr\u00e9parer et prot\u00e9ger vos ongles)",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "Base coat",
+          "href": "/fr-ca/products/mavala-002-protective-base-coat",
+          "target": ""
+        },
+        {
+          "text": "Base",
+          "href": "/fr-ca/products/mavala-002-protective-base-coat"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 16
+    },
+    {
+      "type": "paragraph",
+      "content": "Vernis \u00e0 ongles d'au moins deux couleurs (une pour la base, une pour les pois)",
+      "html": "<a href=\"/fr-ca/color\">Vernis \u00e0 ongles</a> d'au moins deux couleurs (une pour la base, une pour les pois)",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "Nail polish",
+          "href": "/color",
+          "target": ""
+        },
+        {
+          "text": "Vernis \u00e0 ongles",
+          "href": "/fr-ca/color"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 17
+    },
+    {
+      "type": "paragraph",
+      "content": "Outil \u00e0 pois (une \u00e9pingle \u00e0 cheveux, un cure-dent ou un pinceau sp\u00e9cialis\u00e9)",
+      "html": "Outil \u00e0 pois (une \u00e9pingle \u00e0 cheveux, un cure-dent ou un pinceau sp\u00e9cialis\u00e9)",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "Dotting tool",
+          "href": "https://sonailiciousboutique.com/collections/nail-art-brushes",
+          "target": ""
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 18
+    },
+    {
+      "type": "paragraph",
+      "content": "Top coat (pour sceller votre motif)",
+      "html": "<a href=\"/fr-ca/products/colorfix\">Top coat</a> (pour sceller votre motif)",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "Top coat",
+          "href": "/fr-ca/products/colorfix",
+          "target": ""
+        },
+        {
+          "text": "Top coat",
+          "href": "/fr-ca/products/colorfix"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 19
+    },
+    {
+      "type": "paragraph",
+      "content": "Stylo correcteur de vernis (pour les retouches)",
+      "html": "<a href=\"/fr-ca/nail-care\">Stylo correcteur de vernis</a> (pour les retouches)",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "Nail polish correcteur pen",
+          "href": "/fr-ca/nail-care",
+          "target": ""
+        },
+        {
+          "text": "Stylo correcteur de vernis",
+          "href": "/fr-ca/nail-care"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 20
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/polka-dot-nails/correcteurpen.jpg",
+      "alt": "Stylo Correcteur MAVALA pour retouches de vernis \u00e0 ongles",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/821958c9-4b38-4401-bba5-219bb0c1ea28/Correcteur+Pen",
+        "local_path": "blogs_v2\\images\\polka-dot-nails\\correcteurpen.jpg",
+        "filename": "correcteurpen.jpg",
+        "size_bytes": 632040
+      },
+      "dimensions": {
+        "width": 1276,
+        "height": 1274
+      },
+      "styles": {
+        "width": "1496",
+        "height": "1494",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 21
+    }
+  ]
+}

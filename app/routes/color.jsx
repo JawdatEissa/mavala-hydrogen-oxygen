@@ -147,9 +147,13 @@ export async function loader({request}) {
 
 /** @type {Route.MetaFunction} */
 export const meta = () => seoBuildMeta({
-  title: 'Mavala Canada Nail Polish | Mini Color 100+ Swiss Shades',
+  // "mavala nail polish" is a P1 exact term (176 clicks / 29 orders / 18% ACOS)
+  // and "mavala nail" a P1 term in its own right (23 orders). The previous
+  // title read "Mavala Canada Nail Polish", which does not contain either
+  // phrase — the word "Canada" sat between the two words that matter.
+  title: 'MAVALA Nail Polish | Mini Color — 100+ Swiss Shades | Canada',
   description:
-    'Shop Mavala Canada Mini Color nail polishes: breathable, 13-free, vegan formula. Over 100 shades in the iconic 5 ml Swiss format. Free shipping on orders $74.99 and above.',
+    'Shop MAVALA nail polish in Canada: Mini Color, the breathable 13-free vegan formula in the iconic 5 ml Swiss bottle. Over 100 shades. Free shipping on orders $74.99 and above.',
   url: `${PROD_ORIGIN}/color`,
   enUrl: `${PROD_ORIGIN}/color`,
   frUrl: `${PROD_ORIGIN}/fr-ca/color`,

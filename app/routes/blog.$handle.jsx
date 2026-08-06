@@ -22,12 +22,31 @@ import {
   breadcrumbJsonLd as seoBreadcrumbJsonLd,
 } from '~/lib/seo';
 
-/** @param {string} raw */
-function seoBuildTitle(raw) {
+/**
+ * Prefer a hand-written `seo_title` (concise, keyword-first, <=51 chars so the
+ * rendered title stays under ~60). Fall back to title-casing the display title.
+ * @param {string} raw
+ * @param {string} [seoTitle]
+ */
+function seoBuildTitle(raw, seoTitle) {
+  if (seoTitle) return seoTitleTemplateRaw(seoTitle);
   const t = raw.split(' ')
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
     .join(' ');
   return seoTitleTemplateRaw(t);
+}
+
+/**
+ * Absolute og:image, preferring the locally-hosted asset over the legacy
+ * Squarespace CDN URL carried in the scraped metadata.
+ * @param {Record<string, any>} blog
+ * @param {string} origin
+ */
+function blogOgImage(blog, origin) {
+  const local = blog.metadata?.og_image_path;
+  if (local) return `${origin}${local}`;
+  const fallback = blog.metadata?.featured_image;
+  return fallback ? fallback.replace(/^http:\/\//, 'https://') : null;
 }
 
 /** @type {Route.MetaFunction} */
@@ -38,12 +57,10 @@ export const meta = ({data}) => {
 
   const blog = data.blog;
   const origin = data.seoOrigin || 'https://mavala.ca';
-  const title = seoBuildTitle(blog.metadata.title);
+  const title = seoBuildTitle(blog.metadata.title, blog.metadata.seo_title);
   const desc = blog.metadata.excerpt || '';
   const url = `${origin}/blog/${blog.slug}`;
-  const ogImage = blog.metadata.featured_image
-    ? blog.metadata.featured_image.replace(/^http:\/\//, 'https://')
-    : null;
+  const ogImage = blogOgImage(blog, origin);
 
   return [
     ...seoBuildMeta({
@@ -52,6 +69,7 @@ export const meta = ({data}) => {
       url,
       enUrl: url,
       frUrl: `${origin}/fr-ca/blog/${blog.slug}`,
+      lang: 'en',
       ogImage,
       ogType: 'article',
     }),
@@ -59,8 +77,12 @@ export const meta = ({data}) => {
       title: blog.metadata.title,
       description: desc,
       image: ogImage,
-      datePublished: blog.metadata.date,
+      // schema.org requires ISO 8601 — the display string ("DECEMBER 29, 2025") is invalid
+      datePublished: blog.metadata.date_iso,
+      dateModified: blog.metadata.date_modified_iso || blog.metadata.date_iso,
       authorName: blog.metadata.author,
+      keywords: blog.metadata.tags,
+      inLanguage: 'en-CA',
       url,
     })},
     {'script:ld+json': seoBreadcrumbJsonLd([
@@ -149,38 +171,48 @@ function ParagraphBlock({block}) {
  */
 function HeadingBlock({block}) {
   const content = String(block.content || '');
+  const html = String(block.html || '');
   const level = Number(block.level) || 1;
+
+  // Headings may carry inline product links (`html` differs from `content`).
+  // Render markup only when it is actually present, otherwise plain text.
+  const hasMarkup = html && html !== content && html.includes('<a ');
+  const inner = hasMarkup
+    ? {dangerouslySetInnerHTML: {__html: formatLinks(html)}}
+    : {children: content};
 
   switch (level) {
     case 1:
       return (
-        <h1 className="blog-typography-h1 font-marcellus text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-6 mt-12">
-          {content}
-        </h1>
+        <h1
+          className="blog-typography-h1 font-marcellus text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-6 mt-12"
+          {...inner}
+        />
       );
     case 2:
       return (
-        <h2 className="blog-typography-h2 font-marcellus text-xl md:text-2xl lg:text-3xl text-gray-900 mb-5 mt-10">
-          {content}
-        </h2>
+        <h2
+          className="blog-typography-h2 font-marcellus text-xl md:text-2xl lg:text-3xl text-gray-900 mb-5 mt-10"
+          {...inner}
+        />
       );
     case 3:
       return (
-        <h3 className="text-lg md:text-xl font-medium text-gray-800 mb-4 mt-8">
-          {content}
-        </h3>
+        <h3
+          className="text-lg md:text-xl font-medium text-gray-800 mb-4 mt-8"
+          {...inner}
+        />
       );
     case 4:
       return (
-        <h4 className="text-base md:text-lg font-medium text-gray-800 mb-3 mt-6">
-          {content}
-        </h4>
+        <h4
+          className="text-base md:text-lg font-medium text-gray-800 mb-3 mt-6"
+          {...inner}
+        />
       );
     default:
       return (
-        <h5 className="text-base font-medium text-gray-800 mb-2 mt-4">
-          {content}
-        </h5>
+        <h5 className="text-base font-medium text-gray-800 mb-2 mt-4" {...inner} />
       );
   }
 }
@@ -320,7 +352,7 @@ function ListBlock({block}) {
   const type = String(block.type || '');
   const ListTag = type === 'ordered_list' ? 'ol' : 'ul';
   const listClass = type === 'ordered_list' ? 'list-decimal' : 'list-disc';
-  const items = /** @type {{ text?: string }[]} */ (
+  const items = /** @type {{ text?: string; html?: string }[]} */ (
     Array.isArray(block.items) ? block.items : []
   );
 
@@ -328,11 +360,24 @@ function ListBlock({block}) {
     <ListTag
       className={`${listClass} pl-6 mb-6 space-y-2 text-base md:text-lg text-gray-700`}
     >
-      {items.map((item, idx) => (
-        <li key={idx} className="leading-relaxed">
-          {item.text}
-        </li>
-      ))}
+      {items.map((item, idx) => {
+        const text = String(item.text || '');
+        const html = String(item.html || '');
+        // List items may carry inline product links in `html`; render that
+        // markup when present so the links aren't silently dropped.
+        const hasMarkup = html && html !== text && html.includes('<a ');
+        return hasMarkup ? (
+          <li
+            key={idx}
+            className="blog-list-item leading-relaxed"
+            dangerouslySetInnerHTML={{__html: formatLinks(html)}}
+          />
+        ) : (
+          <li key={idx} className="leading-relaxed">
+            {text}
+          </li>
+        );
+      })}
     </ListTag>
   );
 }
@@ -383,6 +428,7 @@ function RelatedPostCard({blog, lang}) {
 export default function BlogPost() {
   const {blog, relatedPosts, seoOrigin, lang} = useLoaderData();
   const t = useT();
+  const lp = useLocalePath();
   const shareUrl = `${seoOrigin || 'https://mavala.ca'}${blogPostPath(blog.slug, lang)}`;
   const primaryTag = blog.metadata.tags[0]
     ? translateBlogTag(blog.metadata.tags[0], lang)
@@ -552,7 +598,7 @@ export default function BlogPost() {
             )}
           </p>
           <Link
-            to="/all-products"
+            to={lp('/nail-care')}
             className="inline-flex items-center justify-center gap-2 bg-[#E31837] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-gray-900 transition-colors"
           >
             {t('Shop Products', 'Magasiner')}

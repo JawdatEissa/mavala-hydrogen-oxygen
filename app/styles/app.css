@@ -8,8 +8,39 @@
   --cart-aside-summary-height: 250px;
   --grid-item-width: 355px;
   --header-height: 64px;
+  --announcement-bar-h: 32px;
+  --announcement-bar-visible-h: var(--announcement-bar-h);
+  --header-h-mobile: 64px;
+  --header-h-desktop: 60px;
+  --header-h: var(--header-h-mobile);
+  --header-visible-h: var(--header-h-mobile);
   --color-dark: #000;
   --color-light: #fff;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: var(--header-h-desktop);
+    --header-visible-h: var(--header-h-desktop);
+  }
+}
+
+/* Mobile header only (lg:hidden block) — larger logo without changing header height */
+.mobile-header-logo #logoWrapper {
+  width: auto;
+  max-width: 176px;
+  height: 44px;
+}
+
+.mobile-header-logo #logoImage,
+.mobile-header-logo #logoImage a {
+  height: 100%;
+}
+
+.mobile-header-logo #logoImage img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
 }
 
 img {
@@ -504,9 +535,8 @@ button.reset:hover:not(:has(> *)) {
 */
 .product-page {
   /* --- PDP typography tokens: only used by rules below in this block; edit here --- */
-  /* H1: same as Remix `tailwind.css` --pp-title-size (32px). Do not multiply by
-   * --product-page-title-scale; Remix defines that var but .product-page-title still uses 32px. */
-  --pp-title-size: 32px;
+  /* H1: 30px mobile, 32px desktop (lg+). Uses --pp-title-size below. */
+  --pp-title-size: 30px;
   --pp-title-weight: 200;
   --pp-title-color: #000000;
   --pp-title-line-height: 1.25;
@@ -545,6 +575,7 @@ button.reset:hover:not(:has(> *)) {
 
 @media (min-width: 1024px) {
   .product-page {
+    --pp-title-size: 32px;
     padding: 0 0 2rem;
   }
 }
@@ -575,12 +606,24 @@ button.reset:hover:not(:has(> *)) {
  * and Tailwind utilities. `top` tracks the header's visible height via
  * --header-visible-h (set by Header.jsx) so the column slides up smoothly
  * when the header hides on scroll-down.
+ *
+ * Mobile (< lg): single-column flow — sticky has no function and caused scroll
+ * anchoring micro-jumps, so we explicitly use position: static here.
+ * Desktop (lg+): the split grid kicks in and sticky becomes meaningful.
  */
 .product-info-sticky {
-  position: sticky;
-  top: calc(var(--header-visible-h, 90px) + 1rem);
-  align-self: flex-start;
-  transition: top 0.3s ease;
+  position: static; /* mobile single-column: no sticky context */
+}
+
+@media (min-width: 1024px) {
+  .product-info-sticky {
+    position: sticky;
+    top: calc(
+      var(--announcement-bar-visible-h, 32px) + var(--header-visible-h, 60px) + 1rem
+    );
+    align-self: flex-start;
+    transition: top 0.3s ease;
+  }
 }
 
 /*
@@ -602,7 +645,9 @@ button.reset:hover:not(:has(> *)) {
 
 .cart-summary-sticky {
   position: sticky;
-  top: calc(var(--header-visible-h, 90px) + 1rem);
+  top: calc(
+    var(--announcement-bar-visible-h, 32px) + var(--header-visible-h, 60px) + 1rem
+  );
   align-self: flex-start;
   transition: top 0.3s ease;
 }
@@ -627,7 +672,7 @@ button.reset:hover:not(:has(> *)) {
 
 .product-page p.product-page-volume {
   font-family: 'Archivo', sans-serif;
-  font-size: var(--pp-volume-size, 14px);
+  font-size: var(--pp-volume-size, 12px);
   font-weight: var(--pp-volume-weight, 200);
   color: var(--pp-volume-color, #9e1b32);
   line-height: 1.4;
@@ -643,6 +688,115 @@ button.reset:hover:not(:has(> *)) {
   line-height: var(--pp-description-line-height, 1.65);
   margin-top: 0;
   margin-bottom: 0;
+}
+
+/* Shopify descriptionHtml — structured headings, lists, emphasis */
+.product-page .product-page-description-html {
+  max-width: 53ch;
+}
+
+.product-page .product-page-description-html p {
+  margin-bottom: 0.75rem;
+}
+
+.product-page .product-page-description-html p:last-child {
+  margin-bottom: 0;
+}
+
+.product-page .product-page-description-html h3,
+.product-page .product-page-description-html h4 {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 500;
+  color: var(--pp-description-color, #9e1b32);
+  line-height: 1.35;
+  margin: 1rem 0 0.5rem;
+}
+
+.product-page .product-page-description-html h3:first-child,
+.product-page .product-page-description-html h4:first-child {
+  margin-top: 0;
+}
+
+.product-page .product-page-description-html h3 {
+  font-size: 15px;
+}
+
+.product-page .product-page-description-html h4 {
+  font-size: 14px;
+}
+
+.product-page .product-page-description-html strong {
+  font-weight: var(--pp-description-weight, 200);
+}
+
+.product-page .product-page-description-html ul {
+  list-style-type: disc;
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.product-page .product-page-description-html li {
+  margin-bottom: 0.35rem;
+}
+
+.product-page .product-page-description-html li:last-child {
+  margin-bottom: 0;
+}
+
+/* Extended copy in Product Details tab — neutral gray, not sidebar accent */
+.product-page .product-page-details-html {
+  max-width: none;
+  font-family: 'Archivo', sans-serif;
+  font-size: var(--pp-accordion-text-size, 13px);
+  font-weight: var(--pp-accordion-text-weight, 200);
+  color: var(--pp-accordion-text-color, #333333);
+  line-height: 1.6;
+}
+
+.product-page .product-page-details-html h3,
+.product-page .product-page-details-html h4 {
+  font-family: 'Archivo', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #111827;
+  line-height: 1.35;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.product-page .product-page-details-html h3:first-child,
+.product-page .product-page-details-html h4:first-child {
+  margin-top: 0;
+}
+
+.product-page .product-page-details-html p {
+  margin-bottom: 0.75rem;
+}
+
+.product-page .product-page-details-html strong {
+  font-weight: 500;
+}
+
+.product-page .product-page-details-html ul,
+.product-page .product-page-details-html ol {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.product-page .product-page-details-html ul {
+  list-style-type: disc;
+}
+
+.product-page .product-page-details-html ol {
+  list-style-type: decimal;
+}
+
+.product-page .product-page-details-html li {
+  margin-bottom: 0.5rem;
+}
+
+/* Space before feature bullets (Tailwind mb-* loses to rule above). */
+.product-page .product-page-description.pdp-description-before-features {
+  margin-bottom: 1.25rem;
 }
 
 .product-page .product-page-feature {
@@ -857,6 +1011,10 @@ p.home-hero-mission {
 }
 p.home-hero-label {
   font-weight: 600;
+  /* Space above “NEW PRODUCTS” — increase to move down, decrease to move up */
+  margin-top: 5rem;
+  /* Space before product banners — decrease to pull cards closer, increase to push down */
+  margin-bottom: 0.5rem;
 }
 
 .bestseller-badge-text {
@@ -864,6 +1022,17 @@ p.home-hero-label {
   font-weight: 500;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Mobile PDP gallery swipe: vertical scroll stays native; horizontal gestures
+ * are handled in ProductImage.jsx. Unlayered so it always ships (Tailwind
+ * touch-pan-y may be purged from the production bundle).
+ */
+@media (max-width: 767px) {
+  .product-gallery .gallery-swipe-container {
+    touch-action: pan-y;
+  }
 }
 
 /*
@@ -878,6 +1047,18 @@ p.home-hero-label {
 
   body.sticky-cart-visible .chat-fab {
     bottom: calc(68px + 1rem);
+  }
+
+  /* Reserve space at the bottom of the footer so the sticky add-to-cart bar
+     (68px tall + device safe-area) never obscures footer content on mobile.
+     The transition matches the bar's own slide-in duration so both animate together. */
+  body.sticky-cart-visible footer {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    transition: padding-bottom 300ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  footer {
+    transition: padding-bottom 300ms cubic-bezier(0, 0, 0.2, 1);
   }
 }
 

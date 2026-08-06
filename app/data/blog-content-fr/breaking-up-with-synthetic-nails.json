@@ -1,0 +1,608 @@
+{
+  "content_blocks": [
+    {
+      "type": "image",
+      "src": "/images/blog/breaking-up-with-synthetic-nails/nailactan.jpg",
+      "alt": "Cr\u00e8me nourrissante pour ongles MAVALA Nailactan",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/8767f658-560e-436d-8d80-b057db07a42e/Nailactan.jpg",
+        "local_path": "blogs_v2\\images\\breaking-up-with-synthetic-nails\\nailactan.jpg",
+        "filename": "nailactan.jpg",
+        "size_bytes": 224466
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 1279
+      },
+      "styles": {
+        "width": "2000",
+        "height": "1998",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Les ongles synth\u00e9tiques font-ils partie de vos incontournables beaut\u00e9? \u00c0 la lumi\u00e8re de l'interdiction r\u00e9cente des gels et vernis toxiques dans l'UE, il est temps d'envisager de rompre avec les ongles synth\u00e9tiques et d'adopter une option plus saine\u2026 vos ongles naturels. L'utilisation prolong\u00e9e des acryliques et des gels endommage la force et la qualit\u00e9 des ongles.",
+      "html": "Les ongles synth\u00e9tiques font-ils partie de vos incontournables beaut\u00e9? \u00c0 la lumi\u00e8re de l'interdiction r\u00e9cente des gels et vernis toxiques dans l'UE, il est temps d'envisager de rompre avec les ongles synth\u00e9tiques et d'adopter une option plus saine\u2026 vos ongles naturels. L'utilisation prolong\u00e9e des acryliques et des gels endommage la force et la qualit\u00e9 des ongles.",
+      "has_bold": false,
+      "links": [
+        {
+          "text": " EU gel poison polish ban",
+          "href": "https://www.marieclaire.com.au/beauty/gel-nail-polish-ban-is-it-coming-to-australia/",
+          "target": ""
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 1
+    },
+    {
+      "type": "paragraph",
+      "content": "Bien que cela puisse sembler intimidant au d\u00e9part, opter pour une solution naturelle repr\u00e9sente non seulement un nouveau d\u00e9part, mais aussi un gain de temps, une option plus facile \u00e0 entretenir et \u00e9conomique dans le contexte \u00e9conomique actuel.",
+      "html": "Bien que cela puisse sembler intimidant au d\u00e9part, opter pour une solution naturelle repr\u00e9sente non seulement un nouveau d\u00e9part, mais aussi un gain de temps, une option plus facile \u00e0 entretenir et \u00e9conomique dans le contexte \u00e9conomique actuel.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 2
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "\u00c9tape 1 : Retirer en toute s\u00e9curit\u00e9",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "4.5px"
+      },
+      "order": 3,
+      "html": "\u00c9tape 1 : Retirer en toute s\u00e9curit\u00e9"
+    },
+    {
+      "type": "paragraph",
+      "content": "R\u00e9sistez \u00e0 l'envie de gratter ou d'arracher! Un retrait inad\u00e9quat peut causer des dommages importants. La solution la plus s\u00e9curitaire est de confier le retrait \u00e0 une technicienne en onglerie professionnelle.",
+      "html": "R\u00e9sistez \u00e0 l'envie de gratter ou d'arracher! Un retrait inad\u00e9quat peut causer des dommages importants. La solution la plus s\u00e9curitaire est de confier le retrait \u00e0 une technicienne en onglerie professionnelle.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 4
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "\u00c9tape 2 : Se concentrer sur la r\u00e9cup\u00e9ration des ongles",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 5,
+      "html": "\u00c9tape 2 : Se concentrer sur la r\u00e9cup\u00e9ration des ongles"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/breaking-up-with-synthetic-nails/applyingmavalascientifiquenailhardener.png",
+      "alt": "Application du durcisseur d'ongles suisse MAVALA Scientifique K+",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/55d3caf0-d1b2-4fdb-839b-57308cf34cfc/Applying+Mavala+Scientifique+Nail+Hardener.png",
+        "local_path": "blogs_v2\\images\\breaking-up-with-synthetic-nails\\applyingmavalascientifiquenailhardener.png",
+        "filename": "applyingmavalascientifiquenailhardener.png",
+        "size_bytes": 1083520
+      },
+      "dimensions": {
+        "width": 1024,
+        "height": 1280
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1500",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 6
+    },
+    {
+      "type": "paragraph",
+      "content": "Vos ongles auront \u00e9t\u00e9 affaiblis et seront probablement mous, fragiles, amincis, et sujets \u00e0 l'\u00e9caillage ou \u00e0 la fente.",
+      "html": "Vos ongles auront \u00e9t\u00e9 affaiblis et seront probablement mous, fragiles, amincis, et sujets \u00e0 l'\u00e9caillage ou \u00e0 la fente.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 7
+    },
+    {
+      "type": "unordered_list",
+      "items": [
+        {
+          "text": "Traitements fortifiants : appliquez un soin intensif p\u00e9n\u00e9trant pour am\u00e9liorer la force et la r\u00e9sistance des ongles. Recherchez un traitement topique bouclier pour soutenir la fragilit\u00e9 des ongles.",
+          "html": "<p>Traitements fortifiants : appliquez un soin intensif p\u00e9n\u00e9trant pour am\u00e9liorer la force et la r\u00e9sistance des ongles. Recherchez un traitement topique bouclier pour soutenir la fragilit\u00e9 des ongles.</p>"
+        },
+        {
+          "text": "Huile pour cuticules : hydratez les cuticules quotidiennement avec une huile ou une cr\u00e8me pour cuticules afin de nourrir cette zone sensible",
+          "html": "<p>Huile pour cuticules : hydratez les cuticules quotidiennement avec une huile ou une cr\u00e8me pour cuticules afin de nourrir cette zone sensible</p>"
+        },
+        {
+          "text": "Longueur courte : gardez les ongles coup\u00e9s et lim\u00e9s pour pr\u00e9venir les cassures pendant qu'ils retrouvent leur force.",
+          "html": "<p>Longueur courte : gardez les ongles coup\u00e9s et lim\u00e9s pour pr\u00e9venir les cassures pendant qu'ils retrouvent leur force.</p>"
+        }
+      ],
+      "styles": {
+        "listStyleType": "disc",
+        "paddingLeft": "40px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 8
+    },
+    {
+      "type": "paragraph",
+      "content": "Traitements fortifiants : appliquez un soin intensif p\u00e9n\u00e9trant pour am\u00e9liorer la force et la r\u00e9sistance des ongles. Recherchez un traitement topique bouclier pour soutenir la fragilit\u00e9 des ongles.",
+      "html": "Traitements fortifiants : appliquez <a href=\"/fr-ca/products/mavala-scientifique-k\">un soin intensif p\u00e9n\u00e9trant</a> pour am\u00e9liorer la force et la r\u00e9sistance des ongles. Recherchez <a href=\"/fr-ca/products/nail-shield\">un traitement topique bouclier</a> pour soutenir la fragilit\u00e9 des ongles.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "penetrative nail treatment",
+          "href": "/fr-ca/products/mavala-scientifique-k",
+          "target": ""
+        },
+        {
+          "text": "nail shield topical treatment",
+          "href": "/fr-ca/products/nail-shield",
+          "target": ""
+        },
+        {
+          "text": "un soin intensif p\u00e9n\u00e9trant",
+          "href": "/fr-ca/products/mavala-scientifique-k"
+        },
+        {
+          "text": "un traitement topique bouclier",
+          "href": "/fr-ca/products/nail-shield"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 9
+    },
+    {
+      "type": "paragraph",
+      "content": "Huile pour cuticules : hydratez les cuticules quotidiennement avec une huile ou une cr\u00e8me pour cuticules afin de nourrir cette zone sensible",
+      "html": "Huile pour cuticules : hydratez les cuticules quotidiennement avec <a href=\"/fr-ca/products/cuticle-oil\">une huile</a> ou une <a href=\"/fr-ca/products/cuticle-cream\">cr\u00e8me pour cuticules</a> afin de nourrir cette zone sensible",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "cuticle oil",
+          "href": "/fr-ca/products/cuticle-oil",
+          "target": ""
+        },
+        {
+          "text": "cream",
+          "href": "/fr-ca/products/cuticle-cream",
+          "target": ""
+        },
+        {
+          "text": "une huile",
+          "href": "/fr-ca/products/cuticle-oil"
+        },
+        {
+          "text": "cr\u00e8me pour cuticules",
+          "href": "/fr-ca/products/cuticle-cream"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 10
+    },
+    {
+      "type": "paragraph",
+      "content": "Longueur courte : gardez les ongles coup\u00e9s et lim\u00e9s pour pr\u00e9venir les cassures pendant qu'ils retrouvent leur force.",
+      "html": "Longueur courte : gardez les ongles <a href=\"/fr-ca/products/emery-boards\">coup\u00e9s</a> et <a href=\"/fr-ca/products/emery-boards\">lim\u00e9s</a> pour pr\u00e9venir les cassures pendant qu'ils retrouvent leur force.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": " trimmed",
+          "href": "/fr-ca/products/emery-boards",
+          "target": ""
+        },
+        {
+          "text": "filed",
+          "href": "/fr-ca/products/emery-boards",
+          "target": ""
+        },
+        {
+          "text": "coup\u00e9s",
+          "href": "/fr-ca/products/emery-boards"
+        },
+        {
+          "text": "lim\u00e9s",
+          "href": "/fr-ca/products/emery-boards"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 11
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "\u00c9tape 3 : Adopter la beaut\u00e9 naturelle",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 12,
+      "html": "\u00c9tape 3 : Adopter la beaut\u00e9 naturelle"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/breaking-up-with-synthetic-nails/993_windsor_mjpg.webp",
+      "alt": "Manucure vernis \u00e0 ongles nude MAVALA 993 Windsor",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/98ba0a3c-a821-4db5-8b46-10f5fe99013e/993_Windsor_M.jpg.webp",
+        "local_path": "blogs_v2\\images\\breaking-up-with-synthetic-nails\\993_windsor_mjpg.webp",
+        "filename": "993_windsor_mjpg.webp",
+        "size_bytes": 35950
+      },
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "styles": {
+        "width": "1200",
+        "height": "1200",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 13
+    },
+    {
+      "type": "paragraph",
+      "content": "Privil\u00e9giez des options au look plus naturel.",
+      "html": "Privil\u00e9giez des options au look plus naturel.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 14
+    },
+    {
+      "type": "unordered_list",
+      "items": [
+        {
+          "text": "Vernis nus et transparents : les tons nus doux mettent en valeur vos ongles naturels et offrent une option facile \u00e0 entretenir. Essayez un blanchisseur optique pour ongles, suivi d'un top coat brillant pour illuminer les ongles.",
+          "html": "<p>Vernis nus et transparents : les tons nus doux mettent en valeur vos ongles naturels et offrent une option facile \u00e0 entretenir. Essayez un blanchisseur optique pour ongles, suivi d'un top coat brillant pour illuminer les ongles.</p>"
+        },
+        {
+          "text": "Lustrage et brillance : le lustrage conf\u00e8re non seulement un \u00e9clat attrayant aux ongles, mais stimule aussi la circulation sanguine \u00e0 la base de l'ongle, ce qui favorise une croissance saine.",
+          "html": "<p>Lustrage et brillance : le lustrage conf\u00e8re non seulement un \u00e9clat attrayant aux ongles, mais stimule aussi la circulation sanguine \u00e0 la base de l'ongle, ce qui favorise une croissance saine.</p>"
+        }
+      ],
+      "styles": {
+        "listStyleType": "disc",
+        "paddingLeft": "40px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 15
+    },
+    {
+      "type": "paragraph",
+      "content": "Vernis nus et transparents : les tons nus doux mettent en valeur vos ongles naturels et offrent une option facile \u00e0 entretenir. Essayez un blanchisseur optique pour ongles, suivi d'un top coat brillant pour illuminer les ongles.",
+      "html": "Vernis nus et transparents : <a href=\"/fr-ca/products/nude-shades\">les tons nus doux</a> mettent en valeur vos ongles naturels et offrent une option facile \u00e0 entretenir. Essayez <a href=\"/fr-ca/products/mava-white\">un blanchisseur optique pour ongles</a>, suivi d'<a href=\"/fr-ca/products/colorfix\">un top coat brillant</a> pour illuminer les ongles.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "nude tones",
+          "href": "/fr-ca/products/nude-shades",
+          "target": ""
+        },
+        {
+          "text": "optical nail whitener",
+          "href": "/fr-ca/products/mava-white",
+          "target": ""
+        },
+        {
+          "text": "glossy top coat",
+          "href": "/fr-ca/products/colorfix",
+          "target": ""
+        },
+        {
+          "text": "les tons nus doux",
+          "href": "/fr-ca/products/nude-shades"
+        },
+        {
+          "text": "un blanchisseur optique pour ongles",
+          "href": "/fr-ca/products/mava-white"
+        },
+        {
+          "text": "un top coat brillant",
+          "href": "/fr-ca/products/colorfix"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 16
+    },
+    {
+      "type": "paragraph",
+      "content": "Lustrage et brillance : le lustrage conf\u00e8re non seulement un \u00e9clat attrayant aux ongles, mais stimule aussi la circulation sanguine \u00e0 la base de l'ongle, ce qui favorise une croissance saine.",
+      "html": "Lustrage et brillance : <a href=\"/fr-ca/products/nail-buffer-kit\">le lustrage</a> conf\u00e8re non seulement un \u00e9clat attrayant aux ongles, mais stimule aussi la circulation sanguine \u00e0 la base de l'ongle, ce qui favorise une croissance saine.",
+      "has_bold": true,
+      "links": [
+        {
+          "text": "Buffing",
+          "href": "/fr-ca/products/nail-buffer-kit",
+          "target": ""
+        },
+        {
+          "text": "le lustrage",
+          "href": "/fr-ca/products/nail-buffer-kit"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 17
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "\u00c9tape 4 : Faire preuve de patience",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "4.5px"
+      },
+      "order": 18,
+      "html": "\u00c9tape 4 : Faire preuve de patience"
+    },
+    {
+      "type": "paragraph",
+      "content": "Les ongles mettent de 3 \u00e0 6 mois \u00e0 repousser compl\u00e8tement, alors la constance est essentielle. C\u00e9l\u00e9brez les petites \u00e9tapes franchies en cours de route.",
+      "html": "Les ongles mettent de 3 \u00e0 6 mois \u00e0 repousser compl\u00e8tement, alors la constance est essentielle. C\u00e9l\u00e9brez les petites \u00e9tapes franchies en cours de route.",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "14px",
+        "marginBottom": "14px"
+      },
+      "order": 19
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "\u00c9tape 5 : Red\u00e9finir votre routine ongles",
+      "styles": {
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "color": "rgb(28, 28, 28)",
+        "marginTop": "22.5px",
+        "marginBottom": "0px"
+      },
+      "order": 20,
+      "html": "\u00c9tape 5 : Red\u00e9finir votre routine ongles"
+    },
+    {
+      "type": "image",
+      "src": "/images/blog/breaking-up-with-synthetic-nails/mava2bextremecareforhands.jpg",
+      "alt": "Cr\u00e8me mains soin extr\u00eame MAVALA Mava+ pour mains s\u00e8ches",
+      "caption": "",
+      "local_file": {
+        "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/56a0a95c-8f73-4de2-96f1-30fb323344c0/Mava%2BExtreme+Care+for+hands.jpg",
+        "local_path": "blogs_v2\\images\\breaking-up-with-synthetic-nails\\mava2bextremecareforhands.jpg",
+        "filename": "mava2bextremecareforhands.jpg",
+        "size_bytes": 375522
+      },
+      "dimensions": {
+        "width": 1269,
+        "height": 1267
+      },
+      "styles": {
+        "width": "2000",
+        "height": "1997",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "0px"
+      },
+      "order": 21
+    },
+    {
+      "type": "paragraph",
+      "content": "Consid\u00e9rez cela comme une remise \u00e0 z\u00e9ro beaut\u00e9 qui aboutira \u00e0 des ongles forts et en sant\u00e9. Une fois la r\u00e9habilitation termin\u00e9e, impossible de revenir en arri\u00e8re! Gardez vos ongles bien conditionn\u00e9s et prot\u00e9g\u00e9s en :",
+      "html": "Consid\u00e9rez cela comme une remise \u00e0 z\u00e9ro beaut\u00e9 qui aboutira \u00e0 des ongles forts et en sant\u00e9. Une fois la r\u00e9habilitation termin\u00e9e, impossible de revenir en arri\u00e8re! Gardez vos ongles bien conditionn\u00e9s et prot\u00e9g\u00e9s en :",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "0px",
+        "marginBottom": "14px"
+      },
+      "order": 22
+    },
+    {
+      "type": "unordered_list",
+      "items": [
+        {
+          "text": "Appliquant r\u00e9guli\u00e8rement une cr\u00e8me pour les mains et des soins pour cuticules",
+          "html": "<p>Appliquant r\u00e9guli\u00e8rement une cr\u00e8me pour les mains et des soins pour cuticules</p>"
+        },
+        {
+          "text": "Utilisant des outils pour ongles doux",
+          "html": "<p>Utilisant des outils pour ongles doux</p>"
+        },
+        {
+          "text": "Planifiant des visites occasionnelles au salon pour le bien-\u00eatre des ongles",
+          "html": "<p>Planifiant des visites occasionnelles au salon pour le bien-\u00eatre des ongles</p>"
+        }
+      ],
+      "styles": {
+        "listStyleType": "disc",
+        "paddingLeft": "40px",
+        "marginTop": "14px",
+        "marginBottom": "0px"
+      },
+      "order": 23
+    },
+    {
+      "type": "paragraph",
+      "content": "Appliquant r\u00e9guli\u00e8rement une cr\u00e8me pour les mains et des soins pour cuticules",
+      "html": "Appliquant r\u00e9guli\u00e8rement <a href=\"/fr-ca/products/prebiotic-hand-cream\">une cr\u00e8me pour les mains</a> et <a href=\"/fr-ca/nail-care\">des soins pour cuticules</a>",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "Regular hand cream",
+          "href": "/fr-ca/products/prebiotic-hand-cream",
+          "target": ""
+        },
+        {
+          "text": "cuticle care",
+          "href": "/fr-ca/nail-care",
+          "target": ""
+        },
+        {
+          "text": "une cr\u00e8me pour les mains",
+          "href": "/fr-ca/products/prebiotic-hand-cream"
+        },
+        {
+          "text": "des soins pour cuticules",
+          "href": "/fr-ca/nail-care"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 24
+    },
+    {
+      "type": "paragraph",
+      "content": "Utilisant des outils pour ongles doux",
+      "html": "Utilisant <a href=\"/fr-ca/accessories\">des outils pour ongles doux</a>",
+      "has_bold": false,
+      "links": [
+        {
+          "text": "gentle nail tools",
+          "href": "/accessories",
+          "target": ""
+        },
+        {
+          "text": "des outils pour ongles doux",
+          "href": "/fr-ca/accessories"
+        }
+      ],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 25
+    },
+    {
+      "type": "paragraph",
+      "content": "Planifiant des visites occasionnelles au salon pour le bien-\u00eatre des ongles",
+      "html": "Planifiant des visites occasionnelles au salon pour le bien-\u00eatre des ongles",
+      "has_bold": false,
+      "links": [],
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "color": "rgb(92, 102, 111)",
+        "lineHeight": "16.8px",
+        "marginTop": "7px",
+        "marginBottom": "7px"
+      },
+      "order": 26
+    }
+  ]
+}

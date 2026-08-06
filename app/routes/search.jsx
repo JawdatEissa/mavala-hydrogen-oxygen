@@ -1,5 +1,5 @@
-import {useEffect, useMemo, useState} from 'react';
-import {Link, useLoaderData, useSearchParams} from 'react-router';
+import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {Link, useLoaderData, useLocation, useSearchParams} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {getEmptyPredictiveSearchResult} from '~/lib/search';
 import {getAllScrapedProducts} from '~/lib/scraped-products.server';
@@ -127,7 +127,10 @@ export async function loader({request, context}) {
 export default function SearchPage() {
   /** @type {LoaderReturnData} */
   const data = useLoaderData();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const inputRef = useRef(null);
+  const didAutoFocusRef = useRef(false);
   const isPredictive = data.type === 'predictive';
   const products = isPredictive ? EMPTY_PRODUCTS : data.products;
   const initialQuery = isPredictive ? '' : data.initialQuery;
@@ -140,6 +143,18 @@ export default function SearchPage() {
   useEffect(() => {
     setDraft(committedQuery);
   }, [committedQuery]);
+
+  useLayoutEffect(() => {
+    if (didAutoFocusRef.current || !location.state?.focusSearch) return;
+    didAutoFocusRef.current = true;
+
+    const input = inputRef.current;
+    if (input) {
+      input.focus({preventScroll: true});
+    }
+
+    document.getElementById('mobile-search-bridge')?.blur();
+  }, [location.state?.focusSearch]);
 
   const searchResults = useMemo(
     () => sortProductsInStockFirst(filterSearchResultsByQuery(products, draft)),
@@ -166,10 +181,10 @@ export default function SearchPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-[1400px] mx-auto px-8 py-16">
+      <div className="max-w-[1400px] mx-auto px-4 py-6 lg:px-8 lg:py-16">
         <div className="max-w-[1200px] mx-auto">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-12 mb-16">
-            <div className="flex-shrink-0">
+          <div className="flex flex-col-reverse lg:flex-row items-start lg:items-center gap-4 lg:gap-12 mb-8 lg:mb-16">
+            <div className="flex-shrink-0 max-lg:sr-only">
               <h1 className="font-['Archivo'] text-[32px] lg:text-[40px] font-semibold uppercase tracking-[1px] text-[#A71830]">
                 SEARCH
               </h1>
@@ -192,9 +207,10 @@ export default function SearchPage() {
                   Search products
                 </label>
                 <input
+                  ref={inputRef}
                   id="mavala-search-input"
                   name="q"
-                  type="text"
+                  type="search"
                   inputMode="search"
                   enterKeyHint="search"
                   placeholder="Search"

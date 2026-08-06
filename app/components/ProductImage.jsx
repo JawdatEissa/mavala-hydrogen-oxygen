@@ -1,5 +1,5 @@
 import {Image} from '@shopify/hydrogen';
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 
 /**
  * @param {{
@@ -7,6 +7,7 @@ import {useEffect, useState} from 'react';
  *   images?: Array<{url: string; altText?: string | null; id?: string; width?: number; height?: number}>;
  *   productHandle?: string;
  *   shadeGreySecondaries?: boolean;
+ *   plainSecondaryBackground?: boolean;
  * }}
  */
 export function ProductImage({
@@ -14,16 +15,24 @@ export function ProductImage({
   images,
   productHandle = '',
   shadeGreySecondaries = false,
+  plainSecondaryBackground = false,
 }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
+  /** Axis-lock refs — synchronous per gesture; state would lag and leak dragOffset. */
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+  const swipeAxis = useRef(null); // 'x' | 'y' | null
+  const touchEndX = useRef(null);
+  const AXIS_LOCK_THRESHOLD = 10;
 
   const allImages = buildImageList(image, images);
+  /** Desktop grid never shows more than main + 2 extras; mobile/lightbox must match. */
+  const PDP_MAX_IMAGES = 3;
+  const displayImages = allImages.slice(0, PDP_MAX_IMAGES);
   const slug = String(productHandle || '');
 
   const openLightbox = (idx) => {
@@ -33,9 +42,9 @@ export function ProductImage({
 
   const closeLightbox = () => setLightboxOpen(false);
 
-  const hasImages = allImages.length > 0;
-  const mainImg = hasImages ? allImages[0] : null;
-  const extras = hasImages ? allImages.slice(1) : [];
+  const hasImages = displayImages.length > 0;
+  const mainImg = hasImages ? displayImages[0] : null;
+  const extras = hasImages ? displayImages.slice(1) : [];
   const minSwipeDistance = 50;
 
   const isScientifique1 = slug === 'mavala-scientifique-1';
@@ -45,8 +54,13 @@ export function ProductImage({
   const isNailactan =
     slug === 'nailactan-1' || slug === 'nailactan-jar';
   const isNailWhiteCrayon = slug === 'nail-white-crayon';
+  const isTintedLipBalm = slug === 'tinted-lip-balm';
+  const isMavalaLipstick = slug === 'mavala-lipstick';
   const isShadeCollection =
-    slug.endsWith('-shades') || slug.endsWith('-colors');
+    slug.endsWith('-shades') ||
+    slug.endsWith('-colors') ||
+    isTintedLipBalm ||
+    isMavalaLipstick;
   const isBioColors = slug.includes('bio-colors');
   const isDoubleLash = slug === 'double-lash';
   const blendWhiteBgPrimary = slug === 'lightening-nail-scrub';
@@ -111,6 +125,7 @@ export function ProductImage({
   };
 
   const secondaryContainerBg = (imageIndex) => {
+    if (plainSecondaryBackground && imageIndex >= 1) return 'bg-white';
     // Match listing tiles: default to subtle grey for secondary wells.
     // Keep existing special cases that already required grey.
     if (shadeGreySecondaries && imageIndex >= 1) return 'bg-[#f5f5f5]';
@@ -130,46 +145,69 @@ export function ProductImage({
   };
 
   const onTouchStart = (e) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
-    setIsDragging(true);
+    const t = e.targetTouches[0];
+    touchStartX.current = t.clientX;
+    touchStartY.current = t.clientY;
+    swipeAxis.current = null;
+    touchEndX.current = null;
+    setIsDragging(false);
+    setDragOffset(0);
   };
 
   const onTouchMove = (e) => {
-    if (touchStart == null) return;
-    const currentTouch = e.targetTouches[0].clientX;
-    setTouchEnd(currentTouch);
-    const diff = currentTouch - touchStart;
-    if (
-      (currentIndex === 0 && diff > 0) ||
-      (currentIndex === allImages.length - 1 && diff < 0)
-    ) {
-      setDragOffset(diff * 0.3);
-    } else {
-      setDragOffset(diff);
+    const t = e.targetTouches[0];
+    const dx = t.clientX - touchStartX.current;
+    const dy = t.clientY - touchStartY.current;
+
+    if (swipeAxis.current === null) {
+      if (
+        Math.abs(dx) < AXIS_LOCK_THRESHOLD &&
+        Math.abs(dy) < AXIS_LOCK_THRESHOLD
+      ) {
+        return;
+      }
+      swipeAxis.current = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (swipeAxis.current === 'x') setIsDragging(true);
     }
+
+    if (swipeAxis.current === 'y') return;
+
+    touchEndX.current = t.clientX;
+    const atStart = currentIndex === 0 && dx > 0;
+    const atEnd =
+      currentIndex === displayImages.length - 1 && dx < 0;
+    setDragOffset(atStart || atEnd ? dx * 0.3 : dx);
   };
 
-  const onTouchEnd = () => {
-    setIsDragging(false);
-    setDragOffset(0);
-    if (touchStart == null || touchEnd == null) return;
-    const distance = touchStart - touchEnd;
-    if (distance > minSwipeDistance && currentIndex < allImages.length - 1) {
-      setCurrentIndex(currentIndex + 1);
-    } else if (distance < -minSwipeDistance && currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
+  const onTouchEnd = (e) => {
+    if (swipeAxis.current === 'x') {
+      const endX =
+        e.changedTouches[0]?.clientX ??
+        touchEndX.current ??
+        touchStartX.current;
+      const distance = touchStartX.current - endX;
+      if (distance > minSwipeDistance) {
+        setCurrentIndex((i) =>
+          i < displayImages.length - 1 ? i + 1 : i,
+        );
+      } else if (distance < -minSwipeDistance) {
+        setCurrentIndex((i) => (i > 0 ? i - 1 : i));
+      }
     }
-    setTouchStart(null);
-    setTouchEnd(null);
+    setDragOffset(0);
+    setIsDragging(false);
+    swipeAxis.current = null;
+    touchEndX.current = null;
   };
 
   const progressWidth =
-    allImages.length > 1 ? ((currentIndex + 1) / allImages.length) * 100 : 100;
+    displayImages.length > 1
+      ? ((currentIndex + 1) / displayImages.length) * 100
+      : 100;
 
   useEffect(() => {
     setCurrentIndex(0);
-  }, [mainImg?.url, allImages.length]);
+  }, [mainImg?.url, displayImages.length]);
 
   const onKeyActivate = (e, idx) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -193,7 +231,8 @@ export function ProductImage({
       {/* Mobile: swipeable gallery with progress bar */}
       <div className="md:hidden">
         <div
-          className="relative overflow-hidden"
+          className="relative overflow-hidden touch-pan-y gallery-swipe-container"
+          style={{touchAction: 'pan-y'}}
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
@@ -205,7 +244,7 @@ export function ProductImage({
               transition: isDragging ? 'none' : 'transform 0.3s ease-out',
             }}
           >
-            {allImages.map((img, idx) => {
+            {displayImages.map((img, idx) => {
               const isPrimary = idx === 0;
               const isNailWhiteCrayonPrimary =
                 isNailWhiteCrayon && isPrimary;
@@ -216,9 +255,11 @@ export function ProductImage({
                   : 'bg-[#f5f5f5]';
               const imageClass = isNailWhiteCrayonPrimary
                 ? 'w-full h-full object-cover'
-                : isPrimary
-                  ? `max-w-full max-h-full object-contain${blendWhiteBgPrimary ? ' mix-blend-multiply' : ''}`
-                  : 'w-full h-full object-cover';
+                : isPrimary && isMavalaLipstick
+                  ? 'block w-full h-auto object-contain object-bottom border-none outline-none'
+                  : isPrimary
+                    ? `max-w-full max-h-full object-contain${blendWhiteBgPrimary ? ' mix-blend-multiply' : ''}`
+                    : 'w-full h-full object-cover';
               const imageStyle = isPrimary
                 ? isScientifiqueK
                   ? {
@@ -230,7 +271,15 @@ export function ProductImage({
               return (
                 <div
                   key={img.url || idx}
-                  className={`flex-shrink-0 w-full aspect-square flex items-center justify-center ${imageBg}`}
+                  className={`flex-shrink-0 w-full ${
+                    isPrimary && isMavalaLipstick
+                      ? 'aspect-[40/41] overflow-hidden'
+                      : 'aspect-square'
+                  } flex ${
+                    isPrimary && isMavalaLipstick
+                      ? 'items-end'
+                      : 'items-center'
+                  } justify-center ${imageBg}`}
                   onClick={() => openLightbox(idx)}
                   role="button"
                   tabIndex={0}
@@ -250,7 +299,7 @@ export function ProductImage({
           </div>
         </div>
 
-        {allImages.length > 1 && (
+        {displayImages.length > 1 && (
           <div className="h-1 bg-gray-200">
             <div
               className="h-full bg-black transition-all duration-300"
@@ -407,17 +456,26 @@ export function ProductImage({
           </div>
         ) : (
           <div
-            className={`${mainGreyBg} flex items-center justify-center p-8 cursor-pointer hover:opacity-95 transition-opacity`}
-            style={{aspectRatio: '4/5'}}
+            className={`${mainGreyBg} flex ${
+              isMavalaLipstick ? 'items-end' : 'items-center'
+            } justify-center ${
+              isMavalaLipstick
+                ? 'px-6 pb-4 pt-0 overflow-hidden'
+                : 'p-8'
+            } cursor-pointer hover:opacity-95 transition-opacity`}
+            style={{aspectRatio: isMavalaLipstick ? '40/41' : '4/5'}}
             onClick={() => openLightbox(0)}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => onKeyActivate(e, 0)}
           >
             {renderPicture(mainImg, {
-              className: isBioColors ?
-                  'w-full h-full object-cover'
-                : 'w-full h-full object-contain',
+              className:
+                isMavalaLipstick
+                  ? 'block w-full h-auto object-contain object-bottom border-none outline-none'
+                  : isBioColors
+                    ? 'w-full h-full object-cover'
+                    : 'w-full h-full object-contain',
               sizes: '(min-width: 768px) 60vw, 100vw',
               loading: 'eager',
             })}
@@ -448,14 +506,17 @@ export function ProductImage({
             </svg>
           </button>
 
-          {allImages.length > 1 && (
+          {displayImages.length > 1 && (
             <>
               <button
                 type="button"
                 className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-lg text-black hover:scale-110 transition-transform"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setLightboxIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
+                  setLightboxIndex(
+                    (prev) =>
+                      (prev - 1 + displayImages.length) % displayImages.length,
+                  );
                 }}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -467,7 +528,9 @@ export function ProductImage({
                 className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-lg text-black hover:scale-110 transition-transform"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setLightboxIndex((prev) => (prev + 1) % allImages.length);
+                  setLightboxIndex(
+                    (prev) => (prev + 1) % displayImages.length,
+                  );
                 }}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -484,8 +547,8 @@ export function ProductImage({
             aria-label="Lightbox image"
           >
             <img
-              src={allImages[lightboxIndex]?.url}
-              alt={allImages[lightboxIndex]?.alt}
+              src={displayImages[lightboxIndex]?.url}
+              alt={displayImages[lightboxIndex]?.alt}
               className="max-w-[90vw] max-h-[85vh] object-contain"
             />
           </button>

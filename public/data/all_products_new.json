@@ -2139,6 +2139,11 @@
       "images\\double-brow\\03_Double-Brow-product.webp",
       "images\\double-brow\\04_DOUBLE_BROW_MAVALA_application.webp"
     ],
+    "title_fr": "MAVALA Double-Brow",
+    "tagline_fr": "Le sérum nutritif pour des sourcils plus denses et structurés.",
+    "main_description_fr": "Double-Brow nourrit les sourcils clairsemés ou affaiblis pour les aider à repousser plus denses et mieux dessinés. Sa formule fortifiante s'applique comme un soin du soir et redonne de la matière aux sourcils fragilisés par l'épilation répétée.",
+    "how_to_use_fr": "Le soir, appliquez le sérum sur des sourcils propres avec la brosse, en suivant leur ligne naturelle. Utilisez quotidiennement.",
+    "key_ingredients_fr": "Protéines fortifiantes, extraits végétaux nourrissants.",
     "scraped_at": "2025-12-18T16:10:23.206737"
   },
   {
@@ -2177,6 +2182,11 @@
       "images\\double-lash\\04_Double-Lash+with+tea.jpg",
       "images\\double-lash\\05_Mavala+cares.jpg"
     ],
+    "title_fr": "MAVALA Double-Lash",
+    "tagline_fr": "Le sérum nutritif pour des cils plus longs et plus fournis.",
+    "main_description_fr": "Double-Lash est un sérum fortifiant qui nourrit les cils à la base pour les aider à pousser plus longs, plus souples et plus résistants à la casse. Sa formule aux protéines et extraits végétaux convient aux cils affaiblis par le maquillage ou les extensions. S'utilise seul, le soir, comme un soin.",
+    "how_to_use_fr": "Le soir, sur des cils démaquillés, appliquez le sérum à la base des cils avec la brosse, comme un mascara incolore. Utilisez quotidiennement pour des résultats visibles.",
+    "key_ingredients_fr": "Protéines fortifiantes, extraits végétaux nourrissants.",
     "scraped_at": "2025-12-18T16:10:30.331376"
   },
   {
@@ -4466,8 +4476,14 @@
       "5ml bottle"
     ],
     "images": [
-      "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1501218079384-WWK2WNZKH7B8RJ8BNLPT/Mava-Dry.png?format=1500w",
-      "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/1573622957335-GU1F23GDPSURLX58VLDG/Mavadry+5ml.jpg?format=1500w"
+      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_5ml.jpg?v=1780209010",
+      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_and_Oil_Seal_Dryer.jpg?v=1780209656",
+      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/Mavadry_5ml.png?v=1777321481"
+    ],
+    "gallery_images": [
+      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_5ml.jpg?v=1780209010",
+      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_and_Oil_Seal_Dryer.jpg?v=1780209656",
+      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/Mavadry_5ml.png?v=1777321481"
     ],
     "youtube_video": "https://www.youtube.com/embed/CXGFgRY8PTs?rel=0&modestbranding=1&wmode=opaque&enablejsapi=1",
     "categories": [
@@ -4475,7 +4491,8 @@
     ],
     "local_images": [
       "images\\mavadry\\01_Mava-Dry.png",
-      "images\\mavadry\\02_Mavadry+5ml.jpg"
+      "images\\mavadry\\02_Mavadry+and+Oil+Seal+Dryer.jpg",
+      "images\\mavadry\\02_Mavadry+5ml.png"
     ],
     "scraped_at": "2025-12-18T16:18:51.736735"
   },
@@ -4835,6 +4852,11 @@
       "images\\mavala-scientifique-k\\01_MS-Hardener+K+.jpg",
       "images\\mavala-scientifique-k\\02_MAVALA+Scientifique+K++Applicateur+Award.png"
     ],
+    "title_fr": "MAVALA Scientifique K+",
+    "tagline_fr": "Le durcisseur d'ongles à la kératine, pour des ongles plus forts.",
+    "main_description_fr": "Scientifique K+ est le durcisseur d'ongles emblématique de MAVALA, enrichi en kératine. Il pénètre la kératine naturelle de l'ongle pour le durcir en profondeur et le rendre plus résistant aux dédoublements et aux cassures. Idéal pour les ongles mous, fins ou fragilisés qui peinent à pousser.",
+    "how_to_use_fr": "Appliquez une touche au bord libre de l'ongle, une à deux fois par semaine. Pour une cure intensive, appliquez quotidiennement pendant trois semaines, puis espacez. À utiliser sur ongles nus.",
+    "key_ingredients_fr": "Kératine hydrolysée, formule durcissante MAVALA.",
     "scraped_at": "2025-12-18T16:20:23.582742"
   },
   {
@@ -4926,6 +4948,11 @@
       "images\\mavala-stop\\01_Stop.png",
       "images\\mavala-stop\\02_Mavala+Stop+5ml.jpg"
     ],
+    "title_fr": "MAVALA Stop",
+    "tagline_fr": "Le coup de pouce au goût amer pour cesser de se ronger les ongles.",
+    "main_description_fr": "MAVALA Stop aide enfants et adultes à perdre l'habitude de se ronger les ongles et de sucer leur pouce. Son goût amer, désagréable mais inoffensif, agit comme un rappel discret chaque fois qu'on porte les doigts à la bouche. On l'applique comme un vernis transparent, sur ongles nus ou vernis. Geste après geste, la mauvaise habitude s'estompe et les ongles retrouvent la chance de pousser sainement.",
+    "how_to_use_fr": "Appliquez une fine couche sur des ongles propres et secs, comme un vernis. Renouvelez tous les deux jours, ou dès que le goût amer s'atténue. Retirez avec un dissolvant MAVALA.",
+    "key_ingredients_fr": "Agent au goût amer (dénatonium benzoate), base filmogène transparente.",
     "scraped_at": "2025-12-18T16:20:29.203049"
   },
   {
@@ -5831,6 +5858,11 @@
     "local_images": [
       "images\\nail-white-crayon\\01_9090615+Nail+White+Crayon.jpg"
     ],
+    "title_fr": "MAVALA Crayon Blanc",
+    "tagline_fr": "L'effet manucure française, en un trait.",
+    "main_description_fr": "Le Crayon Blanc MAVALA avive instantanément le bout des ongles pour un rendu net et lumineux, façon manucure française. Pratique et nomade, il se glisse dans la trousse pour rafraîchir la manucure n'importe où, sans vernis.",
+    "how_to_use_fr": "Humectez la mine, puis passez le crayon sous le bord libre de l'ongle pour le blanchir. Essuyez l'excédent. Renouvelez au besoin.",
+    "key_ingredients_fr": "Mine blanche cosmétique soluble à l'eau.",
     "scraped_at": "2025-12-18T16:23:50.126617"
   },
   {
@@ -5863,6 +5895,11 @@
       "images\\nailactan-1\\01_Nailactan.jpg",
       "images\\nailactan-1\\02_Mavala+cares.jpg"
     ],
+    "title_fr": "MAVALA Nailactan",
+    "tagline_fr": "La crème nutritive qui nourrit ongles et cuticules en profondeur.",
+    "main_description_fr": "Nailactan est un soin nutritif riche pour les ongles secs, cassants et fragilisés. Sa texture crème enveloppe l'ongle et la cuticule d'un cocktail de vitamines et d'huiles nourrissantes, pour restaurer souplesse et résistance. Un véritable soin de nuit pour des ongles visiblement plus sains.",
+    "how_to_use_fr": "Le soir, massez une noisette de crème sur chaque ongle et la cuticule jusqu'à pénétration. Pour une cure, portez les doigtiers MAVALA par-dessus pendant 15 minutes.",
+    "key_ingredients_fr": "Vitamines A, E et F, huiles nutritives.",
     "scraped_at": "2025-12-18T16:23:55.453284"
   },
   {
@@ -8421,11 +8458,30 @@
     "rating": 4.933333333333334,
     "review_count": 15,
     "tagline": "Moisturising and nourishing.",
-    "main_description": "The external factors of aggression for the skin (cold, dry air, pollution, sun,...) affect more particularly the lips which are deprived of sebaceous glands. Lips dry out, lose firmness, their outline is altered, premature fine lines appear, letting the lipstick run.",
-    "key_ingredients": "Formula based on a botanical complex with patterson’s curse oil, and heart seed and sunflower extracts, as well as a sun protection factor (SPF 15), for a shield and soothing effect. Shea butter and aloe vera nourish and moisturise the lips. Apricot extract, rich in provitamin A and vitamin E, protects them. Free from mineral oil, phthalates, sodium laureth sulfate and paraben. Gluten free.",
-    "how_to_use": "Daily use to protect, prevent or treat. As often as necessary or desired. Dermatologically tested.",
+    "tagline_fr": "Hydratant et nourrissant.",
+    "volume": "4.5g",
+    "main_description": "This ultra-nourishing tinted balm, with its lightweight and silky texture, hydrates and soothes dry lips while preventing chapping. Enriched with aloe vera, apricot extract, and shea butter, it forms a protective barrier against external elements like cold, pollution, air conditioning, and dry climates, leaving your lips soft and subtly tinted.",
+    "main_description_fr": "Ce baume teinté ultra-nourrissant, à la texture légère et soyeuse, hydrate et apaise les lèvres sèches tout en prévenant les gerçures. Enrichi en aloe vera, extrait d'abricot et beurre de karité, il forme une barrière protectrice contre les agressions extérieures comme le froid, la pollution, la climatisation et les climats secs, laissant vos lèvres douces et subtilement teintées.",
+    "key_benefits": [
+      "Dermatologically tested",
+      "Gluten-free, SPF 15",
+      "Nourishing Care with a Hint of Colour"
+    ],
+    "key_benefits_fr": [
+      "Testé dermatologiquement",
+      "Sans gluten, FPS 15",
+      "Soin nourrissant avec une touche de couleur"
+    ],
+    "key_ingredients": "Enriched with aloe vera, apricot extract, and shea butter, it forms a protective barrier against external elements like cold, pollution, air conditioning, and dry climates, leaving your lips soft and subtly tinted.",
+    "key_ingredients_fr": "Enrichi en aloe vera, extrait d'abricot et beurre de karité, il forme une barrière protectrice contre les agressions extérieures comme le froid, la pollution, la climatisation et les climats secs, laissant vos lèvres douces et subtilement teintées.",
+    "how_to_use": "Apply generously whenever your lips need nourishment, protection, or a touch of colour.",
+    "how_to_use_fr": "Appliquer généreusement lorsque vos lèvres ont besoin de nutrition, de protection ou d'une touche de couleur.",
+    "results": "100% of women are satisfied, and over 90% find that this balm:*\n\n• Moisturizes and nourishes the lips.\n• Protects the lips from external factors.\n• Provides immediate and lasting comfort.\n• Soothes the lips.\n• Leaves the lips soft and supple.\n\n*Tested by 51 women with dry to very dry or chapped lips for 2 weeks. Dermatologically tested on the Vanilla, Peach, Candy, and Berry shades. (product applied 3 to 5 times a day).",
+    "results_fr": "100 % des femmes sont satisfaites, et plus de 90 % estiment que ce baume :*\n\n• Hydrate et nourrit les lèvres.\n• Protège les lèvres des facteurs extérieurs.\n• Procure un confort immédiat et durable.\n• Apaise les lèvres.\n• Laisse les lèvres douces et souples.\n\n*Testé sur 51 femmes aux lèvres sèches à très sèches ou gercées pendant 2 semaines. Testé dermatologiquement sur les teintes Vanille, Pêche, Bonbon et Baie. (produit appliqué 3 à 5 fois par jour).",
     "note": "",
-    "safety_directions": "",
+    "safety_directions": "Not suitable for children under 3 years old.",
+    "safety_directions_fr": "Ne convient pas aux enfants de moins de 3 ans.",
+    "title_fr": "BAUME À LÈVRES TEINTÉ",
     "first_aid": "",
     "sizes": [
       "Vanilla",

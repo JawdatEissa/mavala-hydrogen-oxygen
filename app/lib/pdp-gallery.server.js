@@ -35,11 +35,11 @@ const SINGLE_IMAGE_PDP_HANDLES = new Set([
   'cleansing-milk',
   'conditioning-foot-moisturiser',
   'french-manicure-kit',
+  'mavala-lipstick',
   'mavalip-lipstick',
   'micro-mist',
   'purifying-mask',
   'revitalising-leg-emulsion',
-  'tinted-lip-balm',
 ]);
 
 /**

@@ -17,6 +17,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TINTED_LIP_BALM_FLAVORS } from '../app/data/tinted-lip-balm-flavors.js';
+import { MAVALA_LIPSTICK_SHADES } from '../app/data/mavala-lipstick-shades.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientDir = path.resolve(__dirname, '../dist/client');
@@ -184,6 +186,30 @@ function collectBlogImageRelPaths() {
   return [...out];
 }
 
+/** @returns {string[]} */
+function collectTintedLipBalmFlavorRelPaths() {
+  /** @type {Set<string>} */
+  const out = new Set();
+  for (const flavor of TINTED_LIP_BALM_FLAVORS) {
+    for (const p of flavor.images || []) {
+      out.add(safeRelPath(p));
+    }
+  }
+  return [...out];
+}
+
+/** @returns {string[]} */
+function collectMavalaLipstickShadeRelPaths() {
+  /** @type {Set<string>} */
+  const out = new Set();
+  for (const shade of MAVALA_LIPSTICK_SHADES) {
+    for (const p of shade.images || []) {
+      out.add(safeRelPath(p));
+    }
+  }
+  return [...out];
+}
+
 function trimImagesDir() {
   const imagesDir = path.join(clientDir, 'images');
   if (!fs.existsSync(imagesDir)) return {kept: 0, removed: 0};
@@ -234,6 +260,26 @@ function trimImagesDir() {
   if (blogRelPaths.length > 0) {
     console.log(
       `trim-oxygen-client-assets: blogs.json → keep ${blogRelPaths.length} image path(s)`,
+    );
+  }
+
+  const flavorRelPaths = collectTintedLipBalmFlavorRelPaths();
+  for (const p of flavorRelPaths) {
+    keep.add(p);
+  }
+  if (flavorRelPaths.length > 0) {
+    console.log(
+      `trim-oxygen-client-assets: tinted-lip-balm flavors → keep ${flavorRelPaths.length} image path(s)`,
+    );
+  }
+
+  const lipstickShadeRelPaths = collectMavalaLipstickShadeRelPaths();
+  for (const p of lipstickShadeRelPaths) {
+    keep.add(p);
+  }
+  if (lipstickShadeRelPaths.length > 0) {
+    console.log(
+      `trim-oxygen-client-assets: mavala-lipstick shades → keep ${lipstickShadeRelPaths.length} image path(s)`,
     );
   }
 

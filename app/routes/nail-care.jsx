@@ -162,9 +162,12 @@ export async function loader({request, context}) {
 
 /** @type {Route.MetaFunction} */
 export const meta = () => seoBuildMeta({
-  title: 'Mavala Canada Nail Care | Swiss Nail Treatments & Products',
+  // "mavala nail care" is a P1 exact term (59 clicks / 3 orders) and "mavala
+  // nail" a P1 term at 23 orders. As with /color, the previous title split the
+  // phrase with "Canada" so neither term appeared.
+  title: 'MAVALA Nail Care | Swiss Nail Treatments in Canada | Since 1959',
   description:
-    'Shop Mavala Canada nail care: Scientifique K+ nail hardener, cuticle care, nail camouflage and penetrating treatments from the Swiss laboratory founded in 1959. Free shipping on orders $74.99 and above.',
+    'Shop MAVALA nail care in Canada: Scientifique K+ nail hardener, cuticle care, nail camouflage and penetrating treatments from the Swiss laboratory founded in 1959. Free shipping on orders $74.99 and above.',
   url: `${PROD_ORIGIN}/nail-care`,
   enUrl: `${PROD_ORIGIN}/nail-care`,
   frUrl: `${PROD_ORIGIN}/fr-ca/nail-care`,

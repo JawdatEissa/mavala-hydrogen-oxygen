@@ -533,7 +533,13 @@ export function productJsonLd({product, url, request, category, seoOverrides, la
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.title,
-    description: stripHtml(product.descriptionHtml || product.description || '', 500),
+    // schemaDescription lets a bestseller state its purpose in the language
+    // buyers actually search, which the merchandising copy in Shopify does not
+    // always do. Answer engines quote this field, so it is written as a
+    // self-contained factual paragraph rather than marketing copy.
+    description:
+      seoOverrides?.schemaDescription ||
+      stripHtml(product.descriptionHtml || product.description || '', 500),
     image: images,
     url,
     brand: {
@@ -556,8 +562,22 @@ export function productJsonLd({product, url, request, category, seoOverrides, la
     },
   };
 
+  // alternateName carries the names real buyers use for the product — the
+  // French product name plus the descriptive phrases people search instead of
+  // the brand name ("nail biting deterrent for kids", "white nail pencil").
+  // schema.org allows repeated values, so this is emitted as an array.
+  const altNames = [];
   if (seoOverrides?.frTitle) {
-    schema.alternateName = seoOverrides.frTitle.replace(/\s*[—|]\s*.*/g, '').trim();
+    altNames.push(seoOverrides.frTitle.replace(/\s*[—|]\s*.*/g, '').trim());
+  }
+  if (Array.isArray(seoOverrides?.alternateNames)) {
+    altNames.push(...seoOverrides.alternateNames);
+  }
+  const uniqueAltNames = [...new Set(altNames.filter(Boolean))];
+  if (uniqueAltNames.length === 1) {
+    schema.alternateName = uniqueAltNames[0];
+  } else if (uniqueAltNames.length > 1) {
+    schema.alternateName = uniqueAltNames;
   }
 
   if (category) schema.category = category;
@@ -668,6 +688,8 @@ export function collectionJsonLd({collection, url, products, request}) {
  *   datePublished?: string;
  *   dateModified?: string;
  *   authorName?: string;
+ *   keywords?: string[];
+ *   inLanguage?: string;
  *   url: string;
  *   request?: Request;
  * }} opts
@@ -679,10 +701,17 @@ export function articleJsonLd({
   datePublished,
   dateModified,
   authorName,
+  keywords,
+  inLanguage,
   url,
   request,
 }) {
   const origin = originFor(request);
+  // `authorName` is the publishing brand, not a natural person — model it as an
+  // Organization so the author entity matches the site operator.
+  const isBrandAuthor =
+    !authorName || /mavala/i.test(authorName) || /vanir/i.test(authorName);
+
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -691,11 +720,14 @@ export function articleJsonLd({
     image: image || undefined,
     datePublished: datePublished || undefined,
     dateModified: dateModified || datePublished || undefined,
-    author: authorName
-      ? {'@type': 'Person', name: authorName}
-      : {'@type': 'Organization', '@id': `${origin}/#organization`},
+    author: isBrandAuthor
+      ? {'@type': 'Organization', '@id': `${origin}/#organization`}
+      : {'@type': 'Person', name: authorName},
     publisher: {'@id': `${origin}/#organization`},
-    mainEntityOfPage: url,
+    inLanguage: inLanguage || undefined,
+    keywords: keywords && keywords.length ? keywords.join(', ') : undefined,
+    isAccessibleForFree: true,
+    mainEntityOfPage: {'@type': 'WebPage', '@id': url},
   };
 }
 

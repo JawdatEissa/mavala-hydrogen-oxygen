@@ -1,10 +1,18 @@
 import {Link, useLoaderData} from 'react-router';
 import nailConcernsData from '~/data/nail-concerns.json';
+import {NAIL_CONCERN_SEO} from '~/data/nail-concern-seo';
 import {BestsellerCard} from '~/components/BestsellerCard';
 import {MavalaCares} from '~/components/MavalaCares';
 import {findScrapedProductFlexible} from '~/lib/scraped-products.server';
 import {formatPdpTitle} from '~/lib/pdp-copy';
 import {getListingMeta} from '~/lib/product-meta';
+import {
+  PROD_ORIGIN,
+  buildMeta as seoBuildMeta,
+  breadcrumbJsonLd as seoBreadcrumbJsonLd,
+  titleTemplate as seoTitleTemplate,
+  stripHtml as seoStripHtml,
+} from '~/lib/seo';
 
 /**
  * @param {Route.LoaderArgs} args
@@ -49,14 +57,80 @@ export const meta = ({data}) => {
   if (!data) {
     return [{title: 'Nail Concern Not Found'}];
   }
+
+  const {concern} = data;
+  const cseo = NAIL_CONCERN_SEO[concern.slug];
+
+  // Without an override the title was the raw shouting name — "SOFT NAIL? |
+  // Mavala Switzerland". Title-case it and drop the trailing question mark so
+  // the fallback is at least presentable in a SERP.
+  const fallbackName = String(concern.name || '')
+    .replace(/\?+\s*$/, '')
+    .trim()
+    .toLowerCase()
+    .replace(/^\w/, (ch) => ch.toUpperCase());
+
+  const title = cseo?.titleTag || seoTitleTemplate(fallbackName);
+  const description =
+    cseo?.metaDescription ||
+    seoStripHtml(concern.concern || '', 155) ||
+    'Understand this nail concern and find the MAVALA treatment for it.';
+
+  const path = `/nail-concern/${concern.slug}`;
+  const url = `${PROD_ORIGIN}${path}`;
+  const ogImage = concern.main_image?.src || null;
+
   return [
-    {title: `${data.concern.name} | Mavala Switzerland`},
+    ...seoBuildMeta({
+      title,
+      description,
+      url,
+      enUrl: url,
+      // These pages are English-only today; enUrl === frUrl signals no
+      // alternate rather than pointing hreflang at a 404.
+      frUrl: url,
+      ogImage,
+      ogType: 'article',
+    }),
     {
-      name: 'description',
-      content:
-        data.concern.concern ||
-        'Learn about this nail concern and find the right products.',
+      'script:ld+json': seoBreadcrumbJsonLd([
+        {name: 'Home', url: '/'},
+        {name: 'Nail Care', url: '/nail-care'},
+        {name: fallbackName, url: path},
+      ]),
     },
+    // The page states a problem and then answers it. Marking that up as a
+    // FAQPage is what makes it quotable by AI Overviews and assistants, which
+    // is the whole reason research-intent terms are routed here.
+    ...(concern.concern && concern.solution
+      ? [
+          {
+            'script:ld+json': {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              inLanguage: 'en-CA',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: `What causes ${fallbackName.toLowerCase()}?`,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: seoStripHtml(concern.concern, 1200),
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: `How do you treat ${fallbackName.toLowerCase()}?`,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: seoStripHtml(concern.solution, 1200),
+                  },
+                },
+              ],
+            },
+          },
+        ]
+      : []),
   ];
 };
 
@@ -72,9 +146,11 @@ export default function NailConcernPage() {
               <img
                 src={concern.main_image.src}
                 alt={concern.main_image.alt}
+                width={200}
+                height={200}
                 className="max-w-[200px] object-contain"
-                loading="lazy"
-                decoding="async"
+                loading="eager"
+                fetchPriority="high"
               />
             </div>
           ) : null}

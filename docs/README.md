@@ -37,6 +37,12 @@ Details: [OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](./OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md
 | [OXYGEN-SMOKE-TEST.md](./OXYGEN-SMOKE-TEST.md) | Post-deploy smoke checklist. |
 | [CUSTOMER-ACCOUNT-OAUTH.md](./CUSTOMER-ACCOUNT-OAUTH.md) | Customer Account API URLs. |
 
+## Quebec French (fr-CA)
+
+| Doc | Use |
+|-----|-----|
+| [FR-CA-LOCALIZATION.md](./FR-CA-LOCALIZATION.md) | **Architecture, mistakes/lessons, translation playbook, SEO vs Google Ads** for `/fr-ca` bilingual storefront. |
+
 ## Migration strategy (living / long-form)
 
 | Doc | Use |
@@ -47,6 +53,12 @@ Details: [OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md](./OXYGEN-PREVIEW-DEPLOY-WORKFLOW.md
 | [FUTURE-VERCEL-TO-HYDROGEN-MIGRATION.md](./FUTURE-VERCEL-TO-HYDROGEN-MIGRATION.md) | SEO/DNS/strategy for eventual cutover. |
 
 Repo identity / two-repo rule: [../OXYGEN-REPOSITORY.md](../OXYGEN-REPOSITORY.md).
+
+## Promotions & discount landing
+
+| Doc | Use |
+|-----|-----|
+| [DISCOUNT-LANDING-WELCOME10.md](./DISCOUNT-LANDING-WELCOME10.md) | **`/discount/:code`** auto-apply + confirmation banner (WELCOME10 Google Ads): pitfalls, cart API semantics, query-param notices, test plan. |
 
 ## Shopify integration & scripts
 
@@ -67,6 +79,7 @@ Repo identity / two-repo rule: [../OXYGEN-REPOSITORY.md](../OXYGEN-REPOSITORY.md
 
 | Doc | Use |
 |-----|-----|
+| [CATEGORY-TAB-STOCK-FILTRATION.md](./CATEGORY-TAB-STOCK-FILTRATION.md) | **Category filtration bars:** archive OOS tabs, sort by in-stock count (`prepareCategoryTabs`); live on face-lips, eye-beauty, color (gift sets reverted); rollout checklist for hand/foot/nail care. |
 | [MINI-COLOR-INVENTORY-AND-PDP.md](./MINI-COLOR-INVENTORY-AND-PDP.md) | **Mini Color / Cream Color’s:** shade + in-stock counts on `/color`, PDP in-stock swatches & drawer order, **regenerate JSON** after restock (`audit-mini-color-shade-availability.mjs`). |
 | [PRODUCT-CARD-IMAGE-ADJUSTMENTS.md](./PRODUCT-CARD-IMAGE-ADJUSTMENTS.md) | Product card image tuning. |
 | [IMAGE-POSITIONING-SCIENTIFIQUE-K.md](./IMAGE-POSITIONING-SCIENTIFIQUE-K.md) | PDP image offsets. |

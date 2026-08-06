@@ -11,6 +11,7 @@ import {motion} from 'framer-motion';
 import MessageList from './MessageList.jsx';
 import InputBar from './InputBar.jsx';
 import TypingDots from './TypingDots.jsx';
+import {useT} from '~/lib/useLocale';
 
 function newId() {
   try {
@@ -35,6 +36,7 @@ const SUGGESTIONS = [
  * @param {{isLoggedIn?: boolean, onClose: () => void}} props
  */
 export default function ChatPanel({isLoggedIn = false, onClose}) {
+  const t = useT();
   const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -206,9 +208,9 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
         </div>
 
         <div className="flex flex-col flex-grow ml-3 justify-center min-w-0">
-          <p className="text-[15px] font-bold text-white leading-tight">Mavala Beauty Assistant</p>
+          <p className="text-[15px] font-bold text-white leading-tight">{t('Mavala Beauty Assistant', 'Assistante beauté Mavala')}</p>
           <p className="text-[12px] font-normal text-white/70 leading-tight mt-0.5">
-            Ask me about nail care &amp; beauty
+            {t('Ask me about nail care & beauty', 'Posez-moi vos questions beauté et soins')}
           </p>
         </div>
 
@@ -346,14 +348,14 @@ export default function ChatPanel({isLoggedIn = false, onClose}) {
         <div className="flex items-center gap-2.5 px-4 py-2.5 bg-amber-50 border-t border-amber-200 shrink-0">
           <span className="text-base leading-none shrink-0">✨</span>
           <p className="text-[11px] text-amber-900 leading-snug">
-            <span className="font-bold">1 free question left.</span>{' '}
+            <span className="font-bold">{t('1 free question left.', '1 question gratuite restante.')}</span>{' '}
             <Link
               to="/login"
               className="text-[#E31837] font-bold underline underline-offset-2 hover:no-underline"
             >
-              Sign in
+              {t('Sign in', 'Connectez-vous')}
             </Link>{' '}
-            for unlimited chat with your Beauty Assistant.
+            {t('for unlimited chat with your Beauty Assistant.', 'pour un chat illimité avec votre assistante beauté.')}
           </p>
         </div>
       )}

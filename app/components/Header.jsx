@@ -1,6 +1,9 @@
-import {Form, Link, useRouteLoaderData} from 'react-router';
+import {Form, Link, useNavigate, useRouteLoaderData} from 'react-router';
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {AnnouncementBar} from '~/components/AnnouncementBar';
+import {LanguageToggle} from '~/components/LanguageToggle';
 import {categories} from '~/lib/nav-categories';
+import {useLocale, useLocalePath} from '~/lib/useLocale';
 
 const LOGO_URL = '/brand/mavala-switzerland-logotype.webp';
 
@@ -8,6 +11,9 @@ const LOGO_URL = '/brand/mavala-switzerland-logotype.webp';
  * @param {{width?: number}} props
  */
 function MavalaLogo({width = 240}) {
+  const lang = useLocale();
+  const homeTo = lang === 'fr' ? '/fr-ca' : '/';
+
   return (
     <div
       id="logoWrapper"
@@ -22,7 +28,7 @@ function MavalaLogo({width = 240}) {
         lineHeight: 1,
       }}
     >
-      <h1
+      <div
         id="logoImage"
         className="logo-image"
         style={{
@@ -31,10 +37,10 @@ function MavalaLogo({width = 240}) {
           maxWidth: '100%',
         }}
       >
-        <Link to="/">
+        <Link to={homeTo} prefetch="intent">
           <img
             src={LOGO_URL}
-            alt="Mavala Switzerland"
+            alt="Mavala Canada — Official Canadian Store for MAVALA Switzerland"
             style={{
               width: '100%',
               height: 'auto',
@@ -44,13 +50,13 @@ function MavalaLogo({width = 240}) {
             }}
           />
         </Link>
-      </h1>
+      </div>
     </div>
   );
 }
 
 const navLinkClasses =
-  "block font-['Archivo'] text-[14px] font-normal leading-[14px] uppercase tracking-[0.92px] text-[rgba(167,24,48,0.996)] px-[14px] py-[10.5px] text-center transition-colors duration-100 ease-in-out";
+  "block font-['Archivo'] text-[14px] font-normal leading-[14px] uppercase tracking-[0.92px] text-[rgba(167,24,48,0.996)] px-[14px] py-[10.5px] lg:py-2 text-center whitespace-nowrap transition-colors duration-100 ease-in-out";
 
 /** Desktop flyout: clip hover rows so bg never extends past the 220px panel */
 const navDropdownPanelClasses =
@@ -96,6 +102,12 @@ export function Header() {
     (customerEmail ? customerEmail.split('@')[0] : null) ||
     'Account';
 
+  const lang = useLocale();
+  const lp = useLocalePath();
+  const navigate = useNavigate();
+  const catName = (cat) => (lang === 'fr' ? cat.name_fr : cat.name);
+  const mobileSearchBridgeRef = useRef(null);
+
   const [isHidden, setIsHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   /** Closes the overlay; must update React state (not only `history`) so `Link` navigations dismiss the menu. */
@@ -109,6 +121,17 @@ export function Header() {
       );
     }
   }, []);
+
+  /** Mobile: open keyboard in the same tap gesture, then client-nav to /search. */
+  const openMobileSearch = useCallback(
+    (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      mobileSearchBridgeRef.current?.focus();
+      navigate(lp('/search'), {state: {focusSearch: true}});
+    },
+    [closeMobileMenu, lp, navigate],
+  );
   const lastScrollYRef = useRef(0);
   const isMobileMenuOpenRef = useRef(false);
   const isHiddenRef = useRef(false);
@@ -122,12 +145,29 @@ export function Header() {
 
   useEffect(() => {
     isHiddenRef.current = isHidden;
-    if (typeof document !== 'undefined') {
+    if (typeof document === 'undefined') return;
+
+    const updateVisibleH = () => {
+      const barH =
+        getComputedStyle(document.documentElement)
+          .getPropertyValue('--announcement-bar-h')
+          .trim() || '32px';
+      const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+      const headerH = isDesktop ? '60px' : '64px';
       document.documentElement.style.setProperty(
         '--header-visible-h',
-        isHidden ? '0px' : '90px',
+        isHidden ? '0px' : headerH,
       );
-    }
+      document.documentElement.style.setProperty(
+        '--announcement-bar-visible-h',
+        isHidden ? '0px' : barH,
+      );
+    };
+
+    updateVisibleH();
+    const mq = window.matchMedia('(min-width: 1024px)');
+    mq.addEventListener('change', updateVisibleH);
+    return () => mq.removeEventListener('change', updateVisibleH);
   }, [isHidden]);
 
   useEffect(() => {
@@ -282,23 +322,28 @@ export function Header() {
   }, [isMobileMenuOpen]);
 
   return (
-    <header
-      className="w-full fixed top-0 left-0 right-0 z-[9999] bg-white shadow-sm"
-      style={{
-        top: isHidden ? '-90px' : '0px',
-        transition: isHidden
-          ? 'top 0.25s cubic-bezier(0.4, 0, 1, 1)'
-          : 'top 0.5s cubic-bezier(0.0, 0, 0.2, 1)',
-      }}
-    >
-      <nav className="h-[90px] relative">
+    <>
+      <div
+        className="fixed top-0 left-0 right-0 z-[10000]"
+        style={{
+          top: isHidden
+            ? 'calc(-1 * (var(--announcement-bar-h) + var(--header-h)))'
+            : '0px',
+          transition: isHidden
+            ? 'top 0.25s cubic-bezier(0.4, 0, 1, 1)'
+            : 'top 0.5s cubic-bezier(0.0, 0, 0.2, 1)',
+        }}
+      >
+        <AnnouncementBar />
+        <header className="w-full bg-white shadow-sm">
+      <nav className="h-[64px] lg:h-[60px] relative">
         <div className="hidden lg:grid grid-cols-3 items-center h-full min-w-0 px-4 xl:px-8">
           <div className="flex flex-row items-center justify-end gap-3 xl:gap-6 min-w-0">
             <div className="relative group">
               <span
                 className={`${navLinkClasses} relative z-[10001] cursor-default`}
               >
-                SHOP
+                {lang === 'fr' ? 'MAGASINER' : 'SHOP'}
               </span>
               <div className="absolute top-full left-0 w-[220px] max-w-[220px] min-w-0 z-[10000] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                 <div className="h-2" />
@@ -306,10 +351,10 @@ export function Header() {
                   {categories.map((cat) => (
                     <a
                       key={cat.slug}
-                      href={cat.url}
+                      href={lp(cat.url)}
                       className={navDropdownLinkClasses}
                     >
-                      {cat.name}
+                      {catName(cat)}
                     </a>
                   ))}
                 </div>
@@ -320,45 +365,45 @@ export function Header() {
               <span
                 className={`${navLinkClasses} relative z-[10001] cursor-pointer`}
               >
-                DIAGNOSIS
+                {lang === 'fr' ? 'DIAGNOSTIC' : 'DIAGNOSIS'}
               </span>
               <div className="absolute top-full left-0 w-[220px] max-w-[220px] min-w-0 z-[10000] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                 <div className="h-2" />
                 <div className={navDropdownPanelClasses}>
                   <Link
-                    to="/nail-diagnosis"
+                    to={lp('/nail-diagnosis')}
                     className={navDropdownLinkClasses}
                   >
-                    NAIL QUIZ
+                    {lang === 'fr' ? 'QUIZ ONGLES' : 'NAIL QUIZ'}
                   </Link>
                   <Link
-                    to="/face-concerns"
+                    to={lp('/face-concerns')}
                     className={navDropdownLinkClasses}
                   >
-                    SKIN QUIZ
+                    {lang === 'fr' ? 'QUIZ PEAU' : 'SKIN QUIZ'}
                   </Link>
                 </div>
               </div>
             </div>
 
-            <Link to="/blog" className={navLinkClasses} prefetch="intent">
-              BLOG
+            <Link to={lp('/blog')} className={navLinkClasses} prefetch="intent">
+              {lang === 'fr' ? 'BLOGUE' : 'BLOG'}
             </Link>
           </div>
 
           <div className="flex items-center justify-center mx-3 xl:mx-6 min-w-0 w-full">
-            <div className="w-full max-w-[200px] xl:max-w-[240px]">
-              <MavalaLogo width={240} />
+            <div className="w-full max-w-[180px] xl:max-w-[216px]">
+              <MavalaLogo width={216} />
             </div>
           </div>
 
-          <div className="flex flex-row items-center justify-start gap-2 xl:gap-4 2xl:gap-6 min-w-0">
-            <Link to="/the-brand" className={navLinkClasses} prefetch="intent">
-              THE BRAND
+          <div className="flex flex-row items-center justify-start gap-1 xl:gap-3 2xl:gap-5 min-w-0">
+            <Link to={lp('/the-brand')} className={navLinkClasses} prefetch="intent">
+              {lang === 'fr' ? 'LA MARQUE' : 'THE BRAND'}
             </Link>
 
             <Link to="/search" className={navLinkClasses} prefetch="intent">
-              SEARCH
+              {lang === 'fr' ? 'RECHERCHE' : 'SEARCH'}
             </Link>
 
             {isLoggedIn ? (
@@ -395,9 +440,11 @@ export function Header() {
               </div>
             ) : (
               <Link to="/login" className={navLinkClasses}>
-                SIGN IN
+                {lang === 'fr' ? 'CONNEXION' : 'SIGN IN'}
               </Link>
             )}
+
+            <LanguageToggle variant="header" className="shrink-0" />
 
             <Link
               to="/cart"
@@ -420,52 +467,91 @@ export function Header() {
           </div>
         </div>
 
-        <div className="lg:hidden h-full">
-          <div className="flex items-center justify-center h-full">
-            <MavalaLogo width={160} />
+        {/* Mobile: menu | centered logo | search + stacked cart / EN */}
+        <div className="lg:hidden grid grid-cols-[auto_1fr_auto] items-center gap-1 h-full px-2.5 min-w-0">
+          <div className="flex items-center justify-start shrink-0">
+            <button
+              type="button"
+              className="p-0.5 text-gray-900 shrink-0 bg-transparent border-0 appearance-none shadow-none rounded-md transition-colors duration-200 hover:bg-gray-100 active:bg-gray-200"
+              aria-label="Open menu"
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen(true)}
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
           </div>
 
-          <Link
-            to="/cart"
-            className="absolute top-[22px] right-4 p-2 z-[10001] text-[rgba(167,24,48,0.996)]"
-            aria-label={
-              cartItemCount > 0
-                ? `Shopping bag, ${cartItemCount} items`
-                : 'Shopping bag'
-            }
-          >
-            <span className="relative inline-flex">
-              <BagIcon className="w-7 h-7" />
-              {cartItemCount > 0 ? (
-                <span className="absolute -top-1 -right-2 min-w-[18px] h-[18px] px-0.5 rounded-full bg-[#a71830] text-white text-[10px] font-semibold leading-[18px] text-center tabular-nums">
-                  {cartItemCount > 99 ? '99+' : cartItemCount}
-                </span>
-              ) : null}
-            </span>
-          </Link>
-        </div>
+          <div className="flex justify-center items-center min-w-0 overflow-hidden w-full translate-x-2 mobile-header-logo">
+            <MavalaLogo width={176} />
+          </div>
 
-        <button
-          type="button"
-          className="lg:hidden absolute top-[20px] left-4 z-[10001] p-3 bg-white rounded-md shadow-sm hover:bg-gray-50"
-          aria-label="Open menu"
-          aria-expanded={isMobileMenuOpen}
-          onClick={() => setIsMobileMenuOpen(true)}
-        >
-          <svg
-            className="w-6 h-6 text-gray-800"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 6h16M4 12h16M4 18h16"
-            />
-          </svg>
-        </button>
+          <div className="flex items-center gap-3 max-md:gap-2.5 justify-end shrink-0">
+            <Link
+              to={lp('/search')}
+              prefetch="render"
+              tabIndex={-1}
+              aria-hidden
+              className="sr-only"
+            >
+              {lang === 'fr' ? 'Recherche' : 'Search'}
+            </Link>
+            <button
+              type="button"
+              className="p-0.5 text-gray-900 shrink-0 max-md:-translate-x-0.5 bg-transparent border-0 appearance-none rounded-md transition-colors duration-200 hover:bg-gray-100 active:bg-gray-200"
+              aria-label={lang === 'fr' ? 'Recherche' : 'Search'}
+              onClick={openMobileSearch}
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </button>
+
+            <div className="flex flex-col items-center justify-center gap-0 shrink-0 -mt-0.5">
+              <Link
+                to="/cart"
+                className="order-1 p-0 text-[rgba(167,24,48,0.996)] leading-none"
+                aria-label={
+                  cartItemCount > 0
+                    ? `Shopping bag, ${cartItemCount} items`
+                    : 'Shopping bag'
+                }
+              >
+                <span className="relative inline-flex">
+                  <BagIcon className="w-5 h-5" />
+                  {cartItemCount > 0 ? (
+                    <span className="absolute -top-1 -right-2 min-w-[14px] h-[14px] px-0.5 rounded-full bg-[#a71830] text-white text-[8px] font-semibold leading-[14px] text-center tabular-nums">
+                      {cartItemCount > 99 ? '99+' : cartItemCount}
+                    </span>
+                  ) : null}
+                </span>
+              </Link>
+              <LanguageToggle variant="header" stacked className="order-2" />
+            </div>
+          </div>
+        </div>
       </nav>
 
       {isMobileMenuOpen && (
@@ -494,23 +580,23 @@ export function Header() {
             </svg>
           </button>
 
-          <div className="pt-[90px] max-h-screen overflow-y-auto">
+          <div className="pt-[calc(var(--announcement-bar-h)_+_var(--header-h-mobile))] max-h-screen overflow-y-auto">
             <div className="flex flex-col p-8 space-y-6 text-center">
               <details className="group/shop">
                 <summary className="list-none cursor-pointer text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 flex items-center justify-center gap-2">
                   <span className="group-open/shop:hidden">+</span>
                   <span className="hidden group-open/shop:inline">−</span>
-                  <span>Shop</span>
+                  <span>{lang === 'fr' ? 'Magasiner' : 'Shop'}</span>
                 </summary>
                 <div className="space-y-3 mt-4">
                   {categories.map((cat) => (
                     <a
                       key={cat.slug}
-                      href={cat.url}
+                      href={lp(cat.url)}
                       className="block text-[18px] font-['Archivo'] uppercase tracking-[0.2px] text-gray-800 hover:text-red-700 transition-colors w-full text-center py-2"
                       onClick={closeMobileMenu}
                     >
-                      {cat.name}
+                      {catName(cat)}
                     </a>
                   ))}
                 </div>
@@ -520,52 +606,51 @@ export function Header() {
                 <summary className="list-none cursor-pointer text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 flex items-center justify-center gap-2">
                   <span className="group-open/diagnosis:hidden">+</span>
                   <span className="hidden group-open/diagnosis:inline">−</span>
-                  <span>Diagnosis</span>
+                  <span>{lang === 'fr' ? 'Diagnostic' : 'Diagnosis'}</span>
                 </summary>
                 <div className="space-y-3 mt-4">
                   <Link
-                    to="/nail-diagnosis"
+                    to={lp('/nail-diagnosis')}
                     className="block text-[18px] font-['Archivo'] uppercase tracking-[0.2px] text-gray-800 hover:text-red-700 transition-colors w-full text-center py-2"
                     onClick={closeMobileMenu}
                   >
-                    NAIL QUIZ
+                    {lang === 'fr' ? 'QUIZ ONGLES' : 'NAIL QUIZ'}
                   </Link>
                   <Link
-                    to="/face-concerns"
+                    to={lp('/face-concerns')}
                     className="block text-[18px] font-['Archivo'] uppercase tracking-[0.2px] text-gray-800 hover:text-red-700 transition-colors w-full text-center py-2"
                     onClick={closeMobileMenu}
                   >
-                    SKIN QUIZ
+                    {lang === 'fr' ? 'QUIZ PEAU' : 'SKIN QUIZ'}
                   </Link>
                 </div>
               </details>
 
               <Link
-                to="/blog"
+                to={lp('/blog')}
                 className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
                 onClick={closeMobileMenu}
                 prefetch="intent"
               >
-                Blog
+                {lang === 'fr' ? 'Blogue' : 'Blog'}
               </Link>
 
               <Link
-                to="/the-brand"
+                to={lp('/the-brand')}
                 className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
                 onClick={closeMobileMenu}
                 prefetch="intent"
               >
-                The Brand
+                {lang === 'fr' ? 'La marque' : 'The Brand'}
               </Link>
 
-              <Link
-                to="/search"
-                className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
-                onClick={closeMobileMenu}
-                prefetch="intent"
+              <button
+                type="button"
+                className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors bg-transparent border-0 cursor-pointer"
+                onClick={openMobileSearch}
               >
-                Search
-              </Link>
+                {lang === 'fr' ? 'Recherche' : 'Search'}
+              </button>
 
               {isLoggedIn ? (
                 <div className="flex flex-col gap-3 w-full">
@@ -605,7 +690,7 @@ export function Header() {
                   className="text-[28px] font-['Archivo'] font-normal uppercase tracking-[0.5px] text-gray-900 hover:text-red-700 transition-colors"
                   onClick={closeMobileMenu}
                 >
-                  Sign In
+                  {lang === 'fr' ? 'Connexion' : 'Sign In'}
                 </Link>
               )}
 
@@ -625,6 +710,18 @@ export function Header() {
           </div>
         </div>
       )}
-    </header>
+        </header>
+        <input
+          id="mobile-search-bridge"
+          ref={mobileSearchBridgeRef}
+          type="text"
+          inputMode="search"
+          aria-hidden="true"
+          tabIndex={-1}
+          autoComplete="off"
+          className="lg:hidden sr-only"
+        />
+      </div>
+    </>
   );
 }

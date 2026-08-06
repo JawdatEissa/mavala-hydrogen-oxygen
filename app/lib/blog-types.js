@@ -63,15 +63,19 @@ export function getFeaturedImage(blog) {
 
 /**
  * @param {string} dateString
+ * @param {'fr' | 'en'} [lang]
  */
-export function formatBlogDate(dateString) {
+export function formatBlogDate(dateString, lang = 'en') {
   if (dateString.includes('-')) {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-AU', {
+    return date.toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-AU', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
     });
+  }
+  if (lang === 'fr') {
+    return dateString;
   }
   return dateString
     .split(' ')
