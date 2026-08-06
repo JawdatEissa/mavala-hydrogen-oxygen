@@ -86,9 +86,11 @@ export const meta = ({data}) => {
       description,
       url,
       enUrl: url,
-      // These pages are English-only today; enUrl === frUrl signals no
-      // alternate rather than pointing hreflang at a 404.
-      frUrl: url,
+      // Real French alternates as of 2026-08-06. This used to be `frUrl: url`
+      // — a self-reference that existed only so hreflang would not point at a
+      // 404, which meant telling Google there was no French version at all.
+      // All 19 slugs now have a /fr-ca/ twin; see app/data/nail-concern-fr.js.
+      frUrl: `${PROD_ORIGIN}/fr-ca${path}`,
       ogImage,
       ogType: 'article',
     }),

@@ -119,14 +119,22 @@ export function loader({request}) {
     '/where-to-buy',
   ];
 
-  const nailConcernPaths = nailConcerns.map((c) => `/nail-concern/${c.slug}`);
+  // Nail concerns are bilingual as of 2026-08-06 — every slug has a /fr-ca/
+  // twin, so each side declares the other. They used to be emitted with no
+  // alternate at all, which matched the self-referencing hreflang on the page.
+  const nailConcernUrls = nailConcerns.map((c) =>
+    urlBlock(`/nail-concern/${c.slug}`, `/fr-ca/nail-concern/${c.slug}`),
+  );
+  const nailConcernFrUrls = nailConcerns.map((c) =>
+    frUrlBlock(`/fr-ca/nail-concern/${c.slug}`, `/nail-concern/${c.slug}`),
+  );
+
+  // Face concerns remain English-only; no alternate is declared for them.
   const faceConcernPaths = faceConcerns.map((c) => `/face-concern/${c.slug}`);
 
-  const staticUrls = [
-    ...staticPaths,
-    ...nailConcernPaths,
-    ...faceConcernPaths,
-  ].map((p) => urlBlock(p, null));
+  const staticUrls = [...staticPaths, ...faceConcernPaths].map((p) =>
+    urlBlock(p, null),
+  );
 
   const blogUrls = (blogData.blogs || []).map((b) => {
     // <lastmod> is the last *modification* date; fall back to the publish date.
@@ -156,6 +164,8 @@ ${[
   brandFrUrl,
   blogIndexWithFrUrl,
   blogIndexFrUrl,
+  ...nailConcernUrls,
+  ...nailConcernFrUrls,
   ...staticUrls,
   ...blogUrls,
   ...blogFrUrls,

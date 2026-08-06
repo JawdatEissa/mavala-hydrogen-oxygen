@@ -122,9 +122,9 @@ for (const {post, lang, href} of links) {
   }
   const concern = isConcernPath(p);
   if (concern) {
+    // Both languages exist as of 2026-08-06 (content plan Phase 4b), so a
+    // /fr-ca/nail-concern/ link is now valid — it used to be reported broken.
     if (!nailConcerns.has(concern[2])) broken.push(`${post} (${lang}): ${p} — no such concern`);
-    // FR concern pages do not exist yet (content plan Phase 4b).
-    if (p.startsWith('/fr-ca/nail-concern/')) broken.push(`${post} (fr): ${p} — FR concern routes do not exist`);
     continue;
   }
   const bare = p.replace(/^\/fr-ca/, '') || '/';

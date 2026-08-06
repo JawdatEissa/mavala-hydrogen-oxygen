@@ -39,6 +39,7 @@ const FR_KNOWN_PATTERNS = [
   /^\/fr-ca\/blog\/.+/,
   /^\/fr-ca\/collections\/.+/,
   /^\/fr-ca\/stop-nail-biting-plan$/,
+  /^\/fr-ca\/nail-concern\/.+/,
 ];
 
 /**

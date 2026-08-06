@@ -402,17 +402,16 @@ export function StopNailBitingPlan({lang = 'en', products = []}) {
             >
               {t.ctaLabel}
             </Link>
-            {/* EN-only: the concern pages have no FR route yet (see
-                docs/CONTENT-PLAN-2026-H2.md Phase 4b). Linking FR users to an
-                English page is worse than not linking. */}
-            {lang === 'en' ? (
-              <Link
-                to="/nail-concern/bitten-nail"
-                className="inline-block text-center px-8 py-3 border border-[#ae1932] text-[#ae1932] font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#ae1932] hover:text-white transition-colors duration-150"
-              >
-                {t.concernLink}
-              </Link>
-            ) : null}
+            {/* Bilingual as of 2026-08-06. This was EN-only while the concern
+                pages had no French route — linking French readers to an English
+                page is worse than not linking. `lp()` resolves to
+                /fr-ca/nail-concern/bitten-nail on the French page. */}
+            <Link
+              to={lp('/nail-concern/bitten-nail')}
+              className="inline-block text-center px-8 py-3 border border-[#ae1932] text-[#ae1932] font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#ae1932] hover:text-white transition-colors duration-150"
+            >
+              {t.concernLink}
+            </Link>
           </div>
         </div>
       </section>
