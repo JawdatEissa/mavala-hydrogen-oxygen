@@ -28,6 +28,7 @@ const PENETRATING_CARE_SLUGS = [
   'mavala-scientifique',
   'mavala-scientifique-pen',
   'nailactan',
+  'nailactan-jar',
   'mava-flex',
   'mavaderma',
 ];

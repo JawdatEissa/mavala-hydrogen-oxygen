@@ -3,9 +3,64 @@
  * Full article bodies live in app/data/blog-content-fr/*.json
  */
 export const BLOG_TRANSLATIONS = {
-  // Guide page: the body lives in app/data/stop-nail-biting-plan.js and renders
-  // from its own route, so there is no blog-content-fr file for this slug —
-  // only the index-card metadata below.
+  // Guide pages: their bodies live in app/data/<slug>.js and render from their
+  // own routes, so there is no blog-content-fr file for these slugs — only the
+  // index-card metadata below.
+  // Added 2026-09-19 with the two September guides. Written in French, not
+  // translated, so the FR blog index and related-post cards carry French
+  // titles rather than falling back to the English ones.
+  'why-do-i-bite-my-nails': {
+    title: 'Pourquoi vous vous rongez les ongles : un réflexe, pas un choix',
+    excerpt:
+      "Se ronger les ongles est un comportement automatique, pas une décision — et rarement un signe d'anxiété ou de TOC. Ce que dit la recherche sur les causes, pourquoi décider d'arrêter ne marche pas, et ce qui marche.",
+    date: '19 SEPTEMBRE 2026',
+    seoTitle: 'Pourquoi je me ronge les ongles ?',
+  },
+  'yellow-nails-after-polish': {
+    title: 'Pourquoi les ongles jaunissent sous le vernis',
+    excerpt:
+      "Le pigment du vernis pénètre les couches superficielles de l'ongle et rien ne l'en dissout. Ce que le blanchiment fait vraiment, la version blanche et crayeuse qu'on confond avec une mycose, ce qui aggrave la tache suivante, et la seule habitude qui l'évite.",
+    date: '19 SEPTEMBRE 2026',
+    seoTitle: 'Ongles jaunes après le vernis : que faire',
+  },
+  'prostaglandin-free-lash-serum': {
+    title: 'Un sérum à cils peut-il changer la couleur des yeux ?',
+    excerpt:
+      "Certains oui : ceux qui contiennent des analogues de prostaglandines, une classe d'ingrédients que Santé Canada interdit dans les cosmétiques. Ce qu'elle fait, quels effets s'inversent et lesquels non, comment lire une étiquette en trente secondes, et la routine de 8 semaines avec un sérum qui n'en contient pas.",
+    date: '29 AOÛT 2026',
+    seoTitle: 'Sérum à cils et couleur des yeux',
+  },
+  'nail-growth-plan': {
+    title: 'Pourquoi vos ongles ne poussent pas : la cure de 6 semaines',
+    excerpt:
+      "Vos ongles poussent, presque à coup sûr : vous les perdez au bout plus vite que vous ne les gagnez à la racine. La cure du soir de 6 semaines pour la matrice, à quoi s'attendre quinzaine par quinzaine, et les cinq choses qui vous coûtent de la longueur sans bruit.",
+    date: '26 AOÛT 2026',
+    seoTitle: 'Ongles qui ne poussent pas : la cure de 6 semaines',
+  },
+  'strengthen-weak-nails-plan': {
+    title: 'Ongles mous et cassants : le plan 12 semaines',
+    excerpt:
+      "Comment fortifier des ongles mous, cassants ou dédoublés en 12 semaines : la routine, à quoi s'attendre quatre semaines à la fois, les quatre erreurs qui empêchent un durcisseur d'agir, et la récupération après une pose de gel ou de faux ongles.",
+    date: '26 AOÛT 2026',
+    seoTitle: 'Ongles mous et cassants : le plan 12 semaines',
+  },
+  // Added 2026-09-04 alongside the two new nail-biting guides, so the French
+  // blog index and related-post cards render French titles rather than falling
+  // back to the English ones. Written in French, not translated.
+  'nail-biting-in-children': {
+    title: 'Ongles rongés et succion du pouce chez l’enfant : guide par âge',
+    excerpt:
+      "Ce qui est normal à chaque âge, pourquoi un vernis amer convient dès 3 ans et pas avant, quoi faire en dessous, la version pour la succion du pouce, et comment l'introduire sans que ce soit une punition.",
+    date: '4 SEPTEMBRE 2026',
+    seoTitle: 'Ongles rongés chez l’enfant : guide par âge',
+  },
+  'do-bitter-nail-polishes-work': {
+    title: 'Les vernis amers fonctionnent-ils vraiment ? Une réponse honnête',
+    excerpt:
+      "Ce qu'un vernis amer fait réellement, pourquoi « lequel est le plus amer » est la mauvaise question, les quatre critères sur lesquels le juger à la place, et pour qui ça ne fonctionne pas.",
+    date: '4 SEPTEMBRE 2026',
+    seoTitle: 'Les vernis amers fonctionnent-ils vraiment ?',
+  },
   'stop-nail-biting-plan': {
     title: 'Comment arrêter de se ronger les ongles : le plan 33 jours',
     excerpt:
@@ -97,6 +152,9 @@ export const BLOG_TAG_TRANSLATIONS = {
   'NAIL ART': 'Nail art',
   'NAIL CARE': 'Soins des ongles',
   'NAIL POLISH': 'Vernis à ongles',
+  'NAIL REPAIR': 'Réparation des ongles',
+  'EYE CARE': 'Soin des yeux',
+  'LASH SERUM': 'Sérum à cils',
   'NEW PRODUCT': 'Nouveau produit',
   PROFESSIONAL: 'Professionnel',
   'SKIN CARE': 'Soins du visage',

@@ -1,6 +1,7 @@
 import * as serverBuild from 'virtual:react-router/server-build';
 import {createRequestHandler, storefrontRedirect} from '@shopify/hydrogen';
 import {createHydrogenRouterContext} from '~/lib/context';
+import {resolveLegacyUrl} from '~/lib/legacy-urls';
 
 /**
  * Export a fetch handler in module format.
@@ -41,15 +42,39 @@ export default {
 
       if (response.status === 404) {
         /**
-         * Check for redirects only when there's a 404 from the app.
-         * If the redirect doesn't exist, then `storefrontRedirect`
-         * will pass through the 404 response.
+         * Two-stage 404 resolution, in priority order.
+         *
+         * 1. Shopify's own URL-redirect table. Merchandisers manage it in the
+         *    admin, so it is human-curated and wins. If no entry matches,
+         *    `storefrontRedirect` passes the 404 straight through.
          */
-        return storefrontRedirect({
+        const shopifyRedirect = await storefrontRedirect({
           request,
           response,
           storefront: hydrogenContext.storefront,
         });
+
+        if (shopifyRedirect.status !== 404) return shopifyRedirect;
+
+        /**
+         * 2. Legacy URL shapes inherited from the pre-Hydrogen site
+         *    (`/all-products/…`, `/EN-CA/…`, bare product handles). These are
+         *    pattern rules, so they run only after the curated table has
+         *    declined. See `~/lib/legacy-urls` for why each shape exists and
+         *    why none of them can shadow a live route.
+         */
+        const legacyTarget = resolveLegacyUrl(request.url);
+        if (legacyTarget) {
+          return new Response(null, {
+            status: 301,
+            headers: {
+              Location: legacyTarget,
+              'Cache-Control': `max-age=${60 * 60 * 24 * 30}`,
+            },
+          });
+        }
+
+        return shopifyRedirect;
       }
 
       return response;

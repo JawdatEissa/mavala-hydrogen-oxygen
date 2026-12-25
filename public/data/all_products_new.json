@@ -4476,14 +4476,14 @@
       "5ml bottle"
     ],
     "images": [
-      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_5ml.jpg?v=1780209010",
-      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_and_Oil_Seal_Dryer.jpg?v=1780209656",
-      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/Mavadry_5ml.png?v=1777321481"
+      "/images/mavadry/01_Mava-Dry.png",
+      "/images/mavadry/02_Mavadry+and+Oil+Seal+Dryer.jpg",
+      "/images/mavadry/02_Mavadry+5ml.jpg"
     ],
     "gallery_images": [
-      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_5ml.jpg?v=1780209010",
-      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_and_Oil_Seal_Dryer.jpg?v=1780209656",
-      "https://cdn.shopify.com/s/files/1/0992/3280/9259/files/Mavadry_5ml.png?v=1777321481"
+      "/images/mavadry/01_Mava-Dry.png",
+      "/images/mavadry/02_Mavadry+and+Oil+Seal+Dryer.jpg",
+      "/images/mavadry/02_Mavadry+5ml.jpg"
     ],
     "youtube_video": "https://www.youtube.com/embed/CXGFgRY8PTs?rel=0&modestbranding=1&wmode=opaque&enablejsapi=1",
     "categories": [
@@ -4492,7 +4492,7 @@
     "local_images": [
       "images\\mavadry\\01_Mava-Dry.png",
       "images\\mavadry\\02_Mavadry+and+Oil+Seal+Dryer.jpg",
-      "images\\mavadry\\02_Mavadry+5ml.png"
+      "images\\mavadry\\02_Mavadry+5ml.jpg"
     ],
     "scraped_at": "2025-12-18T16:18:51.736735"
   },

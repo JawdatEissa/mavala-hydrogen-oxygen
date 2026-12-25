@@ -15,12 +15,22 @@ const projectRoot = path.resolve(__dirname, '..');
  * Curated gallery order for products where filesystem sort is wrong.
  * prebuild rescans public/images on every build — without this, mavadry puts
  * Mavadry+5ml.png (main) before 02_* secondaries and the composite ends up 4th.
+ *
+ * Paths MUST stay `/images/...` (public folder), never absolute CDN URLs:
+ *  - `ProductCard.getProductImage()` treats `local_images[0]` as a public-folder
+ *    path and prefixes `/`, so a CDN URL becomes `https://mavala.ca/https://cdn…`
+ *    → 404 → the `/category-nail-care.png` fallback tile on every listing page.
+ *  - `trim-oxygen-client-assets.mjs` keeps only files this manifest references, so
+ *    CDN entries also strip `public/images/<slug>/` out of the Oxygen deploy.
  */
 const PRODUCT_IMAGE_ORDER_OVERRIDES = {
+  // 01_Mava-Dry.png = 10ml bottle + carton on grey — the hero packshot.
+  // The Shopify file named `02_Mavadry_5ml.jpg` holds the Oil Seal Dryer
+  // lifestyle shot (duplicate of the composite), so it must not lead.
   mavadry: [
-    'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_5ml.jpg?v=1780209010',
-    'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/02_Mavadry_and_Oil_Seal_Dryer.jpg?v=1780209656',
-    'https://cdn.shopify.com/s/files/1/0992/3280/9259/files/Mavadry_5ml.png?v=1777321481',
+    '/images/mavadry/01_Mava-Dry.png',
+    '/images/mavadry/02_Mavadry+and+Oil+Seal+Dryer.jpg',
+    '/images/mavadry/02_Mavadry+5ml.jpg',
   ],
 };
 

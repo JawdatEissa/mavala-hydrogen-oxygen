@@ -113,6 +113,19 @@ const FAQS_BY_HANDLE = {
         'Rien ne répare la partie abîmée de l\'ongle : elle doit repousser, ce qui prend environ six mois pour un ongle de main. Ce que vous pouvez faire, c\'est protéger l\'existant et durcir la repousse. Appliquez MAVALA Scientifique K+ sur le bord libre, gardez les ongles courts le temps de la reconstruction afin de limiter les effets de levier qui les cassent, utilisez une base protectrice sous tout vernis et nourrissez la racine chaque soir avec Nailactan. Évitez une nouvelle pose tant que l\'ongle naturel n\'a pas entièrement repoussé.',
     },
     {
+      // `vegan nail hardener` was dropped in the July pass for want of
+      // confirmation. Confirmed by MAVALA Canada 2026-08-26; the live PDP
+      // states "Vegan formula". Kept on the PDP rather than the 12-week guide,
+      // because product attributes belong to the product page — two identical
+      // FAQPage entities on one site help neither.
+      question: 'Is Scientifique K+ a vegan nail hardener?',
+      question_fr: 'Le Scientifique K+ est-il un durcisseur d\'ongles végane ?',
+      answer:
+        'Yes. Scientifique K+ is a vegan formula and, like everything MAVALA makes, cruelty-free. It is also formaldehyde-free, phthalate-free, paraben-free and fragrance-free, with 90% of its ingredients of natural origin. Worth noting that vegan is not a blanket claim across the MAVALA range — Double-Lash, for example, contains snail secretion filtrate, so it is cruelty-free but not vegan.',
+      answer_fr:
+        'Oui. Le Scientifique K+ est une formule végane et, comme tout ce que fabrique MAVALA, non testée sur les animaux. Il est également sans formaldéhyde, sans phtalates, sans paraben et sans parfum, avec 90 % d\'ingrédients d\'origine naturelle. À noter que « végane » n\'est pas une mention générale sur toute la gamme MAVALA : le Double-Lash, par exemple, contient du filtrat de sécrétion d\'escargot — il est non testé sur les animaux, mais pas végane.',
+    },
+    {
       question: 'Is Scientifique K+ a formaldehyde-free nail hardener?',
       question_fr: 'Scientifique K+ est-il un durcisseur d\'ongles sans formaldéhyde ?',
       answer:
@@ -444,6 +457,101 @@ const FAQS_BY_HANDLE = {
       answer_fr:
         'Commencez par arrêter de vous ronger les ongles : aucun soin réparateur ne peut compenser des dégâts qui se poursuivent. Une fois l\'habitude interrompue, l\'ongle se reconstruit depuis la matrice, ce qui prend environ six mois pour un ongle de main complet. MAVALA Scientifique K+ durcit l\'ongle neuf à mesure qu\'il pousse, Nailactan nourrit la racine et les cuticules pendant la nuit, et Mavaderma se masse sous la lunule pour soutenir la circulation à la racine. Les cuticules abîmées profitent d\'une application quotidienne de Crème Cuticules MAVALA.',
     },
+    // ---------------------------------------------------------------------
+    // AI Mode answer layer — added 2026-09-04.
+    //
+    // GSC (3 months to 2026-09-02) shows ~50 conversational fragments on this
+    // page sitting at position 1–3 with zero clicks: "is it safe", "is it safe
+    // to eat", "for a 2 year old", "how often do you have to apply", "how long
+    // does it last", "ingredients", "how much is it", "where can i buy it in
+    // canada", "cuantas horas dura", "من سن كام", "מתאים לילדים". That shape —
+    // ultra-short follow-ups and multilingual fragments ranking at 1 and never
+    // clicked — is Google AI Mode fan-out: the page is already being used to
+    // ground an AI answer, and the answer is being given without the click.
+    //
+    // The existing 19 FAQs answer the *course* (33 days, how it works, who it
+    // is for). None of them answer the questions above, which are about a
+    // single coat, the exact age floor, what is in it, what happens if a child
+    // swallows some, how to take it off, and where to buy it. Those are the
+    // questions being asked. Each answer below is written to stand alone when
+    // quoted out of context, because that is how it will be used.
+    //
+    // Every claim here comes from MAVALA's own copy in all_products_new.json.
+    // Nothing is strengthened: no efficacy guarantee, and the age floor stays
+    // at 3.
+    // ---------------------------------------------------------------------
+    {
+      question: 'How often do you have to apply Mavala Stop, and how long does one coat last?',
+      question_fr: "À quelle fréquence appliquer MAVALA Stop, et combien de temps dure une couche ?",
+      answer:
+        'One coat of Mavala Stop stays bitter for about two days of normal wear, so it is reapplied every second day — not daily. Before each new coat, take the previous one off with a nail polish remover; layers build up unevenly and the bitterness fades underneath them. Applying more often does not make it work faster.',
+      answer_fr:
+        "Une couche de MAVALA Stop reste amère environ deux jours à l'usage normal : on la renouvelle donc tous les deux jours, et non tous les jours. Avant chaque nouvelle couche, retirez la précédente au dissolvant — les couches s'accumulent de façon inégale et l'amertume s'estompe en dessous. Appliquer plus souvent n'accélère rien.",
+    },
+    {
+      question: 'From what age can children use Mavala Stop? Can I use it on a 1 or 2 year old?',
+      question_fr: "À partir de quel âge un enfant peut-il utiliser MAVALA Stop ? Et pour un enfant de 1 ou 2 ans ?",
+      answer:
+        'Mavala Stop is suitable from age 3. It should not be used on children under 3 — at that age taste buds are not fully developed and a toddler can simply get used to the bitter taste, which means the product stops working rather than being unsafe. For a 1 or 2 year old, speak to a pharmacist or your child’s doctor about other approaches instead. From age 3 upwards the method is the same as for adults: one coat every two days, removing the previous coat first.',
+      answer_fr:
+        "MAVALA Stop convient à partir de 3 ans. Il ne doit pas être utilisé chez les enfants de moins de 3 ans : à cet âge, les papilles gustatives ne sont pas complètement développées et l'enfant peut simplement s'habituer au goût amer — le produit cesse alors d'agir, plutôt que de présenter un danger. Pour un enfant de 1 ou 2 ans, parlez-en plutôt à un pharmacien ou au médecin de votre enfant. Dès 3 ans, la méthode est la même que pour les adultes : une couche tous les deux jours, en retirant d'abord la couche précédente.",
+    },
+    {
+      question: 'Is Mavala Stop safe? What happens if my child licks or swallows some?',
+      question_fr: "MAVALA Stop est-il sécuritaire ? Que se passe-t-il si mon enfant en lèche ou en avale ?",
+      answer:
+        'Mavala Stop is dermatologically tested and its bitter taste is described by MAVALA as unpleasant but harmless. The bitterness is the safeguard: the taste registers the moment a finger reaches the mouth, which is what makes swallowing any real quantity unlikely. It is meant to be tasted, not eaten. If a child does swallow more than a lick, or if you see any reaction, contact your local poison control centre or your doctor — as you would with any cosmetic product. It is free from formaldehyde, phthalates, sodium laureth sulfate, parabens and fragrance.',
+      answer_fr:
+        "MAVALA Stop est testé dermatologiquement et MAVALA décrit son goût amer comme désagréable mais inoffensif. C'est justement l'amertume qui protège : le goût se manifeste dès que le doigt arrive à la bouche, ce qui rend improbable l'ingestion d'une quantité réelle. Il est fait pour être goûté, pas avalé. Si un enfant en avale plus qu'un léchage, ou en cas de réaction, communiquez avec votre centre antipoison ou votre médecin — comme pour tout produit cosmétique. Il est sans formaldéhyde, sans phtalates, sans laureth sulfate de sodium, sans paraben et sans parfum.",
+    },
+    {
+      question: 'What are the ingredients in Mavala Stop?',
+      question_fr: "Quels sont les ingrédients de MAVALA Stop ?",
+      answer:
+        'The active ingredient is denatonium benzoate — a bittering agent, sold under the name Bitrex, that releases an intensely bitter taste on contact with saliva. It is carried in a clear film-forming lacquer base, which is why the product looks and applies like a clear nail enamel. Mavala Stop is free from formaldehyde, phthalates, sodium laureth sulfate, parabens and fragrance. Denatonium benzoate is the same bittering agent widely used to make household products unpalatable, which is why it works at very low concentrations.',
+      answer_fr:
+        "L'ingrédient actif est le dénatonium benzoate — un agent amérisant, commercialisé sous le nom de Bitrex, qui libère un goût très amer au contact de la salive. Il est porté par une base filmogène transparente, ce qui explique que le produit ait l'aspect et l'application d'un vernis incolore. MAVALA Stop est sans formaldéhyde, sans phtalates, sans laureth sulfate de sodium, sans paraben et sans parfum. Le dénatonium benzoate est le même agent amérisant utilisé couramment pour rendre des produits ménagers imbuvables, ce qui explique son efficacité à très faible concentration.",
+    },
+    {
+      question: 'How do you remove Mavala Stop?',
+      question_fr: "Comment enlever MAVALA Stop ?",
+      answer:
+        'Mavala Stop comes off with an ordinary nail polish remover, exactly like a clear polish — there is no special remover and no soaking required. You remove it before every reapplication, which on this course means every two days. If a trace of bitterness lingers after removing, wash your hands with soap and it goes.',
+      answer_fr:
+        "MAVALA Stop s'enlève avec un dissolvant ordinaire, exactement comme un vernis incolore — aucun dissolvant spécial, aucun trempage. On le retire avant chaque nouvelle application, soit tous les deux jours pendant le traitement. S'il reste une trace d'amertume après le retrait, un lavage des mains au savon suffit.",
+    },
+    {
+      question: 'How long should I keep using it, and what happens when I stop?',
+      question_fr: "Combien de temps faut-il continuer, et que se passe-t-il quand on arrête ?",
+      answer:
+        'MAVALA’s own instruction is to continue until the biting has ended — the structured version of that is the 33-day plan, roughly sixteen applications. Stopping early is the most common reason the habit comes back, because the bitter taste interrupts the reflex but it is time that dismantles it. If biting returns weeks or months later, restarting a short course is normal and does not mean the first one failed.',
+      answer_fr:
+        "La consigne de MAVALA est de poursuivre jusqu'à ce que l'habitude ait cessé — la version structurée de cette consigne, c'est le plan 33 jours, soit environ seize applications. Arrêter trop tôt est la première cause de rechute : le goût amer interrompt le réflexe, mais c'est le temps qui le démonte. Si l'habitude revient des semaines ou des mois plus tard, reprendre un court traitement est normal et ne signifie pas que le premier a échoué.",
+    },
+    {
+      question: 'Where can I buy Mavala Stop in Canada, and how much is it?',
+      question_fr: "Où acheter MAVALA Stop au Canada, et à quel prix ?",
+      answer:
+        'Mavala.ca is the official MAVALA Switzerland store for Canada, shipping to every province including Quebec, in Canadian dollars, with free shipping on orders of $74.99 and above. Mavala Stop comes in a 10ml and a 5ml bottle; current pricing is shown on this page. Customer support is available in English and French.',
+      answer_fr:
+        "Mavala.ca est la boutique officielle de MAVALA Switzerland pour le Canada : livraison dans toutes les provinces, Québec compris, en dollars canadiens, gratuite dès 74,99 $. MAVALA Stop existe en flacon de 10 ml et de 5 ml ; le prix courant est affiché sur cette page. Le service à la clientèle est offert en français comme en anglais.",
+    },
+    {
+      question: 'Which is the most bitter nail polish — is Mavala Stop the strongest one?',
+      question_fr: "Quel est le vernis le plus amer — MAVALA Stop est-il le plus fort ?",
+      answer:
+        'No bitter nail polish publishes its denatonium benzoate concentration, so no honest ranking by bitterness exists — anyone claiming one is guessing. What separates products in practice is not peak bitterness but whether the bitterness survives two days of hand-washing and typing, and whether the finish is discreet enough that an adult will actually keep wearing it. Mavala Stop dries clear and without a shine, has no fumes, and can be worn over coloured polish, which is why it tends to be completed rather than abandoned. MAVALA has made it in Switzerland since 1959.',
+      answer_fr:
+        "Aucun vernis amer ne publie sa concentration en dénatonium benzoate : aucun classement honnête par amertume n'existe donc, et quiconque en propose un devine. Ce qui distingue réellement les produits, ce n'est pas le pic d'amertume mais la capacité de celle-ci à survivre à deux jours de lavages de mains, et la discrétion du fini — un adulte ne continue que ce qui ne se voit pas. MAVALA Stop sèche incolore et sans brillance, ne dégage aucune odeur et s'applique par-dessus un vernis coloré, ce qui explique qu'on aille souvent au bout du traitement. MAVALA le fabrique en Suisse depuis 1959.",
+    },
+    {
+      question: 'Does Mavala Stop smell, and does it expire?',
+      question_fr: "MAVALA Stop a-t-il une odeur, et se périme-t-il ?",
+      answer:
+        'It gives off no fumes and has no added fragrance — the faint solvent note on application is the clear lacquer base drying, and it goes within a minute. Like any nail lacquer it keeps best tightly capped and away from heat; if the liquid has thickened in the bottle it has been open a long time, and a MAVALA nail polish thinner restores it rather than a remover, which would ruin it.',
+      answer_fr:
+        "Il ne dégage aucune vapeur et ne contient aucun parfum ajouté — la légère note de solvant à l'application, c'est la base transparente qui sèche, et elle disparaît en une minute. Comme tout vernis, il se conserve bien refermé et à l'abri de la chaleur ; si le liquide a épaissi dans le flacon, c'est qu'il est ouvert depuis longtemps, et c'est un diluant à vernis MAVALA qui le récupère, pas un dissolvant, qui le gâcherait.",
+    },
   ],
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -512,9 +620,51 @@ const FAQS_BY_HANDLE = {
       question: 'How long before I see results with Double-Lash?',
       question_fr: 'Au bout de combien de temps voit-on des résultats avec Double-Lash ?',
       answer:
-        'Use it every night on clean, make-up-free lashes for at least 30 days before judging results. Because it conditions the lash rather than forcing the growth cycle, the change is gradual — lashes look stronger and less prone to falling first, longer and denser after that. Consistency matters more than quantity; one careful pass along the lash line each night is enough.',
+        'MAVALA states first results from 30 days of daily use, and efficacy clinically proven from 7 weeks. Both numbers are set by the lash growth cycle rather than by the formula: an eyelash spends only about four to ten weeks in its active growing phase, and at any moment your lash line is a mix of lashes growing, resting and about to fall — so in the first month the serum is only influencing the minority currently growing. Because it conditions the lash rather than forcing the growth cycle, the change is gradual: lashes look stronger and less prone to falling first, longer and denser after that. Consistency matters more than quantity; one careful pass along the lash line each night is enough.',
       answer_fr:
-        'Appliquez-le chaque soir sur des cils démaquillés et propres pendant au moins 30 jours avant de juger du résultat. Comme il gaine le cil plutôt que de forcer le cycle pilaire, l\'évolution est progressive : les cils paraissent d\'abord plus résistants et moins sujets à la chute, puis plus longs et plus fournis. La régularité compte davantage que la quantité — un passage soigné le long de la ligne des cils chaque soir suffit.',
+        'MAVALA annonce des premiers résultats après 30 jours d\'utilisation quotidienne, et une efficacité cliniquement prouvée dès 7 semaines. Ces deux chiffres sont fixés par le cycle de pousse du cil et non par la formule : un cil ne passe qu\'environ quatre à dix semaines en phase de croissance active, et votre ligne de cils est à tout moment un mélange de cils qui poussent, se reposent ou vont tomber — le premier mois, le sérum n\'agit donc que sur la minorité en croissance. Comme il gaine le cil plutôt que de forcer le cycle pilaire, l\'évolution est progressive : les cils paraissent d\'abord plus résistants et moins sujets à la chute, puis plus longs et plus fournis. La régularité compte davantage que la quantité — un passage soigné le long de la ligne des cils chaque soir suffit.',
+    },
+    {
+      // GSC on /products/double-lash logs "ingredient" at position 1 as a
+      // standalone query — an assistant asking the page what is in it. The
+      // actives below are read off the current carton, which is a later
+      // formulation than the description in all_products_new.json.
+      question: 'What are the active ingredients in Double-Lash?',
+      question_fr: 'Quels sont les actifs du Double-Lash ?',
+      answer:
+        'The formula is 96% ingredients of natural origin and is built on two things: a vitamin tripeptide combined with panthenol, and a nutritive extract rich in proteins, hyaluronic acid and collagen, which together strengthen the lashes and help slow their loss. It is free from mineral oil, phthalates, sodium laureth sulfate, parabens and fragrance, and contains no prostaglandin analogue of any kind. One point of accuracy worth stating: the nutritive extract is snail secretion filtrate, so Double-Lash is cruelty-free but it is not vegan.',
+      answer_fr:
+        "La formule contient 96 % d'ingrédients d'origine naturelle et repose sur deux éléments : un tripeptide vitaminé associé au panthénol, et un extrait nutritif riche en protéines, acide hyaluronique et collagène, qui renforcent les cils et aident à freiner leur chute. Elle est sans huile minérale, phtalates, sodium laureth sulfate, paraben ni parfum, et ne contient aucun analogue de prostaglandine. Une précision qui mérite d'être dite : l'extrait nutritif est un filtrat de sécrétion d'escargot — le Double-Lash est donc non testé sur les animaux, mais il n'est pas végane.",
+    },
+    {
+      // "is this original?" and "is this the original?" both appear in GSC at
+      // positions 8 and 20. Buyers arriving from marketplace listings are
+      // checking authenticity, and nothing on the page answered them.
+      question: 'Is this the original MAVALA Double-Lash?',
+      question_fr: 'Est-ce le véritable MAVALA Double-Lash ?',
+      answer:
+        'Yes. MAVALA Canada is the official Canadian distributor for MAVALA Switzerland, and every product sold here comes from MAVALA S.A. in Geneva, where Double-Lash is made. The current pack is a 10 ml bottle with a mascara-style brush, marked EYE-LITE DIVISION and "Made in Switzerland by MAVALA S.A., CH-1211 Geneva 26". Marketplace listings from third-party sellers are a different supply chain and MAVALA Canada cannot vouch for what is in the box; if you are checking a bottle you already own, the carton should carry an ingredient list and a batch code.',
+      answer_fr:
+        "Oui. MAVALA Canada est le distributeur officiel de MAVALA Suisse au Canada, et tous les produits vendus ici proviennent de MAVALA S.A. à Genève, où le Double-Lash est fabriqué. Le format actuel est un flacon de 10 ml avec une brosse de type mascara, portant la mention EYE-LITE DIVISION et « Made in Switzerland by MAVALA S.A., CH-1211 Geneva 26 ». Les annonces de vendeurs tiers sur les places de marché relèvent d'une autre chaîne d'approvisionnement et MAVALA Canada ne peut pas répondre de leur contenu ; si vous vérifiez un flacon que vous possédez déjà, l'étui doit porter une liste d'ingrédients et un code de lot.",
+    },
+    {
+      // "why is there 2" and "which is best" in GSC — people landing on the
+      // lash serum and finding a near-identical brow serum next to it.
+      question: 'Should I buy Double-Lash or Double-Brow?',
+      question_fr: 'Faut-il choisir le Double-Lash ou le Double-Brow ?',
+      answer:
+        'They are two different products for two different hairs, not two versions of the same one. Double-Lash is for eyelashes: 10 ml, a mascara-style brush, applied once a day in the evening on make-up-free lashes. Double-Brow is for eyebrows: 4.5 ml, a patented applicator, applied morning and evening, with a different formula built around turmeric-derived plant exosomes, resurrection plant extract and mastic tree resin at 93% ingredients of natural origin. If your brows are thinned from years of plucking or waxing, that is the brow serum. If it is lashes, it is Double-Lash. Both are prostaglandin-free, and they can be used together.',
+      answer_fr:
+        "Ce sont deux produits différents pour deux poils différents, pas deux versions du même. Le Double-Lash est pour les cils : 10 ml, brosse de type mascara, une application par jour le soir sur des cils démaquillés. Le Double-Brow est pour les sourcils : 4,5 ml, applicateur breveté, matin et soir, avec une autre formule bâtie autour d'exosomes végétaux issus de cellules souches de curcuma, d'extrait de plante de résurrection et de résine de lentisque, à 93 % d'ingrédients d'origine naturelle. Si vos sourcils se sont clairsemés après des années d'épilation, c'est le sérum sourcils. S'il s'agit des cils, c'est le Double-Lash. Les deux sont sans prostaglandine et peuvent s'utiliser ensemble.",
+    },
+    {
+      // "i have sensitive eyes" at position 2 in GSC, as a bare query.
+      question: 'Can I use Double-Lash if I have sensitive eyes or wear contact lenses?',
+      question_fr: 'Puis-je utiliser le Double-Lash avec des yeux sensibles ou des lentilles ?',
+      answer:
+        'Double-Lash is tested under ophthalmological control and is free from fragrance, mineral oil, phthalates, SLS and parabens, which is the relevant starting point — redness and irritation are among the effects most often reported with prostaglandin-analogue serums, and this formula contains none. Two practical points: apply one pass per eye rather than a generous amount, because most irritation comes from excess migrating into the eye, and apply it to clean lashes with lenses out, putting lenses back in the morning. If you have an existing eye condition, are being treated for glaucoma, or are pregnant or breastfeeding, ask your optometrist, ophthalmologist or pharmacist before starting any lash product.',
+      answer_fr:
+        "Le Double-Lash est testé sous contrôle ophtalmologique et ne contient ni parfum, ni huile minérale, ni phtalates, ni SLS, ni paraben — c'est le bon point de départ, la rougeur et l'irritation figurant parmi les effets les plus souvent rapportés avec les sérums à base d'analogues de prostaglandines, absents de cette formule. Deux points pratiques : un seul passage par œil plutôt qu'une quantité généreuse, la plupart des irritations venant de l'excédent qui migre dans l'œil ; et appliquez sur des cils propres, lentilles retirées, en les remettant le matin. Si vous avez une affection oculaire, êtes suivi pour un glaucome, ou êtes enceinte ou allaitante, demandez conseil à votre optométriste, ophtalmologiste ou pharmacien avant de commencer tout soin des cils.",
     },
     {
       question: 'Can I use Double-Lash with lash extensions?',
@@ -933,6 +1083,7 @@ const FAQS_BY_HANDLE = {
       answer_fr:
         'Oui. Nous livrons partout au Canada, y compris au Québec, gratuitement dès 74,99 $. Notre équipe est disponible en français.',
     },
+
   ],
 
   'mavala-stop-pen': [
@@ -1058,6 +1209,120 @@ const FAQS_BY_HANDLE = {
         'Oui. Nous livrons partout au Canada, y compris au Québec, gratuitement dès 74,99 $. Notre équipe est disponible en français.',
     },
   ],
+
+  // Added 2026-09-04 with the return to stock. Neither SKU had any FAQs.
+  //
+  // The spray's questions are all really one question -- why buy the aerosol
+  // when the brush-on exists -- plus the aerosol-specific practicalities
+  // (distance, fumes, flying with it) a shopper cannot get from product copy.
+  // Ridge Filler's are symptom-shaped, because people search the symptom
+  // ("vertical lines on my nails") long before they know the product category.
+  //
+  // Every claim is sourced from all_products_new.json. Note that phthalates
+  // are NOT listed as excluded for Ridge Filler, and fragrance is NOT listed
+  // as excluded for the spray -- neither claim is made below.
+  'mavadry-spray': [
+    {
+      question: 'How do you use a quick dry nail polish spray?',
+      question_fr: "Comment utiliser un spray sechage express pour vernis ?",
+      answer:
+        'Finish your manicure as usual, wait about one minute for the final coat to set, then hold the can roughly 30 cm from your nails and mist lightly over the whole nail surface. Wait a few seconds. Holding it closer than 30 cm puts too much product on at once and can pool on the nail, which is the one mistake worth avoiding.',
+      answer_fr:
+        "Terminez votre manucure comme d'habitude, attendez environ une minute que la derniere couche prenne, puis tenez le flacon a environ 30 cm des ongles et vaporisez legerement toute la surface. Patientez quelques secondes. Vaporiser de plus pres depose trop de produit d'un coup et peut faire des accumulations sur l'ongle : c'est la seule erreur a eviter.",
+    },
+    {
+      question: 'What is the difference between Mavadry Spray and Mavadry?',
+      question_fr: 'Quelle est la difference entre MAVADRY Spray et MAVADRY ?',
+      answer:
+        'Same purpose, different applicator, and the difference matters more than it sounds. Mavadry is brushed over the nail; Mavadry Spray is misted on from about 30 cm, so nothing makes physical contact with polish that is still soft. If you have ever dragged a brush across a not-quite-set coat and ruined it, that is the problem the spray solves. Choose the brush-on for precision, for travelling and for touching up a single nail; choose the spray when you have just done all ten and do not want to touch them.',
+      answer_fr:
+        "Meme fonction, applicateur different, et la difference compte plus qu'il n'y parait. MAVADRY s'applique au pinceau ; MAVADRY Spray se vaporise a environ 30 cm, donc rien ne touche un vernis encore mou. Si vous avez deja gache une couche presque seche d'un coup de pinceau, c'est exactement le probleme que le spray regle. Choisissez le pinceau pour la precision, le voyage et la retouche d'un seul ongle ; choisissez le spray quand vous venez de faire les dix et que vous ne voulez rien toucher.",
+    },
+    {
+      question: 'Does a drying spray actually dry the polish all the way through?',
+      question_fr: 'Un spray sechant fait-il vraiment secher le vernis en profondeur ?',
+      answer:
+        'It sets the surface in seconds, which is what stops smudges, sheet marks and fingerprints, the damage that happens in the first few minutes. Polish underneath continues to harden for a while after that, as it does with any drying product, so it is still worth being careful with a fresh manicure for the first half hour. What the spray buys you is the ability to use your hands again straight away.',
+      answer_fr:
+        "Il fixe la surface en quelques secondes, ce qui evite les traces, les marques de drap et les empreintes : les degats qui surviennent dans les premieres minutes. Le vernis en dessous continue de durcir un moment apres, comme avec tout produit sechant : il reste donc prudent de menager une manucure fraiche la premiere demi-heure. Ce que le spray vous rend, c'est l'usage immediat de vos mains.",
+    },
+    {
+      question: 'Does it smell, and can I take the aerosol on a plane?',
+      question_fr: "Est-ce que ca sent, et puis-je emporter l'aerosol en avion ?",
+      answer:
+        'There is a brief solvent note as it flashes off, and it clears within a minute. On flying: this is a 150ml aerosol, which is over the 100ml limit for carry-on liquids and aerosols in Canada and most other countries, so it needs to go in checked baggage, and airlines cap the total aerosols you may check. If you want a dryer for a carry-on, the brush-on Mavadry in the 5ml bottle is the one that travels.',
+      answer_fr:
+        "Il y a une breve note de solvant a l'evaporation, qui disparait en une minute. Pour l'avion : c'est un aerosol de 150 ml, au-dela de la limite de 100 ml pour les liquides et aerosols en cabine au Canada comme dans la plupart des pays. Il doit donc voyager en bagage enregistre, et les compagnies plafonnent le total d'aerosols enregistres. Pour un sechant en cabine, c'est MAVADRY au pinceau en flacon de 5 ml qui voyage.",
+    },
+    {
+      question: 'Can I use it over any nail polish?',
+      question_fr: "Peut-on l'utiliser sur n'importe quel vernis ?",
+      answer:
+        'Yes. It goes over the final coat of any conventional nail polish, MAVALA or otherwise, including over a top coat. It is not intended for curing gel polish, which sets under a UV or LED lamp rather than by evaporation, so a drying spray does nothing there. It also freshens a manicure that has gone dull after a few days.',
+      answer_fr:
+        "Oui. Il s'applique sur la derniere couche de n'importe quel vernis classique, MAVALA ou non, y compris par-dessus un top coat. Il n'est pas destine aux vernis gel, qui polymerisent sous lampe UV ou LED et non par evaporation : un spray sechant n'y change rien. Il ravive aussi une manucure devenue terne apres quelques jours.",
+    },
+    {
+      question: 'What is in it, and is it CFC-free?',
+      question_fr: 'Que contient-il, et est-il sans CFC ?',
+      answer:
+        'It is a blend of propellant gas that speeds up drying, and it is free from CFCs, formaldehyde, phthalates, sodium laureth sulfate and parabens. MAVALA is cruelty-free. It is a 150ml aerosol made in Switzerland.',
+      answer_fr:
+        "C'est un melange de gaz propulseur qui accelere le sechage, sans CFC, sans formaldehyde, sans phtalates, sans laureth sulfate de sodium et sans paraben. MAVALA ne teste pas sur les animaux. Aerosol de 150 ml fabrique en Suisse.",
+    },
+  ],
+
+  'ridge-filler': [
+    {
+      question: 'What causes vertical ridges on nails?',
+      question_fr: 'Quelle est la cause des stries verticales sur les ongles ?',
+      answer:
+        'Lengthways ridges running from cuticle to tip are common and become more pronounced with age, as the nail matrix produces a slightly less even nail plate. On their own they are usually nothing to treat. What is worth attention is a change: ridges that appear suddenly, a single deep groove in one nail, or ridges that run across the nail rather than lengthways. Those are worth showing to a doctor or pharmacist rather than covering up.',
+      answer_fr:
+        "Les stries dans le sens de la longueur, du cuticule vers le bout, sont frequentes et s'accentuent avec l'age, la matrice produisant une tablette un peu moins reguliere. En elles-memes, elles ne demandent generalement aucun traitement. Ce qui merite attention, c'est un changement : des stries apparues soudainement, un sillon profond sur un seul ongle, ou des stries en travers de l'ongle plutot que dans la longueur. Mieux vaut les montrer a un medecin ou un pharmacien que les masquer.",
+    },
+    {
+      question: 'How do I stop nail polish looking streaky over ridged nails?',
+      question_fr: 'Comment eviter un vernis strie sur des ongles canneles ?',
+      answer:
+        'The streaking is the surface, not the polish. Colour laid over a ridged nail pools in the grooves and thins over the raised lines, so it reads as patchy however carefully you apply it, and a second coat usually makes it worse. A ridge-filling base coat solves it by flattening the surface first: one coat over the whole nail, left to dry fully, then colour as normal. Deep ridges may need a second coat of the base before you start.',
+      answer_fr:
+        "Le probleme vient de la surface, pas du vernis. La couleur posee sur un ongle strie s'accumule dans les creux et s'amincit sur les reliefs : le resultat parait irregulier quel que soit le soin apporte, et une deuxieme couche aggrave souvent les choses. Une base comble-stries regle ca en aplanissant d'abord la surface : une couche sur tout l'ongle, sechage complet, puis la couleur normalement. Les stries profondes peuvent demander une deuxieme couche de base avant de commencer.",
+    },
+    {
+      question: 'Should I buff my ridges out instead?',
+      question_fr: 'Vaut-il mieux limer les stries ?',
+      answer:
+        'Buffing ridges flat works by removing nail plate, and the nail does not grow back thicker, so a habit of buffing leaves nails thinner, weaker and more prone to splitting, and the ridges return with the new growth anyway. Filling them is the reversible version of the same result: it sits on top, comes off with remover, and takes nothing away. If you do buff, do it rarely and lightly.',
+      answer_fr:
+        "Limer les stries revient a retirer de la tablette, et l'ongle ne repousse pas plus epais : l'habitude du polissage laisse des ongles plus fins, plus fragiles et plus enclins a se dedoubler, et les stries reviennent de toute facon avec la repousse. Les combler, c'est la version reversible du meme resultat : ca se pose dessus, ca s'enleve au dissolvant, et ca ne retire rien. Si vous polissez, faites-le rarement et legerement.",
+    },
+    {
+      question: 'Does Ridge Filler treat the ridges, or just cover them?',
+      question_fr: 'Le Ridge Filler traite-t-il les stries ou les masque-t-il ?',
+      answer:
+        'It covers them. Ridge Filler is a cosmetic smoothing base coat: matifying pigments and a filling agent sit in the grooves so the surface reads as flat under polish. It does not change the nail the matrix is producing, and it makes no claim to. That is worth stating plainly, because lengthways ridges are a normal feature of ageing nails rather than a condition with a cure, and the useful thing to do about them is make polish sit properly.',
+      answer_fr:
+        "Il les masque. Le Ridge Filler est une base lissante cosmetique : des pigments matifiants et un agent de remplissage se logent dans les creux pour que la surface paraisse plane sous le vernis. Il ne modifie pas l'ongle produit par la matrice, et ne le pretend pas. Autant le dire clairement : les stries longitudinales sont une caracteristique normale du vieillissement de l'ongle plutot qu'une pathologie a guerir, et ce qu'on peut utilement en faire, c'est permettre au vernis de bien se poser.",
+    },
+    {
+      question: 'Can I wear Ridge Filler on its own, without colour?',
+      question_fr: 'Peut-on porter le Ridge Filler seul, sans couleur ?',
+      answer:
+        'Yes. Because it contains matifying pigments it evens the look of the bare nail and gives a soft, natural finish rather than a shine, which suits anyone who wants tidy nails without a manicure. Worn on its own it also gives ridged nails a smoother appearance in daylight, where ridges are most visible.',
+      answer_fr:
+        "Oui. Comme il contient des pigments matifiants, il unifie l'aspect de l'ongle nu et donne un fini doux et naturel plutot que brillant, ce qui convient a qui veut des ongles nets sans manucure. Porte seul, il rend aussi les ongles stries plus lisses a la lumiere du jour, la ou les stries se voient le plus.",
+    },
+    {
+      question: 'Which MAVALA base coat should I use?',
+      question_fr: 'Quelle base MAVALA choisir ?',
+      answer:
+        'They are chosen by problem, not stacked. Ridge Filler is for an uneven, ridged surface that shows through polish. MAVALA 002 is the general protective base, for staining and polish wear. Mava-Strong is for nails that split and break. Hydra-Base is for dry, dehydrated nails. If your nails are both ridged and weak, Ridge Filler handles the appearance while a treatment works on the nail itself.',
+      answer_fr:
+        "On les choisit selon le probleme, on ne les superpose pas. Le Ridge Filler s'adresse a une surface irreguliere et striee qui transparait sous le vernis. MAVALA 002 est la base protectrice generale, contre les taches et l'usure du vernis. Mava-Strong s'adresse aux ongles qui se dedoublent et cassent. Hydra-Base aux ongles secs et deshydrates. Si vos ongles sont a la fois stries et fragiles, le Ridge Filler s'occupe de l'apparence pendant qu'un soin travaille sur l'ongle lui-meme.",
+    },
+  ],
+
 
   'mavala-002-protective-base-coat': [
     {

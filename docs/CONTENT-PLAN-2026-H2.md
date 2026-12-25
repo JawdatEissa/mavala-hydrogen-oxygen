@@ -1,6 +1,12 @@
 # Content plan — H2 2026
 
 **Date written:** 2026-07-26
+> **Superseded in part, 2026-09-04.** The problem this plan was written to solve — zero
+> non-branded queries — is solved: /products/mavala-stop now shows 302 non-brand queries
+> and 59% of impressions from them. The bottleneck is now CTR at position 4–7, not rank.
+> See [`SEO-GEO-PASS-2026-09-04.md`](SEO-GEO-PASS-2026-09-04.md) for the new diagnosis,
+> the revised measurement, and Phase 2.2 + half of Phase 2.1, which shipped that day.
+
 **Status:** **Phase 1 shipped** ([`STOP-NAIL-BITING-PLAN.md`](STOP-NAIL-BITING-PLAN.md), live at `/blog/stop-nail-biting-plan`). **Phase 4b built 2026-08-06** ([`FR-NAIL-CONCERN-PAGES.md`](FR-NAIL-CONCERN-PAGES.md)) — all 19 concern pages are bilingual and the self-referencing `hreflang` workaround is gone. Phases 2, 3, 4a, 5–8 not started.
 **Scope:** The long-term half of the Gemini research doc — pages and posts that have to be *written*, not configured.
 **Companion doc:** [`SEO-RESEARCH-PASS-2.md`](SEO-RESEARCH-PASS-2.md) — the same-day config work, already done.
@@ -96,7 +102,7 @@ Three posts. The research doc proposes five; two of its five overlap enough with
 | # | Title | Primary keyword | Routes to |
 |---|---|---|---|
 | 2.1 | The Psychology of Nail Biting: Why It Is a Reflex, Not a Choice | `why do i bite my nails` / `onychophagia causes` | Plan page → Mavala Stop |
-| 2.2 | Do Bitter Nail Polishes Actually Work? An Honest Answer | `does nail biting deterrent work` | Mavala Stop |
+| 2.2 | Do Bitter Nail Polishes Actually Work? An Honest Answer ✅ **shipped 2026-09-04** at `/blog/do-bitter-nail-polishes-work`, EN+FR | `does nail biting deterrent work`, `most bitter nail polish` | Mavala Stop |
 | 2.3 | How to Repair Nails After Years of Biting | `treatment for nail biting damage` | Scientifique K+, Nailactan, Mavaderma |
 
 **Dropped from the doc's list, with reasons:**

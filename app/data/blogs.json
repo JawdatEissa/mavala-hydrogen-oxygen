@@ -1,6 +1,263 @@
 {
-  "total_blogs": 9,
+  "total_blogs": 16,
   "blogs": [
+    {
+      "url": "https://mavala.ca/blog/why-do-i-bite-my-nails",
+      "slug": "why-do-i-bite-my-nails",
+      "scraped_at": null,
+      "metadata": {
+        "title": "WHY YOU BITE YOUR NAILS: A REFLEX, NOT A CHOICE",
+        "date": "SEPTEMBER 19, 2026",
+        "date_iso": "2026-09-19",
+        "date_modified_iso": "2026-09-19",
+        "author": "MAVALA Canada",
+        "categories": [],
+        "tags": [
+          "NAIL CARE",
+          "NAIL BITING",
+          "GUIDE"
+        ],
+        "featured_image": "/images/blog/why-do-i-bite-my-nails/why-do-i-bite-my-nails.jpg",
+        "og_image_path": "/images/blog/why-do-i-bite-my-nails/why-do-i-bite-my-nails.jpg",
+        "excerpt": "Nail biting is an automatic behaviour, not a decision — and usually not a sign of anxiety or OCD. What the research says about why it happens, why deciding to stop does not work, and what does.",
+        "seo_title": "Why Do I Bite My Nails? What the Research Says",
+        "reading_time_minutes": 10
+      },
+      "featured_image_local": {
+        "original_url": "",
+        "local_path": "public\\\\images\\\\blog\\\\why-do-i-bite-my-nails\\\\why-do-i-bite-my-nails.jpg",
+        "filename": "why-do-i-bite-my-nails.jpg"
+      },
+      "content_blocks": [],
+      "stats": {
+        "total_blocks": 0,
+        "paragraphs": 0,
+        "headings": 0,
+        "images": 0,
+        "lists": 0
+      }
+    },
+    {
+      "url": "https://mavala.ca/blog/yellow-nails-after-polish",
+      "slug": "yellow-nails-after-polish",
+      "scraped_at": null,
+      "metadata": {
+        "title": "WHY NAILS GO YELLOW UNDER POLISH — AND WHAT ACTUALLY WHITENS THEM",
+        "date": "SEPTEMBER 19, 2026",
+        "date_iso": "2026-09-19",
+        "date_modified_iso": "2026-09-19",
+        "author": "MAVALA Canada",
+        "categories": [],
+        "tags": [
+          "NAIL CARE",
+          "YELLOW NAILS",
+          "MANICURE",
+          "GUIDE"
+        ],
+        "featured_image": "/images/blog/yellow-nails-after-polish/yellow-stained-nails-french-manicure.jpg",
+        "og_image_path": "/images/blog/yellow-nails-after-polish/yellow-stained-nails-french-manicure.jpg",
+        "excerpt": "Polish pigment soaks into the top layers of the nail and nothing dissolves it out. What whitening actually does, the chalky white version people mistake for fungus, what makes the next stain worse, and the one habit that prevents it.",
+        "seo_title": "Yellow Nails After Nail Polish: What Works",
+        "reading_time_minutes": 9
+      },
+      "featured_image_local": {
+        "original_url": "",
+        "local_path": "public\\\\images\\\\blog\\\\yellow-nails-after-polish\\\\yellow-stained-nails-french-manicure.jpg",
+        "filename": "yellow-stained-nails-french-manicure.jpg"
+      },
+      "content_blocks": [],
+      "stats": {
+        "total_blocks": 0,
+        "paragraphs": 0,
+        "headings": 0,
+        "images": 0,
+        "lists": 0
+      }
+    },
+    {
+      "url": "https://mavala.ca/blog/nail-biting-in-children",
+      "slug": "nail-biting-in-children",
+      "scraped_at": null,
+      "metadata": {
+        "title": "NAIL BITING AND THUMB SUCKING IN CHILDREN: A GUIDE BY AGE",
+        "date": "SEPTEMBER 4, 2026",
+        "date_iso": "2026-09-04",
+        "date_modified_iso": "2026-09-04",
+        "author": "MAVALA Canada",
+        "categories": [],
+        "tags": [
+          "NAIL CARE",
+          "NAIL BITING",
+          "KIDS",
+          "GUIDE"
+        ],
+        "featured_image": "/images/blog/nail-biting-in-children/nail-biting-in-children-by-age.jpg",
+        "og_image_path": "/images/blog/nail-biting-in-children/nail-biting-in-children-by-age.jpg",
+        "excerpt": "What is normal at each age, why a bitter nail polish is suitable from 3 and not before, what to do below that, the thumb-sucking version, and how to introduce it without it becoming a punishment.",
+        "seo_title": "Nail Biting in Children: A Guide by Age",
+        "reading_time_minutes": 9
+      },
+      "featured_image_local": {
+        "original_url": "",
+        "local_path": "public\\images\\blog\\nail-biting-in-children\\nail-biting-in-children-by-age.jpg",
+        "filename": "nail-biting-in-children-by-age.jpg"
+      },
+      "content_blocks": [],
+      "stats": {
+        "total_blocks": 0,
+        "paragraphs": 0,
+        "headings": 0,
+        "images": 0,
+        "lists": 0
+      }
+    },
+    {
+      "url": "https://mavala.ca/blog/do-bitter-nail-polishes-work",
+      "slug": "do-bitter-nail-polishes-work",
+      "scraped_at": null,
+      "metadata": {
+        "title": "DO BITTER NAIL POLISHES ACTUALLY WORK? AN HONEST ANSWER",
+        "date": "SEPTEMBER 4, 2026",
+        "date_iso": "2026-09-04",
+        "date_modified_iso": "2026-09-04",
+        "author": "MAVALA Canada",
+        "categories": [],
+        "tags": [
+          "NAIL CARE",
+          "NAIL BITING",
+          "GUIDE"
+        ],
+        "featured_image": "/images/blog/do-bitter-nail-polishes-work/do-bitter-nail-polishes-work.jpg",
+        "og_image_path": "/images/blog/do-bitter-nail-polishes-work/do-bitter-nail-polishes-work.jpg",
+        "excerpt": "What a bitter polish is actually doing, why \"which is the most bitter\" is the wrong question, the four things to judge one on instead, and who it does not work for.",
+        "seo_title": "Do Bitter Nail Polishes Actually Work?",
+        "reading_time_minutes": 8
+      },
+      "featured_image_local": {
+        "original_url": "",
+        "local_path": "public\\images\\blog\\do-bitter-nail-polishes-work\\do-bitter-nail-polishes-work.jpg",
+        "filename": "do-bitter-nail-polishes-work.jpg"
+      },
+      "content_blocks": [],
+      "stats": {
+        "total_blocks": 0,
+        "paragraphs": 0,
+        "headings": 0,
+        "images": 0,
+        "lists": 0
+      }
+    },
+    {
+      "url": "https://mavala.ca/blog/prostaglandin-free-lash-serum",
+      "slug": "prostaglandin-free-lash-serum",
+      "scraped_at": null,
+      "metadata": {
+        "title": "CAN A LASH SERUM CHANGE YOUR EYE COLOUR? THE INGREDIENT TO CHECK",
+        "date": "AUGUST 29, 2026",
+        "date_iso": "2026-08-29",
+        "date_modified_iso": "2026-08-29",
+        "author": "MAVALA Canada",
+        "categories": [],
+        "tags": [
+          "EYE CARE",
+          "LASH SERUM",
+          "GUIDE",
+          "TIPS"
+        ],
+        "featured_image": "/images/blog/prostaglandin-free-lash-serum/double-lash-serum-ophthalmologically-tested.jpg",
+        "og_image_path": "/images/blog/prostaglandin-free-lash-serum/double-lash-serum-ophthalmologically-tested.jpg",
+        "excerpt": "Some lash serums can — the ones containing prostaglandin analogues, an ingredient class Health Canada prohibits in cosmetics. What it does, which effects reverse and which do not, how to read a lash serum label in thirty seconds, and the 8-week routine for a serum without it.",
+        "seo_title": "Can a Lash Serum Change Your Eye Colour?",
+        "reading_time_minutes": 12
+      },
+      "featured_image_local": {
+        "original_url": "",
+        "local_path": "public\\images\\blog\\prostaglandin-free-lash-serum\\double-lash-serum-ophthalmologically-tested.jpg",
+        "filename": "double-lash-serum-ophthalmologically-tested.jpg"
+      },
+      "content_blocks": [],
+      "stats": {
+        "total_blocks": 0,
+        "paragraphs": 0,
+        "headings": 0,
+        "images": 0,
+        "lists": 0
+      }
+    },
+    {
+      "url": "https://mavala.ca/blog/nail-growth-plan",
+      "slug": "nail-growth-plan",
+      "scraped_at": null,
+      "metadata": {
+        "title": "WHY YOUR NAILS AREN’T GROWING: THE 6-WEEK NIGHT ROUTINE",
+        "date": "AUGUST 26, 2026",
+        "date_iso": "2026-08-26",
+        "date_modified_iso": "2026-08-26",
+        "author": "MAVALA Canada",
+        "categories": [],
+        "tags": [
+          "NAIL CARE",
+          "NAIL REPAIR",
+          "GUIDE",
+          "TIPS"
+        ],
+        "featured_image": "/images/blog/nail-growth-plan/nailactan-nail-cream-evening-routine.jpg",
+        "og_image_path": "/images/blog/nail-growth-plan/nailactan-nail-cream-evening-routine.jpg",
+        "excerpt": "Your nails are almost certainly growing — you are losing length at the tip faster than you gain it at the root. The 6-week night routine for the nail matrix, what each fortnight should look like, and the five things quietly costing you length.",
+        "seo_title": "Why Your Nails Aren’t Growing — The 6-Week Routine",
+        "reading_time_minutes": 11
+      },
+      "featured_image_local": {
+        "original_url": "",
+        "local_path": "public\\images\\blog\\nail-growth-plan\\nailactan-nail-cream-evening-routine.jpg",
+        "filename": "nailactan-nail-cream-evening-routine.jpg"
+      },
+      "content_blocks": [],
+      "stats": {
+        "total_blocks": 0,
+        "paragraphs": 0,
+        "headings": 0,
+        "images": 0,
+        "lists": 0
+      }
+    },
+    {
+      "url": "https://mavala.ca/blog/strengthen-weak-nails-plan",
+      "slug": "strengthen-weak-nails-plan",
+      "scraped_at": null,
+      "metadata": {
+        "title": "HOW TO STRENGTHEN WEAK NAILS: THE 12-WEEK PLAN",
+        "date": "AUGUST 26, 2026",
+        "date_iso": "2026-08-26",
+        "date_modified_iso": "2026-08-26",
+        "author": "MAVALA Canada",
+        "categories": [],
+        "tags": [
+          "NAIL CARE",
+          "NAIL REPAIR",
+          "GUIDE",
+          "TIPS"
+        ],
+        "featured_image": "/images/blog/strengthen-weak-nails-plan/scientifique-k-nail-hardener-in-hand.jpg",
+        "og_image_path": "/images/blog/strengthen-weak-nails-plan/scientifique-k-nail-hardener-in-hand.jpg",
+        "excerpt": "How to strengthen weak nails in 12 weeks: the routine, what to expect four weeks at a time, the four mistakes that stop a nail hardener working, and how to recover after acrylics or gel.",
+        "seo_title": "How to Strengthen Weak Nails — The 12-Week Plan",
+        "reading_time_minutes": 11
+      },
+      "featured_image_local": {
+        "original_url": "",
+        "local_path": "public\\\\images\\\\blog\\\\strengthen-weak-nails-plan\\\\scientifique-k-nail-hardener-in-hand.jpg",
+        "filename": "scientifique-k-nail-hardener-in-hand.jpg"
+      },
+      "content_blocks": [],
+      "stats": {
+        "total_blocks": 0,
+        "paragraphs": 0,
+        "headings": 0,
+        "images": 0,
+        "lists": 0
+      }
+    },
     {
       "url": "https://mavala.ca/blog/stop-nail-biting-plan",
       "slug": "stop-nail-biting-plan",
@@ -21,7 +278,7 @@
         "featured_image": "/images/blog/stop-nail-biting-plan/mavala-stop-33-day-plan.jpg",
         "og_image_path": "/images/blog/stop-nail-biting-plan/mavala-stop-33-day-plan.jpg",
         "excerpt": "How to stop nail biting in 33 days: the step-by-step plan with a bitter nail polish, what to expect week by week, how to handle a relapse, and the version for children and thumb sucking.",
-        "seo_title": "How to Stop Nail Biting \u2014 The 33-Day Plan",
+        "seo_title": "How to Stop Nail Biting — The 33-Day Plan",
         "reading_time_minutes": 10
       },
       "featured_image_local": {
@@ -114,8 +371,8 @@
         },
         {
           "type": "paragraph",
-          "content": "It\u2019s that exciting time of year the shade that will be driving the trends and overall sentiment for the new year is announced. The PANTONE Color of the Year 2026 is\u2026 PANTONE 11-4201 Cloud Dancer, a lofty white neutral whose aerated presence acts as a whisper of calm and peace in a noisy world. It symbolises a calming influence in a society rediscovering the value of quiet reflection and elegant consideration. A billowy white imbued with serenity, it invites true relaxation and focus, allowing the mind to wander and creativity to breathe.",
-          "html": "It\u2019s that exciting time of year the shade that will be driving the trends and overall sentiment for the new year is announced. The PANTONE Color of the Year 2026 is\u2026 PANTONE 11-4201 Cloud Dancer, a lofty white neutral whose aerated presence acts as a whisper of calm and peace in a noisy world. It symbolises a calming influence in a society rediscovering the value of quiet reflection and elegant consideration. A billowy white imbued with serenity, it invites true relaxation and focus, allowing the mind to wander and creativity to breathe.",
+          "content": "It’s that exciting time of year the shade that will be driving the trends and overall sentiment for the new year is announced. The PANTONE Color of the Year 2026 is… PANTONE 11-4201 Cloud Dancer, a lofty white neutral whose aerated presence acts as a whisper of calm and peace in a noisy world. It symbolises a calming influence in a society rediscovering the value of quiet reflection and elegant consideration. A billowy white imbued with serenity, it invites true relaxation and focus, allowing the mind to wander and creativity to breathe.",
+          "html": "It’s that exciting time of year the shade that will be driving the trends and overall sentiment for the new year is announced. The PANTONE Color of the Year 2026 is… PANTONE 11-4201 Cloud Dancer, a lofty white neutral whose aerated presence acts as a whisper of calm and peace in a noisy world. It symbolises a calming influence in a society rediscovering the value of quiet reflection and elegant consideration. A billowy white imbued with serenity, it invites true relaxation and focus, allowing the mind to wander and creativity to breathe.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -166,8 +423,8 @@
         },
         {
           "type": "paragraph",
-          "content": "In the beauty world, Cloud Dancer signals a refined minimalism. Makeup moves toward luminous skin, sheer textures and barely-there colour, allowing individuality to come through without excess. Nails are soft, discreet and feminine, in delicate whites and creamy neutrals. Mavala\u2019s white shades capture this quiet elegance: the crisp brilliance of 49 White, the pearly veil of 22 Geneve, the subtle sparkle of 213 Pure Diamond and the soft warmth of 4 Abu Dhabi \u2014 tap a shade below to shop it.",
-          "html": "In the beauty world, Cloud Dancer signals a refined minimalism. Makeup moves toward luminous skin, sheer textures and barely-there colour, allowing individuality to come through without excess. Nails are soft, discreet and feminine, in delicate whites and creamy neutrals. Mavala\u2019s <a href=\"/products/white-shades\">white shades</a> capture this quiet elegance: the crisp brilliance of <a href=\"/products/white-shades?shade=mavala-shade-49-white\">49 White</a>, the pearly veil of <a href=\"/products/white-shades?shade=mavala-shade-22-geneve\">22 Geneve</a>, the subtle sparkle of <a href=\"/products/grey-shades?shade=mavala-shade-213-pure-diamond\">213 Pure Diamond</a> and the soft warmth of <a href=\"/products/white-shades?shade=mavala-shade-4-abu-dhabi\">4 Abu Dhabi</a> \u2014 tap a shade below to shop it.",
+          "content": "In the beauty world, Cloud Dancer signals a refined minimalism. Makeup moves toward luminous skin, sheer textures and barely-there colour, allowing individuality to come through without excess. Nails are soft, discreet and feminine, in delicate whites and creamy neutrals. Mavala’s white shades capture this quiet elegance: the crisp brilliance of 49 White, the pearly veil of 22 Geneve, the subtle sparkle of 213 Pure Diamond and the soft warmth of 4 Abu Dhabi — tap a shade below to shop it.",
+          "html": "In the beauty world, Cloud Dancer signals a refined minimalism. Makeup moves toward luminous skin, sheer textures and barely-there colour, allowing individuality to come through without excess. Nails are soft, discreet and feminine, in delicate whites and creamy neutrals. Mavala’s <a href=\"/products/white-shades\">white shades</a> capture this quiet elegance: the crisp brilliance of <a href=\"/products/white-shades?shade=mavala-shade-49-white\">49 White</a>, the pearly veil of <a href=\"/products/white-shades?shade=mavala-shade-22-geneve\">22 Geneve</a>, the subtle sparkle of <a href=\"/products/grey-shades?shade=mavala-shade-213-pure-diamond\">213 Pure Diamond</a> and the soft warmth of <a href=\"/products/white-shades?shade=mavala-shade-4-abu-dhabi\">4 Abu Dhabi</a> — tap a shade below to shop it.",
           "has_bold": false,
           "links": [
             {
@@ -231,7 +488,7 @@
           "alt": "22 GENEVE",
           "caption": "",
           "local_file": {
-            "original_url": "/images/shades/22 GEN\u00c8VE/01.png",
+            "original_url": "/images/shades/22 GENÈVE/01.png",
             "local_path": "public\\images\\blog\\pantone-color-of-the-year\\22geneve.png",
             "filename": "22geneve.png",
             "size_bytes": 393880
@@ -299,8 +556,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Quiet doesn't mean colourless. For gentle contrast beside all that white, reach for shades that stay soft-spoken: the smoky blue-grey of 218 Minsk, the blushing calm of 132 Duchess Rose, the pearly glow of 9 Lisboa and \u2014 for the confident classic \u2014 the timeless red of 69 Bordeaux.",
-          "html": "Quiet doesn't mean colourless. For gentle contrast beside all that white, reach for shades that stay soft-spoken: the smoky blue-grey of <a href=\"/products/cream-colors?shade=mavala-shade-218-minsk\">218 Minsk</a>, the blushing calm of <a href=\"/products/cream-colors?shade=mavala-shade-132-duchess-rose\">132 Duchess Rose</a>, the pearly glow of <a href=\"/products/pearl-colors?shade=mavala-shade-9-lisboa\">9 Lisboa</a> and \u2014 for the confident classic \u2014 the timeless red of <a href=\"/products/red-shades?shade=mavala-shade-69-bordeaux\">69 Bordeaux</a>.",
+          "content": "Quiet doesn't mean colourless. For gentle contrast beside all that white, reach for shades that stay soft-spoken: the smoky blue-grey of 218 Minsk, the blushing calm of 132 Duchess Rose, the pearly glow of 9 Lisboa and — for the confident classic — the timeless red of 69 Bordeaux.",
+          "html": "Quiet doesn't mean colourless. For gentle contrast beside all that white, reach for shades that stay soft-spoken: the smoky blue-grey of <a href=\"/products/cream-colors?shade=mavala-shade-218-minsk\">218 Minsk</a>, the blushing calm of <a href=\"/products/cream-colors?shade=mavala-shade-132-duchess-rose\">132 Duchess Rose</a>, the pearly glow of <a href=\"/products/pearl-colors?shade=mavala-shade-9-lisboa\">9 Lisboa</a> and — for the confident classic — the timeless red of <a href=\"/products/red-shades?shade=mavala-shade-69-bordeaux\">69 Bordeaux</a>.",
           "has_bold": false,
           "links": [
             {
@@ -428,8 +685,8 @@
         },
         {
           "type": "paragraph",
-          "content": "White and neutral manicures leave nowhere for tired nails to hide \u2014 the nail itself becomes the finish. Preparation is everything: strengthen soft, flaking or splitting tips with MAVALA SCIENTIFIQUE K+, the Swiss nail hardener serum that helps nails grow back healthy and strong, so every sheer coat of colour lies smooth and immaculate.",
-          "html": "White and neutral manicures leave nowhere for tired nails to hide \u2014 the nail itself becomes the finish. Preparation is everything: strengthen soft, flaking or splitting tips with <a href=\"/products/mavala-scientifique-k\">MAVALA SCIENTIFIQUE K+</a>, the Swiss nail hardener serum that helps nails grow back healthy and strong, so every sheer coat of colour lies smooth and immaculate.",
+          "content": "White and neutral manicures leave nowhere for tired nails to hide — the nail itself becomes the finish. Preparation is everything: strengthen soft, flaking or splitting tips with MAVALA SCIENTIFIQUE K+, the Swiss nail hardener serum that helps nails grow back healthy and strong, so every sheer coat of colour lies smooth and immaculate.",
+          "html": "White and neutral manicures leave nowhere for tired nails to hide — the nail itself becomes the finish. Preparation is everything: strengthen soft, flaking or splitting tips with <a href=\"/products/mavala-scientifique-k\">MAVALA SCIENTIFIQUE K+</a>, the Swiss nail hardener serum that helps nails grow back healthy and strong, so every sheer coat of colour lies smooth and immaculate.",
           "has_bold": false,
           "links": [
             {
@@ -485,8 +742,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Within interiors, Cloud Dancer becomes a foundation rather than a statement. Used on walls, cabinetry and textiles, it enhances natural light and creates calm, adaptable environments. This white is warm and dimensional, pairing seamlessly with raw timber, stone, linen and ceramic surfaces. Homes evolve into sanctuaries\u2014spaces that support rest, creativity and connection, while allowing personal objects and textures to shine.",
-          "html": "Within interiors, Cloud Dancer becomes a foundation rather than a statement. Used on walls, cabinetry and textiles, it enhances natural light and creates calm, adaptable environments. This white is warm and dimensional, pairing seamlessly with raw timber, stone, linen and ceramic surfaces. Homes evolve into sanctuaries\u2014spaces that support rest, creativity and connection, while allowing personal objects and textures to shine.",
+          "content": "Within interiors, Cloud Dancer becomes a foundation rather than a statement. Used on walls, cabinetry and textiles, it enhances natural light and creates calm, adaptable environments. This white is warm and dimensional, pairing seamlessly with raw timber, stone, linen and ceramic surfaces. Homes evolve into sanctuaries—spaces that support rest, creativity and connection, while allowing personal objects and textures to shine.",
+          "html": "Within interiors, Cloud Dancer becomes a foundation rather than a statement. Used on walls, cabinetry and textiles, it enhances natural light and creates calm, adaptable environments. This white is warm and dimensional, pairing seamlessly with raw timber, stone, linen and ceramic surfaces. Homes evolve into sanctuaries—spaces that support rest, creativity and connection, while allowing personal objects and textures to shine.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -621,8 +878,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Ultimately, Cloud Dancer represents more than a colour direction\u2014it embodies a mindset. It speaks to clarity of purpose, gentler living and the confidence to slow down. Sophisticated. Calming. Quietly elegant. This soft white is all about fresh starts and minimalist chic.",
-          "html": "Ultimately, Cloud Dancer represents more than a colour direction\u2014it embodies a mindset. It speaks to clarity of purpose, gentler living and the confidence to slow down. Sophisticated. Calming. Quietly elegant. This soft white is all about fresh starts and minimalist chic.",
+          "content": "Ultimately, Cloud Dancer represents more than a colour direction—it embodies a mindset. It speaks to clarity of purpose, gentler living and the confidence to slow down. Sophisticated. Calming. Quietly elegant. This soft white is all about fresh starts and minimalist chic.",
+          "html": "Ultimately, Cloud Dancer represents more than a colour direction—it embodies a mindset. It speaks to clarity of purpose, gentler living and the confidence to slow down. Sophisticated. Calming. Quietly elegant. This soft white is all about fresh starts and minimalist chic.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -709,8 +966,8 @@
         },
         {
           "type": "paragraph",
-          "content": "MAVALA began in Geneva in 1959, founded by visionary beautician Madeleine Van Landeghem (MA-VA-LA) and the formulation talent of a chemist. Over the years, the brand has grown into a globally cherished and trusted name \u2014 still family-owned and proudly independent, with Swiss quality, efficacy and reliability at its heart, present in more than 100 countries worldwide.",
-          "html": "MAVALA began in Geneva in 1959, founded by visionary beautician <strong>Ma</strong>deleine <strong>Va</strong>n <strong>La</strong>ndeghem (MA-VA-LA) and the formulation talent of a chemist. Over the years, the brand has grown into a globally cherished and trusted name \u2014 still family-owned and proudly independent, with Swiss quality, efficacy and reliability at its heart, present in more than 100 countries worldwide. ",
+          "content": "MAVALA began in Geneva in 1959, founded by visionary beautician Madeleine Van Landeghem (MA-VA-LA) and the formulation talent of a chemist. Over the years, the brand has grown into a globally cherished and trusted name — still family-owned and proudly independent, with Swiss quality, efficacy and reliability at its heart, present in more than 100 countries worldwide.",
+          "html": "MAVALA began in Geneva in 1959, founded by visionary beautician <strong>Ma</strong>deleine <strong>Va</strong>n <strong>La</strong>ndeghem (MA-VA-LA) and the formulation talent of a chemist. Over the years, the brand has grown into a globally cherished and trusted name — still family-owned and proudly independent, with Swiss quality, efficacy and reliability at its heart, present in more than 100 countries worldwide. ",
           "has_bold": true,
           "links": [],
           "styles": {
@@ -778,8 +1035,8 @@
         },
         {
           "type": "paragraph",
-          "content": "1959 \u2014 MAVALA changed nail care forever with the launch of MAVALA Scientifique K+ nail hardener \u2014 a revolutionary treatment designed to penetrate and strengthen the nail plates, rather than just coating them. This product remains a best-seller today!",
-          "html": "1959 \u2014 MAVALA changed nail care forever with the launch of <a href=\"/products/mavala-scientifique-k\">MAVALA Scientifique K+</a> nail hardener \u2014 a revolutionary treatment designed to penetrate and strengthen the nail plates, rather than just coating them. It remains a best-seller today!",
+          "content": "1959 — MAVALA changed nail care forever with the launch of MAVALA Scientifique K+ nail hardener — a revolutionary treatment designed to penetrate and strengthen the nail plates, rather than just coating them. This product remains a best-seller today!",
+          "html": "1959 — MAVALA changed nail care forever with the launch of <a href=\"/products/mavala-scientifique-k\">MAVALA Scientifique K+</a> nail hardener — a revolutionary treatment designed to penetrate and strengthen the nail plates, rather than just coating them. It remains a best-seller today!",
           "has_bold": true,
           "links": [
             {
@@ -823,8 +1080,8 @@
         },
         {
           "type": "paragraph",
-          "content": "1962 \u2014 MAVALA worry-free Mini Colors are born. Long before portable and sustainable beauty was a trend, MAVALA introduced mini nail polishes in petite 5ml bottles \u2014 efficient, eco-friendly, and adored globally. Now available in 360 shades, one for each day of the year \u2014 explore the Cream Colors and Pearl Colors families to find yours.",
-          "html": "1962 \u2014 MAVALA worry-free <a href=\"/color\">Mini Colors</a> are born. Long before portable and sustainable beauty was a trend, MAVALA introduced mini nail polishes in petite 5ml bottles \u2014 efficient, eco-friendly, and adored globally. Now available in 360 shades, one for each day of the year \u2014 explore the <a href=\"/products/cream-colors\">Cream Colors</a> and <a href=\"/products/pearl-colors\">Pearl Colors</a> families to find yours.",
+          "content": "1962 — MAVALA worry-free Mini Colors are born. Long before portable and sustainable beauty was a trend, MAVALA introduced mini nail polishes in petite 5ml bottles — efficient, eco-friendly, and adored globally. Now available in 360 shades, one for each day of the year — explore the Cream Colors and Pearl Colors families to find yours.",
+          "html": "1962 — MAVALA worry-free <a href=\"/color\">Mini Colors</a> are born. Long before portable and sustainable beauty was a trend, MAVALA introduced mini nail polishes in petite 5ml bottles — efficient, eco-friendly, and adored globally. Now available in 360 shades, one for each day of the year — explore the <a href=\"/products/cream-colors\">Cream Colors</a> and <a href=\"/products/pearl-colors\">Pearl Colors</a> families to find yours.",
           "has_bold": true,
           "links": [
             {
@@ -921,8 +1178,8 @@
         },
         {
           "type": "paragraph",
-          "content": "1995 \u2013 MAVALA naturally stepped into foot care, health and wellbeing.",
-          "html": "1995 \u2013 MAVALA naturally stepped into <a href=\"/foot-care\">foot care</a>, health and wellbeing.",
+          "content": "1995 – MAVALA naturally stepped into foot care, health and wellbeing.",
+          "html": "1995 – MAVALA naturally stepped into <a href=\"/foot-care\">foot care</a>, health and wellbeing.",
           "has_bold": true,
           "links": [
             {
@@ -966,8 +1223,8 @@
         },
         {
           "type": "paragraph",
-          "content": "1996 & beyond \u2013 MAVALA extends into facial beauty, representing so much more than colour but care, incorporating high quality ingredients to treat whilst beautifying.",
-          "html": "1996 & beyond \u2013 MAVALA extends into <a href=\"/complexion\">facial beauty</a>, representing so much more than colour but care, incorporating high quality ingredients to treat whilst beautifying.",
+          "content": "1996 & beyond – MAVALA extends into facial beauty, representing so much more than colour but care, incorporating high quality ingredients to treat whilst beautifying.",
+          "html": "1996 & beyond – MAVALA extends into <a href=\"/complexion\">facial beauty</a>, representing so much more than colour but care, incorporating high quality ingredients to treat whilst beautifying.",
           "has_bold": true,
           "links": [
             {
@@ -1011,8 +1268,8 @@
         },
         {
           "type": "paragraph",
-          "content": "2017 \u2013 MAVALA introduces a targeted skincare line combining Alpine botanicals and advanced dermatological active ingredients.",
-          "html": "2017 \u2013 MAVALA introduces a <a href=\"/skincare\">targeted skincare line</a> combining Alpine botanicals and advanced dermatological active ingredients.",
+          "content": "2017 – MAVALA introduces a targeted skincare line combining Alpine botanicals and advanced dermatological active ingredients.",
+          "html": "2017 – MAVALA introduces a <a href=\"/skincare\">targeted skincare line</a> combining Alpine botanicals and advanced dermatological active ingredients.",
           "has_bold": true,
           "links": [
             {
@@ -1056,8 +1313,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Follow us to see what\u2019s coming next!",
-          "html": "<a href=\"https://www.instagram.com/mavala.canada/\" target=\"_blank\">Follow us</a> to see what\u2019s coming next!",
+          "content": "Follow us to see what’s coming next!",
+          "html": "<a href=\"https://www.instagram.com/mavala.canada/\" target=\"_blank\">Follow us</a> to see what’s coming next!",
           "has_bold": false,
           "links": [
             {
@@ -1090,7 +1347,7 @@
       "slug": "power-of-pink",
       "scraped_at": "2026-01-29T15:18:10.450275",
       "metadata": {
-        "title": "THE POWER OF PINK CAMPAIGN\u2026 LET\u2019S JOIN FORCES",
+        "title": "THE POWER OF PINK CAMPAIGN… LET’S JOIN FORCES",
         "date": "OCTOBER 21, 2025",
         "date_iso": "2025-10-21",
         "author": "MAVALA Canada",
@@ -1337,7 +1594,7 @@
           "TIPS"
         ],
         "featured_image": "/images/blog/breaking-up-with-synthetic-nails/nailactan.jpg",
-        "excerpt": "Recovering from acrylics or gel nails? Rebuild natural nail strength with MAVALA's Swiss nail care routine \u2014 nail hardener, cuticle oil, buffing and nude shades, in Canada.",
+        "excerpt": "Recovering from acrylics or gel nails? Rebuild natural nail strength with MAVALA's Swiss nail care routine — nail hardener, cuticle oil, buffing and nude shades, in Canada.",
         "date_modified_iso": "2026-07-20",
         "seo_title": "Breaking Up With Synthetic Nails",
         "og_image_path": "/images/blog/breaking-up-with-synthetic-nails/nailactan.jpg"
@@ -1370,8 +1627,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Have synthetic nails been your go-to beauty staple? In light of the recent EU gel poison polish ban it\u2019s time to consider breaking up with synthetic nails and embracing a healthier option\u2026 your natural nails. Prolonged use of acrylics and gels damages nail strength and quality.",
-          "html": "Have synthetic nails been your go-to beauty staple? In light of the recent<a href=\"https://www.marieclaire.com.au/beauty/gel-nail-polish-ban-is-it-coming-to-australia/\"> EU gel poison polish ban</a> it\u2019s time to consider breaking up with synthetic nails and embracing a healthier option\u2026 your natural nails. Prolonged use of acrylics and gels damages nail strength and quality.",
+          "content": "Have synthetic nails been your go-to beauty staple? In light of the recent EU gel poison polish ban it’s time to consider breaking up with synthetic nails and embracing a healthier option… your natural nails. Prolonged use of acrylics and gels damages nail strength and quality.",
+          "html": "Have synthetic nails been your go-to beauty staple? In light of the recent<a href=\"https://www.marieclaire.com.au/beauty/gel-nail-polish-ban-is-it-coming-to-australia/\"> EU gel poison polish ban</a> it’s time to consider breaking up with synthetic nails and embracing a healthier option… your natural nails. Prolonged use of acrylics and gels damages nail strength and quality.",
           "has_bold": false,
           "links": [
             {
@@ -1735,8 +1992,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Nails take 3\u20136 months to fully grow out, so consistency matters. Celebrate small milestones along the way. If growth feels slow, a nail growth stimulator oil massaged below the half-moon supports circulation at the nail root.",
-          "html": "Nails take 3\u20136 months to fully grow out, so consistency matters. Celebrate small milestones along the way. If growth feels slow, a <a href=\"/products/mavaderma\">nail growth stimulator oil</a> massaged below the half-moon supports circulation at the nail root.",
+          "content": "Nails take 3–6 months to fully grow out, so consistency matters. Celebrate small milestones along the way. If growth feels slow, a nail growth stimulator oil massaged below the half-moon supports circulation at the nail root.",
+          "html": "Nails take 3–6 months to fully grow out, so consistency matters. Celebrate small milestones along the way. If growth feels slow, a <a href=\"/products/mavaderma\">nail growth stimulator oil</a> massaged below the half-moon supports circulation at the nail root.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -1951,8 +2208,8 @@
         },
         {
           "type": "paragraph",
-          "content": "If you are new to nail art and wanting to experiment with this season\u2019s latest trend, the polka dot nail is an ideal starting point. A timeless and playful style that can be as subtle or bold as you like. With a steady hand and a simple tool kit, this is a nail art style you can master at home. Play around with colours, patterns, and finishes to make this look truly your own.",
-          "html": "If you are new to nail art and wanting to experiment with this season\u2019s latest trend, the polka dot nail is an ideal starting point. A timeless and playful style that can be as subtle or bold as you like. With a steady hand and a simple tool kit, this is a nail art style you can master at home. Play around with colours, patterns, and finishes to make this look truly your own.",
+          "content": "If you are new to nail art and wanting to experiment with this season’s latest trend, the polka dot nail is an ideal starting point. A timeless and playful style that can be as subtle or bold as you like. With a steady hand and a simple tool kit, this is a nail art style you can master at home. Play around with colours, patterns, and finishes to make this look truly your own.",
+          "html": "If you are new to nail art and wanting to experiment with this season’s latest trend, the polka dot nail is an ideal starting point. A timeless and playful style that can be as subtle or bold as you like. With a steady hand and a simple tool kit, this is a nail art style you can master at home. Play around with colours, patterns, and finishes to make this look truly your own.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -2413,7 +2670,7 @@
           "TRENDS"
         ],
         "featured_image": "/images/blog/nail-trends/post1cuticlescare.jpg",
-        "excerpt": "The nail trends defining the season: healthy natural nails, nude and milky manicures, neon brights and orange pedicures \u2014 with the MAVALA Swiss nail polish shades to match.",
+        "excerpt": "The nail trends defining the season: healthy natural nails, nude and milky manicures, neon brights and orange pedicures — with the MAVALA Swiss nail polish shades to match.",
         "date_modified_iso": "2026-07-20",
         "seo_title": "New Season Nail Trends: Nude, Milky & Neon",
         "og_image_path": "/images/blog/nail-trends/post1cuticlescare.jpg"
@@ -2422,8 +2679,8 @@
       "content_blocks": [
         {
           "type": "paragraph",
-          "content": "Nails are the ultimate accessory; adaptable, short-lived bursts of fun and quick to nail! Mavala\u2019s Global Trainer, Lynn Mason, shares the latest trends to inspire you for the sunshine season ahead.",
-          "html": "Nails are the ultimate accessory; adaptable, short-lived bursts of fun and quick to nail! Mavala\u2019s Global Trainer, Lynn Mason, shares the latest trends to inspire you for the sunshine season ahead.",
+          "content": "Nails are the ultimate accessory; adaptable, short-lived bursts of fun and quick to nail! Mavala’s Global Trainer, Lynn Mason, shares the latest trends to inspire you for the sunshine season ahead.",
+          "html": "Nails are the ultimate accessory; adaptable, short-lived bursts of fun and quick to nail! Mavala’s Global Trainer, Lynn Mason, shares the latest trends to inspire you for the sunshine season ahead.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -2475,7 +2732,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Women are looking for low maintenance nails that still look elevated, without the fuss of synthetic nails (time and more importantly cost saving). A health-focused approach over insta-glam is trending, by rebuilding nail strength and natural radiance with colour correcting nudes.\u00a0 Use a ridge-filler treatment to prime the nails and create a smooth canvas, followed by a nude base and high shine top coat for a juicy, plump natural finish. A nude base is like a CC serum in the way that it blurs out imperfections on the nails, creating a sheer finish to brighten the natural nail, elongating fingers in the process.",
+          "content": "Women are looking for low maintenance nails that still look elevated, without the fuss of synthetic nails (time and more importantly cost saving). A health-focused approach over insta-glam is trending, by rebuilding nail strength and natural radiance with colour correcting nudes.  Use a ridge-filler treatment to prime the nails and create a smooth canvas, followed by a nude base and high shine top coat for a juicy, plump natural finish. A nude base is like a CC serum in the way that it blurs out imperfections on the nails, creating a sheer finish to brighten the natural nail, elongating fingers in the process.",
           "html": "Women are looking for low maintenance nails that still look elevated, without the fuss of synthetic nails (time and more importantly cost saving). A health-focused approach over insta-glam is trending, by rebuilding <a href=\"/products/mavala-scientifique-k\">nail strength</a> and natural radiance with colour correcting nudes.&nbsp; Use a <a href=\"/products/mava-strong\">ridge-filler treatment</a> to prime the nails and create a smooth canvas, followed by a nude base and high shine top coat for a juicy, plump natural finish. A <a href=\"/products/mava-white\">nude base</a> is like a CC serum in the way that it blurs out imperfections on the nails, creating a sheer finish to brighten the natural nail, elongating fingers in the process.",
           "has_bold": false,
           "links": [
@@ -2544,8 +2801,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Nude is anything but one-size-fits-all. Nudes are diverse, from cool beige to warm caramel, blush pink to deep cocoa, today\u2019s nude nail shades celebrate every skin tone and style. Whether you\u2019re after a barely-there veil of colour or a statement neutral with depth, there\u2019s a nude to make your own. A simple, yet versatile nail polish choice.",
-          "html": "Nude is anything but one-size-fits-all. Nudes are diverse, from cool beige to warm caramel, blush pink to deep cocoa, today\u2019s <a href=\"/products/nude-shades\">nude nail shades</a> celebrate every skin tone and style. Whether you\u2019re after a barely-there veil of colour or a statement neutral with depth, there\u2019s a nude to make your own. A simple, yet versatile nail polish choice.",
+          "content": "Nude is anything but one-size-fits-all. Nudes are diverse, from cool beige to warm caramel, blush pink to deep cocoa, today’s nude nail shades celebrate every skin tone and style. Whether you’re after a barely-there veil of colour or a statement neutral with depth, there’s a nude to make your own. A simple, yet versatile nail polish choice.",
+          "html": "Nude is anything but one-size-fits-all. Nudes are diverse, from cool beige to warm caramel, blush pink to deep cocoa, today’s <a href=\"/products/nude-shades\">nude nail shades</a> celebrate every skin tone and style. Whether you’re after a barely-there veil of colour or a statement neutral with depth, there’s a nude to make your own. A simple, yet versatile nail polish choice.",
           "has_bold": false,
           "links": [
             {
@@ -2603,8 +2860,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Milky nails have been having a moment for months. Semi-translucent, milky finishes - from almond milk to rosewater - give a soft, luxe feel and a dreamy, ethereal boost to your natural nail colour. Milky pedicures pop against a more tanned complexion. Soft pinks are the new neutrals, adapting to every fashion moment, rose\u2019 and princess inspired nails are big news this summer\u2026 sheer, glossy and effortlessly chic. The royals have long adored this understated manicure moment.",
-          "html": "Milky nails have been having a moment for months. Semi-translucent, <a href=\"/products/nude-shades\">milky finishes</a> - from almond milk to rosewater - give a soft, luxe feel and a dreamy, ethereal boost to your natural nail colour. Milky pedicures pop against a more tanned complexion. Soft pinks are the new neutrals, adapting to every fashion moment, rose\u2019 and princess inspired nails are big news this summer\u2026 sheer, glossy and effortlessly chic. The royals have long adored this understated manicure moment. ",
+          "content": "Milky nails have been having a moment for months. Semi-translucent, milky finishes - from almond milk to rosewater - give a soft, luxe feel and a dreamy, ethereal boost to your natural nail colour. Milky pedicures pop against a more tanned complexion. Soft pinks are the new neutrals, adapting to every fashion moment, rose’ and princess inspired nails are big news this summer… sheer, glossy and effortlessly chic. The royals have long adored this understated manicure moment.",
+          "html": "Milky nails have been having a moment for months. Semi-translucent, <a href=\"/products/nude-shades\">milky finishes</a> - from almond milk to rosewater - give a soft, luxe feel and a dreamy, ethereal boost to your natural nail colour. Milky pedicures pop against a more tanned complexion. Soft pinks are the new neutrals, adapting to every fashion moment, rose’ and princess inspired nails are big news this summer… sheer, glossy and effortlessly chic. The royals have long adored this understated manicure moment. ",
           "has_bold": false,
           "links": [
             {
@@ -2640,7 +2897,7 @@
           "type": "image",
           "src": "/images/blog/nail-trends/img_9962.jpg",
           "alt": "Short natural nails manicure trend with MAVALA nail colour",
-          "caption": "Pic credit: Andr\u00e9a Barbet",
+          "caption": "Pic credit: Andréa Barbet",
           "local_file": {
             "original_url": "https://images.squarespace-cdn.com/content/v1/55432595e4b05903a7a1130b/af5b35f5-a013-48f3-a024-bcc043fcf623/IMG_9962.jpg",
             "local_path": "blogs_v2\\images\\nail-trends\\img_9962.jpg",
@@ -2662,12 +2919,12 @@
         },
         {
           "type": "paragraph",
-          "content": "Pic credit: Andr\u00e9a Barbet",
-          "html": "Pic credit: <a href=\"https://www.instagram.com/m.o.n.a.j/\" target=\"_blank\">Andr\u00e9a Barbet</a>",
+          "content": "Pic credit: Andréa Barbet",
+          "html": "Pic credit: <a href=\"https://www.instagram.com/m.o.n.a.j/\" target=\"_blank\">Andréa Barbet</a>",
           "has_bold": false,
           "links": [
             {
-              "text": "Andr\u00e9a Barbet",
+              "text": "Andréa Barbet",
               "href": "https://www.instagram.com/m.o.n.a.j/",
               "target": "_blank"
             }
@@ -2684,8 +2941,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Thanks to Hailey Bieber, the polka dot nail effect has taken off this summer, more of a chic micro-dot rather than garish Mickey Mouse vibes. We\u2019re seeing a lot of fine dot accents, retro combinations and mixed patterns this season. With just two colours you can create dozens of unique looks and it\u2019s a nail trend that suits every nail length and shape. The good news is that you don\u2019t need a full nail art kit to create polka dots. Everyday items like a toothpick and rounded end of a bobby pin can create the perfect micro dot!",
-          "html": "Thanks to Hailey Bieber, the polka dot nail effect has taken off this summer, more of a chic micro-dot rather than garish Mickey Mouse vibes. We\u2019re seeing a lot of fine dot accents, retro combinations and mixed patterns this season. With just two colours you can create dozens of unique looks and it\u2019s a nail trend that suits every nail length and shape. The good news is that you don\u2019t need a full nail art kit to create polka dots. Everyday items like a toothpick and rounded end of a bobby pin can create the perfect micro dot!",
+          "content": "Thanks to Hailey Bieber, the polka dot nail effect has taken off this summer, more of a chic micro-dot rather than garish Mickey Mouse vibes. We’re seeing a lot of fine dot accents, retro combinations and mixed patterns this season. With just two colours you can create dozens of unique looks and it’s a nail trend that suits every nail length and shape. The good news is that you don’t need a full nail art kit to create polka dots. Everyday items like a toothpick and rounded end of a bobby pin can create the perfect micro dot!",
+          "html": "Thanks to Hailey Bieber, the polka dot nail effect has taken off this summer, more of a chic micro-dot rather than garish Mickey Mouse vibes. We’re seeing a lot of fine dot accents, retro combinations and mixed patterns this season. With just two colours you can create dozens of unique looks and it’s a nail trend that suits every nail length and shape. The good news is that you don’t need a full nail art kit to create polka dots. Everyday items like a toothpick and rounded end of a bobby pin can create the perfect micro dot!",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -2759,8 +3016,8 @@
         },
         {
           "type": "paragraph",
-          "content": "In stark contrast to simple, pared-back vibes are neon nails\u2014think aqua blue, vibrant fuchsia and tangy yellow\u2014 injecting energy and summer boldness, pairing well with both natural and tanned skin. Whether applied to the hands or feet, these shades scream confidence, creativity and joy. Statement neon and pop shades are perfect for putting your feet in the spotlight whilst wearing sandals.",
-          "html": "In stark contrast to simple, pared-back vibes are <a href=\"/products/pink-shades\">neon nails</a>\u2014think <a href=\"/color\">aqua blue</a>, <a href=\"/products/pink-shades\">vibrant fuchsia</a> and <a href=\"/color\">tangy yellow</a>\u2014 injecting energy and summer boldness, pairing well with both natural and tanned skin. Whether applied to the hands or feet, these shades scream confidence, creativity and joy. Statement neon and pop shades are perfect for putting your feet in the spotlight whilst wearing sandals. ",
+          "content": "In stark contrast to simple, pared-back vibes are neon nails—think aqua blue, vibrant fuchsia and tangy yellow— injecting energy and summer boldness, pairing well with both natural and tanned skin. Whether applied to the hands or feet, these shades scream confidence, creativity and joy. Statement neon and pop shades are perfect for putting your feet in the spotlight whilst wearing sandals.",
+          "html": "In stark contrast to simple, pared-back vibes are <a href=\"/products/pink-shades\">neon nails</a>—think <a href=\"/color\">aqua blue</a>, <a href=\"/products/pink-shades\">vibrant fuchsia</a> and <a href=\"/color\">tangy yellow</a>— injecting energy and summer boldness, pairing well with both natural and tanned skin. Whether applied to the hands or feet, these shades scream confidence, creativity and joy. Statement neon and pop shades are perfect for putting your feet in the spotlight whilst wearing sandals. ",
           "has_bold": false,
           "links": [
             {
@@ -2987,7 +3244,7 @@
           "TIPS"
         ],
         "featured_image": "/images/blog/beauty-myths/aq2bsleepingmask.png",
-        "excerpt": "Seven old-school beauty myths about cleansing, SPF, pores, lash serums and eye cream \u2014 debunked, with the MAVALA Swiss skincare products that actually deliver.",
+        "excerpt": "Seven old-school beauty myths about cleansing, SPF, pores, lash serums and eye cream — debunked, with the MAVALA Swiss skincare products that actually deliver.",
         "date_modified_iso": "2026-07-20",
         "seo_title": "Old-School Beauty Rules: 7 Myths Debunked",
         "og_image_path": "/images/blog/beauty-myths/aq2bsleepingmask.png"
@@ -3020,8 +3277,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Beauty is ever-changing\u2026 shaped by newness, trends and evolving standards. In the spirit of renewal, it\u2019s time to shake up the old-school beauty myths holding you back and step into a new approach!",
-          "html": "Beauty is ever-changing\u2026 shaped by newness, trends and evolving standards. In the spirit of renewal, it\u2019s time to shake up the old-school beauty myths holding you back and step into a new approach! ",
+          "content": "Beauty is ever-changing… shaped by newness, trends and evolving standards. In the spirit of renewal, it’s time to shake up the old-school beauty myths holding you back and step into a new approach!",
+          "html": "Beauty is ever-changing… shaped by newness, trends and evolving standards. In the spirit of renewal, it’s time to shake up the old-school beauty myths holding you back and step into a new approach! ",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -3037,8 +3294,8 @@
         {
           "type": "heading",
           "level": 2,
-          "content": "Myth 1: If you\u2019re not wearing makeup, you can skip cleansing",
-          "html": "Myth 1: If you\u2019re not wearing makeup, you can skip cleansing",
+          "content": "Myth 1: If you’re not wearing makeup, you can skip cleansing",
+          "html": "Myth 1: If you’re not wearing makeup, you can skip cleansing",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3072,8 +3329,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Truth: Bare skin still collects sunscreen, sweat, sebum and city pollution over the course of a day, and water alone won\u2019t lift them. A gentle foaming cleanser removes what the day leaves behind without stripping the skin barrier, and an alcohol-free toning lotion afterwards rebalances and preps skin for whatever comes next. Cleansing isn\u2019t about removing makeup \u2014 it\u2019s about giving your skin a clean slate every night.",
-          "html": "Truth: Bare skin still collects sunscreen, sweat, sebum and city pollution over the course of a day, and water alone won\u2019t lift them. A <a href=\"/products/foaming-cleanser\">gentle foaming cleanser</a> removes what the day leaves behind without stripping the skin barrier, and an <a href=\"/products/perfecting-toning-lotion\">alcohol-free toning lotion</a> afterwards rebalances and preps skin for whatever comes next. Cleansing isn\u2019t about removing makeup \u2014 it\u2019s about giving your skin a clean slate every night.",
+          "content": "Truth: Bare skin still collects sunscreen, sweat, sebum and city pollution over the course of a day, and water alone won’t lift them. A gentle foaming cleanser removes what the day leaves behind without stripping the skin barrier, and an alcohol-free toning lotion afterwards rebalances and preps skin for whatever comes next. Cleansing isn’t about removing makeup — it’s about giving your skin a clean slate every night.",
+          "html": "Truth: Bare skin still collects sunscreen, sweat, sebum and city pollution over the course of a day, and water alone won’t lift them. A <a href=\"/products/foaming-cleanser\">gentle foaming cleanser</a> removes what the day leaves behind without stripping the skin barrier, and an <a href=\"/products/perfecting-toning-lotion\">alcohol-free toning lotion</a> afterwards rebalances and preps skin for whatever comes next. Cleansing isn’t about removing makeup — it’s about giving your skin a clean slate every night.",
           "has_bold": false,
           "links": [
             {
@@ -3098,7 +3355,7 @@
         {
           "type": "heading",
           "level": 2,
-          "content": "Myth 2: You don\u2019t need SPF on cloudy days",
+          "content": "Myth 2: You don’t need SPF on cloudy days",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3134,8 +3391,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Truth: UV rays cause 90% of visible skin ageing, penetrating clouds and glass. Daily SPF is non-negotiable, indoors or out. Opt for a broad-spectrum SPF 50 every day, and don\u2019t rely solely on makeup with SPF \u2014 layer a dedicated sunscreen underneath year-round. And don\u2019t forget your lips: they have no sebaceous glands and almost no natural defence, yet they\u2019re the spot most people skip. A tinted lip balm with SPF 15 keeps them protected, nourished and subtly coloured.",
-          "html": "Truth: UV rays cause 90% of visible skin ageing, penetrating clouds and glass. Daily SPF is non-negotiable, indoors or out. Opt for a broad-spectrum SPF 50 every day, and don\u2019t rely solely on makeup with SPF \u2014 layer a dedicated sunscreen underneath year-round. And don\u2019t forget your lips: they have no sebaceous glands and almost no natural defence, yet they\u2019re the spot most people skip. A <a href=\"/products/tinted-lip-balm\">tinted lip balm with SPF 15</a> keeps them protected, nourished and subtly coloured.",
+          "content": "Truth: UV rays cause 90% of visible skin ageing, penetrating clouds and glass. Daily SPF is non-negotiable, indoors or out. Opt for a broad-spectrum SPF 50 every day, and don’t rely solely on makeup with SPF — layer a dedicated sunscreen underneath year-round. And don’t forget your lips: they have no sebaceous glands and almost no natural defence, yet they’re the spot most people skip. A tinted lip balm with SPF 15 keeps them protected, nourished and subtly coloured.",
+          "html": "Truth: UV rays cause 90% of visible skin ageing, penetrating clouds and glass. Daily SPF is non-negotiable, indoors or out. Opt for a broad-spectrum SPF 50 every day, and don’t rely solely on makeup with SPF — layer a dedicated sunscreen underneath year-round. And don’t forget your lips: they have no sebaceous glands and almost no natural defence, yet they’re the spot most people skip. A <a href=\"/products/tinted-lip-balm\">tinted lip balm with SPF 15</a> keeps them protected, nourished and subtly coloured.",
           "has_bold": false,
           "links": [
             {
@@ -3192,8 +3449,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Truth: Pore size is genetic and can\u2019t be physically reduced, but their appearance can be visibly minimised. Use non-comedogenic (won\u2019t clog pores) products alongside regular exfoliation to keep pores clear. Incorporate chemical exfoliants or book in-clinic peels with a professional to improve texture and clarity over time. Look for products that include high-tech \u2018blurring technologies\u2019 for an instant smoothing effect.",
-          "html": "<strong>Truth:</strong> Pore size is genetic and can\u2019t be physically reduced, but their appearance can be visibly minimised. Use non-comedogenic (won\u2019t clog pores) products alongside <a href=\"/products/micro-peel\">regular exfoliation</a> to keep pores clear. Incorporate chemical exfoliants or book in-clinic peels with a professional to improve texture and clarity over time. Look for products that include high-tech <a href=\"/products/hydra-matt-fluid\">\u2018blurring technologies\u2019</a> for an instant smoothing effect. ",
+          "content": "Truth: Pore size is genetic and can’t be physically reduced, but their appearance can be visibly minimised. Use non-comedogenic (won’t clog pores) products alongside regular exfoliation to keep pores clear. Incorporate chemical exfoliants or book in-clinic peels with a professional to improve texture and clarity over time. Look for products that include high-tech ‘blurring technologies’ for an instant smoothing effect.",
+          "html": "<strong>Truth:</strong> Pore size is genetic and can’t be physically reduced, but their appearance can be visibly minimised. Use non-comedogenic (won’t clog pores) products alongside <a href=\"/products/micro-peel\">regular exfoliation</a> to keep pores clear. Incorporate chemical exfoliants or book in-clinic peels with a professional to improve texture and clarity over time. Look for products that include high-tech <a href=\"/products/hydra-matt-fluid\">‘blurring technologies’</a> for an instant smoothing effect. ",
           "has_bold": true,
           "links": [
             {
@@ -3202,7 +3459,7 @@
               "target": ""
             },
             {
-              "text": "\u2018blurring technologies\u2019",
+              "text": "‘blurring technologies’",
               "href": "/products/hydra-matt-fluid",
               "target": ""
             }
@@ -3255,8 +3512,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Truth: Lashes and brows grow on different cycles and need different formulas. A lash serum is designed to condition fine, fast-shedding lashes, while a brow serum targets coarser, slower-growing hair. Both work on consistency rather than intensity \u2014 applied nightly to a clean, makeup-free lash and brow line, results build over weeks, not days. Look for prostaglandin-free formulas if you have sensitive eyes.",
-          "html": "Truth: Lashes and brows grow on different cycles and need different formulas. A <a href=\"/products/double-lash\">lash serum</a> is designed to condition fine, fast-shedding lashes, while a <a href=\"/products/double-brow\">brow serum</a> targets coarser, slower-growing hair. Both work on consistency rather than intensity \u2014 applied nightly to a clean, makeup-free lash and brow line, results build over weeks, not days. Look for prostaglandin-free formulas if you have sensitive eyes.",
+          "content": "Truth: Lashes and brows grow on different cycles and need different formulas. A lash serum is designed to condition fine, fast-shedding lashes, while a brow serum targets coarser, slower-growing hair. Both work on consistency rather than intensity — applied nightly to a clean, makeup-free lash and brow line, results build over weeks, not days. Look for prostaglandin-free formulas if you have sensitive eyes.",
+          "html": "Truth: Lashes and brows grow on different cycles and need different formulas. A <a href=\"/products/double-lash\">lash serum</a> is designed to condition fine, fast-shedding lashes, while a <a href=\"/products/double-brow\">brow serum</a> targets coarser, slower-growing hair. Both work on consistency rather than intensity — applied nightly to a clean, makeup-free lash and brow line, results build over weeks, not days. Look for prostaglandin-free formulas if you have sensitive eyes.",
           "has_bold": false,
           "links": [
             {
@@ -3317,8 +3574,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Truth: Quite the contrary\u2026 a vibrant, bold lipstick shade breathes life into your lips, making your complexion sparkle. It can be a signature confidence statement, creating a presence. Start with a smooth, nourished base so colour glides on evenly instead of settling into fine lines, and explore the shades and lip care that suit you.",
-          "html": "Truth: Quite the contrary\u2026 a vibrant, bold lipstick shade breathes life into your lips, making your complexion sparkle. It can be a signature confidence statement, creating a presence. Start with a <a href=\"/products/tinted-lip-balm\">smooth, nourished base</a> so colour glides on evenly instead of settling into fine lines, and explore the <a href=\"/face-lips\">shades and lip care</a> that suit you.",
+          "content": "Truth: Quite the contrary… a vibrant, bold lipstick shade breathes life into your lips, making your complexion sparkle. It can be a signature confidence statement, creating a presence. Start with a smooth, nourished base so colour glides on evenly instead of settling into fine lines, and explore the shades and lip care that suit you.",
+          "html": "Truth: Quite the contrary… a vibrant, bold lipstick shade breathes life into your lips, making your complexion sparkle. It can be a signature confidence statement, creating a presence. Start with a <a href=\"/products/tinted-lip-balm\">smooth, nourished base</a> so colour glides on evenly instead of settling into fine lines, and explore the <a href=\"/face-lips\">shades and lip care</a> that suit you.",
           "has_bold": false,
           "links": [
             {
@@ -3379,8 +3636,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Truth: Masks are an easy and effective way to boost your skin\u2019s radiance. Incorporate weekly to maintain skin health or use before special occasions for an instant glow-up. Sheet masks can multitask with you, and overnight masks work while you sleep\u2014there are no excuses!",
-          "html": "<strong>Truth:</strong> Masks are an easy and effective way to boost your skin\u2019s radiance. Incorporate weekly to maintain skin health or use before special occasions for an instant glow-up. Sheet masks can multitask with you, and <a href=\"/products/sleeping-mask\">overnight masks</a> work while you sleep\u2014there are no excuses!",
+          "content": "Truth: Masks are an easy and effective way to boost your skin’s radiance. Incorporate weekly to maintain skin health or use before special occasions for an instant glow-up. Sheet masks can multitask with you, and overnight masks work while you sleep—there are no excuses!",
+          "html": "<strong>Truth:</strong> Masks are an easy and effective way to boost your skin’s radiance. Incorporate weekly to maintain skin health or use before special occasions for an instant glow-up. Sheet masks can multitask with you, and <a href=\"/products/sleeping-mask\">overnight masks</a> work while you sleep—there are no excuses!",
           "has_bold": true,
           "links": [
             {
@@ -3402,7 +3659,7 @@
         {
           "type": "heading",
           "level": 2,
-          "content": "Myth 7: You don\u2019t need a separate eye cream",
+          "content": "Myth 7: You don’t need a separate eye cream",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3438,8 +3695,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Truth: The skin around the eyes is thinner and more delicate than the rest of your face. Eye creams are formulated to target this area specifically\u2014hydrating, de-puffing, soothing, and helping reduce dark circles. It\u2019s a small, intentional and targeted step with big benefits.",
-          "html": "<strong>Truth:</strong> The skin around the eyes is thinner and more delicate than the rest of your face. <a href=\"/products/eye-contour-double-cream\">Eye creams</a> are formulated to target this area specifically\u2014hydrating, de-puffing, soothing, and helping reduce dark circles. It\u2019s a small, intentional and targeted step with big benefits.",
+          "content": "Truth: The skin around the eyes is thinner and more delicate than the rest of your face. Eye creams are formulated to target this area specifically—hydrating, de-puffing, soothing, and helping reduce dark circles. It’s a small, intentional and targeted step with big benefits.",
+          "html": "<strong>Truth:</strong> The skin around the eyes is thinner and more delicate than the rest of your face. <a href=\"/products/eye-contour-double-cream\">Eye creams</a> are formulated to target this area specifically—hydrating, de-puffing, soothing, and helping reduce dark circles. It’s a small, intentional and targeted step with big benefits.",
           "has_bold": true,
           "links": [
             {
@@ -3472,7 +3729,7 @@
       "slug": "a-manicure-for-me",
       "scraped_at": "2026-01-29T15:18:54.937667",
       "metadata": {
-        "title": "MORE THAN A MANICURE, IT\u2019S A MOMENT FOR ME",
+        "title": "MORE THAN A MANICURE, IT’S A MOMENT FOR ME",
         "date": "JULY 3, 2025",
         "date_iso": "2025-07-03",
         "author": "MAVALA Canada",
@@ -3522,8 +3779,8 @@
         },
         {
           "type": "paragraph",
-          "content": "In a world that glorifies hustle, speed, and doing more, there\u2019s something quietly luxurious about the simple ritual of a manicure. Whether in salon or at home, it offers a rare invitation to pause \u2014 to be still and to reconnect with yourself.",
-          "html": "In a world that glorifies hustle, speed, and doing more, there\u2019s something quietly luxurious about the simple ritual of a manicure. Whether in salon or at home, it offers a rare invitation to pause \u2014 to be still and to reconnect with yourself.",
+          "content": "In a world that glorifies hustle, speed, and doing more, there’s something quietly luxurious about the simple ritual of a manicure. Whether in salon or at home, it offers a rare invitation to pause — to be still and to reconnect with yourself.",
+          "html": "In a world that glorifies hustle, speed, and doing more, there’s something quietly luxurious about the simple ritual of a manicure. Whether in salon or at home, it offers a rare invitation to pause — to be still and to reconnect with yourself.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -3538,8 +3795,8 @@
         },
         {
           "type": "paragraph",
-          "content": "Guided by the expertise of Mavala\u2019s Global Trainer, Lynn Mason, this step-by-step routine will elevate not only the look of your nails, but your state of mind. Preparation is purposeful, application is patient, and results are radiant.",
-          "html": "Guided by the expertise of Mavala\u2019s Global Trainer, Lynn Mason, this step-by-step routine will elevate not only the look of your nails, but your state of mind. Preparation is purposeful, application is patient, and results are radiant.",
+          "content": "Guided by the expertise of Mavala’s Global Trainer, Lynn Mason, this step-by-step routine will elevate not only the look of your nails, but your state of mind. Preparation is purposeful, application is patient, and results are radiant.",
+          "html": "Guided by the expertise of Mavala’s Global Trainer, Lynn Mason, this step-by-step routine will elevate not only the look of your nails, but your state of mind. Preparation is purposeful, application is patient, and results are radiant.",
           "has_bold": false,
           "links": [],
           "styles": {
@@ -3568,7 +3825,7 @@
         {
           "type": "heading",
           "level": 3,
-          "content": "Step 1 - Remove old nail polish and shape each nail with an emery board in long sweeping curves from side to centre. Don\u2019t file back and forth in a sawing motion as this will heat the nail, fray edges and encourage flaking.",
+          "content": "Step 1 - Remove old nail polish and shape each nail with an emery board in long sweeping curves from side to centre. Don’t file back and forth in a sawing motion as this will heat the nail, fray edges and encourage flaking.",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3577,7 +3834,7 @@
             "marginBottom": "4.5px"
           },
           "order": 4,
-          "html": "Step 1 - Remove old nail polish and shape each nail with <a href=\"/products/emery-boards\">an emery board</a> in long sweeping curves from side to centre. Don\u2019t file back and forth in a sawing motion as this will heat the nail, fray edges and encourage flaking.",
+          "html": "Step 1 - Remove old nail polish and shape each nail with <a href=\"/products/emery-boards\">an emery board</a> in long sweeping curves from side to centre. Don’t file back and forth in a sawing motion as this will heat the nail, fray edges and encourage flaking.",
           "links": [
             {
               "text": "an emery board",
@@ -3588,7 +3845,7 @@
         {
           "type": "heading",
           "level": 3,
-          "content": "Step 2 \u2013 Apply a small dot of cuticle cream to each nail and massage in. Dissolve a manicure pill in a bowl of warm water and soak hands (for a couple of minutes). Ordinary water transforms into an effervescent nourishing solution by adding the manicure pill.",
+          "content": "Step 2 – Apply a small dot of cuticle cream to each nail and massage in. Dissolve a manicure pill in a bowl of warm water and soak hands (for a couple of minutes). Ordinary water transforms into an effervescent nourishing solution by adding the manicure pill.",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3597,7 +3854,7 @@
             "marginBottom": "4.5px"
           },
           "order": 5,
-          "html": "Step 2 \u2013 Apply a small dot of <a href=\"/products/cuticle-cream\">cuticle cream</a> to each nail and massage in. Dissolve a <a href=\"/nail-care\">manicure pill</a> in a bowl of warm water and soak hands (for a couple of minutes). Ordinary water transforms into an effervescent nourishing solution by adding the manicure pill.",
+          "html": "Step 2 – Apply a small dot of <a href=\"/products/cuticle-cream\">cuticle cream</a> to each nail and massage in. Dissolve a <a href=\"/nail-care\">manicure pill</a> in a bowl of warm water and soak hands (for a couple of minutes). Ordinary water transforms into an effervescent nourishing solution by adding the manicure pill.",
           "links": [
             {
               "text": "cuticle cream",
@@ -3612,7 +3869,7 @@
         {
           "type": "heading",
           "level": 3,
-          "content": "Step 3 \u2013 Dry hands and brush a light coat of cuticle remover on the contour of each nail, gently push back overgrown cuticles with a hoof stick to create a refined, clear nail plate. Finally, use nail polish remover to clear all traces of moisture from the nail.",
+          "content": "Step 3 – Dry hands and brush a light coat of cuticle remover on the contour of each nail, gently push back overgrown cuticles with a hoof stick to create a refined, clear nail plate. Finally, use nail polish remover to clear all traces of moisture from the nail.",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3621,7 +3878,7 @@
             "marginBottom": "0px"
           },
           "order": 6,
-          "html": "Step 3 \u2013 Dry hands and brush a light coat of <a href=\"/products/cuticle-remover\">cuticle remover</a> on the contour of each nail, gently push back overgrown cuticles with a <a href=\"/products/hoofstick\">hoof stick</a> to create a refined, clear nail plate. Finally, use <a href=\"/nail-care\">nail polish remover</a> to clear all traces of moisture from the nail.",
+          "html": "Step 3 – Dry hands and brush a light coat of <a href=\"/products/cuticle-remover\">cuticle remover</a> on the contour of each nail, gently push back overgrown cuticles with a <a href=\"/products/hoofstick\">hoof stick</a> to create a refined, clear nail plate. Finally, use <a href=\"/nail-care\">nail polish remover</a> to clear all traces of moisture from the nail.",
           "links": [
             {
               "text": "cuticle remover",
@@ -3677,7 +3934,7 @@
         {
           "type": "heading",
           "level": 3,
-          "content": "Step 4 \u2013 The tips of the nail are the most fragile and by using a penetrative nail hardener, your manicure will be less prone to chipping. Brush on to the free edge of the nails and leave for one minute to set.",
+          "content": "Step 4 – The tips of the nail are the most fragile and by using a penetrative nail hardener, your manicure will be less prone to chipping. Brush on to the free edge of the nails and leave for one minute to set.",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3686,7 +3943,7 @@
             "marginBottom": "4.5px"
           },
           "order": 9,
-          "html": "Step 4 \u2013 The tips of the nail are the most fragile and by using a <a href=\"/products/mavala-scientifique-k\">penetrative nail hardener</a>, your manicure will be less prone to chipping. Brush on to the free edge of the nails and leave for one minute to set.",
+          "html": "Step 4 – The tips of the nail are the most fragile and by using a <a href=\"/products/mavala-scientifique-k\">penetrative nail hardener</a>, your manicure will be less prone to chipping. Brush on to the free edge of the nails and leave for one minute to set.",
           "links": [
             {
               "text": "penetrative nail hardener",
@@ -3697,7 +3954,7 @@
         {
           "type": "heading",
           "level": 3,
-          "content": "Step 5 \u2013 Apply a base coat as a screen between the nail plate and polish. Don\u2019t shake the bottle too hard prior to applying, as this creates tiny air bubbles that compromise the result. Allow to dry completely.",
+          "content": "Step 5 – Apply a base coat as a screen between the nail plate and polish. Don’t shake the bottle too hard prior to applying, as this creates tiny air bubbles that compromise the result. Allow to dry completely.",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3706,7 +3963,7 @@
             "marginBottom": "4.5px"
           },
           "order": 10,
-          "html": "Step 5 \u2013 Apply <a href=\"/products/mavala-002-protective-base-coat\">a base coat</a> as a screen between the nail plate and polish. Don\u2019t shake the bottle too hard prior to applying, as this creates tiny air bubbles that compromise the result. Allow to dry completely.",
+          "html": "Step 5 – Apply <a href=\"/products/mavala-002-protective-base-coat\">a base coat</a> as a screen between the nail plate and polish. Don’t shake the bottle too hard prior to applying, as this creates tiny air bubbles that compromise the result. Allow to dry completely.",
           "links": [
             {
               "text": "a base coat",
@@ -3717,7 +3974,7 @@
         {
           "type": "heading",
           "level": 3,
-          "content": "Step 6 \u2013 Apply two thin coats of desired nail polish, painting one finger at a time and painting all ten before you start applying the second coat. If you flood the nail with polish, it will not only appear blotchy but also be more prone to chipping.",
+          "content": "Step 6 – Apply two thin coats of desired nail polish, painting one finger at a time and painting all ten before you start applying the second coat. If you flood the nail with polish, it will not only appear blotchy but also be more prone to chipping.",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3726,7 +3983,7 @@
             "marginBottom": "4.5px"
           },
           "order": 11,
-          "html": "Step 6 \u2013 Apply two thin coats of <a href=\"/color\">desired nail polish</a>, painting one finger at a time and painting all ten before you start applying the second coat. If you flood the nail with polish, it will not only appear blotchy but also be more prone to chipping.",
+          "html": "Step 6 – Apply two thin coats of <a href=\"/color\">desired nail polish</a>, painting one finger at a time and painting all ten before you start applying the second coat. If you flood the nail with polish, it will not only appear blotchy but also be more prone to chipping.",
           "links": [
             {
               "text": "desired nail polish",
@@ -3737,7 +3994,7 @@
         {
           "type": "heading",
           "level": 3,
-          "content": "Step 7 \u2013 Seal your manicure with a quick-drying top coat for a speedy result. Apply a small amount under the free edge of the nail for extra protection. Reapply every two days for lasting impact.",
+          "content": "Step 7 – Seal your manicure with a quick-drying top coat for a speedy result. Apply a small amount under the free edge of the nail for extra protection. Reapply every two days for lasting impact.",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3746,7 +4003,7 @@
             "marginBottom": "0px"
           },
           "order": 12,
-          "html": "Step 7 \u2013 Seal your manicure with a <a href=\"/products/colorfix\">quick-drying top coat</a> for a speedy result. Apply a small amount under the free edge of the nail for extra protection. Reapply every two days for lasting impact.",
+          "html": "Step 7 – Seal your manicure with a <a href=\"/products/colorfix\">quick-drying top coat</a> for a speedy result. Apply a small amount under the free edge of the nail for extra protection. Reapply every two days for lasting impact.",
           "links": [
             {
               "text": "quick-drying top coat",
@@ -3781,7 +4038,7 @@
         {
           "type": "heading",
           "level": 2,
-          "content": "THE FINISHING TOUCH\u2026",
+          "content": "THE FINISHING TOUCH…",
           "styles": {
             "fontSize": "14px",
             "fontWeight": "600",
@@ -3794,7 +4051,7 @@
         {
           "type": "heading",
           "level": 3,
-          "content": "Step 8 \u2013 Once your manicure is completely dry, apply hand cream for a nourished, hydrated and radiant finish. For nails that stay dry or brittle underneath, massage in a nutritive nail cream at night.",
+          "content": "Step 8 – Once your manicure is completely dry, apply hand cream for a nourished, hydrated and radiant finish. For nails that stay dry or brittle underneath, massage in a nutritive nail cream at night.",
           "styles": {
             "fontSize": "15px",
             "fontWeight": "400",
@@ -3803,7 +4060,7 @@
             "marginBottom": "0px"
           },
           "order": 15,
-          "html": "Step 8 \u2013 Once your manicure is completely dry, apply <a href=\"/products/prebiotic-hand-cream\">hand cream</a> for a nourished, hydrated and radiant finish. For nails that stay dry or brittle underneath, massage in a <a href=\"/products/nailactan-1\">nutritive nail cream</a> at night.",
+          "html": "Step 8 – Once your manicure is completely dry, apply <a href=\"/products/prebiotic-hand-cream\">hand cream</a> for a nourished, hydrated and radiant finish. For nails that stay dry or brittle underneath, massage in a <a href=\"/products/nailactan-1\">nutritive nail cream</a> at night.",
           "links": [
             {
               "text": "hand cream",
@@ -3837,8 +4094,8 @@
         },
         {
           "type": "paragraph",
-          "content": "\ud83d\uded2 Shop everything you need in one easy, portable option here!",
-          "html": "\ud83d\uded2 Shop everything you need in one easy, <a href=\"/nail-care\">portable option here</a>!",
+          "content": "🛒 Shop everything you need in one easy, portable option here!",
+          "html": "🛒 Shop everything you need in one easy, <a href=\"/nail-care\">portable option here</a>!",
           "has_bold": false,
           "links": [
             {

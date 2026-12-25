@@ -23,12 +23,26 @@ export const BESTSELLER_SEO = {
   // (19), "anti bite nail polish" (15), "no bite nail polish" (14),
   // "vernis anti ronge ongle" (16, FR).
   'mavala-stop': {
+    // Rewritten 2026-09-04 from GSC (3 mo to 2026-09-02). The old title led on
+    // "deterrent" (~64 impressions across all its variants) while the queries that
+    // actually carry this page use "polish" and "bitter": nail biting polish 221,
+    // most bitter nail polish 141, bitter nail polish 111, anti nail biting polish
+    // 77, bitter nail polish kids 73 — over 1,000 impressions on words the title
+    // did not contain. "Canada" is dropped: 3,228 of 3,404 impressions are already
+    // Canadian and the ccTLD carries that signal without spending 9 characters.
     titleTag:
-      'Nail Biting Deterrent for Kids & Adults — MAVALA Stop | Canada',
+      'Bitter Nail Polish to Stop Nail Biting — Kids & Adults | MAVALA',
+    // products.$handle.jsx truncates descriptions at 155 chars. The previous copy
+    // ran 249, so everything after "Safe from…" was never rendered, and CA$24.49
+    // — stale, the live price is CA$25.99 — burned 10 of those 155 characters on a
+    // number Google already shows from the Offer in the Product schema.
+    // This one fits under the cut, so it renders whole.
     metaDescription:
-      'Nail biting deterrent for kids and adults — MAVALA Stop CA$24.49. Bitter clear nail polish for nail biting and thumb sucking prevention in kids. Safe from age 3, dermatologically tested, vegan. Swiss-made since 1959. Free shipping over $74.99.',
+      'Bitter clear nail polish that stops nail biting and thumb sucking. No fumes, invisible in wear, safe from age 3. Swiss original — with the 33-day plan.',
     h1Override: 'MAVALA Stop',
-    frTitle: 'Vernis anti ronge ongle pour enfants — MAVALA Stop | Canada',
+    // "vernis amer" is the term Quebec actually types (content plan, Phase 4a);
+    // it was absent from the title while being the primary FR head term.
+    frTitle: 'Vernis amer anti ronge-ongles, enfants & adultes — MAVALA',
     frH1: 'MAVALA Stop',
     frDescription:
       'Vernis anti ronge ongle MAVALA Stop pour enfants et adultes : arrêtez de vous ronger les ongles et la succion du pouce grâce au goût amer. Dès 3 ans, testé dermatologiquement. Suisse depuis 1959. Livraison gratuite dès 74,99 $.',
@@ -131,7 +145,7 @@ export const BESTSELLER_SEO = {
       'MAVALA nail hardener — Scientifique K+ is an invisible water-based nail hardener that penetrates and strengthens weak, brittle, soft, splitting and peeling nails. Nail repair for damaged nails. Swiss-made since 1959. Free shipping over $74.99.',
     h1Override: 'MAVALA Scientifique K+',
     schemaDescription:
-      'MAVALA Scientifique K+ is a Swiss nail hardener for weak, soft, brittle, splitting and peeling nails. The invisible water-based formula penetrates the nail plate rather than coating it, hardening and strengthening nails as they grow. Applied with a precision pen applicator to the free edge of the nail. Formaldehyde-free and cruelty-free, made in Switzerland by MAVALA.',
+      'MAVALA Scientifique K+ is a Swiss nail hardener for weak, soft, brittle, splitting and peeling nails. The invisible water-based formula penetrates the nail plate rather than coating it, hardening and strengthening nails as they grow. Applied with a precision pen applicator to the free edge of the nail. Formaldehyde-free, vegan and cruelty-free, made in Switzerland by MAVALA.',
     alternateNames: [
       'MAVALA nail hardener',
       'Nail hardener extra strong and growth',
@@ -142,6 +156,8 @@ export const BESTSELLER_SEO = {
       'Penetrating nail hardener',
       'Keratin nail strengthener',
       'Nail plate repair treatment',
+      'Vegan nail hardener',
+      'Vegan nail strengthener',
       "Durcisseur d'ongles",
     ],
     frTitle: 'MAVALA Scientifique K+ — Durcisseur d\'ongles',
@@ -173,6 +189,11 @@ export const BESTSELLER_SEO = {
           'Rebuilding thin, damaged nails after acrylics, gels or repeated polish removal',
       },
       {name: 'Cruelty-free', value: 'Yes'},
+      // Confirmed by MAVALA Canada 2026-08-26; the live PDP states "Vegan
+      // formula". SEO-RESEARCH-PASS-2.md had dropped `vegan nail hardener` for
+      // want of confirmation — this reinstates it. Does NOT generalise across
+      // the catalogue: Double-Lash is cruelty-free but not vegan.
+      {name: 'Vegan', value: 'Yes — vegan formula'},
     ],
   },
 
@@ -537,6 +558,8 @@ export const BESTSELLER_SEO = {
     countryOfOrigin: 'CH',
     additionalProperties: [
       {name: 'Cruelty-free', value: 'Yes'},
+      // Same formula as the bottle — see the note on mavala-scientifique-k.
+      {name: 'Vegan', value: 'Yes — vegan formula'},
     ],
   },
 
@@ -700,10 +723,10 @@ export const BESTSELLER_SEO = {
     titleTag:
       'MAVALA Eyelash Serum — Double-Lash Lash Serum | Buy in Canada',
     metaDescription:
-      'MAVALA eyelash serum — Double-Lash is a nourishing lash serum that strengthens and conditions lashes overnight. Prostaglandin-free, so no risk of iris discolouration or eyelid darkening. Swiss-made, ophthalmologically tested. Free shipping over $74.99.',
+      'MAVALA eyelash serum — Double-Lash is a prostaglandin-free lash serum that conditions lashes overnight, so it cannot change eye colour. Clinically proven efficacy from 7 weeks. Ophthalmologically tested, Swiss-made. Free shipping over $74.99.',
     h1Override: 'MAVALA Double-Lash',
     schemaDescription:
-      'MAVALA Double-Lash is a nourishing eyelash serum applied to the lashes at night. Unlike many lash growth serums it is a lash serum without prostaglandin — it contains no prostaglandin analogues such as bimatoprost, isopropyl cloprostenate or latanoprost, which are the ingredient class associated with iris darkening, eyelid discolouration and periorbital fat loss. It is therefore a lash serum that does not change eye colour. Formulated with 96% natural origin ingredients, it conditions and strengthens lashes so they appear longer and fuller, and it is free from mineral oil, phthalates, SLS, parabens and fragrance. Ophthalmologically tested, cruelty-free, made in Switzerland by MAVALA. Daily use for at least 30 days to see first results. The formula is water-based and contains no mineral or plant oils, which matters for anyone who wears lash extensions: oil is what breaks down cyanoacrylate extension adhesive, so an oil-free serum will not loosen the bond. Its strongest use, though, is afterwards — as a recovery treatment for natural lashes left thin, sparse or brittle once extensions have been removed.',
+      'MAVALA Double-Lash is a nourishing eyelash serum applied to the lashes at night. Unlike many lash growth serums it is a lash serum without prostaglandin — it contains no prostaglandin analogues such as bimatoprost, isopropyl cloprostenate or latanoprost, which are the ingredient class associated with iris darkening, eyelid discolouration and periorbital fat loss. It is therefore a lash serum that does not change eye colour. Formulated with 96% ingredients of natural origin, its actives are a vitamin tripeptide combined with panthenol and a nutritive extract rich in proteins, hyaluronic acid and collagen, which strengthen the lashes and help slow their loss so they appear longer and fuller. Free from mineral oil, phthalates, SLS, parabens and fragrance. Ophthalmologically tested, cruelty-free, made in Switzerland by MAVALA. Applied once a day, preferably in the evening, on make-up-free lashes: first results from 30 days of daily use, with efficacy clinically proven from 7 weeks. The formula is water-based and contains no mineral or plant oils, which matters for anyone who wears lash extensions: oil is what breaks down cyanoacrylate extension adhesive, so an oil-free serum will not loosen the bond. Its strongest use, though, is afterwards — as a recovery treatment for natural lashes left thin, sparse or brittle once extensions have been removed. Note for accuracy: Double-Lash is cruelty-free but is not vegan, because the nutritive extract is snail secretion filtrate.',
     alternateNames: [
       'MAVALA lash serum',
       'MAVALA eyelash serum',
@@ -718,11 +741,17 @@ export const BESTSELLER_SEO = {
       'Lash recovery treatment after extensions',
       'Sérum pousse cils',
       'Sérum cils sans prostaglandine',
+      'Lash serum that does not change eye color',
+      'Lash serum without isopropyl cloprostenate',
+      'Eyelash conditioner for sensitive eyes',
+      'Lash serum for lash extensions aftercare',
+      'Swiss lash serum',
+      'Overnight lash serum',
     ],
     frTitle: 'MAVALA Double-Lash — Sérum croissance des cils',
     frH1: 'MAVALA Double-Lash',
     frDescription:
-      'Sérum nutritif Double-Lash pour des cils visiblement plus longs et fournis. MAVALA Suisse. Livraison gratuite dès 74,99 $.',
+      "Sérum à cils sans prostaglandine : il ne peut pas modifier la couleur des yeux. Efficacité cliniquement prouvée dès 7 semaines. Testé sous contrôle ophtalmologique. MAVALA Suisse.",
     category:
       'Health & Beauty > Personal Care > Cosmetics > Eye Makeup > Mascara & Lash Care',
     mpn: '936312',
@@ -765,8 +794,33 @@ export const BESTSELLER_SEO = {
         value:
           'Rehabilitating natural lashes left thin, sparse or brittle by extension wear',
       },
-      {name: 'Use', value: 'Nightly on clean, make-up-free lashes; first results from 30 days'},
+      {
+        name: 'Use',
+        value:
+          'Once a day, preferably in the evening, on clean make-up-free lashes; first results from 30 days',
+      },
+      {
+        name: 'Clinically proven',
+        value:
+          'Efficacy clinically proven from 7 weeks of daily use (stated on pack)',
+      },
+      {
+        name: 'Key actives',
+        value:
+          'A vitamin tripeptide combined with panthenol, plus a nutritive extract rich in proteins, hyaluronic acid and collagen',
+      },
+      {
+        name: 'Regulatory note',
+        value:
+          'Health Canada lists prostaglandins, their salts, derivatives and analogs as prohibited in cosmetics. Double-Lash contains none',
+      },
       {name: 'Cruelty-free', value: 'Yes'},
+      {
+        name: 'Vegan',
+        value:
+          'No — cruelty-free but not vegan; the nutritive extract is snail secretion filtrate',
+      },
+      {name: 'Format', value: '10 ml bottle with a mascara-style brush'},
     ],
   },
 
@@ -1027,11 +1081,88 @@ export const BESTSELLER_SEO = {
     ],
   },
 
-  'ridge-filler': {
+  // Added 2026-09-04, when MAVADRY SPRAY and RIDGE FILLER were returning to
+  // stock. The spray had NO entry at all, so its title rendered through the
+  // generic template as "Mavadry Spray | MAVALA" — findable only by people who
+  // already knew the product name. The category terms it should own are
+  // "quick dry nail polish spray", "nail polish drying spray", "fast dry
+  // spray" and "spray and walk away", none of which appeared anywhere on the
+  // page.
+  //
+  // It is also the only aerosol in the range, which is the whole reason it
+  // exists next to the brush-on Mavadry: you do not touch the nails at all.
+  // That distinction is what the copy below leads on, and it is what an answer
+  // engine needs in order to recommend one over the other.
+  //
+  // FACTUAL CONSTRAINTS from all_products_new.json — do not strengthen:
+  //   - 150ml aerosol. Sprayed from about 30 cm, a few seconds to set.
+  //   - Free from CFC, formaldehyde, phthalates, SLS and paraben.
+  //     NOT stated fragrance-free — do not add it.
+  //   - Same purpose as Mavadry, different applicator.
+  'mavadry-spray': {
     titleTag:
-      'MAVALA Ridge Filler — Smoothing Base Coat for Ridged Nails | Canada',
+      'Quick Dry Nail Polish Spray — MAVALA Mavadry Spray | Canada',
     metaDescription:
-      'Base coat for ridged nails — MAVALA Ridge Filler fills lengthwise grooves and evens the nail surface so polish goes on smooth. Swiss-made. Free shipping over $74.99.',
+      'Nail polish drying spray — mist it on from 30 cm and polish sets in seconds, with nothing touching the nail. MAVALA Switzerland, 150ml aerosol.',
+    h1Override: 'MAVALA Mavadry Spray',
+    frTitle: 'Spray séchage express pour vernis — MAVALA Mavadry',
+    frH1: 'MAVALA Mavadry Spray',
+    frDescription:
+      "Spray séchant pour vernis à ongles : vaporisez à 30 cm et le vernis prend en quelques secondes, sans rien toucher l'ongle. MAVALA Suisse, aérosol 150 ml.",
+    category:
+      'Health & Beauty > Personal Care > Nail Care > Nail Polish Removers',
+    countryOfOrigin: 'CH',
+    size: '150ml',
+    schemaDescription:
+      'MAVALA Mavadry Spray is a quick dry nail polish spray that sets a fresh manicure in seconds. It is the aerosol version of MAVALA Mavadry: after the final colour coat, wait about a minute, then spray lightly over the whole nail surface from roughly 30 cm and wait a few seconds. Because it is applied as a mist, nothing makes contact with the wet polish, so there is no brush drag and no risk of dragging a still-soft coat — the reason people choose a drying spray over a quick dry top coat. It also enhances the shade and adds shine, and helps prevent smudging and flaking. 150ml aerosol, free from CFC, formaldehyde, phthalates, sodium laureth sulfate and paraben. Made in Switzerland by MAVALA, an independent Geneva laboratory founded in 1959.',
+    alternateNames: [
+      'Quick dry nail polish spray',
+      'Nail polish drying spray',
+      'Nail drying spray',
+      'Fast dry spray for nails',
+      'Spray nail polish dryer',
+      'Manicure setting spray',
+      'Spray séchage express vernis',
+      'Séchant vernis en aérosol',
+    ],
+    additionalProperties: [
+      {
+        name: 'Product type',
+        value:
+          'Quick dry nail polish spray — an aerosol nail polish drying spray, not a brush-on top coat',
+      },
+      {name: 'Format', value: 'Aerosol spray, 150ml'},
+      {
+        name: 'How it differs from Mavadry',
+        value:
+          'Same purpose, different applicator. Mavadry is brushed on; Mavadry Spray is misted from about 30 cm so nothing touches the wet polish. Choose the spray to avoid brush contact, the brush-on for precision and for travel.',
+      },
+      {name: 'Application distance', value: 'Approximately 30 cm from the nails'},
+      {name: 'Drying time', value: 'A few seconds after spraying'},
+      {name: 'When to use', value: 'About one minute after the final coat of nail polish'},
+      {name: 'CFC-free', value: 'Yes'},
+      {name: 'Formaldehyde-free', value: 'Yes'},
+      {name: 'Phthalate-free', value: 'Yes'},
+      {name: 'SLS-free', value: 'Yes'},
+      {name: 'Paraben-free', value: 'Yes'},
+      {name: 'Cruelty-free', value: 'Yes'},
+      {name: 'Also known as', value: 'Nail drying spray, fast dry spray, spray-on nail polish dryer'},
+      {name: 'Trusted since', value: '1959'},
+    ],
+  },
+
+  'ridge-filler': {
+    // Title and description rewritten 2026-09-04. The old title ran 67 chars
+    // and led on the brand; the description ran 165, which products.$handle.jsx
+    // truncates at 155 — so it rendered as "...Swiss-made. Free shipping over…"
+    // with the shipping line cut mid-sentence. Same bug class as the Mavala
+    // Stop description fixed in the same pass; see SEO-GEO-PASS-2026-09-04.md.
+    // Both now lead on the category term rather than the brand name, because
+    // nobody searches "Ridge Filler" without already owning one.
+    titleTag:
+      'Nail Ridge Filler — Base Coat for Ridged Nails | MAVALA',
+    metaDescription:
+      'Base coat for ridged nails: fills the vertical grooves that make polish look streaky, so colour goes on flat. Swiss-made by MAVALA since 1959.',
     h1Override: 'MAVALA Ridge Filler',
     frTitle: 'MAVALA Ridge Filler — Base lissante pour ongles',
     frH1: 'MAVALA Ridge Filler',
@@ -1040,15 +1171,61 @@ export const BESTSELLER_SEO = {
     category:
       'Health & Beauty > Personal Care > Nail Care > Nail Treatments',
     countryOfOrigin: 'CH',
+    size: '10ml',
+    // Added 2026-09-04 with the return to stock. This entry previously had no
+    // schemaDescription, so productJsonLd() fell back to stripHtml() of the
+    // Shopify description — which meant the field answer engines quote was
+    // merchandising copy rather than a self-contained factual paragraph.
+    // Written to explain the *problem* first, because "ridge filler" is a term
+    // people only know once they already own one; the searches that lead here
+    // are about the symptom — vertical lines, uneven nails, polish looking
+    // streaky over ridges.
+    //
+    // FACTUAL CONSTRAINTS from all_products_new.json — do not strengthen:
+    //   - Matifying pigments plus a filling agent. Cosmetic smoothing only.
+    //   - Free from formaldehyde, SLS, paraben and fragrance.
+    //     Phthalates are NOT listed for this SKU — do not add that claim.
+    //   - Deep ridges may need a second coat. 10ml and 5ml bottles.
+    //   - It does not treat or remove ridges. Say so plainly; the honest
+    //     version is also the one an answer engine can safely quote.
+    schemaDescription:
+      'MAVALA Ridge Filler is a smoothing base coat for ridged, uneven nails. Longitudinal ridges — the fine vertical lines that run from cuticle to tip — are common and become more pronounced with age, and they are what makes nail polish look streaky or bumpy however carefully it is applied. Ridge Filler is brushed over the whole nail and left to dry before the rest of the manicure; matifying pigments and a filling agent sit in the grooves so the surface reads as flat and colour goes on evenly. Deep ridges may need a second coat. It smooths the nail cosmetically rather than treating the ridges themselves, and it is a safer approach than buffing them flat, which thins the nail plate. Free from formaldehyde, sodium laureth sulfate, parabens and fragrance. Available in 10ml and 5ml, made in Switzerland by MAVALA since 1959.',
     alternateNames: [
       'Base coat for ridged nails',
+      'Nail ridge filler',
+      'Ridge filling base coat',
       'Smoothing base coat',
+      'Smoothing base coat for uneven nails',
       'Remedy for ridged nails',
       'Base lissante ongles striés',
+      'Comble-stries pour ongles',
     ],
     additionalProperties: [
       {name: 'Primary use case', value: 'Ridged nails — fills longitudinal ridges and evens the nail surface before polish'},
+      {
+        name: 'Problem it solves',
+        value:
+          'Vertical ridges and uneven nail surface that make polish look streaky, bumpy or badly applied',
+      },
+      {name: 'Product type', value: 'Smoothing base coat — a nail ridge filler, used before colour'},
+      {name: 'How to use', value: 'One coat over the whole nail, dried before colour. A second coat for deep ridges'},
+      {
+        name: 'Alternative to buffing',
+        value:
+          'Fills ridges cosmetically instead of buffing them flat, which removes nail plate and thins the nail',
+      },
+      {
+        name: 'What it does not do',
+        value:
+          'It smooths the surface cosmetically and does not treat or remove ridges. Ridges that appear suddenly, or run across the nail rather than lengthways, are worth showing to a doctor or pharmacist',
+      },
+      {name: 'Formaldehyde-free', value: 'Yes'},
+      {name: 'SLS-free', value: 'Yes'},
+      {name: 'Paraben-free', value: 'Yes'},
+      {name: 'Fragrance-free', value: 'Yes'},
       {name: 'Cruelty-free', value: 'Yes'},
+      {name: 'Nom français', value: 'Comble-stries — base lissante pour ongles striés'},
+      {name: 'Trusted since', value: '1959'},
     ],
   },
 

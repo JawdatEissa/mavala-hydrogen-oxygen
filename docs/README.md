@@ -86,6 +86,18 @@ Repo identity / two-repo rule: [../OXYGEN-REPOSITORY.md](../OXYGEN-REPOSITORY.md
 | [SHADE-COLLECTION-SECONDARY-IMAGES.md](./SHADE-COLLECTION-SECONDARY-IMAGES.md) | Shade imagery. |
 | [SPLIT-PAGE-STICKY-LAYOUT.md](./SPLIT-PAGE-STICKY-LAYOUT.md) | Sticky split layouts. |
 
+## SEO / indexing
+
+| Doc | Use |
+|-----|-----|
+| [CRAWL-HYGIENE-404-410-REDIRECTS.md](./CRAWL-HYGIENE-404-410-REDIRECTS.md) | **Read before touching the retired-product lists or the sitemap routes.** Why discontinued PDPs return 410, how retired handles are pruned from the sitemap, and the legacy-URL 301 rules (`/all-products/…`, `/EN-CA/…`). Run `npm run test:crawl-hygiene`. |
+| [SITEMAP-PRODUCTS-PARSING-FIX.md](./SITEMAP-PRODUCTS-PARSING-FIX.md) | The 2026-07-26 duplicate-namespace outage that made Google discover zero product URLs. |
+| [SEO-LAUNCH-RUNBOOK.md](./SEO-LAUNCH-RUNBOOK.md) | Launch checklist. |
+| [GSC-CHECKLIST.md](./GSC-CHECKLIST.md) | Post-deploy Search Console steps. |
+| [CONTENT-PLAN-2026-H2.md](./CONTENT-PLAN-2026-H2.md) | The phased content plan. Partly superseded — read the two pass docs below alongside it. |
+| [SEO-GEO-PASS-2026-09-04.md](./SEO-GEO-PASS-2026-09-04.md) | The diagnosis that retired "zero non-branded queries" and replaced it with CTR at fixed position. Also documents the AI Mode query fan-out on the Mavala Stop PDP. |
+| [SEO-CONTENT-PASS-2026-09-19.md](./SEO-CONTENT-PASS-2026-09-19.md) | **Read before editing either September guide.** Ships Phase 2.1 and Phase 5; carries the keyword assignment for both clusters and the claims guards that `scripts/verify-september-guides*.cjs` enforce. |
+
 ## Security
 
 | Doc | Use |

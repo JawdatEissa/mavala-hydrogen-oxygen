@@ -1,4 +1,5 @@
 import {getSitemap} from '@shopify/hydrogen';
+import {isUnservablePdpHandle} from '~/lib/retired-products';
 
 /**
  * Child sitemaps for Shopify-managed resources (products, collections, pages…).
@@ -55,24 +56,47 @@ export async function loader({request, params, context: {storefront}}) {
 
   const original = await response.text();
 
+  // ── Step 1: drop retired products ────────────────────────────────────────
+  //
+  // getSitemap() lists every product Shopify publishes to this sales channel.
+  // 103 of those handles are permanently discontinued (410) and a further ~13
+  // are zero-stock Mini Color families (404). Leaving either here submits
+  // Google a list of URLs we know are dead — the single largest source of
+  // wasted crawl on the site, and the one thing in a sitemap that is a genuine
+  // quality signal rather than a neutral report.
+  //
+  // `isUnservablePdpHandle` covers BOTH populations. Checking only the retired
+  // map missed the zero-stock families, because those come from the dynamic
+  // availability file rather than the generated static map — that gap was real
+  // and shipped in the first pass of this work.
+  //
+  // Unpublishing them in Shopify would fix this at the source and remains the
+  // better long-term move. This filter is the safety net for the window before
+  // that happens, and for anything that gets re-published by accident.
+  const pruned = pruneRetiredProducts(original);
+
+  // ── Step 2: annotate the survivors with hreflang ─────────────────────────
   let annotated = null;
   try {
-    annotated = addHreflangAlternates(original);
+    annotated = addHreflangAlternates(pruned.xml);
   } catch (error) {
     console.error('[sitemap] hreflang injection threw; serving original', error);
   }
 
+  // Validate against `pruned.xml`, not `original`: validateSitemapXml() fails a
+  // transform that changes the <url> count, which is exactly what pruning does
+  // on purpose. Pruning has already been checked by pruneRetiredProducts().
   const problem = annotated
-    ? validateSitemapXml(annotated, original)
+    ? validateSitemapXml(annotated, pruned.xml)
     : 'transform did not run';
 
   if (problem) {
     // Loud, because this is the exact failure mode that went unnoticed.
     console.error(
       `[sitemap] hreflang injection produced invalid XML (${problem}) — ` +
-        'serving Hydrogen output untouched so product URLs stay discoverable.',
+        'serving pruned output so product URLs stay discoverable.',
     );
-    return new Response(original, {
+    return new Response(pruned.xml, {
       status: response.status,
       headers: response.headers,
     });
@@ -82,6 +106,67 @@ export async function loader({request, params, context: {storefront}}) {
     status: response.status,
     headers: response.headers,
   });
+}
+
+/**
+ * Remove `<url>` blocks whose handle is a retired product.
+ *
+ * Conservative by construction: if the transform removes nothing, removes
+ * everything, or leaves unbalanced tags, the original is returned untouched.
+ * A sitemap carrying some dead URLs is a minor quality problem; an empty or
+ * malformed one costs the entire product crawl, which is precisely the outage
+ * described at the top of this file.
+ *
+ * @param {string} xml Sitemap XML as produced by Hydrogen's getSitemap()
+ * @returns {{xml: string, removed: number}}
+ */
+export function pruneRetiredProducts(xml) {
+  let removed = 0;
+
+  const filtered = xml.replace(/<url>[\s\S]*?<\/url>\s*/g, (block) => {
+    const loc = /<loc>([^<]+)<\/loc>/.exec(block);
+    if (!loc) return block;
+
+    const match = /\/products\/([^/?#"]+)/.exec(loc[1]);
+    if (!match) return block;
+
+    if (!isUnservablePdpHandle(decodeURIComponent(match[1]))) return block;
+
+    removed += 1;
+    return '';
+  });
+
+  if (removed === 0) return {xml, removed: 0};
+
+  const opens = (filtered.match(/<url>/g) || []).length;
+  const closes = (filtered.match(/<\/url>/g) || []).length;
+  const originalOpens = (xml.match(/<url>/g) || []).length;
+
+  if (opens !== closes) {
+    console.error(
+      `[sitemap] pruning left unbalanced <url> tags (${opens}/${closes}) — ` +
+        'serving unpruned output.',
+    );
+    return {xml, removed: 0};
+  }
+
+  if (opens === 0 && originalOpens > 0) {
+    console.error(
+      '[sitemap] pruning removed every URL — serving unpruned output. Check ' +
+        'the retired handle list against the live catalogue.',
+    );
+    return {xml, removed: 0};
+  }
+
+  if (opens !== originalOpens - removed) {
+    console.error(
+      `[sitemap] pruning url count mismatch (${originalOpens} - ${removed} ` +
+        `!= ${opens}) — serving unpruned output.`,
+    );
+    return {xml, removed: 0};
+  }
+
+  return {xml: filtered, removed};
 }
 
 /**

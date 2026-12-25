@@ -145,6 +145,32 @@ export const meta = ({data}) => {
   ];
 };
 
+/**
+ * Concerns whose answer is the 12-week strengthening routine. Kept identical
+ * to the English route on purpose — `nail-fungus` and `thick-inflexible-nail`
+ * are deliberately absent.
+ */
+const WEAK_NAIL_CONCERN_SLUGS = new Set([
+  'soft-nail',
+  'thin-nail',
+  'splitting-breaking-nail',
+  'damaged-brittle-nail',
+]);
+
+/**
+ * Concerns whose answer is the 6-week growth routine — the matrix half of the
+ * problem rather than the free-edge half. Kept separate from
+ * WEAK_NAIL_CONCERN_SLUGS on purpose: a page should send a reader to one guide,
+ * not offer them a choice of two, and these four are about what is being made
+ * rather than what is breaking.
+ */
+const GROWTH_CONCERN_SLUGS = new Set([
+  'slow-growing-nail',
+  'dry-nail',
+  'lightly-ridged-nail',
+  'nail-with-longitudinal-grooves',
+]);
+
 export default function NailConcernPageFr() {
   const {concern, fr} = useLoaderData();
 
@@ -266,6 +292,52 @@ export default function NailConcernPageFr() {
                 className="inline-block px-6 py-3 bg-[#ae1932] text-white font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#8e1428] transition-colors duration-150"
               >
                 Comment arrêter de se ronger les ongles
+              </Link>
+            </div>
+          ) : null}
+
+          {/* Même logique, autre grappe : ces quatre pages diagnostiquent un
+              ongle fragile ou abîmé, et le plan 12 semaines est la routine.
+              Volontairement absent de `thick-inflexible-nail`, dont la réponse
+              est le Mava-Flex : l'envoyer vers un plan de durcissement serait
+              exactement l'inverse de ce qu'il faut. */}
+          {WEAK_NAIL_CONCERN_SLUGS.has(concern.slug) ? (
+            <div className="mt-12 bg-[#f6f3ef] p-6 md:p-8 rounded-lg">
+              <h2 className="font-['Archivo'] text-[18px] md:text-[20px] font-bold text-gray-900 mb-3">
+                Le plan 12 semaines
+              </h2>
+              <p className="font-['Archivo'] text-[15px] leading-relaxed text-gray-700 mb-5">
+                Savoir ce qu’est un ongle fragile est une chose ; le
+                reconstruire en est une autre. La routine — où appliquer un
+                durcisseur exactement, à quelle fréquence, avec quoi
+                l’associer, et les quatre erreurs qui l’empêchent d’agir — est
+                détaillée sur sa propre page.
+              </p>
+              <Link
+                to="/fr-ca/blog/strengthen-weak-nails-plan"
+                className="inline-block px-6 py-3 bg-[#ae1932] text-white font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#8e1428] transition-colors duration-150"
+              >
+                Fortifier des ongles mous et cassants
+              </Link>
+            </div>
+          ) : null}
+
+          {GROWTH_CONCERN_SLUGS.has(concern.slug) ? (
+            <div className="mt-12 bg-[#f6f3ef] p-6 md:p-8 rounded-lg">
+              <h2 className="font-['Archivo'] text-[18px] md:text-[20px] font-bold text-gray-900 mb-3">
+                La cure du soir de 6 semaines
+              </h2>
+              <p className="font-['Archivo'] text-[15px] leading-relaxed text-gray-700 mb-5">
+                L’ongle se fabrique sous la cuticule, et tout ce qui la dépasse
+                est de la matière terminée. La routine du soir qui agit sur la
+                partie encore vivante — et les cinq causes mécaniques qui vous
+                coûtent de la longueur — est détaillée sur sa propre page.
+              </p>
+              <Link
+                to="/fr-ca/blog/nail-growth-plan"
+                className="inline-block px-6 py-3 bg-[#ae1932] text-white font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#8e1428] transition-colors duration-150"
+              >
+                Pourquoi vos ongles ne poussent pas
               </Link>
             </div>
           ) : null}

@@ -136,6 +136,32 @@ export const meta = ({data}) => {
   ];
 };
 
+/**
+ * Concerns whose answer is the 12-week strengthening routine. `nail-fungus`
+ * and `thick-inflexible-nail` are deliberately absent — the first routes to a
+ * professional, and the second needs flexibility rather than hardness.
+ */
+const WEAK_NAIL_CONCERN_SLUGS = new Set([
+  'soft-nail',
+  'thin-nail',
+  'splitting-breaking-nail',
+  'damaged-brittle-nail',
+]);
+
+/**
+ * Concerns whose answer is the 6-week growth routine — the matrix half of the
+ * problem rather than the free-edge half. Kept separate from
+ * WEAK_NAIL_CONCERN_SLUGS on purpose: a page should send a reader to one guide,
+ * not offer them a choice of two, and these four are about what is being made
+ * rather than what is breaking.
+ */
+const GROWTH_CONCERN_SLUGS = new Set([
+  'slow-growing-nail',
+  'dry-nail',
+  'lightly-ridged-nail',
+  'nail-with-longitudinal-grooves',
+]);
+
 export default function NailConcernPage() {
   const {concern} = useLoaderData();
 
@@ -245,6 +271,51 @@ export default function NailConcernPage() {
                 className="inline-block px-6 py-3 bg-[#ae1932] text-white font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#8e1428] transition-colors duration-150"
               >
                 How to stop nail biting: the 33-day plan
+              </Link>
+            </div>
+          ) : null}
+
+          {/* Same split, different cluster: these four concerns diagnose a
+              weak or damaged nail, and the 12-week guide is the routine.
+              Deliberately not on `thick-inflexible-nail` — that page's answer
+              is Mava-Flex, and sending it to a hardening plan would be the
+              opposite of what the reader needs. */}
+          {WEAK_NAIL_CONCERN_SLUGS.has(concern.slug) ? (
+            <div className="mt-12 bg-[#f6f3ef] p-6 md:p-8 rounded-lg">
+              <h2 className="font-['Archivo'] text-[18px] md:text-[20px] font-bold text-gray-900 mb-3">
+                The 12-week plan
+              </h2>
+              <p className="font-['Archivo'] text-[15px] leading-relaxed text-gray-700 mb-5">
+                Knowing what a weak nail is one thing; rebuilding one is
+                another. The routine — where on the nail a hardener actually
+                goes, how often, what to pair it with, and the four mistakes
+                that stop it working — is set out on its own page.
+              </p>
+              <Link
+                to="/blog/strengthen-weak-nails-plan"
+                className="inline-block px-6 py-3 bg-[#ae1932] text-white font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#8e1428] transition-colors duration-150"
+              >
+                How to strengthen weak nails: the 12-week plan
+              </Link>
+            </div>
+          ) : null}
+
+          {GROWTH_CONCERN_SLUGS.has(concern.slug) ? (
+            <div className="mt-12 bg-[#f6f3ef] p-6 md:p-8 rounded-lg">
+              <h2 className="font-['Archivo'] text-[18px] md:text-[20px] font-bold text-gray-900 mb-3">
+                The 6-week night routine
+              </h2>
+              <p className="font-['Archivo'] text-[15px] leading-relaxed text-gray-700 mb-5">
+                A nail is made under the cuticle, and everything past it is
+                finished material. The nightly routine that acts on the part
+                that is still alive — and the five mechanical things quietly
+                costing you length — is set out on its own page.
+              </p>
+              <Link
+                to="/blog/nail-growth-plan"
+                className="inline-block px-6 py-3 bg-[#ae1932] text-white font-['Archivo'] text-[13px] font-medium uppercase tracking-wider hover:bg-[#8e1428] transition-colors duration-150"
+              >
+                Why your nails aren’t growing: the 6-week routine
               </Link>
             </div>
           ) : null}

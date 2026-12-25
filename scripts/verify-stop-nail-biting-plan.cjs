@@ -194,7 +194,23 @@ check(
   const blogsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/data/blogs.json'), 'utf8'));
   const entry = blogsJson.blogs.find((b) => b.slug === plan.PLAN_META.slug);
   check('blogs.json lists the guide so it shows on /blog', Boolean(entry));
-  check('guide is the first (featured) entry on the index', blogsJson.blogs[0]?.slug === plan.PLAN_META.slug);
+  // Deliberately NOT "is blogs[0]". Three guides now share the top of the
+  // index and a fourth will displace this one too; a guide is not entitled to
+  // the featured slot forever. What actually matters is that the entry is
+  // listed and that the index is ordered newest-first, which is asserted
+  // separately — a positional check here just breaks every time we publish.
+  check(
+    'guide is listed on the index',
+    blogsJson.blogs.some((b) => b.slug === plan.PLAN_META.slug),
+    `position ${blogsJson.blogs.findIndex((b) => b.slug === plan.PLAN_META.slug)} of ${blogsJson.blogs.length}`,
+  );
+  {
+    const dates = blogsJson.blogs.map((b) => b.metadata.date_iso || '');
+    check(
+      'blogs.json is ordered newest first',
+      dates.every((d, i) => i === 0 || !d || !dates[i - 1] || dates[i - 1] >= d),
+    );
+  }
   check('blogs.json total_blogs matches the array', blogsJson.total_blogs === blogsJson.blogs.length,
     `${blogsJson.total_blogs} vs ${blogsJson.blogs.length}`);
   if (entry) {
